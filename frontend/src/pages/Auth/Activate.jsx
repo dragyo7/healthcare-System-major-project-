@@ -16,6 +16,8 @@ import {
 import { authApi } from "../../api/authApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { useTheme } from "../../contexts/ThemeContext";
+import { isSupabaseConfigured, startGoogleOAuth } from "../../lib/supabase";
+import { APP_CONFIG } from "../../config/appConfig";
 
 export default function Activate() {
   const navigate = useNavigate();
@@ -73,6 +75,23 @@ export default function Activate() {
     } catch (err) {
       setError(err?.message || t("Activation failed. The token may be expired or invalid."));
     } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleActivateWithGoogle = async () => {
+    setError("");
+    if (!token.trim()) {
+      setError(t("Please enter your activation token before linking Google."));
+      return;
+    }
+    setIsLoading(true);
+    const { error: oauthErr } = await startGoogleOAuth({
+      mode: "activate",
+      activationToken: token.trim(),
+    });
+    if (oauthErr) {
+      setError(oauthErr.message || t("Unable to start Google activation."));
       setIsLoading(false);
     }
   };
@@ -304,6 +323,23 @@ export default function Activate() {
                 )}
               </button>
             </form>
+
+            {APP_CONFIG.enableGoogleOAuth && isSupabaseConfigured && (
+              <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                <button
+                  type="button"
+                  onClick={handleActivateWithGoogle}
+                  disabled={isLoading || !token.trim()}
+                  className="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 disabled:opacity-50 text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                  <span>{t("Activate & Link with Google")}</span>
+                </button>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 text-center">
+                  {t("Consumes your single-use invitation and links Google to your patient record.")}
+                </p>
+              </div>
+            )}
 
             <div className="mt-5 text-center text-xs">
               <Link

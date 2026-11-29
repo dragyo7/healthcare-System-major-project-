@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
+import { APP_CONFIG } from "../config/appConfig";
 
 // Auth & Access
 import Login from "../pages/Auth/Login";
@@ -8,6 +9,7 @@ import Signup from "../pages/Auth/Signup";
 import Activate from "../pages/Auth/Activate";
 import ForgotPassword from "../pages/Auth/ForgotPassword";
 import ResetPassword from "../pages/Auth/ResetPassword";
+import AuthCallback from "../pages/Auth/AuthCallback";
 
 // Route Guards & Layouts
 import ProtectedRoute from "../components/shared/ProtectedRoute";
@@ -95,6 +97,14 @@ export default function AppRoutes() {
         />
         <Route path="/about" element={<About />} />
         <Route path="/home" element={<Home />} />
+        <Route path="/cds" element={<Navigate to="/" replace />} />
+        {!APP_CONFIG.enablePrescriptionOcr && (
+          <>
+            <Route path="/ocr" element={<Navigate to="/doctor/prescriptions" replace />} />
+            <Route path="/doctor/ocr" element={<Navigate to="/doctor/prescriptions" replace />} />
+            <Route path="/doctor/prescriptions/ocr" element={<Navigate to="/doctor/prescriptions" replace />} />
+          </>
+        )}
         <Route
           path="/signup"
           element={
@@ -119,6 +129,7 @@ export default function AppRoutes() {
             </GuestRoute>
           }
         />
+        <Route path="/auth/callback" element={<AuthCallback />} />
 
         {/* ------------------------------------------------------------- */}
         {/* DOCTOR WORKSPACE: CLINICAL CDS & EHR MANAGEMENT               */}
@@ -258,6 +269,10 @@ export default function AppRoutes() {
               </RoleGuard>
             </ProtectedRoute>
           }
+        />
+        <Route
+          path="/patient/cds"
+          element={<Navigate to="/patient/assistant" replace />}
         />
         <Route
           path="/patient/prescriptions"

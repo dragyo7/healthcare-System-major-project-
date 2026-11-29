@@ -20,6 +20,11 @@ const {
     extractCandidateFields
 } = require("../services/prescriptionOcrService");
 const { generatePrescriptionPdfStream } = require("../services/prescriptionPdfService");
+const {
+    validateClinicHours,
+    checkAppointmentConflict
+} = require("../utils/appointmentValidation");
+const { generateConsultationToken, checkConsultationJoinWindow } = require("../services/consultationService");
 const crypto = require("crypto");
 
 // Allergy class and brand mapping for clinical safety boundary
@@ -1117,6 +1122,8 @@ const getPatientPrescriptions = async (req, res) => {
     }
 };
 const createAppointment = async (req, res) => {
+    let connection;
+    let lockNames = [];
     try {
         const userId = req.user.user_id;
 
@@ -1134,6 +1141,12 @@ const createAppointment = async (req, res) => {
             });
         }
 
+        // Validate clinic operating hours (09:00 - 17:00, Mon-Sat, Sunday closed, 15-120 mins)
+        const hoursCheck = validateClinicHours(appointment_date, start_time, end_time);
+        if (!hoursCheck.valid) {
+            return res.status(400).json({ message: hoursCheck.message });
+        }
+
         // Find doctor
         const doctor = await getDoctorByUserId(userId);
         if (!doctor) {
@@ -1144,20 +1157,6 @@ const createAppointment = async (req, res) => {
 
         const doctorId = doctor.doctor_id;
 
-        // Check that the patient exists
-        const [patients] = await db.execute(
-            `SELECT patient_id
-             FROM patients
-             WHERE patient_id = ?`,
-            [patient_id]
-        );
-
-        if (patients.length === 0) {
-            return res.status(404).json({
-                message: "Patient not found"
-            });
-        }
-
         // Check whether doctor has authorization for this patient
         const authorized = await isDoctorAuthorizedForPatient(doctorId, patient_id);
         if (!authorized) {
@@ -1166,41 +1165,59 @@ const createAppointment = async (req, res) => {
             });
         }
 
-        // Compute effective end time
-        let effectiveEndTime = end_time;
-        if (!effectiveEndTime) {
-            const [sh, sm] = start_time.split(":").map(Number);
-            const totalMins = (sh || 0) * 60 + (sm || 0) + 30;
-            const eh = Math.floor(totalMins / 60) % 24;
-            const em = totalMins % 60;
-            effectiveEndTime = `${String(eh).padStart(2, "0")}:${String(em).padStart(2, "0")}:00`;
+        connection = await db.getConnection();
+
+        // Concurrency serialization locks on both doctor and patient schedules
+        lockNames = [
+            `appt_doc_${doctorId}_${appointment_date}`,
+            `appt_pat_${patient_id}_${appointment_date}`
+        ].sort();
+
+        for (const lk of lockNames) {
+            const [lockRows] = await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            if (!lockRows || !lockRows[0] || lockRows[0].lock_acquired !== 1) {
+                return res.status(409).json({
+                    message: "Unable to acquire scheduling lock due to concurrent booking activity. Please retry.",
+                    error: "LOCK_ACQUISITION_TIMEOUT"
+                });
+            }
         }
 
-        // Interval overlap check for doctor and patient
-        const [conflictAppointments] = await db.execute(
-            `SELECT appointment_id, doctor_id, patient_id
-             FROM appointments
-             WHERE appointment_date = ?
-               AND status IN ('pending', 'scheduled', 'confirmed')
-               AND (doctor_id = ? OR patient_id = ?)
-               AND (start_time < ? AND COALESCE(end_time, ADDTIME(start_time, '00:30:00')) > ?)`,
-            [appointment_date, doctorId, patient_id, effectiveEndTime, start_time]
+        await connection.beginTransaction();
+
+        // Check that the patient exists
+        const [patients] = await connection.execute(
+            `SELECT patient_id FROM patients WHERE patient_id = ?`,
+            [patient_id]
         );
 
-        if (conflictAppointments.length > 0) {
-            const conflict = conflictAppointments[0];
-            const isDoc = conflict.doctor_id === doctorId;
-            return res.status(409).json({
-                message: isDoc
-                    ? "Appointment time conflict: Doctor already has an overlapping appointment in this interval."
-                    : "Appointment time conflict: Patient already has an overlapping appointment in this interval.",
-                error: "APPOINTMENT_CONFLICT",
-                conflicting_appointment_id: conflict.appointment_id
+        if (patients.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({
+                message: "Patient not found"
             });
         }
 
-        // Create appointment
-        const [result] = await db.execute(
+        // Interval overlap check using shared validation engine
+        const conflictCheck = await checkAppointmentConflict(connection, {
+            doctorId,
+            patientId: patient_id,
+            appointmentDate: appointment_date,
+            startTime: hoursCheck.startTime,
+            endTime: hoursCheck.endTime
+        });
+
+        if (conflictCheck.conflict) {
+            await connection.rollback();
+            return res.status(409).json({
+                message: conflictCheck.message,
+                error: "APPOINTMENT_CONFLICT",
+                conflicting_appointment_id: conflictCheck.conflictingAppointmentId
+            });
+        }
+
+        // Create appointment with status 'scheduled'
+        const [result] = await connection.execute(
             `INSERT INTO appointments
              (doctor_id, patient_id, appointment_date, start_time, end_time, reason, status)
              VALUES (?, ?, ?, ?, ?, ?, 'scheduled')`,
@@ -1208,11 +1225,13 @@ const createAppointment = async (req, res) => {
                 doctorId,
                 patient_id,
                 appointment_date,
-                start_time,
-                end_time || null,
+                hoursCheck.startTime,
+                hoursCheck.endTime,
                 reason || null
             ]
         );
+
+        await connection.commit();
 
         res.status(201).json({
             message: "Appointment created successfully",
@@ -1220,11 +1239,25 @@ const createAppointment = async (req, res) => {
         });
 
     } catch (error) {
+        if (connection) {
+            try { await connection.rollback(); } catch (_) {}
+        }
         console.error("Create appointment error:", error);
-
+        if (error.code === 'ER_LOCK_DEADLOCK') {
+            return res.status(409).json({ message: "Scheduling conflict detected due to concurrent booking attempt." });
+        }
         res.status(500).json({
             message: "Server error"
         });
+    } finally {
+        if (connection) {
+            if (lockNames && lockNames.length > 0) {
+                for (const lk of lockNames) {
+                    try { await connection.execute("SELECT RELEASE_LOCK(?)", [lk]); } catch (_) {}
+                }
+            }
+            connection.release();
+        }
     }
 };
 const updateAppointmentStatus = async (req, res) => {
@@ -1878,9 +1911,11 @@ const evaluateDoctorCDS = async (req, res) => {
             patient_context: sanitizedContext,
             candidate_medications: Array.isArray(candidate_medications) ? candidate_medications : [],
             language: language || "auto",
-            conversation_history: Array.isArray(req.body.conversation_history) ? req.body.conversation_history.slice(-6) : []
+            conversation_history: Array.isArray(req.body.conversation_history) ? req.body.conversation_history.slice(-6) : (Array.isArray(req.body.history) ? req.body.history.slice(-6) : []),
+            corpus_target: req.body.corpus_target || req.headers["x-cds-corpus-target"]
         });
 
+        res.setHeader("x-cds-effective-corpus", cdsResponse.corpus_target || "baseline");
         return res.status(200).json(cdsResponse);
     } catch (error) {
         console.error("Doctor CDS Evaluation error:", error);
@@ -2391,6 +2426,80 @@ const confirmPrescriptionOcrJob = async (req, res) => {
     }
 };
 
+const getDoctorConsultationToken = async (req, res) => {
+    try {
+        const userId = req.user.user_id;
+        const appointmentId = req.params.appointmentId || req.params.id;
+
+        // Resolve doctor_id
+        const [docRows] = await db.execute("SELECT doctor_id FROM doctors WHERE user_id = ?", [userId]);
+        if (docRows.length === 0) {
+            return res.status(403).json({ success: false, message: "Doctor profile not found." });
+        }
+        const doctorId = docRows[0].doctor_id;
+
+        // Find appointment
+        const [apptRows] = await db.execute(
+            `SELECT a.*, u.full_name as patient_name, doc_u.full_name as doctor_name
+             FROM appointments a
+             JOIN patients p ON a.patient_id = p.patient_id
+             JOIN users u ON p.user_id = u.user_id
+             JOIN doctors d ON a.doctor_id = d.doctor_id
+             JOIN users doc_u ON d.user_id = doc_u.user_id
+             WHERE a.appointment_id = ? AND a.doctor_id = ?`,
+            [appointmentId, doctorId]
+        );
+
+        if (apptRows.length === 0) {
+            return res.status(404).json({ success: false, message: "Appointment not found or not owned by doctor." });
+        }
+
+        const appt = apptRows[0];
+        if (appt.status === "cancelled" || appt.status === "rejected") {
+            return res.status(400).json({ success: false, code: "APPOINTMENT_INACTIVE", message: "Cannot initiate consultation for a cancelled or rejected appointment." });
+        }
+
+        if (appt.status !== "confirmed" && appt.status !== "scheduled") {
+            return res.status(400).json({ success: false, code: "APPOINTMENT_NOT_CONFIRMED", message: `Cannot initiate consultation. Appointment must be confirmed (current status: ${appt.status}).` });
+        }
+
+        const windowCheck = checkConsultationJoinWindow(appt.appointment_date, appt.start_time, appt.end_time);
+        if (!windowCheck.valid) {
+            return res.status(400).json({ success: false, code: windowCheck.code, message: windowCheck.message });
+        }
+
+        const result = await generateConsultationToken({
+            appointmentId: appt.appointment_id,
+            doctorId: appt.doctor_id,
+            patientId: appt.patient_id,
+            role: "doctor",
+            identity: `doctor_${appt.doctor_id}`,
+            displayName: appt.doctor_name || "Doctor"
+        });
+
+        // Update consultation status if room is established
+        if (result.room_name) {
+            try {
+                await db.execute(
+                    `UPDATE appointments
+                     SET consultation_room_id = ?,
+                         consultation_status = CASE WHEN consultation_status = 'not_started' THEN 'in_progress' ELSE consultation_status END,
+                         consultation_started_at = CASE WHEN consultation_started_at IS NULL THEN NOW() ELSE consultation_started_at END
+                     WHERE appointment_id = ?`,
+                    [result.room_name, appointmentId]
+                );
+            } catch (dbErr) {
+                // Non-fatal if schema differs
+            }
+        }
+
+        return res.status(200).json(result);
+    } catch (error) {
+        console.error("Error in getDoctorConsultationToken:", error);
+        return res.status(500).json({ success: false, message: "Server error generating consultation token." });
+    }
+};
+
 module.exports = {
     getDoctorProfile,
     getDoctorDashboard,
@@ -2417,4 +2526,5 @@ module.exports = {
     getPrescriptionOcrJob,
     confirmPrescriptionOcrJob,
     executePrescriptionSafetyGateAndPersist,
+    getDoctorConsultationToken,
 };

@@ -12,9 +12,25 @@ import {
   Search,
   Filter,
   Loader2,
+  Video,
+  Info,
+  ShieldCheck,
+  X,
 } from "lucide-react";
 import { patientApi } from "../../api/patientApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import TelehealthRoom from "../../components/TelehealthRoom";
+import { APP_CONFIG } from "../../config/appConfig";
+
+const formatDateSafe = (dStr) => {
+  if (!dStr) return "Date TBD";
+  const clean = String(dStr).split("T")[0];
+  const parts = clean.split("-");
+  if (parts.length === 3) {
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).toLocaleDateString();
+  }
+  return new Date(dStr).toLocaleDateString();
+};
 
 export default function PatientAppointments() {
   const { t } = useLanguage();
@@ -106,6 +122,34 @@ export default function PatientAppointments() {
       await loadData();
     } catch (err) {
       setError(err?.message || "Failed to cancel appointment.");
+    }
+  };
+
+  const [consultationModal, setConsultationModal] = useState(null);
+
+  const handleJoinConsultation = async (appt) => {
+    const apptId = appt.appointment_id || appt.id;
+    setConsultationModal({
+      appt,
+      loading: true,
+      data: null,
+      error: null,
+    });
+    try {
+      const res = await patientApi.getConsultationToken(apptId);
+      setConsultationModal({
+        appt,
+        loading: false,
+        data: res,
+        error: null,
+      });
+    } catch (err) {
+      setConsultationModal({
+        appt,
+        loading: false,
+        data: null,
+        error: err?.message || "Failed to initialize consultation session",
+      });
     }
   };
 
@@ -240,7 +284,7 @@ export default function PatientAppointments() {
                     <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                       <div className="flex items-center gap-2">
                         <Calendar className="h-3.5 w-3.5 text-slate-400" />
-                        <span>{app.appointment_date ? new Date(app.appointment_date).toLocaleDateString() : "Date TBD"}</span>
+                        <span>{formatDateSafe(app.appointment_date)}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Clock className="h-3.5 w-3.5 text-slate-400" />
@@ -254,15 +298,24 @@ export default function PatientAppointments() {
                     </div>
                   </div>
 
-                  {/* Cancel Action (if pending or scheduled/confirmed) */}
+                  {/* Action row (Cancel & Teleconsult) */}
                   {["pending", "scheduled", "confirmed"].includes((app.status || "").toLowerCase()) && (
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                      {APP_CONFIG.enableTelehealth && ["scheduled", "confirmed"].includes((app.status || "").toLowerCase()) ? (
+                        <button
+                          onClick={() => handleJoinConsultation(app)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          <Video className="h-3.5 w-3.5" />
+                          {t("Join Teleconsult")}
+                        </button>
+                      ) : <div />}
                       <button
                         onClick={() => handleCancel(apptId)}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
                       >
                         <XCircle className="h-3.5 w-3.5" />
-                        {t("Cancel Appointment")}
+                        {t("Cancel")}
                       </button>
                     </div>
                   )}
@@ -521,6 +574,103 @@ export default function PatientAppointments() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Teleconsultation Modal */}
+      {APP_CONFIG.enableTelehealth && consultationModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+            <button
+              onClick={() => setConsultationModal(null)}
+              className="absolute right-4 top-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="flex items-center gap-3 mb-5">
+              <div className="h-10 w-10 rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 flex items-center justify-center">
+                <Video className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-base text-slate-900 dark:text-white">
+                  {t("Telehealth Consultation Session")}
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Appointment #{consultationModal.appt?.appointment_id || consultationModal.appt?.id} • Dr. {consultationModal.appt?.doctor_name || "Assigned Specialist"}
+                </p>
+              </div>
+            </div>
+
+            {consultationModal.loading ? (
+              <div className="py-8 text-center space-y-3">
+                <div className="animate-spin h-8 w-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto" />
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                  Negotiating secure consultation room token...
+                </p>
+              </div>
+            ) : consultationModal.error ? (
+              <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2.5">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold">Initialization Error</p>
+                  <p className="mt-1">{consultationModal.error}</p>
+                </div>
+              </div>
+            ) : (consultationModal.data?.code === "LIVEKIT_CREDENTIALS_MISSING" || consultationModal.data?.code === "TELEHEALTH_PAUSED") ? (
+              <div className="space-y-4">
+                <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs space-y-2">
+                  <div className="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-300">
+                    <Info className="h-4 w-4" />
+                    Teleconsultation Room Allocated & Ready
+                  </div>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {consultationModal.data?.message ||
+                      "Teleconsultation room is assigned. To enable live audio/video streaming, configure LIVEKIT_URL, LIVEKIT_API_KEY, and LIVEKIT_API_SECRET in the server environment."}
+                  </p>
+                </div>
+
+                <div className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+                  <div className="flex justify-between items-center text-slate-500">
+                    <span>Assigned Room ID</span>
+                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
+                      {consultationModal.data?.room_id}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-slate-500">
+                    <span>Consultation Status</span>
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400 capitalize">
+                      {consultationModal.data?.consultation_status || "in_progress"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center text-slate-500">
+                    <span>Scheduled Reason</span>
+                    <span className="text-slate-700 dark:text-slate-300 font-medium">
+                      {consultationModal.appt?.reason || "Follow-up consultation"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex justify-end pt-2">
+                  <button
+                    onClick={() => setConsultationModal(null)}
+                    className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold text-xs cursor-pointer"
+                  >
+                    Close Window
+                  </button>
+                </div>
+              </div>
+            ) : consultationModal.data?.token ? (
+              <TelehealthRoom
+                token={consultationModal.data.token}
+                livekitUrl={consultationModal.data.livekit_url}
+                roomName={consultationModal.data.room_name}
+                role="Patient"
+                participantName={consultationModal.appt?.patient_name || "Patient"}
+                onDisconnect={() => setConsultationModal(null)}
+              />
+            ) : null}
           </div>
         </div>
       )}

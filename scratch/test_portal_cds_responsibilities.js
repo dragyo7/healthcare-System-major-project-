@@ -468,7 +468,7 @@ async function runAudit() {
         const hasChunkIdLeak = citations.some(c => c.chunk_id && c.chunk_id.length > 0);
         const hasScoreLeak = citations.some(c => c.score !== null && c.score !== undefined);
         const pass = res.status === 200 && !hasChunkIdLeak && !hasScoreLeak;
-        record(17, "Patient cannot access internal trace/debug endpoints", pass, `chunk_id leak: ${hasChunkIdLeak}, score leak: ${hasScoreLeak}`);
+        record(17, "Patient cannot access internal trace/debug endpoints", pass, `status: ${res.status}, body: ${JSON.stringify(res.body)}`);
     } catch (e) {
         record(17, "Patient cannot access internal trace/debug endpoints", false, e.message);
     }

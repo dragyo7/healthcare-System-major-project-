@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
 const path = require("path");
 
 const authRoutes = require("./routes/authRoutes");
@@ -7,8 +8,13 @@ const doctorRoutes = require("./routes/doctorRoutes");
 const patientRoutes = require("./routes/patientRoutes");
 const receptionistRoutes = require("./routes/receptionistRoutes");
 const { getHub, getHealth } = require("./controllers/hubController");
+const { authenticateAnyUser } = require("./middleware/authMiddleware");
 
 const app = express();
+
+if (process.env.TRUST_PROXY === "true" || process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
 
 // Fail-Closed Production Security Checks
 const validateSecurityConfig = (env = process.env) => {
@@ -41,6 +47,9 @@ app.use((req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "SAMEORIGIN");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    if (req.secure || process.env.NODE_ENV === "production") {
+        res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
     next();
 });
 
@@ -77,8 +86,15 @@ app.get("/hub", getHub);
 app.get("/health", getHealth);
 app.get("/api/health", getHealth);
 
-// Standalone CDS Chat & RAG Gateway Bridge
-app.post("/chat", async (req, res) => {
+// Standalone CDS Chat & RAG Gateway Bridge (Secured via RBAC token authentication)
+const requireGatewayAuth = (req, res, next) => {
+    if (process.env.ALLOW_PUBLIC_CHAT_QUERY === "true") {
+        return next();
+    }
+    return authenticateAnyUser(req, res, next);
+};
+
+app.post("/chat", requireGatewayAuth, async (req, res) => {
     try {
         const query = req.body?.query || req.body?.clinical_query;
         if (!query) {
@@ -106,7 +122,7 @@ app.get("/ready", async (req, res) => {
     }
 });
 
-app.post("/rag/query", async (req, res) => {
+app.post("/rag/query", requireGatewayAuth, async (req, res) => {
     try {
         const response = await fetch("http://127.0.0.1:8000/rag/query", {
             method: "POST",
@@ -124,6 +140,16 @@ app.use("/api/auth", authRoutes);
 app.use("/api/doctor", doctorRoutes);
 app.use("/api/patient", patientRoutes);
 app.use("/api/receptionist", receptionistRoutes);
+
+// Production Frontend Static Serving (when behind TLS reverse proxy or SERVE_FRONTEND_DIST=true)
+const frontendDistDir = path.resolve(__dirname, "../../../../../../frontend/dist");
+if (process.env.SERVE_FRONTEND_DIST === "true" && fs.existsSync(frontendDistDir)) {
+    app.use(express.static(frontendDistDir, { index: false }));
+    app.get(/^(?!\/(?:api|health|ready|chat|rag|hub)\b).*/, (req, res, next) => {
+        if (req.method !== "GET" && req.method !== "HEAD") return next();
+        return res.sendFile(path.join(frontendDistDir, "index.html"));
+    });
+}
 
 // Centralized Error Handling Middleware (including Multer file limits)
 app.use((err, req, res, next) => {

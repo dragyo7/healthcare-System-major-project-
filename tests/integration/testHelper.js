@@ -44,10 +44,10 @@ try {
 } catch (_) {}
 
 const DB_CONFIG = {
-  host: process.env.DB_HOST || testDbFileConfig.host || "127.0.0.1",
-  port: parseInt(process.env.DB_PORT || testDbFileConfig.port || "3306"),
-  user: process.env.DB_USER || testDbFileConfig.user || "root",
-  password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : (testDbFileConfig.password !== undefined ? testDbFileConfig.password : ""),
+  host: testDbFileConfig.host || process.env.DB_HOST || "127.0.0.1",
+  port: parseInt(testDbFileConfig.port || process.env.DB_PORT || "3306"),
+  user: testDbFileConfig.user || process.env.DB_USER || "cdss_test_user",
+  password: testDbFileConfig.password !== undefined ? testDbFileConfig.password : (process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : ""),
   get database() {
     const dbToVerify = this._overrideDb || process.env.DB_NAME;
     return verifyTestDatabasePreflight(dbToVerify);

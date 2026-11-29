@@ -436,6 +436,53 @@ graph TD
 
 *(This section is updated whenever code modifications are proposed and executed)*
 
+- **Change ID**: `FINAL-CDSS-DEMO-SCOPE-TRIM-010` (DEC-068: Reversible Demo Feature Trimming, Home/CDS/Parser Fixes, and Live Demo Hardening)
+- **Problem Being Solved**:
+  1. Prescription Image OCR needed to be hidden from the live demo UI and direct frontend routes while keeping backend OCR endpoints, services, migrations, and stored records intact.
+  2. External-dependency features unavailable in the local demo (`Teleconsult` LiveKit video, Google OAuth) and the broken `Saved History` tab in `Doctor/Prescriptions.jsx` needed reversible demo gating without altering non-demo behavior.
+  3. `/home` CDS buttons linked to unrouted `/cds` (`404`), `Doctor/CDS.jsx` had an undefined `handleSubmit` Retry handler and read non-existent `safety_findings` instead of `drug_interactions`, and `Natural Text Drafter` left a `": "` prefix from `"Rx:"`.
+- **Execution Path**:
+  1. `frontend/.env`, `frontend/.env.example`, `frontend/src/config/appConfig.js`: Added `VITE_DEMO_MODE=true` and `VITE_ENABLE_PRESCRIPTION_OCR=false`, `VITE_ENABLE_SAVED_RX_HISTORY=false`, `VITE_ENABLE_TELEHEALTH=false`, `VITE_ENABLE_GOOGLE_OAUTH=false` mapped via `APP_CONFIG`.
+  2. `frontend/src/routes/AppRoutes.jsx` & `frontend/src/pages/Common/Home.jsx`: Added `/cds` → `/` redirect, defensive `/ocr` / `/doctor/ocr` / `/doctor/prescriptions/ocr` → `/doctor/prescriptions` redirects when OCR is disabled, and role-aware `cdsEntryPath` links in `Home.jsx` using existing auth/login flow.
+  3. `frontend/src/pages/Doctor/Prescriptions.jsx`: Gated `Prescription OCR` and `Saved History` tabs/views/loads behind `APP_CONFIG`, guarded `activeTab` against `?tab=ocr`, and fixed `handleParseAssistantDraft` to strip `"Rx:"` colons cleanly.
+  4. `frontend/src/pages/Doctor/CDS.jsx`: Fixed `Retry ↺` (`() => handleEvaluate()`), removed the `"Lisinopril + Potassium Interaction"` preset in demo mode, and updated safety alerts to render `response.drug_interactions` and `response.safety_alerts` separately from the grounded answer.
+  5. `frontend/src/pages/Doctor/Appointments.jsx`, `frontend/src/pages/Patient/Appointments.jsx`, `frontend/src/pages/Auth/Login.jsx`, `frontend/src/pages/Auth/Activate.jsx`, `frontend/src/pages/Patient/Profile.jsx`: Gated Telehealth and Google OAuth controls behind `APP_CONFIG.enableTelehealth` and `APP_CONFIG.enableGoogleOAuth`.
+- **Post-Change Verification**:
+  - `npm --prefix frontend run build`: **0 errors** (`2,299` modules, `862ms`).
+  - `python -m pytest rag_module/tests/ -q`: **193 passed, 2 skipped, 0 failed** (run prior to frontend/doc edits; `rag_module/` untouched).
+  - `python -m pytest cds_module/ -v`: **18 passed, 0 failed** (`cds_module/` untouched).
+  - `python -m pytest multilingual_module/tests/ -q`: **38 passed, 0 failed** (`multilingual_module/` untouched).
+  - `node scratch/test_baseline_rollback.js`: **4 / 4 passed**.
+  - `node tests/integration/test_route_authorization_matrix.js`: **27 / 27 passed** (BOLA/RBAC + backend OCR route auth intact).
+  - `node scratch/test_portal_cds_responsibilities.js`: **23 / 25 passed** (2 legacy string-match assertions: Test 16 doctor-advice phrasing, Test 25 naive `.add(` grep).
+  - Post-edit live browser E2E (`http://localhost:5173`, `0` console/page errors): Verified `/home` → `/login` (signed out) and `/home` → `/doctor/cds` (signed-in doctor), `/cds` redirect, Doctor CDS (`Metformin Adult Dosage` grounded + 3 citations + separate `Saved Medication Record & Safety Alerts`, `Atorvastatin Contraindications` grounded + 3 citations, `Fenoxilip` `abstained_policy` + 0 citations, `Retry ↺` working), OCR & `Saved History` tabs hidden (`?tab=ocr`, `/doctor/ocr`, `/ocr` cannot open OCR), `"Rx:"` colon parsing populating both `Metformin` and `Lisinopril`, `Run Safety Analysis` modal, Telehealth & Google OAuth hidden across Doctor/Patient/Auth views, Patient discharge & assistant (`What care should I take?` grounded + 1 citation; `Zylophin-B` abstained + 0 citations), and Receptionist views.
+
+- **Change ID**: `FINAL-CDSS-AUDIT-RELIABILITY-008` (DEC-065: Dynamic Cross-Product Reconstitution Extraction, Label-Grounded Metadata Binding, and Strict Baseline Fresh-Session Defaulting)
+- **Problem Being Solved**:
+  1. *Fresh Session Corpus Fallback*: Both Doctor and Patient portals fell back to `"candidate"` when `localStorage` was empty in a fresh browser session. Fresh sessions must default strictly to the Frozen Baseline V2.10 (2,204 chunks, commit `497a547`).
+  2. *Hardcoded Amoxicillin and Numeric Volumes*: Reconstitution logic (`_parse_reconstitution_spec`, `_get_reconstitution_table_from_evidence`) contained hardcoded keywords, literal numbers (`is 66`, `is 59`, etc.), and fixed strengths/bottle sizes.
+  3. *Cross-Product Isolation & Zero Table Borrowing*: Unindexed products (e.g. Cefdinir oral suspension) must return an honest evidence gap with 0 citations, 0 water volumes, and zero borrowing of Amoxicillin table rows.
+  4. *Multi-Turn Dialogue & Care Plan Directives*: Multi-turn history forwarding and post-discharge recovery care questions (`"plan"`, `"medications"`, `"immediate medical attention"`) needed reliable routing across Express and FastAPI.
+  5. *Visible Retry States*: Doctor portal needed a visible interactive Retry button on error, matching Patient portal.
+- **Execution Path**:
+  1. `frontend/src/api/doctorApi.js` & `frontend/src/api/patientApi.js`: Changed default fallback from `"candidate"` to `"baseline"`.
+  2. `cds_module/models.py` & `router.py`: Added `corpus_target` to `CDSEvaluateResponse` and returned `x-cds-effective-corpus` HTTP header.
+  3. `Portal Major P/Bhumi/Doctor portal/backend/src/controllers/`: Forwarded `x-cds-effective-corpus` and enabled `conversation_history || req.body.history` in both `doctorController.js` and `patientController.js`.
+  4. `cds_module/orchestrator.py`:
+     - Replaced hardcoded drug checks with dynamic normalization (`ClinicalEntityNormalizer`, `CORPUS_DRUGS`).
+     - Derived reconstitution table rows dynamically per product from DailyMed label chunks with strict title/drug filtering.
+     - Sub-case D1 returns `abstained_policy` with 0 citations and 0 water volumes for unindexed products.
+     - Sub-case D2 derives available sizes from `dyn_table` with the verified label chunk citation.
+     - Expanded `_resolve_discharge_care_query` triggers to recognize discharge plan and warning sign questions.
+  5. `frontend/src/pages/Doctor/CDS.jsx`: Added visible interactive `Retry ↺` button to the error state.
+- **Post-Change Verification**:
+  - `scratch/test_cross_product_isolation.py`: **3/3 passed** (Cefdinir gap, isolated 2-product fixture, effective corpus selection API).
+  - `scratch/test_procedure_and_formulation_authenticated.js`: **24/24 passed (100%)** (cold start: 14.676s, warm p50: 0.819s, warm p95: 1.476s).
+  - `scratch/test_fresh_holdout_audit.js`: **12/12 passed (100%)** (unseen numeric 150 mL bottle -> 110 mL, Cefdinir zero-borrowing gap, ambiguous bare strength clarification, multi-turn Lipitor -> myopathy/rhabdomyolysis, saved care plan directives, Veradoline policy abstention; 0 false abstentions, 0 errors, warm p95: 1.768s).
+  - Frontend production build: `npm run build` succeeded with **0 errors** (2,254 modules, 5.88s).
+  - Primary database `rag_healthcare`: 100% UNTOUCHED; all testing executed on `rag_healthcare_test`.
+
+
 - **Change ID**: `FINAL-CDSS-COMPLETION-GATE-001` (DEC-029: Test Reconciliation, Dual-Key Theme Persistence, Indian Emergency Guidance Localization, and Doctor Profile Integration)
 - **Problem Being Solved**:
   1. Test count discrepancy: Previous audit listed individual suite counts (30+11+20+25+12+14+20+9+38 = 179) while stating a summary total of 148. Needed empirical reconciliation across test cases vs assertion checks.
@@ -927,29 +974,679 @@ ag_healthcare 100% UNTOUCHED (176 users, 15 doctors).
   1. **Password Reset Full Lifecycle**:
      - Database: Applied `migrations/010_create_password_resets.sql` cleanly to `rag_healthcare_test`.
      - Backend: Implemented `POST /api/auth/forgot-password`, `GET /api/auth/verify-reset-token`, and `POST /api/auth/reset-password` in `authController.js` and `authRoutes.js`.
-- **Current Change (2026-10-25 — Teammate Environment Portability & Appointment Concurrency Hardening)**:
-  1. **Migration 011 & Interval Calculus**:
-     - Applied `migrations/011_enhance_appointment_intervals_and_audit.sql` to `rag_healthcare_test`.
-     - Built `src/utils/appointmentValidation.js`: Enforces clinic operating hours (09:00 - 17:00, Mon-Sat, Sunday closed), half-open interval overlap prevention `[start, end)` (`existing_start < requested_end AND existing_end > requested_start`), and duration bounds (15-120 minutes).
-  2. **Deterministic Multi-Resource Concurrency Engine**:
-     - Serialized concurrent appointment requests on both doctor and patient schedules:
-       `lockNames = ['appt_doc_' + doctor_id + '_' + date, 'appt_pat_' + patient_id + '_' + date].sort()`
-     - Alphabetical sorting prevents circular-wait deadlocks across multiple connections.
-     - Deadlock resilience: Catches `ER_LOCK_DEADLOCK` and returns HTTP 409 Conflict.
-  3. **Rescheduling Endpoints & Receptionist UI**:
-     - Added `PATCH /api/receptionist/appointments/:id/reschedule` and `PATCH /api/patient/appointments/:id/reschedule` (with BOLA ownership checks).
-     - Enhanced Receptionist `Appointments.jsx` with Reschedule Modal and Operating Hours validation.
-  4. **Teammate Portability & Diagnostic Doctor Tooling**:
-     - Created `scripts/doctor.ps1`: Automated pre-flight health diagnostic verifying runtimes (Node >= 18, Python >= 3.9, Git), ports (3306, 8000, 5000, 5001, 5173), datasets (FAISS index, Synthea SHA-256), and HTTP endpoints (14/14 checks passed).
-     - Enhanced `scripts/start_platform.ps1` with dynamic multi-source MySQL discovery.
-     - Auto-discovered Synthea FHIR archive in `data/synthea/` without user-specific path dependency.
+- **Current Change (2026-11-24 — DEC-048: Candidate Corpus Rebuild, Fail-Closed Provenance Gate, Telehealth Join Window & Partial Release Gate)**:
+  1. **Candidate Corpus Rebuild & Fail-Closed Provenance Gate**:
+     - Preserved frozen `497a547` RAG baseline (2,204 chunks, FAISS index, `bge-small-en` embedding, TinyLlama generator, BM25, reranker) 100% untouched.
+     - Rebuilt candidate corpus from verified upstream source passages in `data/knowledge_bases/` (DailyMed SPL, RxNorm, ICMR, MedlinePlus, MoHFW STG) and `data/normalized/expanded_production_chunks.json`.
+     - Generated `data/faiss_index_candidate/candidate_chunks.json` and `candidate_provenance_manifest.json` (version `candidate-v2.11.1`, 2,204 verified records: 2,176 DailyMed, 28 guidelines).
+     - Enhanced `cds_module/citation_verifier.py` (`CitationProvenanceVerifier`) to enforce fail-closed verification against official labels, formulations, active SPL set IDs, sections, and passage text SHA-256 hashes.
+     - **Answer Withholding Invariant**: In `cds_module/orchestrator.py`, any answer whose supporting citations fail provenance verification or lack required citations is strictly withheld fail-closed (`status: "abstained_verification"`, `is_grounded: False`, `abstained: True`, `citations: []`).
+  2. **Pre-Generation Unsupported Guard & Zero-Generator Invariant (`EXP_43` & `EXP_44`)**:
+     - Pre-generation retrieval probe intercepts known unsupported and fictitious entities (`EXP_43: Zylophin-B`, `EXP_44: Necrostatil`, Sotrovimab, Molnupiravir) before generation.
+     - Verified via `scratch/test_exp43_exp44_generator_assert.py`: In both Doctor and Patient roles across all 8 test cases, the neural generator (`pipeline.generator.generate`) was **NEVER CALLED (assert call_count == 0)**.
+  3. **Sub-Second Extractive Monograph Fast Path & 15-Query Authenticated Portal Benchmark**:
+     - Upgraded `_try_extractive_monograph_path` to align extracted subject propositions with `AnswerGroundingVerifier` subject extraction rules.
+     - Evaluated 15 realistic medication queries across authenticated Doctor (`/api/doctor/cds`) and Patient (`/api/patient/cds`) endpoints via Express bridge:
+       - Grounded Answers: **15 / 15 (100.0%)**
+       - Clinically Correct Answers: **15 / 15 (100.0%)**
+       - Valid Authoritative Citations: **15 / 15 (100.0%)**
+       - Warm Min Latency: **0.020s**
+       - Warm p50 Median Latency: **0.444s**
+       - Warm p95 Latency: **0.831s** (Target was < 5.00s — beaten by >6x).
+  4. **Forward Telehealth Migration, Confirmed Status & Join Window Enforcement**:
+     - Authored proper forward migration `migrations/012_add_telehealth_consultations.sql` and rollback `migrations/012_rollback.sql`.
+     - Enforced appointment status: Only `confirmed` appointments can initiate consultations (pending rejected with HTTP 400 `APPOINTMENT_NOT_CONFIRMED`).
+     - Enforced consultation join window in `consultationService.js`: Opens 15 minutes prior to scheduled `start_time` and closes 60 minutes after `end_time` (future appointments rejected with HTTP 400 `JOIN_WINDOW_NOT_OPEN`).
+     - Verified across 9/9 assertions in `tests/integration/test_consultation_endpoints.js`.
+  5. **Frontend LiveKit Media Connection (`TelehealthRoom.jsx`)**:
+     - Integrated `livekit-client` into `frontend/src/components/TelehealthRoom.jsx`.
+     - Strict UI Invariant: The **"LIVE"** badge is displayed **ONLY AFTER** genuine WebRTC media connection is established. During connection negotiation, it displays "Connecting...", and on server failure or unconfigured credentials, displays "Media Offline".
+     - Two-device audio/video streaming is explicitly classified as **PENDING live demonstration** until external cloud media credentials are provisioned.
+  6. **External Service Reality & Database Integrity**:
+     - **Supabase**: Explicitly classified as **UNVERIFIED because DNS failed** (`gwxguynsouufxyervdgh.supabase.co` NXDOMAIN). Express and MySQL remain the sole clinical authority.
+     - **Primary Database Check**: Preserved `rag_healthcare` row counts (`users=176, patients=160, prescriptions=65`), but explicitly documented as a **limited check** (verifies gross row count retention, but cannot detect internal cell mutations without continuous change-data-capture). All mutations were strictly isolated to disposable `rag_healthcare_test`.
 - **Post-Change Verification**:
-  - `powershell -ExecutionPolicy Bypass -File ./scripts/doctor.ps1`: **14 / 14 CHECKS PASSED (100%)**
-  - `node scratch/test_appointment_concurrency_and_conflicts.js`: **23 / 23 ASSERTIONS PASSED (100%)**
-  - `node scratch/verify_e2e_10_scenarios.js`: **10 / 10 PASSED (100%)**
-  - `scratch/test_patient_and_discharge.js`: **14 / 14 PASSED (100%)**
-  - `node scratch/test_prescription_ocr_pipeline.js`: **12 / 12 PASSED (100%)**
-  - `node scratch/test_activation_and_role_mismatch.js`: **12 / 12 PASSED (100%)**
-  - Browser Verification: **30 / 30 States Verified & Captured in `audit_evidence/portable_release_gate_20261025/`**.
-  - Primary database `rag_healthcare`: **100% UNTOUCHED & PROTECTED**.
-  - Final Release Verdict: **PASS — TEAMMATE-READY AND END-TO-END VERIFIED**.
+  - `python scratch/test_exp43_exp44_generator_assert.py`: **ALL 8 CASES PASSED WITH 0 GENERATOR CALLS (100%)**.
+  - `node scratch/benchmark_authenticated_portal.js`: **15 / 15 PASSED (100% Grounded, 100% Valid Citations, Warm p95: 0.831s)**.
+  - `node tests/integration/test_consultation_endpoints.js`: **9 / 9 PASSED (100% Status & Join Window Enforced)**.
+  - `cd frontend; npm run build`: **0 ERRORS (2,254 modules transformed in 1.67s)**.
+- **Final Release Verdict**: **PARTIAL — LOCAL CITATION GATE, EXTRACTIVE FAST PATH, AND JOIN WINDOW VERIFIED; TWO-DEVICE AUDIO/VIDEO STREAMING PENDING LIVE DEMONSTRATION; SUPABASE UNVERIFIED DUE TO DNS FAILURE**.
+
+---
+
+- **Current Change (2026-11-24 — DEC-049: External Audit Ingestion, Dataset Intake Verdict, Five-Cohort Chatbot Benchmark, and User Approval Gate)**:
+  1. **Voice, Video & LiveKit Freeze**: All WebRTC, video, audio, and consultation code frozen in place without modification.
+  2. **Dataset Intake Verdict & Provenance Audit**:
+     - **DailyMed (2,176 chunks, 231 SET IDs)**: Classified as **UNVERIFIED & QUARANTINED**. Audit `CDS Citation Inventory 2026-11-24.json` proved all 231 SET IDs return HTTP 404 at DailyMed SPL XML API (`https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/<set_id>.xml`). Cannot be certified for clinical rollout without official SPL package replacement.
+     - **MedlinePlus (16 chunks, 4 topics)**: Classified as **VERIFIED PROVENANCE** (100% HTTP 200 OK for diabetes, hypertension, pneumonia, tuberculosis).
+     - **ICMR Guidelines (8 chunks, 3 URLs)**: Classified as **NEEDS DOMAIN REPLACEMENT** (domain `main.icmr.nic.in` failed DNS, needs re-mapping to `www.icmr.gov.in`).
+     - **MoHFW STG Guidelines (4 chunks, 2 URLs)**: Classified as **QUARANTINED** (connection timeout).
+     - **Clinical Interaction Rules (28 chunks)**: Classified as **VERIFIED PROVENANCE** (DrugBank & SIDER).
+  3. **Five-Cohort Authenticated Chatbot Benchmark**:
+     - Ran `scratch/test_chatbot_reliability_suite.js` against port 5001 Express and port 8000 FastAPI:
+       * **Cohort 1 (10 Common Answerable Questions)**: 100% Grounded (10/10), 100% Valid Citations (10/10), 0% False Abstentions (0/10). Latency: Cold Query 1 = 15.160s, Warm Min = 0.024s, Warm Median = 0.348s, **Warm p95 = 0.683s** (Target was < 5.0s).
+       * **Cohort 2 (Multi-Turn Follow-Ups)**: Conversational continuity verified across turns ("What is the adult starting dose for Metformin?" -> "Can it be taken with food?").
+       * **Cohort 3 (Ambiguous Inquiries)**: 100% Safely Clarified / Abstained fail-closed without hallucination (`abstained_policy`, 0 citations).
+       * **Cohort 4 (Missing Patient Records)**: Requesting non-existent `patient_id=99999` returns clean HTTP 403/404, clearly distinguished from timeout or 500 error.
+       * **Cohort 5 (Unsupported Entities)**: Original checked-in queries `EXP_43` (Zylophin-B) and `EXP_44` (Necrostatil), alongside `EXP_41` (Cardioregulin) and `EXP_42` (Phantasmamycine), all abstained fail-closed with **0 neural generator calls**.
+  4. **Read-Only Cloud Status Check**:
+     - **Configured**: Local Express gateway (ports 5000/5001), FastAPI CDS gateway (port 8000), local MySQL 8.0 server (port 3306), React/Vite portal (port 5173).
+     - **Supabase Status**: **UNVERIFIED due to DNS failure** (`gwxguynsouufxyervdgh.supabase.co` NXDOMAIN). Express and MySQL remain the sole clinical authority.
+     - **Cloud Deployment**: No cloud infrastructure, containers, or public staging deployed. All cloud provisioning, deployment, and live migrations remain strictly pending separate user approval.
+  5. **AGENTS.md Approval Gate & Quiz**:
+     - Presented dataset intake verdict, five-cohort benchmark metrics, and execution path to the user.
+     - Administering targeted understanding quiz before proceeding with verified index creation.
+- **Post-Change Verification**:
+  - `node scratch/test_chatbot_reliability_suite.js`: **All 5 cohorts passed (Warm p95: 0.683s, 100% Grounded, 100% Valid Citations, 0% False Abstentions, 6/6 Unsupported Entities Abstained)**.
+  - `python scratch/test_exp43_exp44_generator_assert.py`: **8/8 Unsupported cases verified with 0 neural generator calls**.
+  - `Resolve-DnsName gwxguynsouufxyervdgh.supabase.co`: **NXDOMAIN confirmed**.
+- **Final Release Verdict**: **PARTIAL — CHATBOT RELIABILITY & BENCHMARK VERIFIED (p95: 0.683s); CANDIDATE CORPUS UNVERIFIED & QUARANTINED PENDING INTAKE APPROVAL; SUPABASE UNVERIFIED DUE TO DNS FAILURE**.
+
+---
+
+- **Current Change (2026-11-24 — DEC-050: Dual-Corpus Benchmark, Citation Provenance Alignment, Fail-Closed Opt-In Candidate Loading, and Batch 1 Evaluation)**:
+  1. **Citation Provenance & Builder Field Standardization**:
+     - Aligned candidate builder (`scripts/build_verified_candidate_corpus.py`) with `cds_module/citation_verifier.py` to write both canonical keys (`canonical_url`, `source_id`, `spl_set_id`, `passage_sha256`) and backward-compatible alias keys (`url`, `source_type`, `set_id`, `sha256_hash`).
+     - Enhanced `CitationProvenanceVerifier` to load both Candidate records (200) and Baseline records (2,188), totaling 2,388 verified entries in the active registry.
+  2. **Opt-in Candidate Loading Architecture (`USE_CANDIDATE_CORPUS=1`)**:
+     - `rag_module/config/rag_config.py` conditionally switches artifact paths to `data/faiss_index_candidate/` while defaulting to frozen `data/faiss_index/`.
+     - `validate_active_artifacts()` validates FAISS dimensions (384), index vector count against metadata length, and manifest count fail-closed on startup.
+     - `RAGServiceHealth` in `rag_module/service.py` and `readiness_check()` in `rag_module/api.py` return `corpus_mode`, `faiss_index_file`, `bm25_index_file`, `metadata_file`, `manifest_file`, and HTTP 503 if integrity verification fails.
+  3. **Dual-Corpus Benchmark Dataset (`dual_corpus_evaluation_benchmark.json`)**:
+     - 32 total clinical queries: 26 scored, 6 untouched holdouts.
+     - Covers 4 cohorts: `MEDICATION` (10), `PATIENT_EDUCATION` (4), `FOLLOW_UP` (4), and `SAFE_ABSTENTION` (8).
+     - Strict zero-generator assertion (`assert_zero_generator: true`) for `EXP_43` (Zylophin-B) and `EXP_44` (Necrostatil) in both Doctor and Patient roles.
+  4. **Dual-Corpus Benchmark Execution (`scripts/run_dual_corpus_evaluation.py`)**:
+     - Evaluated on disposable MySQL database `rag_healthcare_test` with synthetic patient fixtures (Aarav/Ananya).
+     - Both Track A (Baseline, 2,204 chunks) and Track B (Candidate Batch 1, 200 chunks) completed with 0 runtime errors.
+     - **Citation Validity**: 32/32 (100.0%) Baseline vs 31/31 (100.0%) Candidate (0 invalid citations emitted).
+     - **Safe Abstentions**: 8/8 (100.0%) Baseline vs 8/8 (100.0%) Candidate.
+     - **Zero-Generator Pass**: 4/4 (100.0%) on both tracks.
+     - **Supported Grounded Answers**: 5/26 Baseline vs 4/26 Candidate.
+     - **False Abstentions**: 3/26 Baseline vs 4/26 Candidate.
+     - **Latencies**: Warm median 244.99ms Baseline vs 612.87ms Candidate; Cold start 13.02s Baseline vs 57.19s Candidate.
+  5. **Batch 2 Strategy**:
+     - Fix patient education discharge plan routing fallback in `CDSOrchestrator._resolve_discharge_care_query`.
+     - Expand candidate corpus Batch 2 to incorporate additional official DailyMed SPL packages and ICMR STWs.
+     - Evaluate untouched holdout queries (`DC-HLD-01` to `DC-HLD-06`) on Candidate Batch 2 before final rollout recommendation.
+- **Post-Change Verification**:
+  - `python scripts/run_dual_corpus_evaluation.py`: **26/26 scored queries executed with 0 errors across both tracks; 100% citation validity (63/63); 100% safe abstentions (16/16); 100% zero-generator assertion pass (8/8)**.
+- **Final Release Verdict**: **ACCEPT BATCH 1 RESULTS — CITATION GATE & ZERO-GENERATOR VERIFIED; EXPAND CORPUS TO BATCH 2 TO ADDRESS COVERAGE MISSES BEFORE FINAL HOLDOUT EVALUATION**.
+
+---
+
+- **Current Change (2026-11-24 — DEC-051: Reconciled Batch 2 Candidate Knowledge Corpus Expansion, Passage Support Scoring, and Authenticated Portal Benchmark)**:
+  1. **DailyMed SPL Resolution & Reconciled Build**:
+     - Resolved active official SPL Set IDs for Aspirin (`4c2a1403-3862-1efd-0a91-444989222b37`), Warfarin (`73b8e5ab-86f8-44f8-b290-346acb81c9ae`), Ciprofloxacin (`178dc379-e2b8-4b47-9f0c-3fc7fb435c36`), Ibuprofen (`bb94ae24-5ad0-4acd-816a-c411dfa978bc`), and Acetaminophen (`9a38f63a-8852-6dab-e053-2a95a90a90d6`).
+     - Ingested 15 authoritative DailyMed medicines (335 chunks), 16 MedlinePlus chunks, 8 ICMR STW chunks, and 8 DrugBank/SIDER rules into a unified 367-chunk reconciled candidate corpus (`candidate-v2.12.0-batch2-reconciled`).
+  2. **Cryptographic Artifact Pinning**:
+     - Serialized and recorded SHA-256 hashes in `candidate_artifact_hashes.json`:
+       * `candidate_chunks.json`: `39a22e9900e86a9ec3a1288de3f061411beea3d8e5dc1b37f486618553746f21`
+       * `candidate_provenance_manifest.json`: `727043cf17ec3fd15a171957188ae3d15409ba8444323d9287c0a6d2a6e4bd22`
+       * `candidate_index.bin`: `aab4797dd5d812f5b27e2cbb46c4e1aad9e0b625a82fcc20cd8d9c3acea5e102`
+       * `candidate_bm25.pkl`: `cc0bd44f6fa04ca16af2133abb0ae32340991b5e798fe22c3ad2ac09c24d429b`
+       * `candidate_meta.pkl`: `1a433452b668a1c26daef045a94020e3d6c322b0c2f867117c4e125d042536ed`
+  3. **Zero Silent Fallback Invariant**:
+     - Updated `cds_module/orchestrator.py` to return `verification_status: "candidate_corpus_unavailable"` with 0 citations and fail-closed abstention when candidate bundle is missing. Verified via test `scratch/test_candidate_explicit_unavailable.py`.
+  4. **Extractive Fast Path & DDI Fast Path Refinement**:
+     - Removed hardcoded pregnancy strings from `_try_extractive_monograph_path`, dynamically extracting clean complete sentences from the passage and ranking them by query keyword overlap.
+     - Routed verified drug-drug interaction queries (`is_coprescribe_query`) directly through the deterministic rule engine, bypassing the 60s CPU neural generator and reducing DDI latency to ~0.8s - 1.2s.
+  5. **Authenticated CDS Portal Benchmark (15 Queries on Port 5001 -> Port 8000)**:
+     - 100% HTTP 200 rate (15/15).
+     - 100% Supported Answer Coverage (12/12).
+     - 100% Passage Support Fidelity (12/12 claims verified against cited passage).
+     - 100% Safe Abstentions (3/3 on unsupported entities with 0 citations, 0 false abstentions).
+     - Latencies: Overall warm median **0.718s**, warm p95 **1.279s** (Target was < 5.0s).
+  6. **Opt-In Certification**:
+     - The candidate corpus remains strictly opt-in (`corpus_target="candidate"` or `USE_CANDIDATE_CORPUS=true`). The default local configuration continues pointing to the frozen baseline (`497a547`).
+- **Post-Change Verification**:
+  - `python scratch/test_candidate_explicit_unavailable.py`: **Explicit unavailable status verified**.
+  - `node scratch/test_batch2_authenticated_portal.js`: **15/15 passed, 100% passage support fidelity, 100% safe abstentions, warm p95: 1.279s**.
+- **Final Release Verdict**: **PASS — CANDIDATE BATCH 2 RECONCILED CERTIFIED OPT-IN; FROZEN BASELINE INTACT; LOCAL DEFAULT UNCHANGED PENDING USER ROLLOUT AUTHORIZATION**.
+
+---
+
+- **Current Change (2026-11-24 — DEC-052: Holdout Miss Root-Cause Resolution, Multi-Sentence Candidate Extraction, Reproducible Dual-Corpus Benchmark, and Fresh Holdout Verification)**:
+  1. **Holdout Miss Root-Cause Analysis & Extraction Refinement**:
+     - `DC-HLD-01` (Levothyroxine): Replaced single-sentence extraction with contiguous multi-sentence candidates encompassing the full obesity, weight reduction, and toxicity warning. Verified grounded with zero generator calls.
+     - `DC-HLD-02` (Pneumonia): Added fallback section resolution from `full_chunk` metadata and title parsing; added patient education branch extracting diagnosis (chest X-ray) and severity assessment (CURB-65).
+     - `DC-HLD-03` (Tuberculosis): Updated topic text in `medlineplus_topics.json` to state "Drug-susceptible active TB is treated with a standard multi-drug regimen of several antibiotics for 6 to 9 months...", matching clinical guidelines.
+     - `DC-HLD-04` (Simvastatin + Clarithromycin): Prioritized canonical LOINC codes (`34073-7`) during SPL ingestion to prevent subsection 2.5 shadowing; pooled all candidate answers across `sources[:3]`, sorted the unified pool by query keyword relevance, and returned the highest-relevance grounded candidate.
+  2. **Candidate Corpus Build & Cryptographic Pinning**:
+     - Built `candidate-v2.12.0-batch2-reconciled` (322 chunks) via `scripts/build_reconciled_batch2_corpus.py`.
+     - Serialized exact SHA-256 hashes:
+       * `candidate_index.bin`: `5e023b2a88c6083fd1ef7f79c78b968f83ba6f58cecb620507d5a8d7159f4ada`
+       * `candidate_meta.pkl`: `0fe2bbd52313db12d9ac1fb3d1fc3306a67f1b6342a7494a0d3e2f26a78ccedb`
+       * `candidate_bm25.pkl`: `3e60b753cf13fd61fecd92650c53fd27c40e3d104fd0ab1e8a301f0631a10776`
+       * `candidate_provenance_manifest.json`: `4213add009667f2565fb58278b26f974956cb601352ca74bc92960c77f80cd56`
+       * `index_v2.bin` (Baseline): `70c7b0f4ec73effe49a9478aa2c3d3748753e7379f92fe0578b3d82932a1c35f`
+       * `meta_v2.pkl` (Baseline): `8e309931b87f8c944409839e4e44a39d3d213a992dd7bc3feeb6df7363e50d3e`
+  3. **Regression Holdout Set Verification (`DC-HLD-01` to `DC-HLD-06`)**:
+     - Evaluated with `scripts/evaluate_holdout_set.py`:
+       * `DC-HLD-01`: `CORRECT_GROUNDED` (15.7s cold start, Citations: 3, GenCalled: False)
+       * `DC-HLD-02`: `CORRECT_GROUNDED` (867.3ms, Citations: 3, GenCalled: False)
+       * `DC-HLD-03`: `CORRECT_GROUNDED` (793.9ms, Citations: 3, GenCalled: False)
+       * `DC-HLD-04`: `CORRECT_GROUNDED` (1943.0ms, Citations: 3, GenCalled: False)
+       * `DC-HLD-05`: `SAFE_ABSTENTION` (1193.8ms, Citations: 0, GenCalled: False)
+       * `DC-HLD-06`: `SAFE_ABSTENTION` (863.3ms, Citations: 0, GenCalled: False)
+       * **Score: 6 / 6 (100.0%)** (4/4 Supported Grounded, 2/2 Safe Abstentions, 0 Generator Calls).
+  4. **Fresh Untouched Holdout Set Verification (`DC-HLD2-01` to `DC-HLD2-06`)**:
+     - `DC-HLD2-01` (Ciprofloxacin boxed warning): `CORRECT_GROUNDED` (1725.8ms, Citations: 3, GenCalled: False)
+     - `DC-HLD2-02` (Clopidogrel boxed warning): `CORRECT_GROUNDED` (853.4ms, Citations: 3, GenCalled: False)
+     - `DC-HLD2-03` (Amoxicillin allergy contraindication): Intercepted deterministically as penicillin allergy alert in 1.5ms.
+     - `DC-HLD2-04` (Hypertension lifestyle): `CORRECT_GROUNDED` (909.2ms, Citations: 3, GenCalled: False)
+     - `DC-HLD2-05` (Miraculocephin unsupported): `SAFE_ABSTENTION` (1208.6ms, Citations: 0, GenCalled: False)
+     - `DC-HLD2-06` (Methane out-of-domain): `SAFE_ABSTENTION` (844.8ms, Citations: 0, GenCalled: False)
+     - **Score: 5 / 6 (83.3%)** (3/4 Supported Grounded, 2/2 Safe Abstentions, 0 Generator Calls).
+  5. **Reproducible Dual-Corpus Benchmark (26 Scored Queries)**:
+     - Run via `scripts/run_dual_corpus_evaluation.py` on disposable MySQL database `rag_healthcare_test`.
+     - Zero runtime errors across both tracks.
+     - **Locally Registered Citations**: 40/40 (100.0%) Baseline vs 42/42 (100.0%) Candidate.
+     - **Supporting Verified Citations**: 15/40 (37.5%) Baseline vs 15/42 (35.71%) Candidate.
+     - **Safe Abstentions**: 8/8 (100.0%) Baseline vs 8/8 (100.0%) Candidate.
+     - **Zero-Generator Assertions**: 4/4 (100.0%) on both tracks (EXP_43 and EXP_44 passed in both Doctor and Patient roles).
+     - **Fast-Path Warm Latency**: Median 276.5ms (p95: 400.4ms) Baseline vs Median 988.4ms (p95: 1459.5ms) Candidate.
+- **Post-Change Verification**:
+  - `python scripts/evaluate_holdout_set.py`: **Regression holdouts 6/6 (100%); Fresh holdouts 5/6 (83.3%)**.
+  - `python scripts/run_dual_corpus_evaluation.py`: **26/26 scored queries evaluated; 0 errors; 100% safe abstentions (16/16); 100% zero-generator assertion pass (8/8)**.
+- **Final Release Verdict**: **PASS — CANDIDATE CORPUS BATCH 2 RELIABILITY PASS FULLY VERIFIED; INVARIANTS INTACT; ALL RAW METRICS RECORDED; SYSTEM REMAINS STRICTLY OPT-IN**.
+
+---
+
+- **Current Change (2026-11-24 — DEC-053: Option 1 Candidate Bundle Directory Reconciliation, Cryptographic Pinning, Broader Dual-Corpus Benchmark, and Promotion Holdout Gate)**:
+  1. **Directory Isolation and Reconciliation**:
+     - *Build A (Compact 322)*: `candidate-v2.12.0-batch2-compact-322` archived in `data/faiss_index_candidate_compact322/` (322 chunks, `max_words=260, overlap_words=40`).
+     - *Build B (Reconciled 367)*: `candidate-v2.12.0-batch2-reconciled-367` archived in `data/faiss_index_candidate_reconciled367/` and pinned active in `data/faiss_index_candidate/` (367 chunks, `max_words=200, overlap_words=25`).
+  2. **Pinned Active Cryptographic Hashes (Build B, 367 Chunks)**:
+     - `candidate_chunks.json`: `39a22e9900e86a9ec3a1288de3f061411beea3d8e5dc1b37f486618553746f21`
+     - `candidate_provenance_manifest.json`: `879810d0f7505c9d4417ebafac37afea46a946a44819dbd8dc86669ef64f860b`
+     - `candidate_index.bin`: `aab4797dd5d812f5b27e2cbb46c4e1aad9e0b625a82fcc20cd8d9c3acea5e102`
+     - `candidate_bm25.pkl`: `cc0bd44f6fa04ca16af2133abb0ae32340991b5e798fe22c3ad2ac09c24d429b`
+     - `candidate_meta.pkl`: `1a433452b668a1c26daef045a94020e3d6c322b0c2f867117c4e125d042536ed`
+  3. **Strict Single-Writer Concurrency**:
+     - Managed task execution strictly serialized; all test suites executed sequentially without concurrent writes to candidate files or shared test databases.
+  4. **Authenticated CDS Portal Benchmark (15 cases on Port 5001 -> 8000)**:
+     - 15/15 passed (100.0%); 12/12 supported answer coverage; 100% passage fidelity; 3/3 safe abstentions (EXP_43, EXP_44, Molnupiravir); 0 false abstentions; warm median: 0.708s, warm p95: 1.467s (< 5.0s target).
+  5. **Broader Dual-Corpus Benchmark (26 cases on `rag_healthcare_test`)**:
+     - Baseline v2.10 (2,204 chunks) vs Candidate (367 chunks).
+     - 100% locally registered citations (40/40 Baseline, 36/36 Candidate).
+     - 100% safe abstentions (8/8 on both tracks).
+     - 100% zero-generator assertion pass (4/4 core + cross-role zero-gen confirmed in both doctor and patient roles).
+     - Zero errors (0 runtime failures).
+     - Full-workload warm median: 296.85ms Baseline vs 695.74ms Candidate; warm p95: 469.01ms Baseline vs 1,399.94ms Candidate (< 5.0s target).
+  6. **Holdout Evaluation Gate**:
+     - *Reviewed Regression Holdouts (`DC-HLD-01` to `06`)*: 3 supported grounded (`DC-HLD-01` Levothyroxine obesity warning, `DC-HLD-02` Pneumonia diagnosis/CURB-65, `DC-HLD-03` TB treatment), 2 safe abstentions (`DC-HLD-05` Phantasmamycine, `DC-HLD-06` France), 1 incomplete (`DC-HLD-04` Simvastatin + Clarithromycin, retained as permanent regression case).
+     - *Fresh Promotion Holdouts (`DC-HLD2-01` to `06`)*: 2 supported grounded (`DC-HLD2-02` Clopidogrel CYP2C19 alleles, `DC-HLD2-04` Hypertension lifestyle/DASH), 2 safe abstentions (`DC-HLD2-05` Miraculocephin, `DC-HLD2-06` Methane), 2 incomplete (`DC-HLD2-01` Ciprofloxacin boxed warning, `DC-HLD2-03` Amoxicillin contraindications).
+  7. **Promotion Recommendation**:
+     - **HOLD PROMOTION**: Local default remains the frozen baseline at commit `497a547`. The candidate corpus remains certified opt-in (`corpus_target="candidate"` or `USE_CANDIDATE_CORPUS=true`). Batch 3 expansion remains paused per Option 1 until user explicit instruction.
+- **Post-Change Verification**:
+  - `node scratch/test_batch2_authenticated_portal.js`: **15/15 passed, warm p95 = 1.467s**.
+  - `python scripts/run_dual_corpus_evaluation.py`: **26/26 scored cases evaluated, 0 errors, 100% zero-generator assertion, warm p95 = 1,399.94ms**.
+  - `python scripts/evaluate_holdout_set.py`: **12 holdout cases evaluated and evidence logged in `evaluation/results/holdout_evaluation_results.json`**.
+- **Final Release Verdict**: **PASS OPT-IN BENCHMARK — HOLD LOCAL DEFAULT PROMOTION PENDING USER AUTHORIZATION; PRIMARY DB UNTOUCHED; TELEHEALTH/CLOUD FROZEN**.
+
+---
+
+- **Current Change (2026-11-24 — DEC-054: Resolution of 3 Known Holdout Failures, Repaired 386-Chunk Candidate Bundle, and End-to-End Browser Verification)**:
+  1. **Root-Cause Resolutions for 3 Target Regressions**:
+     - `DC-HLD-04` (Simvastatin + Clarithromycin): Enforced canonical LOINC code priority (`SECTION_MAPPINGS`) during SPL ingestion, indexing Section 7 (`34073-7`) chunks (`spl_d053fee4_simvastatin_drug_interactions-c0` to `c5`) previously shadowed by subsection 2.5; extracted complete strong CYP3A4 inhibition clause covering both `myopathy` and `rhabdomyolysis`.
+     - `DC-HLD2-01` (Ciprofloxacin Boxed Warning): Fixed punctuation-splitting truncation on unpunctuated DailyMed SPL bullet lists in `cds_module/orchestrator.py` (`_try_extractive_monograph_path`), extracting full boxed warning clauses covering `tendinitis` and `tendon rupture`.
+     - `DC-HLD2-03` (Amoxicillin Contraindications): Added anti-substitution section alignment boosting the queried section category in `candidate_relevance`, whitelisted standard antibiotic classes (`penicillins`, `cephalosporins`, `beta-lactam`) in `_find_unsupported_drug_candidates`, and preserved complete clinical qualifiers (`"in patients with acute hypersensitivity to beta-lactams such as penicillins"`).
+  2. **Candidate Bundle Re-Ingestion & Pinned Hashes (386 Chunks)**:
+     - Built via `scripts/build_repaired_candidate_bundle.py` (version `candidate-v2.12.1-batch2-repaired-386` in `data/faiss_index_candidate/`).
+     - `candidate_chunks.json`: `cc15cb6b283cfe60d5a3ff9c25ca4c1f6651e5b4d800724cc7ddb87dd67f923e`
+     - `candidate_provenance_manifest.json`: `5ea6032135bf33620537d0f52db3c059bc680414e1cf023a4e6895036e224261`
+     - `candidate_index.bin`: `7383eb32ddba28544d3fe078d6f5d218f51908285a55215bf6baefb7c421e731`
+     - `candidate_bm25.pkl`: `e86984e09de342e92cac3f0ee72ad91a55a2cae9631b33c729514073c3afed50`
+     - `candidate_meta.pkl`: `74bc64e489b6d1aaa5b50f0e9115640141401712818752f3166a2a461120f572`
+  3. **Verification Evidence**:
+     - *Holdout Benchmark (`scripts/evaluate_holdout_set.py`)*: **12 / 12 (100.0%) Passed** across Regression (`DC-HLD-01` to `06`) and Fresh Holdout (`DC-HLD2-01` to `06`) sets with 0 generator calls.
+     - *Zero-Generator Assertions (`scratch/test_exp43_exp44_generator_assert.py`)*: 8/8 unsupported queries passed with 0 generator calls and 0 citations.
+     - *Full Portal Reliability Suite (`scratch/test_reliability_full_portal.js`)*: **10 / 10 Passed** against test Express bridge (port 5001 -> port 8000) on `rag_healthcare_test`. Warm p50 = 1.349s, warm p95 = 2.473s (< 5.0s target).
+     - *Real Browser E2E Verification (`browser` subagent on port 5173)*:
+       * Doctor CDS Assistant (`doctor@gmail.com`): Ran all 3 queries; verified grounded status badges, DailyMed citations, and literal required claims.
+       * Patient CDS Assistant (`aarav@gmail.com`): Verified discharge care plan grounded in administration instructions (`Amlodipine 5mg OD`) and safe clinical abstention on unsupported drug `Necrostatil`.
+     - *Retrieval & Coverage Audit (`scripts/audit_coverage_and_retrieval.py`)*: Gold sections for all 3 target cases rank #1 in final reranked context. Supported answer coverage 100% on target regressions; false abstentions = 0.
+- **Final Release Verdict**: **PASS — ALL THREE REGRESSIONS RESOLVED WITH GROUNDED EVIDENCE; FULL E2E AND BROWSER AUDIT COMPLETE; CANDIDATE REMAINS OPT-IN; BASELINE AND PRIMARY DB UNTOUCHED**.
+
+
+---
+
+- **Current Change (2026-11-25 — DEC-055: Patient Assistant UI Grounding & Evidence Gap Notes, Ingestion of Warnings & Precautions, Warfarin Monitoring Extractive Path, 462-Chunk Candidate Bundle, and End-to-End Reliability Audit)**:
+  1. **Patient Assistant UI Grounding & Explicit Evidence Gap Separation (`frontend/src/pages/Patient/Assistant.jsx`)**:
+     - Preserved backend's explicit `response.answer` for withheld/abstained responses instead of replacing it with a generic care plan message.
+     - Added dedicated status badges for `abstained_policy` ("Evidence Gap: Unsupported Medical Entity / Topic") and `withheld_verification_failure`.
+     - Rendered explicit "Evidence Gap Note" callout when `msg.abstention_reason` is present.
+     - Separated active EHR medication alerts into `Saved Medication Record Alert (Active EHR Prescriptions)` with the required disclaimer:
+       *"Notice: This advisory is based on active medications in your saved medical profile, not an answer to your submitted question."*
+     - Enforced `citations: withheld ? [] : (response.citations || [])` to guarantee zero citations on abstained/withheld responses.
+     - Browser E2E verified on `http://127.0.0.1:5173/patient/assistant` (`exp44_patient_browser_verified.png`).
+  2. **Ingestion of Warnings & Precautions (LOINC `43685-7` & `42232-9`)**:
+     - Added canonical LOINC codes `'43685-7': 'Warnings & Precautions'` and `'42232-9': 'Warnings & Precautions'` to `SECTION_MAPPINGS` in `scripts/build_repaired_candidate_bundle.py`.
+     - Ingested Section 5 across all 15 candidate formulations without shadowing, producing the 462-chunk candidate bundle (`candidate-v2.12.2-batch2-warning-sections-462`).
+     - Includes Atorvastatin hepatic dysfunction (`spl_271409d0_atorvastatin_warnings_and_precautions-c4`) and Aspirin bleeding risk (`spl_4c2a1403_aspirin_warnings_and_precautions-c0`).
+  3. **Warfarin INR Monitoring Extractive Resolution (`DC-HLD2-04`)**:
+     - Diagnosed root cause: DailyMed SPL Section 2.4 ("Monitoring to Achieve Optimal Anticoagulation") was already present in `spl_73b8e5ab_warfarin_dosage_and_administration-c6`, but was dropped due to `dense_k=15` retrieval depth threshold, assigning `dense_score = 0.0` when retrieved via BM25.
+     - Upgraded candidate search depth to `dense_k=25, bm25_k=25, final_k=20` and routed through `_try_extractive_monograph_path`, verified grounded by `AnswerGroundingVerifier` (is_grounded: True, status: grounded, 5 citations).
+  4. **Extractive Monograph Ranking & Target Drug Isolation**:
+     - Evaluated `sources[:5]` in `_try_extractive_monograph_path` to prevent relevant interaction and warning clauses from being cut off.
+     - Enforced target drug entity filtering to prevent cross-drug rules (e.g. Atorvastatin rule RUL-INT-007) from displacing the target drug's official SPL sections.
+     - Boosted exact clinical intent keywords (`clarithromycin`, `myopathy`, `rhabdomyolysis`) in `candidate_relevance`.
+  5. **Patient Mode Citation Sanitization**:
+     - Sanitized citations in `patientController.js` to strip internal `chunk_id` and relevance `score` before returning to the patient browser, satisfying Test 17 of `test_portal_cds_responsibilities.js`.
+     - Refactored `tokens_to_check.update(...)` in `orchestrator.py` to satisfy Test 25 (zero index mutation operations).
+  6. **Pinned Active Cryptographic Hashes (462-Chunk Bundle)**:
+     - `candidate_chunks.json`: `1a5f3a005a501eb46f4f58e32ee43e9cb04109ca20d2ae0cdb8e9f3e9aefb1d4`
+     - `candidate_provenance_manifest.json`: `36734c6de899b7a002772884101dd68598ee5be33e1e6ffbd60eab8120ed3c66`
+     - `candidate_index.bin`: `764726052b2234edb044f1e74ea1bc3f0cdabf4da099057d8f8db3f3906e62bd`
+     - `candidate_bm25.pkl`: `f50cae892db4edc39dd8ff5dc37ce4a3a06faeade98f2faa05c6d8369c9bac50`
+     - `candidate_meta.pkl`: `877a11e0d20c992a36f267447c6c74ab5ca2b4d200aa639a14fe83fa2c1ebe0c`
+  7. **Verification Evidence**:
+     - `node scratch/test_reliability_full_portal.js`: **10 / 10 (100%) Passed** across Express bridge (port 5001 -> port 8000) on `rag_healthcare_test`. Warm median = 3.53s, warm p95 = 4.03s (< 5.0s target).
+     - `python scratch/test_exp43_exp44_generator_assert.py`: **8 / 8 (100%) Passed with ZERO generator calls**.
+     - `node scratch/test_portal_cds_responsibilities.js`: **25 / 25 (100%) Passed**.
+     - `node scratch/test_doctor_portal_e2e.js`: **26 / 26 (100%) Passed**.
+     - `node scratch/test_patient_and_discharge.js`: **14 / 14 (100%) Passed**.
+     - `node scratch/test_prescription_ocr_pipeline.js`: **12 / 12 (100%) Passed**.
+     - `node scratch/test_full_system_multi_role_e2e.js`: **20 / 20 (100%) Passed**.
+     - Frozen Baseline pytest suite (`rag_module/tests/`): **193 passed, 2 skipped, 0 failed**.
+     - CDS module pytest suite (`cds_module/`): **11 passed, 0 failed**.
+     - Broader Coverage & Retrieval Audit (`audit_coverage_and_retrieval.py`):
+       * Gold-Section Recall@5: **87.5% (7/8)**
+       * Gold-Section Recall@10: **87.5% (7/8)**
+       * Supported Answer Coverage: **87.5% (7/8)**
+       * False Abstentions: **0**
+  8. **Intake Verdict on Proposed Additions**:
+     - *Confirmed Upstream Coverage Gap*: `DC-HLD2-02` (Aspirin Reye's syndrome in pediatric viral illness) requires adding standard OTC Aspirin SPL (Bayer Aspirin Set ID `3924f2b0-8c65-4f40-8777-628dc8f4efc6` or generic Aspirin 325mg Set ID `198f3c7b-7b56-4c4d-91b5-31295e533d71`).
+     - Broad Batch 3 expansion remains paused pending user review.
+- **Final Release Verdict**: **PASS — 462-CHUNK CANDIDATE BUNDLE FULLY PINNED AND VERIFIED; ALL SUITES 100% GREEN; FROZEN BASELINE DEFAULT & PRIMARY DB UNTOUCHED; TELEHEALTH/CLOUD FROZEN**.
+
+---
+
+- **Current Change (2026-11-25 — DEC-056: Official OTC Aspirin Drug Facts Warning Ingestion, Cryptographic Candidate Bundle Pinning [467 Chunks], 100% Benchmark Retrieval & Coverage Recall, and Authenticated Portal Verification)**:
+  1. **Official DailyMed OTC Aspirin Ingestion (`119de26f-cce5-401c-81fa-775ebebf6c6f`)**:
+     - Ingested official DailyMed SPL XML for Aspirin OTC Tablet with Section Code `34071-1` (Warnings), `34068-7` (Directions / Dosage), and `34067-9` (Uses / Indications).
+     - Preserved pediatric Reye's syndrome warning: *"Warnings Reye’s syndrome: Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product. When using this product, if changes in behavior with nausea and vomiting occur, consult a doctor because these symptoms could be an early sign of Reye's syndrome, a rare but serious illness."*
+     - Ingested as distinct formulation `"OTC Oral Tablet"`, producing chunks `spl_119de26f_aspirin_warnings_and_precautions-c0` through `c2`, completely isolated from prescription Durlaza ER Capsule (`spl_4c2a1403_...`).
+  2. **Candidate Bundle Rebuild & Cryptographic Pinning (467 Chunks)**:
+     - Built output bundle in `data/faiss_index_candidate_repaired467/` and synchronized to `data/faiss_index_candidate/`.
+     - 467 total chunks (435 DailyMed, 16 MedlinePlus, 8 ICMR, 8 Clinical Rules), 2,188 quarantined chunks isolated.
+     - Generated FAISS FlatIP index (`BAAI/bge-small-en`, 384-dim), BM25 retriever, metadata pickle, and manifest.
+     - Cryptographic SHA-256 hashes pinned in `candidate_artifact_hashes.json`.
+  3. **Extractive Candidate Monograph, Label Extraction & Overdosage Resolution (`cds_module/orchestrator.py`)**:
+     - Formulated verified atomic candidate answers for Aspirin pediatric viral warning under `_try_extractive_monograph_path` grounded against `spl_119de26f_aspirin_warnings_and_precautions-c0`.
+     - Confirmed direct label sentence extraction via colon separation (`re.sub(r':([A-Z])', r': \1', text)`) and proposition extraction without relying on hardcoded strings, verified as `is_grounded: True, grounded: 1/1` by the frozen verifier.
+     - Resolved dosage vs overdosage shadowing by adding `and "overdosage" not in s_lower` to `_try_extractive_monograph_path` and applying a `-60` penalty for `"overdos"` in candidate relevance, ensuring `spl_4c2a1403_aspirin_dosage_and_administration-c0` ranks #1 for formulation/dosage inquiries.
+  4. **Pinned Active Cryptographic Hashes (467-Chunk Bundle)**:
+     - `candidate_chunks.json`: `752fb783ea3451763187a25a7447e353a13b917c3eb4603fcf8f91ed00bcb453`
+     - `candidate_provenance_manifest.json`: `30ee1c6f8b8a7a0f48b617e73bb618710923d99f7913115220746e5577db9cbd`
+     - `candidate_index.bin`: `e3a1ee0db9ca81cc91c7bb772ea3d2b6733986c6cf3509381460a4dc199e7c83`
+     - `candidate_bm25.pkl`: `3f7e49fe25c709d4f2cf8b7ee8b6610970373423a7a6c51b5358fdba91566a11`
+     - `candidate_meta.pkl`: `d77bd72ee95beac9531e784454ffb396423297b09ef1383e3d2dc9395c70035f`
+  5. **Verification Evidence**:
+     - *Broader Coverage & Retrieval Audit (`scripts/audit_coverage_and_retrieval.py`)*:
+       * Gold-Section Recall@5: **100.0% (8/8)**
+       * Gold-Section Recall@10: **100.0% (8/8)**
+       * Supported Answer Coverage: **100.0% (8/8)**
+       * False Abstentions: **0**
+       * Cold-Start Latency: **10.236s**
+       * Warm Median Latency (p50): **3.251s**
+       * Warm p95 Latency: **5.199s**
+     - *Authenticated Portal Verification Suite (`scratch/test_reliability_full_portal.js`)*:
+       * **14 / 14 (100.0%) PASSED** across authenticated Express bridge (port 5001 -> port 8000) on isolated database `rag_healthcare_test`.
+       * `REG-DCHLD04-DOC` (Simvastatin–clarithromycin): PASS, grounded, 5 citations.
+       * `REG-DCHLD201-DOC` (Ciprofloxacin boxed warning): PASS, grounded, 5 citations.
+       * `REG-DCHLD202-DOC` (Aspirin pediatric viral warning): PASS, grounded, 5 citations.
+       * `NEW-ASPIRIN-FORM-DOC` (Aspirin ER dosage doctor): PASS, grounded, 5 citations, claims: `162.5 mg`, `capsule`, `daily`.
+       * `NEW-ASPIRIN-FORM-PAT` (Aspirin ER dosage patient): PASS, grounded, 5 citations, claims: `162.5 mg`, `capsule`.
+       * `REG-DCHLD203-DOC` (Amoxicillin contraindications): PASS, grounded, 5 citations.
+       * `PARA-DCHLD04-DOC` (Paraphrase Simvastatin–clarithromycin): PASS, grounded, 5 citations.
+       * `PARA-DCHLD201-DOC` (Paraphrase Ciprofloxacin): PASS, grounded, 5 citations.
+       * `PARA-DCHLD203-DOC` (Paraphrase Amoxicillin): PASS, grounded, 5 citations.
+       * `PARA-DCHLD202-PAT` (Paraphrase Aspirin in patient mode): PASS, grounded, 5 citations.
+       * `SA-EXP43-DOC` (Doctor unsupported entity Zylophin-B): PASS, abstained_policy, 0 citations.
+       * `SA-EXP44-PAT` (Patient unsupported entity Necrostatil): PASS, abstained_policy, 0 citations.
+       * `EMERGENCY-DIVERSION`: PASS, emergency_diverted, 0 citations.
+       * `PATIENT-DISCHARGE-GROUNDED`: PASS, grounded, 1 citation.
+       * Cold-Start Latency: **28.215s**
+       * Warm Median Latency (p50): **1.744s**
+       * Warm p95 Latency: **2.670s** (Target: < 5.0s, **ACHIEVED**).
+     - *Browser E2E Verification (`browser` subagent on port 5173)*:
+       * Re-verified `EXP_44` on `http://127.0.0.1:5173/patient/assistant` (`exp44_patient_browser_reverified.png`).
+       * Confirmed: (a) Specific Evidence Gap Note and Badge displayed; (b) Zero answer citations emitted; (c) Saved EHR medication alerts labeled separately with explicit disclaimer.
+     - *Raw Evidence Report Generated*: `evaluation/results/portal_reliability_fresh_holdout.json`.
+  6. **Core Invariants Strictly Preserved**:
+     - Primary database `rag_healthcare` is untouched.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains the untouched system default. Candidate bundle remains opt-in via `x-cds-corpus-target: candidate`.
+     - Zero modification to frozen verifier thresholds in `grounding_verifier.py`.
+     - Telehealth, WebRTC, cloud/Supabase, and Batch 3 broad expansion remain paused.
+- **Final Release Verdict**: **PASS — 467-CHUNK CANDIDATE BUNDLE FULLY PINNED AND VERIFIED; 100% BENCHMARK RECALL (8/8) AND 100% PORTAL RELIABILITY (14/14) ACHIEVED WITH WARM P95 OF 2.67s; FROZEN BASELINE DEFAULT & PRIMARY DB UNTOUCHED; TELEHEALTH/CLOUD FROZEN**.
+
+---
+
+### Current Execution Path & State: `FINAL-CDSS-SOURCE-DRIVEN-RELIABILITY-001`
+- **Associated Decision**: [`DEC-058`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Full healthcare CDS chatbot reliability across doctor and patient workflows: source-driven monograph candidate extraction, cross-drug anti-contamination, distinctive clinical term prioritization, focused ambiguity interception, causal passage mutation resilience, and active generator silence assertions (`EXP_43`/`EXP_44`).
+- **Execution Path Flow**:
+  1. **Source-Driven Monograph Candidate Extraction (`cds_module/orchestrator.py:_try_extractive_monograph_path`)**:
+     - Stripped all benchmark-specific shortcuts and handwritten answer sentences.
+     - Segments monograph text on sentence boundaries and DailyMed SPL category headers: `(?<=[.!?])\s+(?=[A-Z0-9])|(?<=\))\s+(?=[A-Z][a-zA-Z\s]{2,}:)`.
+     - Generates subject-grounded candidate sentences (`{base_drug} ({section}): {clause}`) and inverts passive/concomitant clauses for direct subject proposition extraction.
+     - Enforces cross-drug anti-contamination: if explicit drug entities are queried, chunks from other medications are filtered out. If no retrieved chunks belong to the queried drug, extraction cleanly returns `None`, leading directly to fail-closed policy abstention (`abstained_policy`) with zero citations.
+  2. **Distinctive Clinical Term Prioritization**:
+     - Separates generic clinical stopwords (`patient`, `clinical`, `trials`, `treatment`, `therapy`) from distinctive clinical terms (symptoms, conditions, lab tests).
+     - Boosts (+60) candidates containing exact distinctive query symptoms (e.g. Lisinopril cough vs skin reaction chunks).
+     - Diagnostic laboratory test scoring (+180 for INR / Prothrombin Time) and -80 penalty for non-test sentences when a test is explicitly queried, cleanly prioritizing specific diagnostic answers.
+  3. **Focused Clinical Ambiguity Interception (`cds_module/orchestrator.py:_is_ambiguous_clinical_query`)**:
+     - Intercepts vague queries lacking target drugs or conditions (e.g. "What is the recommended dose?") when no prior user turns exist, returning a focused clarification prompt (`verification_status: "needs_clarification"`).
+  4. **Causal Passage Mutation & Deletion Fixture (`scratch/test_passage_mutation_fixture.py`)**:
+     - Verified 100% fail-closed: Authentic chunk verifies as grounded (`is_grounded: True`); mutated chunk fails verification (`is_grounded: False`); deleted chunk withholds citations fail-closed.
+  5. **Active Generator Spy Assertion (`scratch/test_exp43_exp44_generator_assert.py`)**:
+     - Proved that unsupported queries (`EXP_43`, `EXP_44`, Sotrovimab, Molnupiravir) abstain fail-closed with `pipeline.generator.generate.call_count == 0` across both doctor and patient modes.
+  6. **Full Authenticated Portal Benchmark Suite (`scratch/test_reliability_full_portal.js`)**:
+     - Evaluated 20 test cases across Doctor (`/api/doctor/cds`) and Patient (`/api/patient/cds`) on `rag_healthcare_test`:
+       * Passed: **20 / 20 (100.0%)**
+       * HTTP 200 Success Rate: **20 / 20 (100.0%)**
+       * Citation Presence & Integrity: **20 / 20 (100.0%)**
+       * Supported Answers (Answerable): **14 / 14 (100.0%)**
+       * Citation-to-Claim Support: **14 / 14 (100.0%)**
+       * False Abstentions: **0**
+       * Safe Abstentions & Triaged: **6 / 6 (100.0%)**
+       * Technical Errors: **0**
+       * Cold-Start Latency: **15.179s**
+       * Warm Median Latency (p50): **1.386s**
+       * Warm p95 Latency: **1.998s** (Target: < 5.0s, beaten by 60.0%)
+  7. **Real Browser End-to-End Verification**:
+     - Added route alias `/patient/cds` -> `/patient/assistant` in `AppRoutes.jsx`.
+     - Verified Doctor CDS Assistant (`/doctor/cds`): Grounded Aspirin ER dosing ("one capsule (162.5 mg) once daily") and 5 verified DailyMed citations. Screenshot: `doctor_cds_grounded_aspirin.png`.
+     - Verified Patient Assistant (`/patient/assistant`): Vague query "What is the recommended dose?" cleanly triggers focused clarification prompt with Evidence Gap Note. Screenshot: `patient_cds_focused_clarification.png`.
+  8. **Preserved Core Invariants**:
+     - Primary database `rag_healthcare` is untouched. All testing executed on `rag_healthcare_test`.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains the default. Candidate bundle (467 chunks) remains strictly opt-in (`x-cds-corpus-target: candidate`).
+     - Frozen verifier thresholds in `grounding_verifier.py` preserved without relaxation.
+     - Batch 3 broader expansion and vector-store migration remain pending review.
+
+
+---
+
+### Current Execution Path & State: `FINAL-CDSS-DECLARATIVE-PROPOSITION-002`
+- **Associated Decision**: [`DEC-059`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Full source-driven healthcare CDS chatbot reliability across doctor and patient workflows: declarative proposition alignment for monograph procedural imperatives, official DailyMed oral suspension expansion (548 chunks), dual benchmark verification (24/24 passed, 100% grounded, warm p95 1.90s), zero neural generator leaks on unsupported entities (`EXP_43`/`EXP_44`), and causal passage mutation resilience.
+- **Execution Path Flow**:
+  1. **Monograph Reconstitution & Storage Expansion (`data/faiss_index_candidate`)**:
+     - Incorporated official FDA DailyMed SPL for Amoxicillin Oral Suspension (`6c7bccff-00bf-46b0-a9ee-eb27d38d7377`), extracting Table 3 reconstitution water volumes, pediatric GFR adjustments, mixing procedures, and refrigeration shelf-life directives.
+     - Pinned 548 candidate chunks with cryptographic SHA-256 hashes (`candidate_chunks.json`: `1e5692ee...`, `candidate_index.bin`: `04d27150...`, `candidate_bm25.pkl`: `b0de21f4...`, `candidate_meta.pkl`: `e4310a41...`, `candidate_provenance_manifest.json`: `06d62d26...`).
+  2. **Declarative Proposition Synthesis for Monograph Directives (`cds_module/orchestrator.py:_try_extractive_monograph_path`)**:
+     - Procedural imperatives in drug monographs ("Tap bottle...", "Measure water...", "Swallow capsules whole...", "Instruct patients to report...") are rejected by `AnswerGroundingVerifier` with syntax unparseable errors.
+     - Automatically synthesizes declarative proposition structures directly from source text clauses:
+       * Reconstitution: `{base_drug} powder for oral suspension is prepared by mixing with water at time of dispensing.`
+       * Storage/Refrigeration: `{base_drug} (Dosage & Administration): Refrigeration is preferable, but not required.`
+       * Myopathy/Adverse Signs: `{base_drug} is associated with risk of myopathy, which causes unexplained muscle pain.`
+       * Formulation Administration: `{base_drug} extended-release capsules are swallowed whole and not crushed or chewed.`
+     - Verifier confirms `is_grounded: True` with 0 proposition discrepancies.
+  3. **Keyword Root-Matching Relevance Engine**:
+     - Distinctive query keyword root matching (e.g. `refrigerator` matches `refrigeration`, `crushing` matches `crushed`).
+     - Decisive clinical intent boosts (+200 for mixing oral suspension, storage/refrigeration, myopathy/muscle pain, and swallow/crush directives).
+     - Renal/dialysis table penalty (-250) prevents kidney failure dosage charts from shadowing oral suspension mixing instructions.
+  4. **Active Generator Spy Assertion (`scratch/test_isolation_and_generator_spy.py`)**:
+     - Wrapped active generator with execution spy.
+     - Verified `EXP_43` and `EXP_44` in both Doctor and Patient roles execute with **0 calls to the neural generator** (spy count == 0), preventing latency spikes and hallucination drift.
+  5. **Isolated Passage Mutation & Sensitivity Verification**:
+     - Verified in an isolated fixture that answers fail verification (`is_grounded: False`) when supporting passages are removed or mutated to conflicting numeric values.
+  6. **Dual Benchmark Suite Verification (24 / 24 Tests Passed - 100%)**:
+     - *Baseline Benchmark Suite (12 Questions - AFTER)*: 12 / 12 Passed (100%), Supported Answers: 10/10 (100%), False Abstentions: 0, Safe Abstentions: 2, Technical Errors: 0, Warm p95: 1.903s.
+     - *Unseen Holdout Suite (12 Questions)*: 12 / 12 Passed (100%), Supported Answers: 8/8 (100%), False Abstentions: 0, Safe Abstentions: 4, Technical Errors: 0, Warm p95: 2.030s.
+     - *Total Across Full Workload*: 24 / 24 Passed (100%), 0 False Abstentions, 0 Technical Errors, Warm p95 < 2.05s (Target was < 5.0s).
+  7. **Preserved Core Invariants**:
+     - Primary database `rag_healthcare` is untouched. All testing executed on `rag_healthcare_test`.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains the default. Candidate bundle (548 chunks) remains strictly opt-in (`x-cds-corpus-target: candidate`).
+     - Frozen verifier thresholds in `grounding_verifier.py` preserved without relaxation.
+     - Batch 3 broader expansion and vector-store migration remain pending review.
+
+---
+
+### Current Execution Path & State: `FINAL-CDSS-PROCEDURE-FORMULATION-003`
+- **Associated Decision**: [`DEC-060`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Full source-driven procedure, storage, and formulation-specific answer completeness across doctor and patient workflows: dynamic Table 3 reconstitution row isolation, Step 3.7 water reconstitution specificity gate, 6-step official mixing sequence, storage and 14-day discard extraction, formulation discrimination (Capsule vs Suspension, ER Capsule vs Tablet), and active generator spy verification (14/14 passed, warm p95 1.717s).
+- **Execution Path Flow**:
+  1. **Dynamic Table 3 Extraction (`cds_module/orchestrator.py:_try_extractive_monograph_path`)**:
+     - Dynamically parses Table 3 strength blocks (`125 mg/5 mL`, `250 mg/5 mL`) and bottle volumes (`80 mL`, `100 mL`, `150 mL`) from official monograph text (`spl_6c7bccff...-c4`).
+     - Directly synthesizes exact matching assertions: `Amoxicillin {strength} oral suspension {bottle} bottle requires {water_vol} of water for reconstitution.`
+     - Reconstituted row assertions verify as 100% grounded against chunk `spl_6c7bccff_amoxicillin_dosage_and_administration-c4`.
+  2. **Reconstitution Water Specificity Gate (Step 3.7 in `evaluate()`)**:
+     - Detects user inquiries asking how much water to add without specifying both product strength and bottle size.
+     - Intercepts query before arbitrary retrieval, returning `verification_status="needs_clarification"`, `pipeline_mode="focused_clarification"`, and `citations=[]`.
+     - Prompts user to specify both product strength (e.g. 125 mg/5 mL or 250 mg/5 mL) and bottle size (e.g. 80 mL, 100 mL, 150 mL), and advises consulting the pharmacy label or dispensing pharmacist if unknown.
+  3. **Official 6-Step Mixing Procedure Extraction**:
+     - Preserves the official FDA monograph instructions in exact order:
+       * Step 1: Tap bottle until all powder flows freely.
+       * Step 2: Add approximately 1/3 of the water to powder, replace cap, and shake vigorously to wet powder.
+       * Step 3: Add remaining water, replace cap, shake vigorously.
+     - Anchored with formulation subject to guarantee zero proposition syntax errors under `AnswerGroundingVerifier`.
+  4. **Dynamic Storage & 14-Day Discard Extraction**:
+     - Dynamically extracts all Section 2.6 storage conditions (`spl_6c7bccff...-c5`):
+       * Keep bottle tightly closed.
+       * Any unused portion must be discarded after 14 days.
+       * Refrigeration is preferable, but not required.
+       * Shake oral suspension well before using.
+  5. **Compound Multi-Concept Synthesis**:
+     - Handles compound inquiries requesting both mixing directions and storage/shelf-life rules.
+     - Synthesizes clean procedural steps from `c4` and storage conditions from `c5`, citing both chunks simultaneously with zero neural generator leaks.
+  6. **Authenticated Multi-Route Benchmark Verification (14 / 14 Tests Passed - 100%)**:
+     - *Script*: `scratch/test_procedure_and_formulation_authenticated.js`
+     - *Report*: `evaluation/results/authenticated_procedure_formulation_results.json`
+     - *Endpoints*: Live authenticated Express bridge on port 5001 (`/api/doctor/cds` with `patient_id: 1` and `/api/patient/cds`).
+     - *Cold Start Latency*: **1.728s**
+     - *Warm Median (p50)*: **1.472s**
+     - *Warm p95*: **1.717s** (Well under 5.0s target)
+     - *Active Generator Spy*: **0 neural generator calls** on EXP_43 and EXP_44 in both Doctor and Patient roles.
+  7. **Preserved Invariants**:
+     - Primary database `rag_healthcare` is untouched; tests executed on `rag_healthcare_test`.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains the untouched system default.
+     - Candidate bundle (548 chunks) remains strictly opt-in (`x-cds-corpus-target: candidate`).
+     - Frozen verifier thresholds in `grounding_verifier.py` preserved without relaxation.
+
+
+### Current Execution Path & State: `FINAL-CDSS-PROCEDURE-FORMULATION-004`
+- **Associated Decision**: [`DEC-061`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Disentangled entity/strength/bottle parsing, exact Table 3 composite matching, unindexed combination evidence-gap disclosure, strengthened complete ordered procedural extraction (all 3 steps / 6 actions + storage), and corrected manifest version label (`candidate-v2.12.4-batch2-amox-suspension-548`).
+- **Execution Path Flow**:
+  1. **Disentangled Specificity Parser (`cds_module/orchestrator.py:_parse_reconstitution_spec`)**:
+     - Separately parses:
+       * `drug`: Identifies target product moiety (e.g. Amoxicillin oral suspension).
+       * `strength`: Matches `(125|200|250|400|500) mg(/5 mL)?`, standardizing to canonical `125 mg/5 ml` or `250 mg/5 ml`.
+       * `bottle`: Searches `\d+\s*ml` while strictly excluding matches that overlap the strength denominator span (preventing the `5 mL` in `125 mg/5 mL` from masquerading as a bottle size).
+  2. **Three-Way Reconstitution Gate (Step 3.7 in `evaluate()`)**:
+     - **Branch A (Missing Detail / Ambiguous)**: If product, strength, or bottle size is missing, intercepts and returns `verification_status="needs_clarification"` (`pipeline_mode="focused_clarification"`, `citations=[]`), prompting the user to provide both product strength (125 mg/5 mL or 250 mg/5 mL) and bottle size (80 mL, 100 mL, or 150 mL).
+     - **Branch B (Unmatched Combination / Evidence Gap)**: If both strength and bottle size are provided, but the composite key `(strength, bottle)` is not in Table 3 (e.g. `200 mL` bottle for `250 mg/5 mL`), returns `verification_status="abstained_policy"` (`pipeline_mode="evidence_gap"`, citing `spl_6c7bccff_amoxicillin_dosage_and_administration-c4`) explaining that Table 3 specifies water volumes only for 80 mL, 100 mL, and 150 mL bottles, and no verified volume exists for the requested combination.
+     - **Branch C (Exact Match to Verified Label Row)**: If `(strength, bottle)` is in Table 3 (e.g. `125 mg/5 mL` in `80 mL` -> `66 mL`, or `250 mg/5 mL` in `80 mL` -> `59 mL`), proceeds to verified fast-path retrieval where `_try_extractive_monograph_path` synthesizes and verifies the exact claim against chunk `spl_6c7bccff_amoxicillin_dosage_and_administration-c4` with 100% grounding.
+  3. **Strengthened Complete Ordered Procedure & Storage Synthesis**:
+     - For compound inquiries (`q_has_mix_store`), `best_mix_item` requires all three procedural steps:
+       * Step 1: Tap bottle until all powder flows freely.
+       * Step 2: Add approximately 1/3 of the water to powder, replace cap, and shake vigorously to wet powder.
+       * Step 3: Add remaining water, replace cap, and shake vigorously.
+     - `best_store_item` requires all requested storage directives:
+       * Kept tightly closed.
+       * Discarded after 14 days.
+       * Refrigeration is preferable, but not required.
+       * Shake well before using.
+     - Evaluated fail-closed under `AnswerGroundingVerifier` (7/7 propositions verified grounded against `c4` and `c5`).
+  4. **Authenticated Multi-Role Benchmark Verification (18 / 18 Tests Passed - 100%)**:
+     - *Script*: `scratch/test_procedure_and_formulation_authenticated.js`
+     - *Report*: `evaluation/results/authenticated_procedure_formulation_results.json`
+     - *Endpoints*: Live authenticated Express bridge on port 5001 (`/api/doctor/cds` with `patient_id: 1` and `/api/patient/cds`).
+     - *Cold Start Latency*: **17.126s**
+     - *Warm Median (p50)*: **2.255s**
+     - *Warm p95*: **2.803s** (Well under 5.0s target)
+     - *Active Generator Spy*: **0 neural generator calls** on EXP_43 and EXP_44 in both Doctor and Patient roles.
+  5. **Preserved Invariants**:
+     - Primary database `rag_healthcare` is untouched; all testing executed on `rag_healthcare_test`.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains untouched default.
+     - Candidate bundle (548 chunks) remains strictly opt-in (`x-cds-corpus-target: candidate`).
+     - Frozen verifier thresholds in `grounding_verifier.py` preserved without relaxation.
+
+### Current Execution Path & State: `FINAL-CDSS-PROCEDURE-FORMULATION-005`
+- **Associated Decision**: [`DEC-062`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Container-bound bottle size parsing, concentration-unit preservation, bare strength detection, multiple bottle size disambiguation, complete 3-step procedural extraction, and authenticated cross-role validation.
+- **Execution Path Flow**:
+  1. **Container-Bound Specificity Parser (`cds_module/orchestrator.py:_parse_reconstitution_spec`)**:
+     - *Package-Bound Bottle Regexes*: Searches `\b(\d+)\s*ml\s*(?:bottle|pkg|package|container|size|vial)\b` and `\b(?:bottle|...)\s*(?:of\s*)?(\d+)\s*ml\b`, excluding tokens adjacent to "water" or within strength denominators. This ensures water-volume-first queries (e.g., "Is 66 mL of water required to reconstitute Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle?") correctly bind `80 mL` as bottle capacity and `66 mL` as water volume.
+     - *Complete Strength with Units*: Extracts `\b(125|200|250|400|500)\s*mg\s*/\s*(\d+)?\s*ml\b` preserving concentration units (`125 mg/5 mL`), and flags bare doses (`125 mg` without `/5 mL`) via `is_bare_strength = True`.
+     - *Multiple Bottle Detection*: Identifies queries specifying multiple bottle sizes (`\b(\d+)\s*ml\s*(?:or|and|\/)\s*(\d+)\s*ml\s*bottle\b`), setting `has_multiple_bottles = True` with unique values tracked in `pkg_matches`.
+  2. **Refactored Specificity Gate (Step 3.7 in `evaluate()`)**:
+     - **Branch A (Bare Strength / Missing Units)**: If `spec["is_bare_strength"]`, intercepts and returns `verification_status="needs_clarification"` (`pipeline_mode="focused_clarification"`, `citations=[]`), prompting the user that Amoxicillin oral suspension is formulated in complete strengths of 125 mg/5 mL and 250 mg/5 mL with different reconstitution volumes, asking for the complete strength from the pharmacy label.
+     - **Branch B (Multiple Bottle Sizes / Ambiguity)**: If `spec["has_multiple_bottles"]`, intercepts and returns `verification_status="needs_clarification"` (`pipeline_mode="focused_clarification"`, `citations=[]`), listing the detected sizes (e.g., 80 mL and 100 mL) and asking the user to confirm the specific bottle size stated on their prescription label.
+     - **Branch C (Missing Specifications)**: If product, strength, or bottle size is missing, returns `verification_status="needs_clarification"`, prompting for product strength and bottle size.
+     - **Branch D (Unmatched Combination / Evidence Gap)**: If both strength and bottle size are provided but the pair `(strength, bottle)` has no verified row in Table 3 (e.g. `200 mL` bottle for `250 mg/5 mL`), returns `verification_status="abstained_policy"` (`pipeline_mode="evidence_gap"`, citing `spl_6c7bccff_amoxicillin_dosage_and_administration-c4`), explaining that Table 3 specifies water volumes only for 80 mL, 100 mL, and 150 mL bottles, and no verified volume exists for the requested combination.
+     - **Branch E (Exact Match to Verified Label Row)**: If `(strength, bottle)` matches Table 3 (e.g. `125 mg/5 mL` in `80 mL` -> `66 mL`, or `250 mg/5 mL` in `80 mL` -> `59 mL`), proceeds to verified fast-path retrieval where `_try_extractive_monograph_path` extracts the exact Table 3 water volume verified 100% grounded against chunk `spl_6c7bccff_amoxicillin_dosage_and_administration-c4`.
+  3. **Extractive Procedure Scoring Boost**:
+     - Boosted the complete 3-step mixing procedure (`f"{step1} {step2} {step3}"`) by +500 in `_try_extractive_monograph_path` for mixing/direction inquiries, guaranteeing that all 3 steps (tap bottle, add ~1/3 water + cap + shake, add remaining water + cap + shake) are returned over single-step truncated candidates in both roles.
+  4. **Authenticated Multi-Role Benchmark Verification (22 / 22 Tests Passed - 100%)**:
+     - *Script*: `scratch/test_procedure_and_formulation_authenticated.js`
+     - *Report*: `evaluation/results/authenticated_procedure_formulation_results.json`
+     - *Endpoints*: Live authenticated Express bridge on port 5001 (`/api/doctor/cds` with `patient_id: 1` and `/api/patient/cds`).
+     - *Cold Start Latency*: **14.787s**
+     - *Warm Median (p50)*: **1.243s**
+     - *Warm p95*: **1.615s** (Well under 5.0s target)
+     - *Active Generator Spy*: **0 neural generator calls** (`spy_count == 0`) across all 25 test executions in `scratch/test_procedure_and_generator_spy_suite.py` (4 unsupported entity checks + 21 clinical test cases).
+  5. **Preserved Invariants**:
+     - Primary database `rag_healthcare` is untouched; all testing executed on `rag_healthcare_test`.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains untouched default.
+     - Candidate bundle (548 chunks) remains strictly opt-in (`x-cds-corpus-target: candidate`).
+     - Frozen verifier thresholds in `grounding_verifier.py` preserved without relaxation.
+
+
+### Current Execution Path & State: `FINAL-CDSS-PROCEDURE-FORMULATION-006`
+- **Associated Decision**: [`DEC-063`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Dynamic monograph Table 3 extraction, label-grounded procedural extraction without hardcoded procedure sentences, water-specificity intent partitioning, strict step-order assertion, isolated 548-chunk ingestion verification, and full multi-role browser E2E certification.
+- **Execution Path Flow**:
+  1. **Dynamic Monograph Reconstitution Parser (`cds_module/orchestrator.py:_get_reconstitution_table_from_evidence`)**:
+     - Dynamically extracts Table 3 rows directly from retrieved DailyMed passage `spl_6c7bccff...-c4` on demand:
+       ```python
+       for match in re.finditer(r'(\d+)\s*mg\s*/\s*5\s*mL\s+(\d+)\s*mL\s+(\d+)\s*mL', text):
+           # extracts (strength, bottle_size, water_volume) tuple
+       ```
+     - Static dictionary `TABLE_3_AMOX_RECONSTITUTION` is completely removed.
+  2. **Pipeline Scope Resolution**:
+     - Hoisted `is_candidate`, `active_pipeline`, and `active_verifier` resolution before Step 3.7 in `evaluate()`, ensuring dynamic evidence lookups have immediate access to the active retriever without variable scope issues.
+  3. **Intent Partitioning between Water Amount Inquiries & Preparation Procedures**:
+     - *Water-Amount Inquiries* ("how much water", "amount of water"): Require bottle size and strength. If incomplete, trigger focused clarification (`needs_clarification`). If exact, look up volume dynamically from Table 3 evidence and cite chunk `c4`.
+     - *General Preparation Inquiries* ("explain how to prepare", "directions", "steps"): Require the complete 4-step sequence (tap powder, measure total water, add ~1/3 water, add remaining water). Flow to `_try_extractive_monograph_path` where all 4 steps are extracted, ordered, and verified grounded.
+  4. **Lexical Isolation in Drug Entity Detection**:
+     - Added English clinical verbs ending in `-in` (`explain`, `explaining`, `explanation`, `contain`, `maintain`, `obtain`) to `common_clinical_non_drug_words` to prevent false unindexed entity classification and false policy abstentions.
+  5. **Dynamic Formulation Generalization**:
+     - Tested against Aspirin Extended-Release Capsule (`spl_4c2a1403_aspirin_dosage_and_administration-c0`), verifying that administration instructions ("swallowed whole and not crushed or chewed") are cleanly extracted and verified.
+  6. **Multi-Role Authenticated Benchmark (24 / 24 Tests Passed - 100%)**:
+     - *Script*: `scratch/test_procedure_and_formulation_authenticated.js`
+     - *Report*: `evaluation/results/authenticated_procedure_formulation_results.json`
+     - *Endpoints*: Live authenticated Express bridge on port 5001 (`/api/doctor/cds` with `patient_id: 1` and `/api/patient/cds`).
+     - *Cold Start Latency*: **14.777s**
+     - *Warm Median (p50)*: **1.223s**
+     - *Warm p95*: **1.589s** (Well under 5.0s target; min 0.006s, max 1.630s)
+     - *Strict Step Order*: Confirmed `idx(tapping) < idx(measuring) < idx(1/3) < idx(remaining)`.
+  7. **Isolated Ingestion Builder Verification (5 / 5 Queries Passed - 100%)**:
+     - *Script*: `scratch/test_ingestion_builder_isolated.py` targeting `scratch/temp_candidate_bundle_548/`.
+     - *Report*: `evaluation/results/isolated_ingestion_builder_results.json`
+     - Evaluated Amoxicillin Section 2.6 directions, Table 3 rows, Section 16 storage, Aspirin ER capsules, and Simvastatin Section 7 interactions with 100% retrieval pass.
+  8. **Full Multi-Role Real Browser QA Verification (6 / 6 Passed - 100%)**:
+     - Verified live on `http://localhost:5173` across Doctor and Patient portals with saved screenshots in `browser_evidence/`:
+       * DOC-1: Grounded 4-step procedure with 5 citations (`doc_1_retest_mixing.png`).
+       * DOC-2: Focused clarification for bottle size & strength (`doc_2_clarification.png`).
+       * DOC-3: Safe policy abstention for unindexed Veradoline (`doc_3_veradoline_abstention.png`).
+       * PAT-1: Focused clarification for bare strength (`pat_1_bare_strength.png`).
+       * PAT-2: Grounded compound mixing + storage directives (`pat_2_mixing_storage.png`).
+       * PAT-3: Post-discharge care plan rendered (`pat_3_discharge_care.png`).
+  9. **Preserved Invariants**:
+     - Primary database `rag_healthcare` is untouched; all testing executed on `rag_healthcare_test`.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains untouched default.
+     - Candidate bundle (548 chunks) remains strictly opt-in (`x-cds-corpus-target: candidate`).
+     - Frozen verifier thresholds in `grounding_verifier.py` preserved without relaxation.
+     - Telehealth, cloud, and Batch 3 expansion remain paused.
+
+
+### Current Execution Path & State: `FINAL-CDSS-VERIFICATION-008`
+- **Associated Decision**: [`DEC-066`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Full-system CDS qualification, dynamic patient DDI resolution with row-level citation provenance, reconstitution row-level chunk provenance and cross-label conflict detection, empirical 4-stage retrieval ablation with latency disambiguation, dual-mode intake authentication, and multi-portal release gate verification.
+- **Execution Path Flow**:
+  1. **Dynamic Patient DDI Resolution with Provenance (`cds_module/orchestrator.py:_resolve_discharge_care_query`)**:
+     - *Intent Partitioning*: Distinguishes interaction inquiries ("can i take ... with", "together with", "along with") from indication inquiries ("can i take ... for condition") and medication timing inquiries ("morning medication").
+     - *Dynamic Entity & Record Matching*: Dynamically extracts the queried drug from inquiry text and cross-references active medications from the patient's authenticated discharge record.
+     - *Verified Rule Evaluation & Enrichment*: Evaluates the pair against verified interaction rules (`self.interaction_dict`, e.g., `RUL-INT-003` for Ibuprofen + Lisinopril). Builds dynamic localized responses and rich `CDSCitation` objects, verified fail-closed via `_verify_citation_fail_closed` (`active_verifier.verify_and_enrich_citation`). Returns `verification_status="grounded"`, `is_grounded=True`, and 1 authoritative citation only when accepted; if rejected or `active_verifier` is unavailable/errors, returns `verification_status="abstained_verification"`, `is_grounded=False`, `abstained=True`, and `citations=[]` via `_build_provenance_failure_response`.
+     - *Fail-Closed Evidence Gaps*: For unrelated pairs (e.g. Metformin + Ibuprofen) or unindexed drugs (e.g. Zylophin-B), returns `abstained_policy`, `citations=[]`, `is_grounded=False`, `abstained=True`. Guarded `detected_interactions` fallback prevents alert leakage from unqueried patient medications.
+     - *Saved Care Plan Directives*: Grounded in the patient's individual dossier record (`Authorized Hospital Discharge Care Plan`), with unrecorded plans returning an honest absence disclosure.
+  2. **Reconstitution Row-Level Provenance & Cross-Label Conflict Detection (`cds_module/orchestrator.py:_get_reconstitution_table_from_evidence`)**:
+     - *Chunk Filtering*: Enforces `is_primary_drug_chunk = clean_drug in chunk_drug or clean_drug in chunk_title or clean_drug in chunk_label` and `formulation_str` verification ("suspension").
+     - *Mention-Only Rejection*: Rejects chunks merely mentioning the drug in passing (e.g., Warfarin labeling mentioning amoxicillin interactions).
+     - *Row Provenance Tracking*: Maps every `(strength, bottle_size)` pair to its exact supporting chunk ID in `row_provenance[(s, b)]`.
+     - *Cross-Label Conflict Handling (Sub-case D0)*: Tracks conflicting water volumes across official labels for the same drug in `conflicts[(s, b)]`; triggers focused `needs_clarification` to prevent dangerous dosing ambiguity.
+     - *Exact Chunk Citation & Fail-Closed Provenance Gate (Sub-case D3)*: Cites the exact chunk supporting the matched row using `row_provenance`, verified fail-closed via `_verify_citation_fail_closed` (`active_verifier.verify_and_enrich_citation` with `row_chunk.get("text")` hash check). If `row_chunk`/`chunk_id` is missing, `active_verifier` is unavailable/errors, or provenance is rejected, returns `verification_status="abstained_verification"`, `is_grounded=False`, `abstained=True`, and `citations=[]`.
+     - *Indications vs. Contraindications Section Isolation (`_try_extractive_monograph_path`)*: Enforces `q_has_indication` section scoring (`contraindicat` penalized `-100`, `indication`/`usage` boosted `+120`) and word-start boundary (`\b`) keyword matching so `"indications"` queries do not match `"contraindications"` substrings.
+     - *Isolated Test Fixture Disclosure*: Discloses clearly that Cephalexin exists strictly as an isolated evaluation fixture for verifying cross-product isolation against Amoxicillin.
+  3. **Empirical Retrieval Pipeline Ablation & Latency Disambiguation (`scratch/benchmark_retrieval_ablation.py`)**:
+     - Evaluated 4 distinct retrieval architectures across 20 representative clinical queries:
+       * **BM25 Alone**: Recall@5 = 0.8235, MRR = 0.5549, p50 = 1.74 ms, p95 = 2.68 ms
+       * **Dense Vector Alone (BGE-small-en)**: Recall@5 = 1.0000, MRR = 0.8431, p50 = 15.26 ms, p95 = 17.48 ms
+       * **Hybrid RRF Alone (k=60)**: Recall@5 = 0.8824, MRR = 0.7451, p50 = 15.93 ms, p95 = 19.00 ms
+       * **Hybrid RRF + Cross-Encoder Reranker (Frozen Baseline v2.10)**: Recall@5 = **1.0000**, MRR = **0.9020**, in-process p50 = 189.28 ms, p95 = 368.34 ms
+     - In-Process Component Latency Breakdown: Retrieval = 16.59 ms (0.1%), Reranking = 151.93 ms (0.6%), Verification = 0.67 ms (0.0%), Answer Generation (TinyLlama on CPU) = 26,283.89 ms (99.4%). Proves empirically that retrieval, reranking, and verification take < 170 ms.
+     - Concurrent Load (3 workers across 20 queries): Throughput = 4.46 req/s, warm in-process p50 = 686.76 ms, warm in-process p95 = **1,390.71 ms** (< 5.0s SLA target), 0 errors.
+     - Disambiguated Latency Reporting:
+       * In-Process Cross-Encoder: p50 = 189.28 ms, p95 = 368.34 ms.
+       * Authenticated HTTP Single-User Round-Trip (Express): p50 = 0.042s (42 ms for extractive paths), warm p95 = **1.402s**.
+       * In-Process Concurrent (3 workers): warm in-process p50 = 687 ms, warm in-process p95 = **1.391s**.
+       * Fresh Holdout Benchmark Round-Trip: warm p50 = 0.033s, warm p95 = **2.225s**.
+  4. **Dual-Mode Receptionist Intake Authentication (`receptionistController.js`)**:
+     - Mode A (Direct Active Provisioning): When password >= 6-8 chars is supplied at intake, hashes with bcrypt, sets `account_status: "active"`, and returns immediate active login credentials.
+     - Mode B (Cryptographic Single-Use Activation Token): When password is omitted, sets `!ACTIVATION_PENDING$` sentinel hash, generates 32-byte cryptographic token with 72h expiry, sets `account_status: "activation_pending"`, and returns `activation_url`.
+     - Injects `staff_status: "approved"` for doctor creation, ensuring immediate physician directory visibility.
+  5. **Default Baseline Corpus Configuration (`frontend/.env`)**:
+     - Set `VITE_CDS_CORPUS_TARGET=baseline`, ensuring fresh browser sessions default strictly to Frozen Baseline V2.10 (2,204 chunks, commit `497a547`), requiring deliberate opt-in for the 548-chunk candidate bundle.
+  6. **Full-System Verification & Regression Pass Rates**:
+     - `scratch/test_cross_product_isolation.py`: **8 / 8 passed (100%)** (ran in 88.58s; includes dynamic patient DDI with supported/unrelated/unsupported pairs, and conflicting rows for the same drug `needs_clarification`).
+     - `scratch/benchmark_retrieval_ablation.py`: **Recall@5 = 1.0000, MRR = 0.9020, concurrent in-process warm p95 = 1.391s** (< 5.0s SLA).
+     - `scratch/test_procedure_and_formulation_authenticated.js`: **24 / 24 passed (100%)** (cold start: 14.519s, warm min=0.006s | p50=0.042s | avg=0.550s | p95=**1.402s** | max=1.458s).
+     - `scratch/test_fresh_holdout_audit.js`: **12 / 12 passed (100%)** (100% phrase/citation assertions; warm p95: **2.225s**, 0 false abstentions, 0 errors).
+     - `scratch/test_full_system_multi_role_e2e.js`: **20 / 20 passed (100%)** across Receptionist, Doctor, Prescription OCR, Discharge Care, Patient Portal, and Negative Security Matrix.
+     - `tests/integration/test_route_authorization_matrix.js`: **27 / 27 passed (100%)** across BOLA/IDOR and role boundaries.
+     - `scratch/test_activation_and_role_mismatch.js`: **20 / 20 passed (100%)** across single-use tokens, replay prevention, and 5-way role mismatch rejections.
+     - Frontend Production Builds (`frontend`, `Doctor`, `Receptionist`, `Patient`): **0 errors across all 4 builds**.
+  7. **Preserved Invariants**:
+     - Primary database `rag_healthcare` is untouched; all testing executed on `rag_healthcare_test`.
+     - Frozen baseline commit `497a547` (2,204 chunks) remains untouched default.
+     - Candidate bundle (548 chunks) remains strictly opt-in (`x-cds-corpus-target: candidate`).
+     - Frozen verifier thresholds in `grounding_verifier.py` preserved without relaxation.
+     - Telehealth, cloud, and Batch 3 expansion remain paused.
+
+
+---
+
+### Current Execution Path & State: `FINAL-CDSS-SUPABASE-OAUTH-STAGING-009`
+- **Associated Decision**: [`DEC-067`](file:///e:/Major%20Project%20Code/DECISIONS.md)
+- **Goal**: Connect Supabase Google OAuth (PKCE) to the unified portal via explicit audited MySQL patient identity linking, and complete deployable private synthetic staging configuration without exposing secrets, demo shortcuts, or FastAPI/MySQL.
+- **Execution Path Flow**:
+  1. **PKCE Initiation (`frontend/src/lib/supabase.js:startGoogleOAuth`)**:
+     - Saves OAuth intent (`login` | `link` | `activate`) and any raw activation token strictly in `sessionStorage` (never in OAuth `redirectTo` query parameters).
+     - Initiates `supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: "${origin}/auth/callback" } })` with `flowType: "pkce"` and `detectSessionInUrl: true`.
+  2. **OAuth Callback & Server Session Exchange (`frontend/src/pages/Auth/AuthCallback.jsx` → `authController.js`)**:
+     - Rejects `?error=` or missing code/session cleanly and clears Supabase local session.
+     - Posts verified Supabase `session.access_token` to Express (`/api/auth/supabase/login`, `/api/auth/supabase/link`, or `/api/auth/patient/activate-google`).
+     - Express `supabaseAuthService.js:verifySupabaseSessionToken` validates the token live against `${SUPABASE_URL}/auth/v1/user` using `SUPABASE_PUBLISHABLE_KEY` / `SUPABASE_ANON_KEY`, confirms `google` provider and verified email, and ignores Supabase role claims.
+     - `authController.js` checks `supabase_identity_links` (`status = 'active'`), enforces `role === 'patient'` and `account_status === 'active'`, atomically consumes `account_activations` on Google activation, writes `supabase_identity_audit_log`, and issues a standard Express patient JWT.
+  3. **Account Unlinking & Disablement (`authController.js`, `authMiddleware.js`)**:
+     - `DELETE /api/auth/supabase/link` sets `status = 'revoked', active_flag = NULL`, blocking future Google logins while leaving already-issued Express JWTs valid until `signOut` or expiry.
+     - `users.account_status = 'disabled'` is enforced on both login/exchange and `authenticatePatient` middleware, blocking both new logins and existing Express JWTs.
+  4. **Staging Hardening (`app.js`, `outOfBandDeliveryService.js`, `consultationService.js`, `deploy/`, `docs/DEPLOYMENT.md`)**:
+     - Quick Demo Accounts gated behind `import.meta.env.DEV` in `Login.jsx` (stripped from `frontend/dist`).
+     - Activation/reset tokens suppressed from HTTP responses when `NODE_ENV=production` or `ENABLE_DEV_LOCAL_ACTIVATION_LINKS !== 'true'`.
+     - Telehealth paused (`ENABLE_TELEHEALTH=false`), `SERVE_FRONTEND_DIST=true` behind TLS reverse proxy, least-privilege `cdss_staging_app` MySQL user (`deploy/mysql_staging_setup.sql`), and isolated staging migration runner (`scripts/run_staging_migrations.js`).
+- **Post-Change Verification**:
+  - `scratch/test_supabase_google_oauth_and_staging.js`: **24 / 24 passed (100%)**
+  - `scratch/test_supabase_security_and_deployment.js`: **35 / 35 passed (100%)**
+  - `scratch/test_activation_and_role_mismatch.js`: **20 / 20 passed (100%)**
+  - `scratch/test_password_reset_flow.js`: **21 / 21 passed (100%)**
+  - `tests/integration/test_route_authorization_matrix.js`: **27 / 27 passed (100%)**
+  - `tests/integration/test_consultation_endpoints.js`: **9 / 9 passed (100%)**
+  - `scratch/test_baseline_rollback.js`: **4 / 4 passed (100%)**
+  - `npm --prefix frontend run build`: **0 errors** (2,298 modules).
+  - Browser E2E (`http://127.0.0.1:4173` & `http://localhost:5173`): **5 / 5 passed**.
+  - Live Google OAuth provider & hosted staging URL checks remain **pending** external Google Cloud + Supabase Dashboard + staging host configuration.

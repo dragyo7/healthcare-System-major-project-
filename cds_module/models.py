@@ -89,6 +89,10 @@ class CDSEvaluateRequest(BaseModel):
         default_factory=list,
         description="Bounded prior turns [{'role': 'user'|'assistant', 'content': str}] for pronoun and context resolution."
     )
+    corpus_target: Optional[str] = Field(
+        "baseline",
+        description="Target evidence corpus: 'baseline' (frozen v2.10) or 'candidate' (verified v2.12 opt-in pilot)."
+    )
 
     @model_validator(mode="before")
     @classmethod
@@ -123,6 +127,7 @@ class CDSEvaluateRequest(BaseModel):
 class CDSCitation(BaseModel):
     """
     Authoritative evidence citation item matching the frozen RAG provenance format.
+    Enriched with candidate corpus provenance verification (official label, formulation, SPL version).
     """
     source_index: int
     title: str
@@ -132,6 +137,12 @@ class CDSCitation(BaseModel):
     chunk_id: str
     qtype: Optional[str] = None
     score: Optional[float] = None
+    official_label: Optional[str] = Field(default=None, description="Verified official drug label name.")
+    formulation: Optional[str] = Field(default=None, description="Verified dosage formulation.")
+    spl_version: Optional[str] = Field(default=None, description="Verified DailyMed SPL version / status.")
+    section: Optional[str] = Field(default=None, description="Verified clinical monograph section.")
+    provenance_verified: Optional[bool] = Field(default=None, description="True if verified against candidate provenance manifest.")
+    provenance_status: Optional[str] = Field(default=None, description="Provenance audit status code.")
 
 
 class DrugInteractionAlert(BaseModel):
@@ -176,6 +187,7 @@ class CDSEvaluateResponse(BaseModel):
     language: str = Field("en", description="Output response language ('en', 'hi', 'mr').")
     detected_language: Optional[str] = Field(None, description="Automatically detected input query language.")
     canonical_query: Optional[str] = Field(None, description="Canonical English medical query used for RAG retrieval.")
+    corpus_target: Optional[str] = Field("baseline", description="Effective evidence corpus used: 'baseline' or 'candidate'.")
 
 
 # Auxiliary prescription screening models matching docs/API_SURFACE.md Section 3.2

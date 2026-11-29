@@ -73,8 +73,7 @@ async function run() {
       hostResolves = false;
     }
   }
-  // We expect host DOES NOT resolve because the project is unhosted / non-existent / expired
-  assert(!hostResolves, "1.4 Confirmed: Configured Supabase host does not resolve in DNS (Dead / Unprovisioned Project)");
+  assert(hostResolves, "1.4 Configured Supabase host resolves in DNS (ACTIVE_HEALTHY project)");
 
   // Check that no service-role key is present in frontend/.env
   if (frontendEnvExists) {

@@ -14,6 +14,16 @@ import {
   Filter,
 } from "lucide-react";
 
+const formatDateSafe = (dStr) => {
+  if (!dStr) return "";
+  const clean = String(dStr).split("T")[0];
+  const parts = clean.split("-");
+  if (parts.length === 3) {
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).toLocaleDateString();
+  }
+  return new Date(dStr).toLocaleDateString();
+};
+
 export default function ReceptionistAppointments() {
   const { t } = useLanguage();
   const [appointments, setAppointments] = useState([]);
@@ -244,7 +254,7 @@ export default function ReceptionistAppointments() {
                       Dr. {a.doctor_name || "Specialist"}
                     </td>
                     <td className="py-3 px-4 text-muted-foreground">
-                      {a.appointment_date ? new Date(a.appointment_date).toLocaleDateString() : ""} at {a.start_time || "10:00"}
+                      {formatDateSafe(a.appointment_date)} at {a.start_time || "10:00"}
                     </td>
                     <td className="py-3 px-4 text-foreground font-medium">{a.reason || "General Consult"}</td>
                     <td className="py-3 px-4">

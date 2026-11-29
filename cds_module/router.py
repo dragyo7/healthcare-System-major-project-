@@ -2,7 +2,7 @@
 FastAPI Router for Clinical Decision Support (CDS) Coordination Layer.
 Exposes POST /cds/evaluate and POST /cds/screen-prescription.
 """
-from fastapi import APIRouter, HTTPException, Depends, status
+from fastapi import APIRouter, HTTPException, Depends, status, Response
 from cds_module.models import (
     CDSEvaluateRequest,
     CDSEvaluateResponse,
@@ -29,10 +29,14 @@ router = APIRouter(prefix="/cds", tags=["Clinical Decision Support"])
 )
 def evaluate_clinical_query(
     request: CDSEvaluateRequest,
+    response: Response,
     orchestrator: CDSOrchestrator = Depends(get_cds_orchestrator)
 ):
     try:
-        return orchestrator.evaluate(request)
+        res = orchestrator.evaluate(request)
+        if hasattr(res, "corpus_target") and res.corpus_target:
+            response.headers["x-cds-effective-corpus"] = res.corpus_target
+        return res
     except ValueError as ve:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

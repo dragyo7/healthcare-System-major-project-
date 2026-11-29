@@ -1,5 +1,34 @@
 # HOW TO RUN — Comprehensive System Runbook & Operator Guide
 
+## Submission demo on a fresh Windows PC
+
+Use Node.js 24, Python 3.12, and MySQL 8.0. Start a local MySQL service on port 3306. Run the following from the repository root in PowerShell.
+
+```powershell
+npm ci --prefix frontend
+npm ci --prefix "Portal Major P/Bhumi/Doctor portal/backend"
+python -m venv .venv
+. .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item frontend/.env.demo.example frontend/.env
+```
+
+For a new, disposable MySQL installation, copy the backend `.env.example` to `.env` in the backend directory and fill in your local MySQL administrator details for provisioning. The provisioner creates the isolated `rag_healthcare_test` database and writes the local connection settings to `scratch/test_db_config.json`. Keep both files local.
+
+```powershell
+node scratch/provision_and_verify_test_db.js
+$env:ALLOW_DESTRUCTIVE_DATABASE_TESTS = "true"
+node scripts/seed_disposable_test_db.js
+Remove-Item Env:ALLOW_DESTRUCTIVE_DATABASE_TESTS
+npm start
+```
+
+Use the seed script only with the isolated demo database. It creates basic synthetic accounts. For the patient assistant's grounded response, use the Doctor portal to create a synthetic discharge care plan for the demo patient. The prior rehearsal's medication and discharge records came from that PC's local database.
+
+Open [the login page](http://localhost:5173/login) and use the Quick Demo Accounts in the Vite development server. Check [Express health](http://127.0.0.1:5001/api/health) for `rag_healthcare_test` and [FastAPI readiness](http://127.0.0.1:8000/ready) for the frozen 2,204-chunk corpus. The submission includes the manifest-locked FAISS and BM25 files. The current candidate bundle is supplied for regression tests. The demo uses the frozen baseline. First startup may need internet access for model downloads.
+
+The rehearsed browser flow used a prepared database on the development PC. Startup and demo data provisioning on a fresh PC still need verification.
+
 > **Project**: Modular AI-Powered Clinical Decision Support (CDS) System
 > **Target Environment**: Windows 10/11 (PowerShell 5.1 / PowerShell 7+)
 > **Baseline Commit**: `497a547` (RAG v2.10 Frozen Baseline)

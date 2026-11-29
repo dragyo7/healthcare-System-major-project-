@@ -1,5 +1,7 @@
 # Modular AI-Powered Multilingual Clinical Decision Support (CDS) System
 
+For a fresh Windows checkout, follow the [submission demo setup](docs/HOW_TO_RUN.md#submission-demo-on-a-fresh-windows-pc).
+
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Node 20](https://img.shields.io/badge/Node-20.x-green.svg)](https://nodejs.org/)
 [![React 19](https://img.shields.io/badge/React-19.0-61dafb.svg)](https://react.dev/)

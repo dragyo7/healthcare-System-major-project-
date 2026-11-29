@@ -4,8 +4,20 @@ import { Activity, ShieldCheck, Cpu, Smartphone, Sparkles, BookOpen, Layers } fr
 import { motion } from "framer-motion";
 import Button from "../../components/ui/Button";
 import Card from "../../components/shared/Card";
+import { useAuth } from "../../contexts/AuthContext";
 
 export default function Home() {
+  const { user } = useAuth();
+  const role = (user?.role || "").toLowerCase();
+  const cdsEntryPath =
+    role === "doctor"
+      ? "/doctor/cds"
+      : role === "patient"
+      ? "/patient/assistant"
+      : role === "receptionist"
+      ? "/receptionist"
+      : "/login";
+
   return (
     <div className="min-h-screen w-full flex flex-col bg-slate-50 dark:bg-slate-950 overflow-x-hidden">
       {/* Top Header */}
@@ -19,7 +31,7 @@ export default function Home() {
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <Link to="/cds">
+          <Link to={cdsEntryPath}>
             <Button size="sm" className="flex items-center gap-1.5 shadow-sm">
               <Sparkles className="h-3.5 w-3.5" /> Launch CDS Assistant
             </Button>
@@ -58,7 +70,7 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 mt-8 w-full">
-            <Link to="/cds" className="w-full sm:w-auto">
+            <Link to={cdsEntryPath} className="w-full sm:w-auto">
               <Button className="w-full sm:w-56 h-12 text-sm font-bold flex items-center justify-center gap-2 shadow-md shadow-primary-500/20">
                 <Sparkles className="h-4 w-4" /> Open CDS Assistant
               </Button>

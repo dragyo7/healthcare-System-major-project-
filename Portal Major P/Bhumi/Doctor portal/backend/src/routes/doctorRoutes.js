@@ -25,6 +25,7 @@ const {
     uploadAndProcessPrescriptionOcr,
     getPrescriptionOcrJob,
     confirmPrescriptionOcrJob,
+    getDoctorConsultationToken,
 } = require("../controllers/doctorController");
 
 const authenticateDoctor = require("../middleware/authMiddleware");
@@ -91,6 +92,11 @@ router.put(
     "/appointments/:appointmentId/status",
     authenticateDoctor,
     updateAppointmentStatus
+);
+router.post(
+    "/appointments/:appointmentId/consultation/token",
+    authenticateDoctor,
+    getDoctorConsultationToken
 );
 router.delete(
     "/schedule/:scheduleId",

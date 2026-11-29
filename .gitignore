@@ -1,90 +1,85 @@
-# Python
+# Python and dependency caches
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Virtual environments
-venv/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .venv/
+venv/
 
-# Data (large files)
-data/faiss_index/
-*.bin
-*.pkl
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Environment
-.env
-.env.local
-.env.production
-.env.development
-
-# Node
+# Node and build output
 node_modules/
 dist/
+coverage/
 
-# Python
-.venv/
-__pycache__/
-*.pyc
-
-# VS Code
-.vscode/
-
-# Temp
-*tempCodeRunnerFile.py
-
-
-
-# Python
-.venv/
-__pycache__/
-*.pyc
-
-# Node
-**/node_modules/
-**/dist/
-
-# Env
+# Local configuration and credentials
 .env
-.env.local
-frontend/.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
 
-# VS Code
+# Editor, OS and browser artifacts
 .vscode/
-
-# OS
+.idea/
+.history/
+.kilo/
+.qodo/
 .DS_Store
 Thumbs.db
-
-# Temporary
+.playwright-cli/
+playwright-report/
+test-results/
+browser_evidence/
+audit_evidence/
+.runtime/
 *tempCodeRunnerFile.py
 
-.history/
-.runtime/
-
-# Local database dumps & backup files (Security: prevent accidental commit of DB state)
-scratch/*.sql
-scratch/*.log
-scratch/*.png
-scratch/*.jpg
-scratch/*.json
+# Local databases, reports and uploads
+/scratch/mysql_data/
+/scratch/chrome_test_profile/
+/scratch/window_dump.xml
+/scratch/*.sql
+/scratch/*.log
+/scratch/*.png
+/scratch/*.jpg
+/scratch/*.json
+/scratch/*.pdf
+/scratch/ocr_test_assets/
+/scratch/temp_candidate_bundle*/
+/scratch/*_backend.js
 Dump*.sql
-**/Dump*.sql
-
-# Archives & bulky compressed backups
+**/uploads/prescriptions/
+**/uploads/reports/
 *.zip
 *.traineddata
 
-# Test uploads & local scratch data
-scratch/mysql_data/
-**/uploads/prescriptions/*
-scratch/window_dump.xml
+# Generated research outputs and archived documentation
+/docs/archive/
+/docs/*.docx
+/docs/*.pdf
+/evaluation/results/
+/data/faiss_index_candidate_*/
+/candidate_artifact_hashes.json
+/rag_module/data/artifacts/combined/
+/rag_module/data/artifacts/medquad/
+/rag_module/data/test_incremental_audit/
+
+# Keep the manifest-locked runtime index available in fresh checkouts.
+data/faiss_index/
+*.bin
+*.pkl
+!/rag_module/data/faiss_index/index_v2.bin
+!/rag_module/data/faiss_index/meta_v2.pkl
+!/rag_module/data/faiss_index/bm25_index.pkl
+
+# Keep only the current candidate corpus used by the reproducibility tests.
+/data/faiss_index_candidate/*
+!/data/faiss_index_candidate/candidate_artifact_hashes.json
+!/data/faiss_index_candidate/candidate_bm25.pkl
+!/data/faiss_index_candidate/candidate_chunks.json
+!/data/faiss_index_candidate/candidate_index.bin
+!/data/faiss_index_candidate/candidate_meta.pkl
+!/data/faiss_index_candidate/candidate_provenance_manifest.json
+!/data/faiss_index_candidate/quarantined_citations.json

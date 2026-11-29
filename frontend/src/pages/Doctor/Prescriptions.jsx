@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { Pill, Plus, Trash2, ShieldCheck, ShieldAlert, AlertTriangle, FileText, Upload, CheckCircle2, ArrowRight, Download, Camera, RefreshCw, Loader2 } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { APP_CONFIG } from "../../config/appConfig";
 import PatientSearchSelector from "../../components/doctor/PatientSearchSelector";
 import SafetyAnalysisModal from "../../components/doctor/SafetyAnalysisModal";
 
@@ -144,6 +145,7 @@ export default function DoctorPrescriptions() {
 
   // Load prescription history
   const loadHistory = async (patientId) => {
+    if (!APP_CONFIG.enableSavedRxHistory) return;
     const pId = patientId || selectedPatientId;
     if (!pId) return;
     setHistoryLoading(true);
@@ -158,7 +160,15 @@ export default function DoctorPrescriptions() {
   };
 
   useEffect(() => {
-    if (activeTab === "history") {
+    if (!APP_CONFIG.enablePrescriptionOcr && activeTab === "ocr") {
+      setActiveTab("direct");
+      return;
+    }
+    if (!APP_CONFIG.enableSavedRxHistory && activeTab === "history") {
+      setActiveTab("direct");
+      return;
+    }
+    if (APP_CONFIG.enableSavedRxHistory && activeTab === "history") {
       loadHistory();
     }
   }, [activeTab, selectedPatientId]);
@@ -367,7 +377,10 @@ export default function DoctorPrescriptions() {
         if (doseMatch) medName = medName.replace(doseMatch[0], "");
         if (freqMatch) medName = medName.replace(freqMatch[0], "");
         if (durMatch) medName = medName.replace(durMatch[0], "");
-        medName = medName.replace(/\b(?:take|for|tab|tablet|cap|rx|capsule)\b/gi, "").trim();
+        medName = medName
+          .replace(/\b(?:take|for|tab|tablet|cap|rx|capsule)\b\s*:?/gi, "")
+          .replace(/^[\s:\-.,]+|[\s:\-.,]+$/g, "")
+          .trim();
 
         if (medName) {
           extracted.push({
@@ -510,7 +523,9 @@ export default function DoctorPrescriptions() {
             {t("Prescription Authoring & Safety Studio")}
           </h1>
           <p className="text-xs sm:text-sm text-primary-100/80">
-            Create direct electronic prescriptions, draft assisted regimens, and verify physical prescription OCR.
+            {APP_CONFIG.enablePrescriptionOcr
+              ? "Create direct electronic prescriptions, draft assisted regimens, and verify physical prescription OCR."
+              : "Create direct electronic prescriptions and draft assisted regimens with deterministic safety verification."}
           </p>
         </div>
 
@@ -634,31 +649,35 @@ export default function DoctorPrescriptions() {
           <span>{t("Natural Text Drafter")}</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab("ocr")}
-          className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            activeTab === "ocr"
-              ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
-          }`}
-        >
-          <Camera className="h-3.5 w-3.5" />
-          <span>{t("Prescription OCR")}</span>
-        </button>
+        {APP_CONFIG.enablePrescriptionOcr && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("ocr")}
+            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              activeTab === "ocr"
+                ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+            }`}
+          >
+            <Camera className="h-3.5 w-3.5" />
+            <span>{t("Prescription OCR")}</span>
+          </button>
+        )}
 
-        <button
-          type="button"
-          onClick={() => setActiveTab("history")}
-          className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            activeTab === "history"
-              ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
-          }`}
-        >
-          <Download className="h-3.5 w-3.5" />
-          <span>{t("Saved History")}</span>
-        </button>
+        {APP_CONFIG.enableSavedRxHistory && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("history")}
+            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              activeTab === "history"
+                ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+            }`}
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>{t("Saved History")}</span>
+          </button>
+        )}
       </div>
 
       {/* Global Alerts */}
@@ -945,7 +964,7 @@ export default function DoctorPrescriptions() {
       )}
 
       {/* TAB 3: PRESCRIPTION OCR UPLOAD */}
-      {activeTab === "ocr" && (
+      {APP_CONFIG.enablePrescriptionOcr && activeTab === "ocr" && (
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1222,7 +1241,7 @@ export default function DoctorPrescriptions() {
       )}
 
       {/* TAB 4: SAVED PRESCRIPTIONS HISTORY */}
-      {activeTab === "history" && (
+      {APP_CONFIG.enableSavedRxHistory && activeTab === "history" && (
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">

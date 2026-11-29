@@ -12,6 +12,7 @@ const {
     requestAppointment,
     reschedulePatientAppointment,
     cancelPatientAppointment,
+    getPatientConsultationToken,
     evaluatePatientCDS,
     generatePatientPrescriptionPDF
 } = require("../controllers/patientController");
@@ -33,6 +34,7 @@ router.get("/doctors", authenticatePatient, getAvailableDoctors);
 router.post("/appointments", authenticatePatient, requestAppointment);
 router.patch("/appointments/:id/reschedule", authenticatePatient, reschedulePatientAppointment);
 router.patch("/appointments/:id/cancel", authenticatePatient, cancelPatientAppointment);
+router.post("/appointments/:id/consultation/token", authenticatePatient, getPatientConsultationToken);
 
 /**
  * POST /api/patient/cds

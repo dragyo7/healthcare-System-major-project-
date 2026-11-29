@@ -101,4 +101,53 @@ export const authApi = {
       body: JSON.stringify({ token, new_password }),
     });
   },
+
+  supabaseLogin: async (supabase_access_token) => {
+    const data = await resilientFetch("/auth/supabase/login", {
+      method: "POST",
+      body: JSON.stringify({ supabase_access_token }),
+    });
+    return {
+      token: data.token,
+      user: {
+        ...data.patient,
+        role: "patient",
+        name: data.patient?.name || data.patient?.full_name,
+      },
+    };
+  },
+
+  getSupabaseLinkStatus: async () => {
+    return await resilientFetch("/auth/supabase/link", {
+      method: "GET",
+    });
+  },
+
+  linkSupabaseGoogle: async (supabase_access_token) => {
+    return await resilientFetch("/auth/supabase/link", {
+      method: "POST",
+      body: JSON.stringify({ supabase_access_token }),
+    });
+  },
+
+  unlinkSupabaseGoogle: async () => {
+    return await resilientFetch("/auth/supabase/link", {
+      method: "DELETE",
+    });
+  },
+
+  activatePatientWithGoogle: async ({ token, supabase_access_token }) => {
+    const data = await resilientFetch("/auth/patient/activate-google", {
+      method: "POST",
+      body: JSON.stringify({ token, supabase_access_token }),
+    });
+    return {
+      token: data.token,
+      user: {
+        ...data.patient,
+        role: "patient",
+        name: data.patient?.name || data.patient?.full_name,
+      },
+    };
+  },
 };

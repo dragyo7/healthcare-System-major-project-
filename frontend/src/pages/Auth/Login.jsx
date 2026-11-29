@@ -19,6 +19,8 @@ import {
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { useTheme } from "../../contexts/ThemeContext";
+import { isSupabaseConfigured, startGoogleOAuth } from "../../lib/supabase";
+import { APP_CONFIG } from "../../config/appConfig";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -63,6 +65,7 @@ export default function Login() {
 
 
   const handleQuickLogin = async (selectedRole) => {
+    if (!import.meta.env.DEV) return;
     setRole(selectedRole);
     setError("");
     let demoEmail = "doctor@gmail.com";
@@ -90,6 +93,16 @@ export default function Login() {
     } catch (err) {
       setError(err?.message || t("Authentication failed. Please check credentials."));
     } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGooglePatientLogin = async () => {
+    setError("");
+    setIsLoading(true);
+    const { error: oauthErr } = await startGoogleOAuth({ mode: "login" });
+    if (oauthErr) {
+      setError(oauthErr.message || t("Unable to start Google sign-in."));
       setIsLoading(false);
     }
   };
@@ -401,7 +414,32 @@ export default function Login() {
               </button>
             </form>
 
-            {/* Verified Synthetic Demo Accounts Grid */}
+            {APP_CONFIG.enableGoogleOAuth && role === "patient" && isSupabaseConfigured && (
+              <div className="mt-4">
+                <div className="relative flex py-2 items-center">
+                  <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
+                  <span className="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {t("Or")}
+                  </span>
+                  <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleGooglePatientLogin}
+                  disabled={isLoading}
+                  className="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                  <span>{t("Continue with Google (Patient)")}</span>
+                </button>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 text-center mt-1.5">
+                  {t("Available only for linked or invited Patient accounts.")}
+                </p>
+              </div>
+            )}
+
+            {/* Verified Synthetic Demo Accounts Grid (DEV ONLY — Stripped from production/staging builds) */}
+            {import.meta.env.DEV && (
             <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
               <div className="text-[10px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase text-center mb-2">
                 {t("Quick Demo Accounts")}
@@ -447,6 +485,7 @@ export default function Login() {
                 </button>
               </div>
             </div>
+            )}
 
             {/* Token Security Footnote */}
             {/* Token Security Footnote */}
