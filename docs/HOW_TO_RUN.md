@@ -25,7 +25,7 @@ npm start
 
 Use the seed script only with the isolated demo database. It creates basic synthetic accounts. For the patient assistant's grounded response, use the Doctor portal to create a synthetic discharge care plan for the demo patient. The prior rehearsal's medication and discharge records came from that PC's local database.
 
-Open [the login page](http://localhost:5173/login) and use the Quick Demo Accounts in the Vite development server. Check [Express health](http://127.0.0.1:5001/api/health) for `rag_healthcare_test` and [FastAPI readiness](http://127.0.0.1:8000/ready) for the frozen 2,204-chunk corpus. The submission includes the manifest-locked FAISS and BM25 files. The current candidate bundle is supplied for regression tests. The demo uses the frozen baseline. First startup may need internet access for model downloads.
+Open [the login page](http://localhost:5173/login). The Doctor Quick Demo card matches the fresh seed. For the seeded Patient, use the Patient role and the local fixture sign-in values defined in `scripts/seed_disposable_test_db.js`. The seeded Receptionist needs staff approval through the existing operator workflow before sign-in. Check [Express health](http://127.0.0.1:5001/api/health) for `rag_healthcare_test` and [FastAPI readiness](http://127.0.0.1:8000/ready) for the frozen 2,204-chunk corpus. The submission includes the manifest-locked FAISS and BM25 files. The current candidate bundle is supplied for regression tests. The demo uses the frozen baseline. First startup may need internet access for model downloads.
 
 The rehearsed browser flow used a prepared database on the development PC. Startup and demo data provisioning on a fresh PC still need verification.
 
