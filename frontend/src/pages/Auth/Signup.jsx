@@ -49,33 +49,33 @@ export default function Signup() {
     setError("");
 
     if (!consentGiven) {
-      setError(t("Please acknowledge the academic research disclaimer and consent to proceed."));
+      setError("Please acknowledge the academic research disclaimer and consent to proceed.");
       return;
     }
 
     if (!fullName.trim() || !email.trim() || !password) {
-      setError(t("Full name, email, and password are required."));
+      setError("Full name, email, and password are required.");
       return;
     }
 
     if (fullName.trim().length < 2) {
-      setError(t("Full name must be at least 2 characters."));
+      setError("Full name must be at least 2 characters.");
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim().toLowerCase())) {
-      setError(t("Please provide a valid email address."));
+      setError("Please provide a valid email address.");
       return;
     }
 
     if (password.length < 8) {
-      setError(t("Password must be at least 8 characters long."));
+      setError("Password must be at least 8 characters long.");
       return;
     }
 
     if (password !== confirmPassword) {
-      setError(t("Passwords do not match."));
+      setError("Passwords do not match.");
       return;
     }
 
@@ -141,10 +141,10 @@ export default function Signup() {
       setError(
         err?.message ||
           (roleTab === "doctor"
-            ? t("Doctor registration failed. Please try again.")
+            ? "Doctor registration failed. Please try again."
             : roleTab === "receptionist"
-            ? t("Receptionist registration failed. Please try again.")
-            : t("Patient registration failed. Please try again."))
+            ? "Receptionist registration failed. Please try again."
+            : "Patient registration failed. Please try again.")
       );
     } finally {
       setIsLoading(false);
@@ -291,7 +291,7 @@ export default function Signup() {
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                 {roleTab === "doctor"
-                  ? t("Register as an attending physician for immediate Clinical Decision Support access.")
+                  ? t("Apply for a Doctor account. Approval is required before you can sign in.")
                   : roleTab === "patient"
                   ? t("Create a personal patient care account to access health records.")
                   : t("Administrative front desk access for hospital reception staff.")}
@@ -368,9 +368,9 @@ export default function Signup() {
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                 <span>
                   {roleTab === "doctor"
-                    ? t("Doctor account registered successfully! Entering clinician workspace...")
+                    ? t("Doctor application submitted. Approval is required before you can sign in.")
                     : roleTab === "receptionist"
-                    ? t("Receptionist account registered successfully! Entering administrative front desk...")
+                    ? t("Reception application submitted. Approval is required before you can sign in.")
                     : t("Patient account registered successfully! Entering patient portal...")}
                 </span>
               </div>
@@ -379,7 +379,7 @@ export default function Signup() {
             {error && (
               <div className="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
-                <span>{error}</span>
+                <span>{t(error)}</span>
               </div>
             )}
 
@@ -453,14 +453,14 @@ export default function Signup() {
                             onChange={(e) => setSpecialization(e.target.value)}
                             className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-xs text-slate-900 dark:text-white focus:outline-hidden focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 transition-all"
                           >
-                            <option value="General Medicine">General Medicine</option>
-                            <option value="Cardiology">Cardiology</option>
-                            <option value="Internal Medicine">Internal Medicine</option>
-                            <option value="Endocrinology">Endocrinology</option>
-                            <option value="Neurology">Neurology</option>
-                            <option value="Pediatrics">Pediatrics</option>
-                            <option value="Pulmonology">Pulmonology</option>
-                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="General Medicine">{t("General Medicine")}</option>
+                            <option value="Cardiology">{t("Cardiology")}</option>
+                            <option value="Internal Medicine">{t("Internal Medicine")}</option>
+                            <option value="Endocrinology">{t("Endocrinology")}</option>
+                            <option value="Neurology">{t("Neurology")}</option>
+                            <option value="Pediatrics">{t("Pediatrics")}</option>
+                            <option value="Pulmonology">{t("Pulmonology")}</option>
+                            <option value="Orthopedics">{t("Orthopedics")}</option>
                           </select>
                         </div>
                       </div>

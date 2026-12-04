@@ -91,7 +91,7 @@ export default function Login() {
         navigate("/patient");
       }
     } catch (err) {
-      setError(err?.message || t("Authentication failed. Please check credentials."));
+      setError(err?.message || "Authentication failed. Please check credentials.");
     } finally {
       setIsLoading(false);
     }
@@ -102,7 +102,7 @@ export default function Login() {
     setIsLoading(true);
     const { error: oauthErr } = await startGoogleOAuth({ mode: "login" });
     if (oauthErr) {
-      setError(oauthErr.message || t("Unable to start Google sign-in."));
+      setError(oauthErr.message || "Unable to start Google sign-in.");
       setIsLoading(false);
     }
   };
@@ -110,7 +110,7 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email || !password) {
-      setError(t("Please provide both email and password."));
+      setError("Please provide both email and password.");
       return;
     }
 
@@ -129,7 +129,7 @@ export default function Login() {
         navigate("/patient");
       }
     } catch (err) {
-      setError(err?.message || t("Authentication failed. Please check credentials."));
+      setError(err?.message || "Authentication failed. Please check credentials.");
     } finally {
       setIsLoading(false);
     }
@@ -345,14 +345,14 @@ export default function Login() {
             {successMessage && (
               <div className="mb-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span>{successMessage}</span>
+                <span>{t(successMessage)}</span>
               </div>
             )}
 
             {error && (
               <div className="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 text-xs flex items-center gap-2">
                 <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
-                <span>{error}</span>
+                <span>{t(error)}</span>
               </div>
             )}
 

@@ -5,8 +5,13 @@ const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
   const [language, setLanguageState] = useState(() => {
-    return localStorage.getItem("cdss_language") || "en";
+    const savedLanguage = localStorage.getItem("cdss_language");
+    return Object.hasOwn(UI_TRANSLATIONS, savedLanguage) ? savedLanguage : "en";
   });
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const setLanguage = (lang) => {
     if (["en", "hi", "mr", "gu"].includes(lang)) {

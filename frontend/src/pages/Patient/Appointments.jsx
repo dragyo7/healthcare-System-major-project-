@@ -174,7 +174,8 @@ export default function PatientAppointments() {
     const docSpec = doc.specialization || "Unspecified";
     const matchesSearch =
       docName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      docSpec.toLowerCase().includes(searchTerm.toLowerCase());
+      docSpec.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      t(docSpec).toLowerCase().includes(searchTerm.toLowerCase());
     const matchesSpeciality =
       specialityFilter === "all" || docSpec.toLowerCase() === specialityFilter.toLowerCase();
     return matchesSearch && matchesSpeciality;
@@ -278,7 +279,7 @@ export default function PatientAppointments() {
                       Dr. {app.doctor_name || "Specialist"}
                     </h3>
                     <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
-                      {app.specialization || "General Practice"}
+                      {t(app.specialization || "General Practice")}
                     </p>
 
                     <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
@@ -362,7 +363,7 @@ export default function PatientAppointments() {
                 <option value="all">{t("All Specialities")}</option>
                 {uniqueSpecialities.map((spec) => (
                   <option key={spec} value={spec}>
-                    {spec}
+                    {t(spec)}
                   </option>
                 ))}
               </select>

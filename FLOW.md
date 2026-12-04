@@ -1650,3 +1650,9 @@ ag_healthcare 100% UNTOUCHED (176 users, 15 doctors).
   - `npm --prefix frontend run build`: **0 errors** (2,298 modules).
   - Browser E2E (`http://127.0.0.1:4173` & `http://localhost:5173`): **5 / 5 passed**.
   - Live Google OAuth provider & hosted staging URL checks remain **pending** external Google Cloud + Supabase Dashboard + staging host configuration.
+
+### Current Change: Reception Signup Conflict and Multilingual Demo Forms
+
+1. Reception signup calls `POST /api/auth/receptionist/signup`. The controller rolls back as before and reports the singleton constraint as HTTP 409 `RECEPTIONIST_SLOT_TAKEN`. The signup screen renders the conflict in the chosen language and offers its existing Sign In link.
+2. The language selector persists the locale through `LanguageContext`, which updates the document language. Sign-in, signup, and appointment screens use dictionary translations for the affected labels and messages. Doctor registration and directory filters continue sending canonical specialty values.
+3. The Doctor CDS console localizes its query and evidence controls. Changing the global interface language updates the response selector. Returning to English restores automatic query language detection. The gateway receives the same language codes as before.

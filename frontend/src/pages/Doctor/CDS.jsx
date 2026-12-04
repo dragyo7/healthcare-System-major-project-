@@ -8,7 +8,7 @@ import { APP_CONFIG } from "../../config/appConfig";
 export default function DoctorCDS() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
+  const { language: globalLanguage, t } = useLanguage();
 
   const [patients, setPatients] = useState([]);
   const [selectedPatientId, setSelectedPatientId] = useState(1);
@@ -21,9 +21,7 @@ export default function DoctorCDS() {
   });
 
   useEffect(() => {
-    if (globalLanguage && globalLanguage !== "en") {
-      setLanguage(globalLanguage);
-    }
+    setLanguage(globalLanguage === "en" ? "auto" : globalLanguage);
   }, [globalLanguage]);
 
   const [loading, setLoading] = useState(false);
@@ -176,20 +174,20 @@ export default function DoctorCDS() {
         <div className="space-y-1 z-10 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-500/20 text-primary-200 text-xs font-semibold backdrop-blur-xs border border-primary-400/20">
             <Sparkles className="h-3.5 w-3.5 text-primary-300" />
-            <span>Evidence-Grounded Clinical Guidance • Safety Intelligence</span>
+            <span>{t("Evidence-Grounded Clinical Guidance • Safety Intelligence")}</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-            Clinical Decision Support (CDS) Assistant
+            {t("Clinical Decision Support (CDS) Assistant")}
           </h1>
           <p className="text-xs sm:text-sm text-primary-100/80">
-            Query DailyMed FDA monographs, drug-drug safety rules, and patient context with fail-closed verifier enforcement.
+            {t("Query DailyMed FDA monographs, drug-drug safety rules, and patient context with fail-closed verifier enforcement.")}
           </p>
         </div>
 
         <div className="flex items-center gap-3 z-10 shrink-0">
           <div className="flex flex-col">
             <label className="text-[11px] font-bold uppercase tracking-wider text-primary-300 mb-1">
-              Active Patient Context
+              {t("Active Patient Context")}
             </label>
             <select
               value={selectedPatientId || ""}
@@ -214,7 +212,7 @@ export default function DoctorCDS() {
           <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Quick Clinical Benchmarks
+                {t("Quick Clinical Benchmarks")}
               </span>
               <div className="flex items-center gap-2">
                 <Database className="h-3.5 w-3.5 text-slate-400" />
@@ -226,7 +224,7 @@ export default function DoctorCDS() {
                     localStorage.setItem("cds_corpus_target", val);
                   }}
                   className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-300 cursor-pointer"
-                  title="Select evidence knowledge base"
+                  title={t("Select evidence knowledge base")}
                 >
                   <option value="baseline">Frozen Baseline (2,204 chunks)</option>
                   <option value="candidate">Candidate v2.12 (548 chunks)</option>
@@ -235,9 +233,10 @@ export default function DoctorCDS() {
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
+                  aria-label={t("Response language")}
                   className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-300 cursor-pointer"
                 >
-                  <option value="auto">🌐 Auto Detect</option>
+                  <option value="auto">🌐 {t("Auto Detect")}</option>
                   <option value="en">English (en)</option>
                   <option value="hi">हिन्दी (Hindi)</option>
                   <option value="mr">मराठी (Marathi)</option>
@@ -254,7 +253,7 @@ export default function DoctorCDS() {
                   onClick={() => handleApplyDemo(item)}
                   className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                 >
-                  {item.label}
+                  {t(item.label)}
                 </button>
               ))}
             </div>
@@ -262,21 +261,21 @@ export default function DoctorCDS() {
             <form onSubmit={handleEvaluate} className="space-y-4 pt-2">
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Clinical Inquiry or Diagnostic Question
+                  {t("Clinical Inquiry or Diagnostic Question")}
                 </label>
                 <textarea
                   rows={3}
                   value={clinicalQuery}
                   onChange={(e) => setClinicalQuery(e.target.value)}
-                  placeholder="Enter medical question, dosing inquiry, or symptoms..."
+                  placeholder={t("Enter medical question, dosing inquiry, or symptoms...")}
                   className="w-full p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:border-primary-500"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center justify-between">
-                  <span>Candidate Medications to Screen (Optional)</span>
-                  <span className="text-[11px] text-slate-400 font-normal">Comma-separated active ingredients</span>
+                  <span>{t("Candidate Medications to Screen (Optional)")}</span>
+                  <span className="text-[11px] text-slate-400 font-normal">{t("Comma-separated active ingredients")}</span>
                 </label>
                 <input
                   type="text"
@@ -295,7 +294,7 @@ export default function DoctorCDS() {
                     onClick={() => handleEvaluate()}
                     className="ml-3 px-3 py-1 bg-rose-500 hover:bg-rose-600 text-white font-semibold rounded-lg text-xs transition cursor-pointer"
                   >
-                    Retry ↺
+                    {t("Retry")} ↺
                   </button>
                 </div>
               )}
@@ -306,11 +305,11 @@ export default function DoctorCDS() {
                 className="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-primary-600 hover:bg-primary-500 shadow-lg shadow-primary-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {loading ? (
-                  <span>Synthesizing Evidence & Verifying Safety...</span>
+                  <span>{t("Synthesizing Evidence & Verifying Safety...")}</span>
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    <span>Run Clinical Decision Support Evaluation</span>
+                    <span>{t("Run Clinical Decision Support Evaluation")}</span>
                   </>
                 )}
               </button>
@@ -324,7 +323,7 @@ export default function DoctorCDS() {
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Verification Status:
+                    {t("Verification Status:")}
                   </span>
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-bold uppercase ${
@@ -362,7 +361,7 @@ export default function DoctorCDS() {
               {/* Synthesized Clinical Answer */}
               <div className="space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Grounded Clinical Assessment
+                  {t("Grounded Clinical Assessment")}
                 </h3>
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-wrap font-sans">
                   {response.answer || response.withheld_explanation || "No answer generated by policy."}
@@ -427,7 +426,7 @@ export default function DoctorCDS() {
                 <div className="space-y-2">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
                     <BookOpen className="h-4 w-4 text-primary-600" />
-                    <span>Evidence Citations ({response.citations.length})</span>
+                    <span>{t("Evidence Citations")} ({response.citations.length})</span>
                   </h3>
                   <div className="space-y-2 max-h-60 overflow-y-auto">
                     {response.citations.map((c, idx) => (

@@ -932,8 +932,8 @@ const provisionReceptionist = async (req, res) => {
  * - Duplicate email prevention (HTTP 400)
  * - Hashes password with bcrypt (salt = 10)
  * - Inserts into users table with role = 'receptionist'
- * - Signs real JWT token with { user_id, role: 'receptionist' }
- * - Returns HTTP 201 with token and receptionist profile for immediate session establishment
+ * - Returns HTTP 201 with a pending receptionist profile and no session token
+ * - Returns HTTP 409 when the facility's single receptionist slot is occupied
  */
 const receptionistSignup = async (req, res) => {
     let connection;
@@ -1039,7 +1039,13 @@ const receptionistSignup = async (req, res) => {
         if (connection) {
             try { await connection.rollback(); } catch (_) {}
         }
-        console.error("Receptionist signup error:", error);
+        if (error.code === "ER_DUP_ENTRY" && /\bfor key '(?:[^']+\.)?uq_single_receptionist'$/.test(error.sqlMessage || error.message)) {
+            return res.status(409).json({
+                error: "RECEPTIONIST_SLOT_TAKEN",
+                message: "A Reception account already exists. Sign in with the existing account."
+            });
+        }
+        console.error("Receptionist signup error:", error.code || error.name);
         return res.status(500).json({
             message: "Server error during receptionist registration"
         });
