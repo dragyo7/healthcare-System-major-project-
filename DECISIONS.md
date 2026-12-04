@@ -2309,5 +2309,5 @@
 
 - The hosted staging database enforces one Reception account through `uq_single_receptionist`. Public signup now returns HTTP 409 with sign-in guidance when that constraint rejects an insert. The database constraint remains the authority for concurrent requests. Unexpected database failures retain HTTP 500.
 - Doctor and Reception application messages describe the pending-approval workflow. Known sign-in and signup messages, specialties, and appointment controls use the existing four-language dictionary. The browser document language follows the selected locale.
-- Specialty values sent to the server remain canonical English. Patient directory search also matches the localized display label.
+- Specialty values sent to the server remain canonical English. Patient directory search also matches the localized display label. The Patient navigation link and the shared language selector’s accessible label use the same dictionary.
 - Checked the hosted Doctor CDS path in English, Hindi, Marathi, and Gujarati before the UI changes. Each sample returned a grounded answer and three citations. The clinical engine and its indexes require no changes for these defects.

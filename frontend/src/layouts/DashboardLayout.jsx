@@ -95,7 +95,7 @@ export default function DashboardLayout({ children, role }) {
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
               className="bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-hidden"
-              aria-label="Interface Language"
+              aria-label={t("Select Platform Language")}
             >
               <option value="en" className="text-slate-900">EN (English)</option>
               <option value="hi" className="text-slate-900">हिन्दी (Hindi)</option>

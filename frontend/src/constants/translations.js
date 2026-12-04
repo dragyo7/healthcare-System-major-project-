@@ -6,6 +6,7 @@
  */
 export const UI_TRANSLATIONS = {
   "en": {
+    "Appointments & Doctors": "Appointments & Doctors",
     "Evidence-Grounded Clinical Guidance • Safety Intelligence": "Evidence-Grounded Clinical Guidance • Safety Intelligence",
     "Clinical Decision Support (CDS) Assistant": "Clinical Decision Support (CDS) Assistant",
     "Query DailyMed FDA monographs, drug-drug safety rules, and patient context with fail-closed verifier enforcement.": "Query DailyMed FDA monographs, drug-drug safety rules, and patient context with fail-closed verifier enforcement.",
@@ -496,6 +497,7 @@ export const UI_TRANSLATIONS = {
     "Selected Prescription Image": "Selected Prescription Image"
   },
   "hi": {
+    "Appointments & Doctors": "अपॉइंटमेंट और डॉक्टर",
     "Evidence-Grounded Clinical Guidance • Safety Intelligence": "साक्ष्य-आधारित नैदानिक मार्गदर्शन • सुरक्षा जाँच",
     "Clinical Decision Support (CDS) Assistant": "नैदानिक निर्णय सहायता (CDS) सहायक",
     "Query DailyMed FDA monographs, drug-drug safety rules, and patient context with fail-closed verifier enforcement.": "DailyMed के FDA दवा दस्तावेज़, दवा-अंतःक्रिया सुरक्षा नियम और मरीज़ की जानकारी देखें। सत्यापन विफल होने पर उत्तर रोक दिया जाता है।",
@@ -986,6 +988,7 @@ export const UI_TRANSLATIONS = {
     "Selected Prescription Image": "चयनित पर्ची छवि"
   },
   "mr": {
+    "Appointments & Doctors": "भेटी आणि डॉक्टर",
     "Evidence-Grounded Clinical Guidance • Safety Intelligence": "पुराव्यावर आधारित वैद्यकीय मार्गदर्शन • सुरक्षा तपासणी",
     "Clinical Decision Support (CDS) Assistant": "वैद्यकीय निर्णय सहाय्य (CDS) सहाय्यक",
     "Query DailyMed FDA monographs, drug-drug safety rules, and patient context with fail-closed verifier enforcement.": "DailyMed वरील FDA औषध दस्तऐवज, औषधांच्या परस्परसंवादाचे सुरक्षा नियम आणि रुग्णाची माहिती तपासा. पडताळणी अयशस्वी झाल्यास उत्तर रोखले जाते.",
@@ -1476,6 +1479,7 @@ export const UI_TRANSLATIONS = {
     "Selected Prescription Image": "निवडलेली प्रिस्क्रिप्शन प्रतिमा"
   },
   "gu": {
+    "Appointments & Doctors": "મુલાકાતો અને ડૉક્ટર",
     "Evidence-Grounded Clinical Guidance • Safety Intelligence": "પુરાવા આધારિત તબીબી માર્ગદર્શન • સુરક્ષા તપાસ",
     "Clinical Decision Support (CDS) Assistant": "તબીબી નિર્ણય સહાય (CDS) સહાયક",
     "Query DailyMed FDA monographs, drug-drug safety rules, and patient context with fail-closed verifier enforcement.": "DailyMed પરના FDA દવા દસ્તાવેજો, દવાઓની પરસ્પર અસરના સુરક્ષા નિયમો અને દર્દીની માહિતી તપાસો. ચકાસણી નિષ્ફળ જાય તો જવાબ આપવામાં આવતો નથી.",
