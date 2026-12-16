@@ -2890,7 +2890,9 @@ class CDSOrchestrator:
         effective_lang = req_lang if (req_lang and req_lang != "auto") else detected_info["language"]
 
         # Canonicalize to English for the frozen RAG engine if input is Indic
-        canon_info = canonicalize_medical_query(query_text, forced_lang=effective_lang)
+        # The language typed can differ from the language chosen for the reply (Hindi text, English setting)
+        typed_lang = detected_info["language"] if effective_lang == "en" and not query_text.isascii() else effective_lang
+        canon_info = canonicalize_medical_query(query_text, forced_lang=typed_lang)
         retrieval_query = canon_info["canonical_query"] if canon_info["was_canonicalized"] else query_text
 
         # Resolve commercial brand names (e.g. Lipitor -> Atorvastatin) for retriever alignment
@@ -3011,6 +3013,7 @@ class CDSOrchestrator:
                         source_url=str(item.get("source_url", "")),
                         rule_id=str(item.get("rule_id", "")),
                         provenance_status=str(item.get("provenance_status", "VERIFIED")),
+                        review_status=item.get("review_status", "NOT_CLINICIAN_REVIEWED"),
                         involved_medications=item.get("involved_medications", [])
                     )
                     detected_interactions.append(alert)
@@ -3023,12 +3026,12 @@ class CDSOrchestrator:
                 safety_alerts.append("Notice: Deterministic drug interaction engine encountered a lookup error.")
 
         # Step 4.1: A question about taking medicines together is settled here, before any retrieval or generated text:
-        # reviewed rule, else the label's own words, else "not checked"
+        # our rule, else the label's own words, else "not checked"
         pair_res = self._answer_medicine_pair_question(
             retrieval_query or query_text, request, canon_info, effective_lang, detected_info["language"],
             detected_interactions, safety_alerts
         )
-        # A patient's reviewed-rule answer is already worded for them by the discharge care step below
+        # A patient's rule answer is already worded for them by the discharge care step below
         if pair_res is not None and not (request.mode == "patient" and pair_res.is_grounded):
             return pair_res
 
@@ -3944,10 +3947,6 @@ class CDSOrchestrator:
         from drug_module.interaction_engine import screen_medications_detailed
         from multilingual_module.safety_templates import get_localized_interaction_alert, get_localized_safety_alert
 
-        if not question.isascii() and not canon_info["was_canonicalized"]:  # Hindi typed while the app is set to English
-            from multilingual_module.canonicalizer import canonicalize_medical_query
-            canon_info = canonicalize_medical_query(question)
-            question = canon_info["canonical_query"]
         q = question.lower()
         if not PAIR_CUE.search(q) or NOT_A_PAIR_QUESTION.search(q):
             return None
@@ -3975,7 +3974,7 @@ class CDSOrchestrator:
         quoted = [p for p in unchecked if p.label_quote]
         silent = [p for p in unchecked if not p.label_quote]
         citations = [CDSCitation(
-            source_index=n, title=f"Reviewed interaction rule: {' + '.join(r.drug_pair)}", source_name=r.source_id,
+            source_index=n, title=f"Interaction rule: {' + '.join(r.drug_pair)}", source_name=r.source_id,
             publisher="U.S. National Library of Medicine / FDA", url=r.source_url, chunk_id=r.rule_id,
             text=r.explanation, section="Drug Interactions", provenance_status=r.provenance_status
         ) for n, r in enumerate(rules, 1)]
@@ -3990,6 +3989,8 @@ class CDSOrchestrator:
         for r in rules:
             text = get_localized_interaction_alert(*r.drug_pair, r.severity, r.clinical_action, lang)
             parts.append(f"**{text['title']}** [{r.rule_id}]\n\n{r.explanation}\n\n{text['action']}")
+        if any(r.review_status != "CLINICIAN_REVIEWED" for r in rules):
+            parts.append(get_localized_safety_alert("rule_not_reviewed", lang))
         for p in quoted:
             parts.append(f"**{' + '.join(p.drug_pair)}**\n\n" + get_localized_safety_alert(
                 "pair_label_says", lang, drug=p.label_drug, section=p.label_section) + f"\n\n> {p.label_quote}")
@@ -4003,13 +4004,13 @@ class CDSOrchestrator:
         return CDSEvaluateResponse(
             clinical_query=request.clinical_query,
             answer="\n\n".join(parts),
-            verification_status="grounded" if rules else "label_text_unreviewed" if quoted else "no_reviewed_rule",
+            verification_status="grounded" if rules else "label_text_unreviewed" if quoted else "no_rule_for_pair",
             is_grounded=bool(rules),
             abstained=not rules and not quoted,
             citations=citations,
             drug_interactions=alerts,
             safety_alerts=safety_alerts,
-            abstention_reason=None if rules or quoted else "No reviewed rule and no label text for this pair.",
+            abstention_reason=None if rules or quoted else "No rule and no label text for this pair.",
             execution_mode=request.mode,
             retrieved_chunks_count=len(citations),
             pipeline_mode="deterministic_ddi_rule_fast_path" if rules else "medicine_pair_label_lookup",
@@ -4068,6 +4069,7 @@ class CDSOrchestrator:
                 source_url=str(item.get("source_url", "")),
                 rule_id=str(item.get("rule_id", "")),
                 provenance_status=str(item.get("provenance_status", "VERIFIED")),
+                review_status=item.get("review_status", "NOT_CLINICIAN_REVIEWED"),
                 involved_medications=item.get("involved_medications", [])
             ))
 
@@ -4128,7 +4130,7 @@ class CDSOrchestrator:
             evaluated_drugs=evaluated_drugs,
             unindexed_drugs=unindexed_drugs,
             recommendations=recommendations,
-            clinical_disclaimer="Deterministic screening reflects verified DailyMed SPL rules in local CDSS database. This screening does not replace clinician evaluation and does not guarantee complete absence of unindexed interactions."
+            clinical_disclaimer="Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe."
         )
 
 

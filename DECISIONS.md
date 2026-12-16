@@ -2378,3 +2378,15 @@
 - **Changed test**: `cds_module/test_cds_gateway.py::test_10` expected a grounded answer for lisinopril with potassium chloride. No reviewed rule covers that pair, so it now expects quoted label text marked unreviewed.
 - **Not changed**: FAISS index, models, BM25, reranker, thresholds, verifier, emergency and injection logic.
 - **Verification**: `python -m pytest cds_module/ tests/test_clinical_knowledge_ingestion.py multilingual_module -q` and `node tests/test_prescription_save_safety.js` (real controller and screening service, faked database). The MySQL integration suites were not run.
+
+### DEC-074: Audit of DEC-073 (Review Status, Language Handling, Repeatable Data)
+- **Date**: 2026-12-16
+- **Status**: **Implemented and tested; not clinically validated**
+- **Context**: An audit of DEC-073 found that it called the 8 interaction rules "reviewed", while their own data says `NOT_CLINICIAN_REVIEWED`. It also found a language fix applied inside one function only, and defects in the generated label data.
+- **Decision**:
+  - `review_status` travels from the rule file to the API, the safety report and the assistant. An unreviewed rule says so. The note disappears when the rule data is marked `CLINICIAN_REVIEWED`; no code change is needed. A rule without the field counts as unreviewed. Status `no_reviewed_rule` is now `no_rule_for_pair`.
+  - Text typed in an Indian script while the app is set to English is normalised once, at the start of `evaluate`, for every question.
+  - Label quotes: a cross-reference such as "[See Warnings and Precautions]" no longer counts as a warning when choosing a quote, and the build gives the same file on every run.
+- **Alternatives**: Detecting brands that are ordinary words from label text was tried and rejected: it misses "Reconcile" and would remove "ella". A short named list is kept.
+- **Trade-offs**: Quotes are chosen automatically, so some are still indirect or are table rows. The link to the label is always shown.
+- **Verification**: `tests/run_all_tests.js` on `rag_healthcare_test`, the Python suites, `tests/test_prescription_save_safety.js`, and the logged-in prescription screen in a browser.

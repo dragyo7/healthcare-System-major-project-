@@ -29,7 +29,8 @@ def load_drugbank(file_path: Optional[str] = None) -> Dict[Tuple[str, str], Dict
             "source_id": str,
             "source_url": str,
             "rule_id": str,
-            "provenance_status": str
+            "provenance_status": str,  # is the quoted source real
+            "review_status": str  # has a clinician graded the rule
         }
     """
     interaction_dict = {}
@@ -53,7 +54,8 @@ def load_drugbank(file_path: Optional[str] = None) -> Dict[Tuple[str, str], Dict
                         "source_id": r.get("source_id", "DailyMed"),
                         "source_url": r.get("source_url", ""),
                         "rule_id": r.get("rule_id", ""),
-                        "provenance_status": r.get("provenance_status", "VERIFIED")
+                        "provenance_status": r.get("provenance_status", "VERIFIED"),
+                        "review_status": r.get("review_status", "NOT_CLINICIAN_REVIEWED")
                     }
                     interaction_dict[(drug_a, drug_b)] = rule_info
                     interaction_dict[(drug_b, drug_a)] = rule_info
@@ -86,7 +88,8 @@ def load_drugbank(file_path: Optional[str] = None) -> Dict[Tuple[str, str], Dict
                     "source_id": "Legacy_Dataset",
                     "source_url": "",
                     "rule_id": f"LEG-{len(interaction_dict)//2 + 1}",
-                    "provenance_status": "HISTORICAL"
+                    "provenance_status": "HISTORICAL",
+                    "review_status": "NOT_CLINICIAN_REVIEWED"
                 }
                 interaction_dict[(drug_a, drug_b)] = rule_info
                 interaction_dict[(drug_b, drug_a)] = rule_info

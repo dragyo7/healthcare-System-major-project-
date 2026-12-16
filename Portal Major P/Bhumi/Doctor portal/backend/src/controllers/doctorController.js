@@ -1984,7 +1984,7 @@ const screenPrescriptionSafety = async (req, res) => {
             recommendations: screenResponse.recommendations || [],
             candidate_medications: candidate_medications,
             existing_active_medications: activeMedsList,
-            clinical_disclaimer: screenResponse.clinical_disclaimer || "Deterministic screening reflects verified DailyMed SPL rules in local CDSS database.",
+            clinical_disclaimer: screenResponse.clinical_disclaimer || "Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe.",
             safety_findings: safetyFindings
         });
     } catch (error) {

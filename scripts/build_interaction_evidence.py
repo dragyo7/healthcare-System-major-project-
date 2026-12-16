@@ -127,7 +127,13 @@ def build() -> None:
 # A sentence about being allergic to both drugs is not about taking them together.
 NOT_ABOUT_THE_PAIR = re.compile(r"hypersensitiv|allerg|urticaria|anaphyla", re.I)
 WARNS = re.compile(r"contraindicat|avoid|increas|decreas|reduc|risk|monitor|toxicit|do not|should not|not recommended|"
-                   r"potentiat|hypotens|bleed|caution|syndrome", re.I)
+                   r"potentiat|hypotens|bleed|caution|syndrome|death|fatal|sedation", re.I)
+# "[See Warnings and Precautions (5.4)]" is not itself a warning.
+CROSS_REFERENCE = re.compile(r"\[[^\]]*\]|\([^()]*\d\.\d[^()]*\)|\bsee (boxed )?warnings?( and precautions)?|^\W*warnings?( and precautions)?\W", re.I)
+
+# Brands that are ordinary English. Label text cannot tell them apart: "reconcile" never appears there in lowercase,
+# while "ella", a real brand, does.
+WORDS_NOT_BRANDS = {"reconcile"}
 
 
 def write_pairs() -> None:
@@ -151,9 +157,9 @@ def write_pairs() -> None:
             names.setdefault(brand, plain(generic))
     # Hormone brands are mostly first names and everyday words (Julie, Heather, Restart): useless in free text.
     hormones = re.compile("estradiol|norethindrone|levonorgestrel|norgest|drospirenone|desogestrel|ethynodiol")
-    names = {n: d for n, d in names.items() if n != "reconcile" and not (hormones.search(d) and " " not in n and n not in d)}
+    names = {n: d for n, d in names.items() if n not in WORDS_NOT_BRANDS and not (hormones.search(d) and " " not in n and n not in d)}
     # An ingredient sold only in a combination (sulfamethoxazole) is found under that combination.
-    for drug in sorted({d for d in names.values() if "/" in d}, key=lambda d: d.count("/")):
+    for drug in sorted({d for d in names.values() if "/" in d}, key=lambda d: (d.count("/"), d)):
         for part in drug.split("/"):
             if len(part) >= 5:
                 names.setdefault(part, drug)
@@ -168,7 +174,7 @@ def write_pairs() -> None:
 
     def rank(r: dict) -> tuple:
         q = r["quote"]
-        return (r["says_no_effect"], not WARNS.search(q), r["via"] != "name", SECTIONS.index(r["section"]),
+        return (r["says_no_effect"], not WARNS.search(CROSS_REFERENCE.sub(" ", q)), r["via"] != "name", SECTIONS.index(r["section"]),
                 abs(len(q.split()) - 35), q)
 
     best = {}

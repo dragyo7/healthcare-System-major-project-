@@ -411,6 +411,9 @@ export default function DoctorCDS() {
                             Action: {f.clinical_action}
                           </p>
                         )}
+                        {f.review_status !== "CLINICIAN_REVIEWED" && (
+                          <p className="mt-1 text-[11px] opacity-90">Severity and advice not clinician reviewed.</p>
+                        )}
                       </div>
                     ))}
                     {(response.safety_alerts || []).map((alertText, idx) => (

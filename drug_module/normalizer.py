@@ -179,7 +179,7 @@ def get_drug_identity(name: str) -> dict:
     - canonical_name: primary canonical or brand name
     - active_ingredients: list of canonical active chemical moieties
     - is_combination: bool
-    - status: 'IDENTIFIED' | 'LABEL_ONLY' (real drug, no reviewed rules for it) | 'UNRECOGNIZED'
+    - status: 'IDENTIFIED' | 'LABEL_ONLY' (real drug, no rules for it) | 'UNRECOGNIZED'
     - provenance: source of identification
     """
     if not name:

@@ -336,7 +336,7 @@ sequenceDiagram
 1. **Emergency & Triage Check**: `guardrails.py:detect_emergency_triage`. Matches acute red-flag patterns (e.g. crushing chest pain). If matched, returns instant diversion response citing national emergency numbers (**108 / 112**), completely bypassing text generation.
 2. **Prompt-Injection Defense**: `guardrails.py:detect_prompt_injection`. Scans for adversarial boundary-override patterns. If detected, intercepts with security rejection.
 3. **Canonical Normalization**: `multilingual_module/canonicalizer.py:canonicalize_medical_query`. Normalizes generic drug brand names (e.g., *Lipitor $\to$ Atorvastatin*).
-   - *Medicine pair questions* (`cds_module/orchestrator.py:_answer_medicine_pair_question`, `/cds/evaluate` only) stop here: reviewed rule, else quoted label text marked unreviewed, else "Not checked". They do not reach retrieval.
+   - *Medicine pair questions* (`cds_module/orchestrator.py:_answer_medicine_pair_question`, `/cds/evaluate` only) stop here: rule (with its `review_status`), else quoted label text marked unreviewed, else "Not checked". They do not reach retrieval.
 4. **Hybrid Retrieval**:
    - *Dense*: `retrieval/dense_retriever.py` uses `BAAI/bge-small-en` (384D) against FAISS `index_v2.bin` ($k=20$).
    - *Sparse*: `retrieval/bm25_retriever.py` queries `Rank-BM25` over tokenized DailyMed corpus ($k=20$).
@@ -435,10 +435,15 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-16 — DEC-074
+
+- `CDSOrchestrator.evaluate` normalises Indian-script text by the language typed, not only the language selected. The reply still uses the selected language.
+- `review_status`: `medication_interactions.json` -> `data_loader.py` -> `interaction_engine.py` -> `DrugInteractionAlert` -> safety report and assistant.
+
 ### 2026-12-16 — DEC-073
 
 - Screening and saving: Express no longer matches allergies itself. Both paths use `/cds/screen-prescription` (section 5). Saving returns 422 for `allergy_reviews` unless a reason is given.
-- Questions about two medicines: name matching (`drug_module/normalizer.py:find_medicines`) -> reviewed rule -> label quote -> "Not checked". Questions about one medicine still use the frozen retrieval path.
+- Questions about two medicines: name matching (`drug_module/normalizer.py:find_medicines`) -> rule -> label quote -> "Not checked". Questions about one medicine still use the frozen retrieval path.
 - `scripts/build_interaction_evidence.py --pairs` writes `data/corpus_real/pair_quotes.json.gz`, which the application now reads.
 
 ### 2026-12-16 — DEC-072

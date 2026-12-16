@@ -333,6 +333,11 @@ export default function SafetyAnalysisModal({
                           {inter.clinical_action}
                         </div>
                       )}
+                      {inter.review_status !== "CLINICIAN_REVIEWED" && (
+                        <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                          {t("Severity and advice were set by this project and have not been reviewed by a clinician.")}
+                        </p>
+                      )}
                     </div>
                   );
                 })}
@@ -450,13 +455,13 @@ export default function SafetyAnalysisModal({
             </div>
           )}
 
-          {/* Pairs no reviewed rule covers: shown, not blocking */}
+          {/* Pairs no rule covers: shown, not blocking */}
           {unchecked_pairs.length > 0 && (
             <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs text-slate-700 dark:text-slate-300 space-y-2.5">
               <p className="font-bold text-sm text-indigo-900 dark:text-indigo-200">
-                {t("Not checked by a reviewed rule")} ({unchecked_pairs.length})
+                {t("Not checked by any rule")} ({unchecked_pairs.length})
               </p>
-              <p>{t("No reviewed rule covers these pairs. That does not mean they are safe. Label text is quoted as found and has not been reviewed by a clinician for this system.")}</p>
+              <p>{t("No rule covers these pairs. That does not mean they are safe. Label text is quoted as found and has not been reviewed by a clinician for this system.")}</p>
               <ul className="space-y-2">
                 {unchecked_pairs.map((p, idx) => (
                   <li key={idx} className="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-indigo-100 dark:border-indigo-900">
@@ -486,7 +491,7 @@ export default function SafetyAnalysisModal({
                   {t("Unindexed Medication Notice") || "Unindexed Medicine Notice"}:{" "}
                 </span>
                 <span>
-                  {unindexed_drugs.join(", ")} {t("is not present in the local verified DailyMed rulebase. The system returned 'no matching local rule' and does NOT guarantee absence of clinical drug interactions. Independent clinical evaluation is required.") || "is not present in the local verified DailyMed rulebase. The system returned 'no matching local rule' and does NOT guarantee absence of clinical drug interactions. Independent clinical evaluation is required."}
+                  {unindexed_drugs.join(", ")} {t("is not present in the local rule set. The system returned 'no matching local rule' and does NOT guarantee absence of clinical drug interactions. Independent clinical evaluation is required.") || "is not present in the local rule set. The system returned 'no matching local rule' and does NOT guarantee absence of clinical drug interactions. Independent clinical evaluation is required."}
                 </span>
               </div>
             </div>
@@ -502,7 +507,7 @@ export default function SafetyAnalysisModal({
           {/* Clinical Governance Disclaimer Banner */}
           <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
             <span className="font-semibold text-slate-800 dark:text-slate-300">{t("Clinical Governance Disclaimer") || "Clinical Governance Notice"}: </span>
-            {clinical_disclaimer || "This automated screening provides deterministic decision-support based on verified DailyMed SPL monographs. It does not replace independent clinical judgment or specialist consultation."}
+            {clinical_disclaimer || "Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe."}
           </div>
 
           {/* Clinician Override Justification Box (When High-Risk Findings Exist) */}

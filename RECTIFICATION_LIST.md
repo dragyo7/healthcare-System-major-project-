@@ -28,11 +28,11 @@ Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticke
 
 ## P0: fix before any demo or submission
 
-- [x] **1. (Fixed, DEC-073; MySQL suites not rerun) Allergy hard stop misses ordinary wording.** Live API, test DB: `Penicillin` + Amoxicillin gives HTTP 422, but `Penicillin allergy` + Amoxicillin and `Sulfa drugs` + Bactrim give HTTP 201 and the prescription is saved.
+- [x] **1. (Fixed, DEC-073 and DEC-074; MySQL suites pass) Allergy hard stop misses ordinary wording.** Live API, test DB: `Penicillin` + Amoxicillin gives HTTP 422, but `Penicillin allergy` + Amoxicillin and `Sulfa drugs` + Bactrim give HTTP 201 and the prescription is saved.
   - Also missed when the check functions are run directly: `penicillin (rash)`, `penicillins`, `allergic to penicillin`, `nsaids`. The FastAPI check also misses `Penicilin` (typo) and returns `safe`.
   - Cause: both layers need the allergy text to equal a class keyword. `checkAllergyContraindication` in `doctorController.js`; `ALLERGY_CROSS_REACTIONS` in `cds_module/orchestrator.py`.
   - Fix: match class keywords inside the allergy text, keep one shared class map, treat unrecognised allergy text as "needs review". Add the cases above as tests.
-- [x] **2. (Fixed, DEC-073; MySQL suites not rerun) "safe / FULL coverage" when no rule exists for the pair.** Coverage only checks that each drug is known. `Warfarin + Clarithromycin` and `Lisinopril + Losartan` both return `safe`, `FULL`. The rulebase has 8 pairs.
+- [x] **2. (Fixed, DEC-073 and DEC-074; MySQL suites pass) "safe / FULL coverage" when no rule exists for the pair.** Coverage only checks that each drug is known. `Warfarin + Clarithromycin` and `Lisinopril + Losartan` both return `safe`, `FULL`. The rulebase has 8 pairs.
   - Fix: return `no_matching_local_rule` for pairs with no rule. Have a clinician or the drug labels confirm any new rules.
   - Also: `SafetyAnalysisModal.jsx` (lines 55-56) defaults to `safe` and `FULL` if the response lacks those fields. Default to "not verified".
 - [ ] **3. Rate limiting can be switched off by the caller.** Header `x-test-bypass-rate-limit: true` skips it (500 calls: 440 blocked normally, 0 blocked with the header). No frontend, `tests/` or `scratch/` JS uses the header. `middleware/rateLimiter.js`.
@@ -43,9 +43,11 @@ Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticke
 
 - [ ] **5. Intake form pre-fills "No known drug allergies".** An unasked question is stored as a negative answer; blank allergies display as "None". `frontend/src/pages/Receptionist/Patients.jsx` (lines 43, 137, 284).
   - The same form also defaults blood group to `O+` and gender to `Male`. Start all three empty.
+- [ ] **19. The prescription form opens pre-filled with Metformin 500 mg** twice daily for 30 days (`frontend/src/pages/Doctor/Prescriptions.jsx` line 27). A doctor could issue it by accident. Start empty.
+- [ ] **20. "Frozen at 497a547" is not accurate.** Three later commits (`4453c81`, `b805e7f`, `19e213f`) changed `rag_module/safety` and `generator_v2.py`. Correct the claim, or name the real baseline.
 - [ ] **6. `main` does not contain the search index.** `.gitignore` excludes `*.bin` and `*.pkl`, so a clone has no FAISS or BM25 files. `codex/submission` does ship them.
 - [ ] **7. Legacy `/chat` is too slow.** 99 s for one question on this CPU; the old client times out at 90 s. It makes `test_pdf_ownership_and_lock_failure.js` hang past its 180 s limit, after its PDF and lock checks pass.
-- [ ] **8. Tests cited as evidence are not in git.** 24 of 52 scripts named in `PROJECT_STATUS.md` exist only on this machine.
+- [x] **8. (Fixed: all 30 test scripts named there are now tracked) Tests cited as evidence are not in git.** 24 of 52 scripts named in `PROJECT_STATUS.md` exist only on this machine.
 - [ ] **9. No CI.** No workflow runs the tests.
 - [ ] **10. Docs contradict the code.** `AGENTS.md` shows `prescription_module` as live, lists unrouted pages as main components; migration counts differ within `PROJECT_STATUS.md`; `CURRENT_STATE.md` says nothing is partial while Telehealth and Google sign-in are disabled.
 

@@ -158,7 +158,8 @@ class DrugInteractionAlert(BaseModel):
     source_id: str
     source_url: str
     rule_id: str
-    provenance_status: str = "VERIFIED"
+    provenance_status: str = Field(default="VERIFIED", description="Whether the quoted source is real. Says nothing about clinical review.")
+    review_status: str = Field(default="NOT_CLINICIAN_REVIEWED", description="Whether a clinician has graded this rule.")
     involved_medications: List[str] = Field(default_factory=list, description="The medicines, as entered, that contain the two drugs.")
 
 
@@ -171,7 +172,7 @@ class CDSEvaluateResponse(BaseModel):
     answer: str
     verification_status: str = Field(
         ...,
-        description="Authoritative status: 'grounded', 'partially_grounded', 'withheld_verification_failure', 'abstained_policy', 'emergency_diverted', 'prompt_injection_blocked', 'label_text_unreviewed' (verbatim label text nobody has reviewed), 'no_reviewed_rule'."
+        description="Authoritative status: 'grounded', 'partially_grounded', 'withheld_verification_failure', 'abstained_policy', 'emergency_diverted', 'prompt_injection_blocked', 'label_text_unreviewed' (verbatim label text nobody has reviewed), 'no_rule_for_pair'."
     )
     is_grounded: bool = Field(..., description="Whether the answer passed post-generation grounding verification.")
     is_emergency: bool = Field(False, description="Whether an acute clinical emergency was detected and diverted.")
@@ -204,7 +205,7 @@ class PrescriptionScreenRequest(BaseModel):
 
 
 class UncheckedPair(BaseModel):
-    """Two medicines with no reviewed rule. Not a finding and not a clearance: nobody has graded this pair."""
+    """Two medicines with no rule. Not a finding and not a clearance: nobody has graded this pair."""
     drug_pair: List[str]
     involved_medications: List[str] = Field(default_factory=list)
     label_quote: Optional[str] = Field(default=None, description="What an FDA label says about the pair, word for word. Not clinician reviewed.")
@@ -222,12 +223,12 @@ class PrescriptionScreenResponse(BaseModel):
     interactions: List[DrugInteractionAlert] = Field(default_factory=list)
     contraindications: List[str] = Field(default_factory=list)
     allergy_reviews: List[str] = Field(default_factory=list, description="Allergy text a person must confirm before saving.")
-    unchecked_pairs: List[UncheckedPair] = Field(default_factory=list, description="New-medicine pairs that no reviewed rule covers.")
+    unchecked_pairs: List[UncheckedPair] = Field(default_factory=list, description="New-medicine pairs that no rule covers.")
     duplicate_ingredients: List[Dict[str, Any]] = Field(default_factory=list)
     candidate_alternatives: List[Dict[str, Any]] = Field(default_factory=list)
     evaluated_drugs: List[Dict[str, Any]] = Field(default_factory=list)
     unindexed_drugs: List[str] = Field(default_factory=list)
     recommendations: List[str] = Field(default_factory=list)
     clinical_disclaimer: str = Field(
-        default="Deterministic screening reflects verified DailyMed SPL rules in local CDSS database. This screening does not replace clinician evaluation and does not guarantee complete absence of unindexed interactions."
+        default="Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe."
     )

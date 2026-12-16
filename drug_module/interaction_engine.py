@@ -36,7 +36,7 @@ def screen_medications_detailed(
     - duplicate_ingredients: detected ingredient redundancies (e.g. Combiflam + Dolo)
     - evaluated_drugs: structured identities of all input medications
     - unindexed_drugs: drugs not present in verified dictionary
-    - unchecked_pairs: ingredient pairs with no reviewed rule. Nothing is known about them; that is not "safe".
+    - unchecked_pairs: ingredient pairs with no rule. Nothing is known about them; that is not "safe".
     """
     results = []
     duplicate_ingredients = []
@@ -129,7 +129,8 @@ def screen_medications_detailed(
                     "source_id": matched_data.get("source_id", "DailyMed"),
                     "source_url": matched_data.get("source_url", ""),
                     "rule_id": matched_data.get("rule_id", ""),
-                    "provenance_status": matched_data.get("provenance_status", "VERIFIED")
+                    "provenance_status": matched_data.get("provenance_status", "VERIFIED"),
+                    "review_status": matched_data.get("review_status", "NOT_CLINICIAN_REVIEWED")
                 })
             else:
                 sources_a, sources_b = ingredient_to_sources[ing_a], ingredient_to_sources[ing_b]

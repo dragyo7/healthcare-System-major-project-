@@ -121,7 +121,7 @@ def test_pair_question_uses_the_rule_when_there_is_one(cds):
 @pytest.mark.parametrize("question", ["Can I take domperidone with ketoconazole?", "Can I take zombiazole with warfarin?"])
 def test_pair_with_no_information_says_not_checked(cds, question):
     r = ask(cds, question)
-    assert r.abstained and r.verification_status == "no_reviewed_rule"
+    assert r.abstained and r.verification_status == "no_rule_for_pair"
     assert "does not mean" in r.answer and not r.citations
 
 
@@ -196,3 +196,55 @@ def test_missing_label_file_means_not_checked(cds, monkeypatch):
     r = screen(cds, ["Warfarin"], ["Clarithromycin"])
     assert r.screen_status == "no_matching_local_rule" and r.unchecked_pairs[0].label_quote is None
     assert screen(cds, ["Amoxicillin"], allergies=["penicillin allergy"]).screen_status == "critical"
+
+
+# --- found when auditing DEC-073 (DEC-074) ---
+
+def test_unreviewed_rules_say_so(cds):
+    """The rules are written by this project; until a pharmacist grades them nobody may be told they are reviewed."""
+    r = ask(cds, "Can I take aspirin with warfarin?")
+    assert r.drug_interactions[0].review_status == "NOT_CLINICIAN_REVIEWED"
+    assert "not been reviewed by a clinician" in r.answer
+    assert not any("reviewed" in c.title.lower() for c in r.citations)
+    assert screen(cds, ["Aspirin"], ["Warfarin"]).interactions[0].review_status == "NOT_CLINICIAN_REVIEWED"
+
+
+def test_note_disappears_once_the_rule_data_is_signed_off(cds, monkeypatch):
+    signed = {k: {**v, "review_status": "CLINICIAN_REVIEWED"} for k, v in cds.interaction_dict.items()}
+    monkeypatch.setattr(cds, "_interaction_dict", signed)
+    assert "not been reviewed by a clinician" not in ask(cds, "Can I take aspirin with warfarin?").answer
+
+
+def test_a_rule_without_review_data_counts_as_unreviewed(tmp_path):
+    from drug_module.data_loader import load_drugbank
+    f = tmp_path / "rules.json"
+    f.write_text('{"rules": [{"drug_a": "a", "drug_b": "b"}]}', encoding="utf-8")
+    assert load_drugbank(str(f))[("a", "b")]["review_status"] == "NOT_CLINICIAN_REVIEWED"
+
+
+def test_indic_text_is_normalised_for_every_question_not_only_pairs():
+    """Hindi typed while the app is set to English must reach retrieval in English."""
+    seen = []
+
+    class Stop(Exception):
+        pass
+
+    class Guardrails:
+        def check_emergency(self, text):
+            seen.append(text)
+            raise Stop
+
+    class Pipeline:
+        guardrails = Guardrails()
+
+    from cds_module.models import CDSEvaluateRequest
+    from cds_module.orchestrator import CDSOrchestrator
+    with pytest.raises(Stop):
+        CDSOrchestrator(rag_pipeline=Pipeline()).evaluate(CDSEvaluateRequest(clinical_query="मेटफॉर्मिन के दुष्प्रभाव क्या हैं?", language="en"))
+    assert "metformin" in seen[0].lower()
+
+
+def test_label_quote_is_the_warning_not_a_table_heading():
+    """"[See Warnings and Precautions]" is a cross-reference; it must not outrank the sentence that warns."""
+    from drug_module.label_evidence import label_quotes
+    assert "hypotension" in label_quotes("clarithromycin", "amlodipine")[0]["quote"]
