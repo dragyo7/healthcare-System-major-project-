@@ -434,6 +434,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-16 — DEC-071
+
+- No application execution path changed. `scripts/build_real_corpus.py` is an offline step: drug names -> DailyMed search (human labels only) -> label choice -> sections -> sentence-aware passages, plus MedlinePlus topics -> checks -> `data/corpus_real/` (FAISS, BM25, metadata, manifest).
+- The gateway still reads the frozen default corpus, or the 548-chunk candidate when requested.
+
 ### 2026-12-04 — DEC-070
 
 - Doctor CDS and Patient Assistant submit via Express to `CDSOrchestrator.evaluate`. After emergency and input checks, standalone acetaminophen/paracetamol requests use matching single-ingredient sources for extraction. If coverage is missing or the assembled answer cites a mismatched product, the gateway returns an evidence gap. Explicit combination questions proceed through the existing verification path.
