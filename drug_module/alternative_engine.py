@@ -19,6 +19,7 @@ try:
     from drug_module.normalizer import get_drug_identity, decompose_medication
 except ImportError:
     from normalizer import get_drug_identity, decompose_medication
+from drug_module.allergy import check_allergies
 
 # Path to verified candidate alternatives dataset
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "rules" / "medication_interactions" / "candidate_alternatives.json"
@@ -74,9 +75,6 @@ def find_candidate_alternatives(
     recommendations = []
     seen_candidate_keys: Set[str] = set()
 
-    # Clean patient allergies for matching
-    cleaned_allergies = [a.lower().strip() for a in patient_allergies if a and str(a).strip() and a.lower() not in ["none", "nil"]]
-
     # Collect all concurrent medicines (active + other proposed)
     all_concurrent = [m.lower().strip() for m in active_medications + proposed_medications if m]
 
@@ -127,11 +125,7 @@ def find_candidate_alternatives(
                 continue
 
             # 1. Screen against patient allergies and cross-reactive classes
-            is_allergic = False
-            for allergy in cleaned_allergies:
-                if allergy in cand_name or cand_name in allergy:
-                    is_allergic = True
-                    break
+            is_allergic = bool(check_allergies([cand_name], patient_allergies)["contraindications"])
 
             if is_allergic:
                 # Disqualified due to documented allergy

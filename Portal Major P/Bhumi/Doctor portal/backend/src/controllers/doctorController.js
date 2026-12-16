@@ -27,88 +27,6 @@ const {
 const { generateConsultationToken, checkConsultationJoinWindow } = require("../services/consultationService");
 const crypto = require("crypto");
 
-// Allergy class and brand mapping for clinical safety boundary
-const ALLERGY_CLASS_MAP = {
-    penicillin: ["penicillin", "amoxicillin", "ampicillin", "augmentin", "amoxicillin-clavulanate", "piperacillin", "cloxacillin", "methicillin"],
-    sulfa: ["sulfa", "sulfamethoxazole", "bactrim", "septra", "sulfasalazine", "sulfadiazine"],
-    sulfonamide: ["sulfa", "sulfamethoxazole", "bactrim", "septra", "sulfasalazine", "sulfadiazine"],
-    aspirin: ["aspirin", "acetylsalicylic acid", "ecosprin", "disprin", "ibuprofen", "naproxen", "nsaid"],
-    nsaid: ["aspirin", "ibuprofen", "naproxen", "diclofenac", "meloxicam", "indomethacin", "celecoxib", "ketorolac"],
-    statin: ["atorvastatin", "simvastatin", "rosuvastatin", "pravastatin", "lovastatin", "fluvastatin"],
-    macrolide: ["erythromycin", "clarithromycin", "azithromycin"]
-};
-
-const CANONICAL_BRAND_MAP = {
-    lipitor: "atorvastatin",
-    zocor: "simvastatin",
-    crestor: "rosuvastatin",
-    biaxin: "clarithromycin",
-    zithromax: "azithromycin",
-    keflex: "cephalexin",
-    augmentin: "amoxicillin",
-    amoxil: "amoxicillin",
-    tylenol: "acetaminophen",
-    panadol: "acetaminophen",
-    paracetamol: "acetaminophen",
-    advil: "ibuprofen",
-    motrin: "ibuprofen",
-    aleve: "naproxen",
-    plavix: "clopidogrel",
-    coumadin: "warfarin",
-    glucophage: "metformin",
-    lasix: "furosemide"
-};
-
-function getCanonicalDrugAliases(name) {
-    if (!name) return [];
-    const raw = String(name).toLowerCase().trim();
-    const cleaned = raw.replace(/\b\d+(\.\d+)?\s*(mg|mcg|g|ml|tab|tablet|cap|capsule)?\b/gi, "").trim();
-    const tokens = cleaned.split(/[\s,\-_/]+/).filter(t => t.length > 2);
-    const aliases = new Set([raw, cleaned, ...tokens]);
-    for (const token of Array.from(aliases)) {
-        if (CANONICAL_BRAND_MAP[token]) {
-            aliases.add(CANONICAL_BRAND_MAP[token]);
-        }
-    }
-    return Array.from(aliases);
-}
-
-function checkAllergyContraindication(candidateDrugName, documentedAllergy) {
-    if (!candidateDrugName || !documentedAllergy) return false;
-    const drug = candidateDrugName.toLowerCase().trim();
-    const allergy = documentedAllergy.toLowerCase().trim();
-    if (!allergy || allergy === "none" || allergy === "nil" || allergy === "no") return false;
-
-    // 1. Direct equality
-    if (drug === allergy) return true;
-
-    // 2. Class-based cross sensitivity matching
-    for (const [classKey, members] of Object.entries(ALLERGY_CLASS_MAP)) {
-        const allergyMatchesClass = allergy === classKey || members.includes(allergy);
-        const drugMatchesClass = drug === classKey || members.some(m => drug.includes(m) || m.includes(drug));
-        if (allergyMatchesClass && drugMatchesClass) {
-            return true;
-        }
-    }
-
-    // 3. Normalized token / word boundary match (prevent short substring false positives like "ice" in "clarithromycin")
-    if (allergy.length >= 4) {
-        const drugTokens = drug.split(/[\s,\-_/]+/);
-        const allergyTokens = allergy.split(/[\s,\-_/]+/);
-        for (const aTok of allergyTokens) {
-            if (aTok.length >= 4) {
-                for (const dTok of drugTokens) {
-                    if (dTok === aTok || (dTok.length >= 4 && (dTok.startsWith(aTok) || aTok.startsWith(dTok)))) {
-                        return true;
-                    }
-                }
-            }
-        }
-    }
-
-    return false;
-}
-
 function computePrescriptionPayloadHash(patient_id, diagnosis, notes, medicines) {
     const normalizedMedicines = (medicines || []).map(m => ({
         medicine_name: (m.medicine_name || "").trim().toLowerCase(),
@@ -792,17 +710,10 @@ async function executePrescriptionSafetyGateAndPersist({
             ? allergiesStr.split(",").map(a => a.trim().toLowerCase()).filter(a => a && a !== "none" && a !== "nil")
             : [];
 
-        const contraindications = [];
-        for (const med of medicines) {
-            const medName = (med.medicine_name || "").toLowerCase().trim();
-            for (const allergy of patientAllergies) {
-                if (checkAllergyContraindication(medName, allergy)) {
-                    contraindications.push(
-                        `ALLERGY CONTRAINDICATION: Patient has documented allergy to '${allergy}', matching candidate drug '${med.medicine_name}'.`
-                    );
-                }
-            }
-        }
+        // Allergy matching lives in one place: drug_module/allergy.py, reached through the screening call below.
+        // If that call fails, nothing is saved (invariant 2).
+        let contraindications = [];
+        let allergyReviews = [];
 
         // Server-Side Safety Revalidation: Screen candidate medicines against patient's active prescriptions for severe DDIs
         let severeInteractions = [];
@@ -828,21 +739,15 @@ async function executePrescriptionSafetyGateAndPersist({
                     active_medications: activeMeds
                 });
 
-                if (Array.isArray(screenRes.contraindications)) {
-                    for (const c of screenRes.contraindications) {
-                        if (!contraindications.includes(c)) contraindications.push(c);
-                    }
-                }
+                contraindications = screenRes.contraindications || [];
+                allergyReviews = screenRes.allergy_reviews || [];
 
-                // Filter for major/critical interactions that involve at least one candidate medication being prescribed (with canonical alias expansion)
-                const candidateAliases = candidateMedNames.flatMap(n => getCanonicalDrugAliases(n));
-                const major = (screenRes.interactions || []).filter(i => {
-                    if (!["major", "critical", "high"].includes(String(i.severity).toLowerCase())) {
-                        return false;
-                    }
-                    const pair = (i.drug_pair || []).map(p => String(p).toLowerCase().trim());
-                    return pair.some(d => candidateAliases.some(c => c === d || c.includes(d) || d.includes(c)));
-                });
+                // Major/critical interactions that involve at least one medicine being prescribed now
+                const candidateNames = new Set(candidateMedNames.map(n => n.trim()));
+                const major = (screenRes.interactions || []).filter(i =>
+                    ["major", "critical", "high"].includes(String(i.severity).toLowerCase()) &&
+                    (i.involved_medications || []).some(m => candidateNames.has(m))
+                );
                 if (major.length > 0) {
                     severeInteractions = major;
                 }
@@ -876,19 +781,24 @@ async function executePrescriptionSafetyGateAndPersist({
             };
         }
 
-        // STRICT SAFETY INVARIANT 3: Severe DDIs require documented clinician override reason
-        if (severeInteractions.length > 0) {
-            const hasValidDdiOverride = safetyOverride === true &&
+        // STRICT SAFETY INVARIANT 3: Severe DDIs and allergies nobody could interpret require a documented clinician reason
+        if (severeInteractions.length > 0 || allergyReviews.length > 0) {
+            const hasValidOverride = safetyOverride === true &&
                 typeof safetyOverrideReason === "string" &&
                 safetyOverrideReason.trim().length >= 5;
 
-            if (!hasValidDdiOverride) {
+            if (!hasValidOverride) {
                 return {
                     status: 422,
                     data: {
-                        message: "Prescription rejected by clinical safety boundary due to severe drug interaction.",
-                        rule_id: severeInteractions[0]?.rule_id || "SEVERE_DDI_RULE",
+                        message: severeInteractions.length > 0
+                            ? "Prescription rejected by clinical safety boundary due to severe drug interaction."
+                            : `Prescription not saved: a documented allergy needs review first. ${allergyReviews.join(" ")}`,
+                        rule_id: severeInteractions.length > 0
+                            ? severeInteractions[0].rule_id || "SEVERE_DDI_RULE"
+                            : "ALLERGY_REVIEW_RULE",
                         severe_interactions: severeInteractions,
+                        allergy_reviews: allergyReviews,
                         safety_override_required: true,
                         requires_clinician_reason: true
                     }
@@ -2044,6 +1954,13 @@ const screenPrescriptionSafety = async (req, res) => {
                 clinical_consequence: "Immediate clinician review required due to documented allergy",
                 rule_id: "ALLERGY_RULE"
             })),
+            ...(screenResponse.allergy_reviews || []).map(c => ({
+                drugs: [],
+                severity: "moderate",
+                description: c,
+                clinical_consequence: "Confirm the allergy with the patient before prescribing",
+                rule_id: "ALLERGY_REVIEW_RULE"
+            })),
             ...(screenResponse.duplicate_ingredients || []).map(d => ({
                 drugs: d.source_medications,
                 severity: d.severity,
@@ -2055,9 +1972,11 @@ const screenPrescriptionSafety = async (req, res) => {
 
         return res.status(200).json({
             screen_status: screenResponse.screen_status,
-            rule_coverage: screenResponse.rule_coverage || "FULL",
+            rule_coverage: screenResponse.rule_coverage,
             interactions: screenResponse.interactions || [],
             contraindications: screenResponse.contraindications || [],
+            allergy_reviews: screenResponse.allergy_reviews || [],
+            unchecked_pairs: screenResponse.unchecked_pairs || [],
             duplicate_ingredients: screenResponse.duplicate_ingredients || [],
             candidate_alternatives: screenResponse.candidate_alternatives || [],
             evaluated_drugs: screenResponse.evaluated_drugs || [],

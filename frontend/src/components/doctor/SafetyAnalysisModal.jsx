@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
   ShieldAlert,
-  ShieldCheck,
   AlertTriangle,
   Info,
   X,
@@ -52,10 +51,12 @@ export default function SafetyAnalysisModal({
   if (!isOpen || !safetyData) return null;
 
   const {
-    screen_status = "safe",
-    rule_coverage = "FULL",
+    screen_status = "no_matching_local_rule",
+    rule_coverage = "NO_MATCHING_LOCAL_RULE",
     interactions = [],
     contraindications = [],
+    allergy_reviews = [],
+    unchecked_pairs = [],
     duplicate_ingredients = [],
     candidate_alternatives = [],
     evaluated_drugs = [],
@@ -66,11 +67,11 @@ export default function SafetyAnalysisModal({
   } = safetyData;
 
   const isCritical = screen_status === "critical" || contraindications.length > 0;
-  const isWarning = screen_status === "warning" || interactions.length > 0 || duplicate_ingredients.length > 0;
-  const isNoMatchingRule = screen_status === "no_matching_local_rule" || rule_coverage === "NO_MATCHING_LOCAL_RULE";
-  const isSafe = screen_status === "safe" && !isCritical && !isWarning && !isNoMatchingRule;
+  const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || interactions.length > 0 || duplicate_ingredients.length > 0;
+  const isNoMatchingRule = screen_status === "no_matching_local_rule" || rule_coverage === "NO_MATCHING_LOCAL_RULE" || unchecked_pairs.length > 0;
+  const needsAllergyReview = allergy_reviews.length > 0;
 
-  const requiresOverride = isCritical || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
+  const requiresOverride = isCritical || needsAllergyReview || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
 
   const handleProceed = () => {
     if (requiresOverride && (!overrideReason || overrideReason.trim().length < 5)) {
@@ -117,8 +118,8 @@ export default function SafetyAnalysisModal({
                 <Info className="w-6 h-6" />
               </div>
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-inner">
-                <ShieldCheck className="w-6 h-6" />
+              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shadow-inner">
+                <Info className="w-6 h-6" />
               </div>
             )}
             <div>
@@ -147,17 +148,12 @@ export default function SafetyAnalysisModal({
             )}
             {isWarning && !isCritical && (
               <span className="px-3 py-1 text-xs font-semibold rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700">
-                {t("Interaction Warning") || "Interaction Warning"}
+                {needsAllergyReview ? t("Allergy Needs Review") : t("Interaction Warning")}
               </span>
             )}
             {isNoMatchingRule && (
               <span className="px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-700">
-                {t("No Matching Local Rule") || "No Matching Local Rule"}
-              </span>
-            )}
-            {isSafe && (
-              <span className="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-                {t("Evaluated Safe") || "Evaluated Safe"}
+                {t("Some Pairs Not Checked")}
               </span>
             )}
 
@@ -225,6 +221,21 @@ export default function SafetyAnalysisModal({
               <ul className="space-y-1.5 pl-6 list-disc text-xs text-rose-900 dark:text-rose-200">
                 {contraindications.map((c, idx) => (
                   <li key={idx} className="font-medium leading-relaxed">{c}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Allergy text the system could not interpret */}
+          {needsAllergyReview && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800">
+              <div className="flex items-center gap-2 mb-2 text-amber-800 dark:text-amber-200 font-bold text-sm">
+                <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                <span>{t("Allergy Needs Review")}</span>
+              </div>
+              <ul className="space-y-1.5 pl-6 list-disc text-xs text-amber-900 dark:text-amber-200">
+                {allergy_reviews.map((r, idx) => (
+                  <li key={idx} className="leading-relaxed">{r}</li>
                 ))}
               </ul>
             </div>
@@ -439,6 +450,33 @@ export default function SafetyAnalysisModal({
             </div>
           )}
 
+          {/* Pairs no reviewed rule covers: shown, not blocking */}
+          {unchecked_pairs.length > 0 && (
+            <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs text-slate-700 dark:text-slate-300 space-y-2.5">
+              <p className="font-bold text-sm text-indigo-900 dark:text-indigo-200">
+                {t("Not checked by a reviewed rule")} ({unchecked_pairs.length})
+              </p>
+              <p>{t("No reviewed rule covers these pairs. That does not mean they are safe. Label text is quoted as found and has not been reviewed by a clinician for this system.")}</p>
+              <ul className="space-y-2">
+                {unchecked_pairs.map((p, idx) => (
+                  <li key={idx} className="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-indigo-100 dark:border-indigo-900">
+                    <span className="font-semibold">{p.drug_pair.join(" + ")}</span>
+                    {p.label_quote ? (
+                      <>
+                        <blockquote className="mt-1 pl-2 border-l-2 border-indigo-300 italic">{p.label_quote}</blockquote>
+                        <a href={p.label_url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 hover:underline">
+                          {p.label_drug} {t("FDA label")}, {p.label_section} <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </>
+                    ) : (
+                      <span>: {t("no label text found")}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Unindexed / Unsupported Drug Alert */}
           {unindexed_drugs.length > 0 && (
             <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
@@ -454,16 +492,10 @@ export default function SafetyAnalysisModal({
             </div>
           )}
 
-          {/* Evaluated Safe Message */}
-          {isSafe && (
-            <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200 flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <div>
-                <p className="font-bold text-sm">{t("No High-Risk Interactions or Contraindications Found") || "Evaluated Safe: No High-Risk Interactions or Contraindications Found"}</p>
-                <p className="text-[11px] text-emerald-700 dark:text-emerald-300 mt-0.5">
-                  {t("All proposed medications were screened against patient allergies and active medication records.") || "All proposed medications were screened against patient allergies and active medication records in the local verified DailyMed rulebase."}
-                </p>
-              </div>
+          {/* Nothing found. Never worded as "safe" */}
+          {!isCritical && !isWarning && !isNoMatchingRule && (
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
+              {t("No allergy conflict was found and there was no other medicine to compare. This is not a confirmation that the prescription is safe.")}
             </div>
           )}
 

@@ -159,6 +159,7 @@ class DrugInteractionAlert(BaseModel):
     source_url: str
     rule_id: str
     provenance_status: str = "VERIFIED"
+    involved_medications: List[str] = Field(default_factory=list, description="The medicines, as entered, that contain the two drugs.")
 
 
 class CDSEvaluateResponse(BaseModel):
@@ -170,7 +171,7 @@ class CDSEvaluateResponse(BaseModel):
     answer: str
     verification_status: str = Field(
         ...,
-        description="Authoritative status: 'grounded', 'partially_grounded', 'withheld_verification_failure', 'abstained_policy', 'emergency_diverted', 'prompt_injection_blocked'."
+        description="Authoritative status: 'grounded', 'partially_grounded', 'withheld_verification_failure', 'abstained_policy', 'emergency_diverted', 'prompt_injection_blocked', 'label_text_unreviewed' (verbatim label text nobody has reviewed), 'no_reviewed_rule'."
     )
     is_grounded: bool = Field(..., description="Whether the answer passed post-generation grounding verification.")
     is_emergency: bool = Field(False, description="Whether an acute clinical emergency was detected and diverted.")
@@ -202,14 +203,26 @@ class PrescriptionScreenRequest(BaseModel):
     )
 
 
+class UncheckedPair(BaseModel):
+    """Two medicines with no reviewed rule. Not a finding and not a clearance: nobody has graded this pair."""
+    drug_pair: List[str]
+    involved_medications: List[str] = Field(default_factory=list)
+    label_quote: Optional[str] = Field(default=None, description="What an FDA label says about the pair, word for word. Not clinician reviewed.")
+    label_drug: Optional[str] = None
+    label_section: Optional[str] = None
+    label_url: Optional[str] = None
+
+
 class PrescriptionScreenResponse(BaseModel):
-    screen_status: str  # "safe", "warning", "critical", "no_matching_local_rule"
+    screen_status: str  # "critical", "needs_review", "warning", "no_matching_local_rule", "no_alerts" (nothing to compare). Never "safe".
     rule_coverage: str = Field(
         "FULL",
-        description="Coverage status: 'FULL' (all drugs indexed), 'PARTIAL' (some unindexed), 'NO_MATCHING_LOCAL_RULE' (unsupported pair)."
+        description="'FULL' (every drug known and every pair covered by a rule), 'PARTIAL' (some drug or pair is not), 'NO_MATCHING_LOCAL_RULE' (no drug known)."
     )
     interactions: List[DrugInteractionAlert] = Field(default_factory=list)
     contraindications: List[str] = Field(default_factory=list)
+    allergy_reviews: List[str] = Field(default_factory=list, description="Allergy text a person must confirm before saving.")
+    unchecked_pairs: List[UncheckedPair] = Field(default_factory=list, description="New-medicine pairs that no reviewed rule covers.")
     duplicate_ingredients: List[Dict[str, Any]] = Field(default_factory=list)
     candidate_alternatives: List[Dict[str, Any]] = Field(default_factory=list)
     evaluated_drugs: List[Dict[str, Any]] = Field(default_factory=list)

@@ -1,6 +1,6 @@
 # Rectification list (audit of 2026-12-16)
 
-Audited: local `main` at `a416884` plus its uncommitted changes. Nothing has been fixed yet.
+Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticked as they are fixed.
 
 ## Core problems (found 2026-12-16, fix before everything below)
 
@@ -28,11 +28,11 @@ Audited: local `main` at `a416884` plus its uncommitted changes. Nothing has bee
 
 ## P0: fix before any demo or submission
 
-- [ ] **1. Allergy hard stop misses ordinary wording.** Live API, test DB: `Penicillin` + Amoxicillin gives HTTP 422, but `Penicillin allergy` + Amoxicillin and `Sulfa drugs` + Bactrim give HTTP 201 and the prescription is saved.
+- [x] **1. (Fixed, DEC-073; MySQL suites not rerun) Allergy hard stop misses ordinary wording.** Live API, test DB: `Penicillin` + Amoxicillin gives HTTP 422, but `Penicillin allergy` + Amoxicillin and `Sulfa drugs` + Bactrim give HTTP 201 and the prescription is saved.
   - Also missed when the check functions are run directly: `penicillin (rash)`, `penicillins`, `allergic to penicillin`, `nsaids`. The FastAPI check also misses `Penicilin` (typo) and returns `safe`.
   - Cause: both layers need the allergy text to equal a class keyword. `checkAllergyContraindication` in `doctorController.js`; `ALLERGY_CROSS_REACTIONS` in `cds_module/orchestrator.py`.
   - Fix: match class keywords inside the allergy text, keep one shared class map, treat unrecognised allergy text as "needs review". Add the cases above as tests.
-- [ ] **2. "safe / FULL coverage" when no rule exists for the pair.** Coverage only checks that each drug is known. `Warfarin + Clarithromycin` and `Lisinopril + Losartan` both return `safe`, `FULL`. The rulebase has 8 pairs.
+- [x] **2. (Fixed, DEC-073; MySQL suites not rerun) "safe / FULL coverage" when no rule exists for the pair.** Coverage only checks that each drug is known. `Warfarin + Clarithromycin` and `Lisinopril + Losartan` both return `safe`, `FULL`. The rulebase has 8 pairs.
   - Fix: return `no_matching_local_rule` for pairs with no rule. Have a clinician or the drug labels confirm any new rules.
   - Also: `SafetyAnalysisModal.jsx` (lines 55-56) defaults to `safe` and `FULL` if the response lacks those fields. Default to "not verified".
 - [ ] **3. Rate limiting can be switched off by the caller.** Header `x-test-bypass-rate-limit: true` skips it (500 calls: 440 blocked normally, 0 blocked with the header). No frontend, `tests/` or `scratch/` JS uses the header. `middleware/rateLimiter.js`.

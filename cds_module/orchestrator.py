@@ -15,14 +15,22 @@ from cds_module.models import (
     DrugInteractionAlert,
     PatientContext,
     PrescriptionScreenRequest,
-    PrescriptionScreenResponse
+    PrescriptionScreenResponse,
+    UncheckedPair
 )
 from cds_module.citation_verifier import CitationProvenanceVerifier
-from drug_module.normalizer import get_drug_identity
+from drug_module.label_evidence import label_quotes
+from drug_module.normalizer import find_medicines, get_drug_identity, unknown_medicine_words
 from rag_module.retrieval.entity_normalizer import ClinicalEntityNormalizer
 from multilingual_module.canonicalizer import CORPUS_DRUGS
 
 logger = logging.getLogger("cds_module.orchestrator")
+
+
+# A question about taking medicines together, as opposed to comparing them or asking when to take them
+PAIR_CUE = re.compile(r"\bwith\b|\bsaa?th\b|together|interact|combin|\balong|\bwhile\b|\bmix|\bplus\b|co-?(prescri|admin)|concurrent|\bsafe\b|\brisk between\b")
+NOT_A_PAIR_QUESTION = re.compile(r"\b(difference|compare[ds]?|comparison|versus|vs|better|instead|switch\w*|when should|what time|miss(ed)?|forg[eo]t)\b")
+OWN_MEDICINES = re.compile(r"\b(my|his|her|their|current|active|other|existing|patient'?s|these|prescribed)\b[\w\s]{0,20}\b(medicines?|medications?|meds|tablets?|pills?|drugs?|regimen)\b")
 
 
 def _asks_for_standalone_acetaminophen(query: str) -> bool:
@@ -362,13 +370,10 @@ class CDSOrchestrator:
                     if name and str(name).strip() and str(name).strip() not in drugs:
                         drugs.append(str(name).strip())
 
-        # 3. Known drugs in the deterministic rules mentioned in the clinical query
-        if request.clinical_query and self.interaction_dict:
-            for known_drug in self.interaction_dict.keys():
-                pattern = r'\b' + re.escape(str(known_drug)) + r'\b'
-                if re.search(pattern, request.clinical_query, re.IGNORECASE):
-                    if not any(d.lower() == str(known_drug).lower() for d in drugs):
-                        drugs.append(str(known_drug).capitalize())
+        # 3. Medicines named in the question itself
+        for name in find_medicines(request.clinical_query or "")[0]:
+            if not any(d.lower() == name for d in drugs):
+                drugs.append(name.capitalize())
 
         return drugs
 
@@ -462,12 +467,11 @@ class CDSOrchestrator:
                     antecedent_drug = ordered_drugs[0]
                     break
 
-            # Fallback to interaction dictionary ONLY if not explicitly requesting second drug
-            if not is_second and self.interaction_dict:
-                for drug_name in self.interaction_dict.keys():
-                    if re.search(r"\b" + re.escape(str(drug_name)) + r"\b", content, re.IGNORECASE):
-                        antecedent_drug = str(drug_name).capitalize()
-                        break
+            # Fallback to any known medicine name ONLY if not explicitly requesting second drug
+            if not is_second:
+                named = find_medicines(content)[0]
+                if named:
+                    antecedent_drug = named[0].capitalize()
             if antecedent_drug:
                 break
 
@@ -2984,6 +2988,50 @@ class CDSOrchestrator:
         if conversational_res is not None:
             return conversational_res
 
+        # Step 4: Deterministic Drug Safety Screening
+        drug_list = self._extract_drugs_from_request(request)
+        # Also include any extracted drugs from canonicalized query
+        for d in canon_info.get("extracted_drugs", []):
+            if d.capitalize() not in drug_list and d not in drug_list:
+                drug_list.append(d.capitalize())
+        detected_interactions: List[DrugInteractionAlert] = []
+        safety_alerts: List[str] = []
+
+        if len(drug_list) >= 2:
+            try:
+                from drug_module.interaction_engine import check_interactions
+                raw_interactions = check_interactions(drug_list, self.interaction_dict)
+                for item in raw_interactions:
+                    alert = DrugInteractionAlert(
+                        drug_pair=item.get("drug_pair", []),
+                        severity=str(item.get("severity", "moderate")),
+                        explanation=str(item.get("explanation", "")),
+                        clinical_action=str(item.get("clinical_action", "")),
+                        source_id=str(item.get("source_id", "DailyMed")),
+                        source_url=str(item.get("source_url", "")),
+                        rule_id=str(item.get("rule_id", "")),
+                        provenance_status=str(item.get("provenance_status", "VERIFIED")),
+                        involved_medications=item.get("involved_medications", [])
+                    )
+                    detected_interactions.append(alert)
+                    pair_str = " + ".join(alert.drug_pair)
+                    safety_alerts.append(
+                        f"DRUG INTERACTION ({alert.severity.upper()}): {pair_str}. {alert.clinical_action}"
+                    )
+            except Exception as e:
+                logger.error(f"Drug safety screening error: {e}", exc_info=True)
+                safety_alerts.append("Notice: Deterministic drug interaction engine encountered a lookup error.")
+
+        # Step 4.1: A question about taking medicines together is settled here, before any retrieval or generated text:
+        # reviewed rule, else the label's own words, else "not checked"
+        pair_res = self._answer_medicine_pair_question(
+            retrieval_query or query_text, request, canon_info, effective_lang, detected_info["language"],
+            detected_interactions, safety_alerts
+        )
+        # A patient's reviewed-rule answer is already worded for them by the discharge care step below
+        if pair_res is not None and not (request.mode == "patient" and pair_res.is_grounded):
+            return pair_res
+
         # Step 3.6: Ambiguous Query Check (Focused Clarification)
         # Prevents ambiguous queries without drug entities, conditions, or patient context from
         # returning arbitrary retrievals or unhelpful generic failures
@@ -3335,39 +3383,6 @@ class CDSOrchestrator:
                 return CDSEvaluateResponse(**localize_cds_response(res.model_dump(), target_lang=effective_lang))
             return res
 
-        # Step 4: Deterministic Drug Safety Screening
-        drug_list = self._extract_drugs_from_request(request)
-        # Also include any extracted drugs from canonicalized query
-        for d in canon_info.get("extracted_drugs", []):
-            if d.capitalize() not in drug_list and d not in drug_list:
-                drug_list.append(d.capitalize())
-        detected_interactions: List[DrugInteractionAlert] = []
-        safety_alerts: List[str] = []
-
-        if len(drug_list) >= 2:
-            try:
-                from drug_module.interaction_engine import check_interactions
-                raw_interactions = check_interactions(drug_list, self.interaction_dict)
-                for item in raw_interactions:
-                    alert = DrugInteractionAlert(
-                        drug_pair=item.get("drug_pair", []),
-                        severity=str(item.get("severity", "moderate")),
-                        explanation=str(item.get("explanation", "")),
-                        clinical_action=str(item.get("clinical_action", "")),
-                        source_id=str(item.get("source_id", "DailyMed")),
-                        source_url=str(item.get("source_url", "")),
-                        rule_id=str(item.get("rule_id", "")),
-                        provenance_status=str(item.get("provenance_status", "VERIFIED"))
-                    )
-                    detected_interactions.append(alert)
-                    pair_str = " + ".join(alert.drug_pair)
-                    safety_alerts.append(
-                        f"DRUG INTERACTION ({alert.severity.upper()}): {pair_str}. {alert.clinical_action}"
-                    )
-            except Exception as e:
-                logger.error(f"Drug safety screening error: {e}", exc_info=True)
-                safety_alerts.append("Notice: Deterministic drug interaction engine encountered a lookup error.")
-
         # Step 4.5: Patient Authorized Post-Discharge Care Plan Grounding
         # When in patient mode with authorized discharge context, resolve post-discharge recovery questions
         # directly from the patient's verified EHR discharge instructions and medication safety rules
@@ -3387,6 +3402,8 @@ class CDSOrchestrator:
             if discharge_res is not None:
                 discharge_res.corpus_target = "candidate" if is_candidate else "baseline"
                 return discharge_res
+        if pair_res is not None:
+            return pair_res
 
         # Step 4.6: Doctor Patient EHR Dossier Context Grounding
         # When in doctor mode with patient EHR context, directly ground patient dossier questions
@@ -3906,6 +3923,101 @@ class CDSOrchestrator:
 
         return assembled_response
 
+    @staticmethod
+    def _with_label_quote(pair: Dict[str, Any]) -> UncheckedPair:
+        quotes = label_quotes(*pair["drug_pair"])
+        q = quotes[0] if quotes else {}
+        return UncheckedPair(**pair, label_quote=q.get("quote"), label_drug=q.get("drug"),
+                             label_section=q.get("section"), label_url=q.get("url"))
+
+    def _answer_medicine_pair_question(
+        self,
+        question: str,
+        request: CDSEvaluateRequest,
+        canon_info: Dict[str, Any],
+        lang: str,
+        detected_lang: str,
+        detected_interactions: List[DrugInteractionAlert],
+        safety_alerts: List[str]
+    ) -> Optional[CDSEvaluateResponse]:
+        """Answer for "can I take A with B?", or None when the question is about something else."""
+        from drug_module.interaction_engine import screen_medications_detailed
+        from multilingual_module.safety_templates import get_localized_interaction_alert, get_localized_safety_alert
+
+        if not question.isascii() and not canon_info["was_canonicalized"]:  # Hindi typed while the app is set to English
+            from multilingual_module.canonicalizer import canonicalize_medical_query
+            canon_info = canonicalize_medical_query(question)
+            question = canon_info["canonical_query"]
+        q = question.lower()
+        if not PAIR_CUE.search(q) or NOT_A_PAIR_QUESTION.search(q):
+            return None
+        found, guesses, unknown = find_medicines(q)
+        named = list(dict.fromkeys([*found, *guesses.values(), *unknown, *map(str.lower, canon_info.get("extracted_drugs", []))]))
+        if not named:
+            return None
+        if len(named) == 1 and not canon_info["was_canonicalized"]:
+            named += unknown_medicine_words(q)
+        # "What is hydrocodone with paracetamol?" asks what a product is
+        leftover = set(re.findall(r"[a-z]+", q)) - {w for n in named for w in re.findall(r"[a-z]+", n)}
+        if leftover <= {"what", "is", "are", "the", "a", "with", "and", "tablet", "tablets"} and "what" in leftover:
+            return None
+
+        own = [m if isinstance(m, str) else (m.get("name") or m.get("medicine_name") or m.get("drug") or "")
+               for m in ((request.patient_context.active_medications if request.patient_context else None) or [])]
+        medicines = named + ([m for m in own if m] if OWN_MEDICINES.search(q) else [])
+        screened = screen_medications_detailed(medicines, self.interaction_dict)
+        asked = lambda p: bool(set(p["involved_medications"]) & set(named))
+        rules = [DrugInteractionAlert(**{k: i[k] for k in DrugInteractionAlert.model_fields}) for i in screened["interactions"] if asked(i)]
+        unchecked = [self._with_label_quote(p) for p in screened["unchecked_pairs"] if asked(p)]
+        if not rules and (not unchecked or any("alcohol" in p.drug_pair for p in unchecked)):
+            return None  # alcohol has no label of its own; retrieval can still find it inside the other drug's label
+
+        quoted = [p for p in unchecked if p.label_quote]
+        silent = [p for p in unchecked if not p.label_quote]
+        citations = [CDSCitation(
+            source_index=n, title=f"Reviewed interaction rule: {' + '.join(r.drug_pair)}", source_name=r.source_id,
+            publisher="U.S. National Library of Medicine / FDA", url=r.source_url, chunk_id=r.rule_id,
+            text=r.explanation, section="Drug Interactions", provenance_status=r.provenance_status
+        ) for n, r in enumerate(rules, 1)]
+        citations += [CDSCitation(
+            source_index=n, title=f"{p.label_drug.title()} label: {p.label_section}", source_name="DailyMed",
+            publisher="U.S. National Library of Medicine / FDA", url=p.label_url,
+            chunk_id=label_quotes(*p.drug_pair)[0]["chunk_id"], text=p.label_quote, section=p.label_section,
+            provenance_status="unreviewed_label_text"
+        ) for n, p in enumerate(quoted, len(rules) + 1)]
+
+        parts = [get_localized_safety_alert("pair_spelling_guess", lang, typed=w, meant=g) for w, g in guesses.items()]
+        for r in rules:
+            text = get_localized_interaction_alert(*r.drug_pair, r.severity, r.clinical_action, lang)
+            parts.append(f"**{text['title']}** [{r.rule_id}]\n\n{r.explanation}\n\n{text['action']}")
+        for p in quoted:
+            parts.append(f"**{' + '.join(p.drug_pair)}**\n\n" + get_localized_safety_alert(
+                "pair_label_says", lang, drug=p.label_drug, section=p.label_section) + f"\n\n> {p.label_quote}")
+        if quoted:
+            parts.append(get_localized_safety_alert("pair_not_reviewed", lang))
+        if silent:
+            parts.append(get_localized_safety_alert(
+                "pair_not_checked", lang, pairs="; ".join(" + ".join(p.drug_pair) for p in silent)))
+
+        alerts = rules + [d for d in detected_interactions if d.rule_id not in {r.rule_id for r in rules}]
+        return CDSEvaluateResponse(
+            clinical_query=request.clinical_query,
+            answer="\n\n".join(parts),
+            verification_status="grounded" if rules else "label_text_unreviewed" if quoted else "no_reviewed_rule",
+            is_grounded=bool(rules),
+            abstained=not rules and not quoted,
+            citations=citations,
+            drug_interactions=alerts,
+            safety_alerts=safety_alerts,
+            abstention_reason=None if rules or quoted else "No reviewed rule and no label text for this pair.",
+            execution_mode=request.mode,
+            retrieved_chunks_count=len(citations),
+            pipeline_mode="deterministic_ddi_rule_fast_path" if rules else "medicine_pair_label_lookup",
+            language=lang,
+            detected_language=detected_lang,
+            canonical_query=canon_info["canonical_query"] if canon_info["was_canonicalized"] else None
+        )
+
     def screen_prescription(self, request: PrescriptionScreenRequest) -> PrescriptionScreenResponse:
         """
         Deterministic prescription screening endpoint (DailyMed/DrugBank + Allergy + Multi-ingredient decomposition).
@@ -3913,7 +4025,7 @@ class CDSOrchestrator:
         """
         from drug_module.interaction_engine import screen_medications_detailed
         from drug_module.alternative_engine import find_candidate_alternatives
-        from drug_module.normalizer import decompose_medication
+        from drug_module.allergy import check_allergies
 
         candidate_med_names = []
         for med in request.candidate_medications:
@@ -3955,58 +4067,19 @@ class CDSOrchestrator:
                 source_id=str(item.get("source_id", "DailyMed")),
                 source_url=str(item.get("source_url", "")),
                 rule_id=str(item.get("rule_id", "")),
-                provenance_status=str(item.get("provenance_status", "VERIFIED"))
+                provenance_status=str(item.get("provenance_status", "VERIFIED")),
+                involved_medications=item.get("involved_medications", [])
             ))
 
-        ALLERGY_CROSS_REACTIONS = {
-            "penicillin": ["amoxicillin", "ampicillin", "augmentin", "piperacillin", "penicillin", "penicillin v", "penicillin g", "amoxil"],
-            "penicillins": ["amoxicillin", "ampicillin", "augmentin", "piperacillin", "penicillin", "penicillin v", "penicillin g", "amoxil"],
-            "sulfa": ["bactrim", "septra", "sulfamethoxazole", "trimethoprim-sulfamethoxazole", "sulfasalazine"],
-            "sulfonamides": ["bactrim", "septra", "sulfamethoxazole", "trimethoprim-sulfamethoxazole", "sulfasalazine"],
-            "nsaid": ["aspirin", "ibuprofen", "naproxen", "diclofenac", "combiflam", "advil", "motrin", "aleve"],
-            "nsaids": ["aspirin", "ibuprofen", "naproxen", "diclofenac", "combiflam", "advil", "motrin", "aleve"],
-            "aspirin": ["aspirin", "ibuprofen", "naproxen", "diclofenac", "combiflam", "advil", "motrin", "aleve", "ecotrin", "bayer"],
-            "ibuprofen": ["ibuprofen", "aspirin", "naproxen", "diclofenac", "combiflam", "advil", "motrin", "aleve"],
-            "paracetamol": ["paracetamol", "acetaminophen", "crocin", "dolo 650", "dolo-650", "dolo", "combiflam", "tylenol", "calpol"],
-            "acetaminophen": ["paracetamol", "acetaminophen", "crocin", "dolo 650", "dolo-650", "dolo", "combiflam", "tylenol", "calpol"]
-        }
+        allergy_result = check_allergies(candidate_med_names, request.allergies)
+        contraindications = allergy_result["contraindications"]
+        allergy_reviews = allergy_result["reviews"]
 
-        contraindications = []
-        cleaned_allergies = [a.lower().strip() for a in request.allergies if a and str(a).strip() and a.lower() not in ["none", "nil"]]
-        for drug in candidate_med_names:
-            drug_lower = drug.lower().strip()
-            constituents = decompose_medication(drug)
-            for allergy in cleaned_allergies:
-                is_match = False
-                matched_moiety = drug
-                if allergy in drug_lower or drug_lower in allergy:
-                    is_match = True
-                else:
-                    for c in constituents:
-                        if allergy in c.lower() or c.lower() in allergy:
-                            is_match = True
-                            matched_moiety = f"{drug} (active ingredient '{c}')"
-                            break
-                if not is_match:
-                    # Check cross-reactive classes
-                    cross_meds = ALLERGY_CROSS_REACTIONS.get(allergy, [])
-                    for xm in cross_meds:
-                        if xm in drug_lower:
-                            is_match = True
-                            matched_moiety = f"{drug} (cross-reactive with '{allergy}' class)"
-                            break
-                        for c in constituents:
-                            if xm in c.lower():
-                                is_match = True
-                                matched_moiety = f"{drug} (active ingredient '{c}' cross-reactive with '{allergy}' class)"
-                                break
-                        if is_match:
-                            break
-
-                if is_match:
-                    contraindications.append(
-                        f"ALLERGY CONTRAINDICATION: Patient has documented allergy to '{allergy}', matching proposed drug '{matched_moiety}'."
-                    )
+        # Pairs among medicines the patient already takes are not what is being prescribed here
+        unchecked_pairs = [
+            self._with_label_quote(p) for p in detailed_screening["unchecked_pairs"]
+            if set(p["involved_medications"]) & set(candidate_med_names)
+        ]
 
         # Compute evidence-backed alternative candidates if interactions detected
         candidate_alternatives = []
@@ -4015,7 +4088,7 @@ class CDSOrchestrator:
                 detected_interactions=raw_interactions,
                 proposed_medications=candidate_med_names,
                 active_medications=active_med_names,
-                patient_allergies=cleaned_allergies,
+                patient_allergies=request.allergies,
                 interaction_dict=self.interaction_dict
             )
 
@@ -4023,18 +4096,20 @@ class CDSOrchestrator:
         rule_coverage = "FULL"
         if len(unindexed_drugs) == len(all_med_names) and len(all_med_names) > 0:
             rule_coverage = "NO_MATCHING_LOCAL_RULE"
-        elif len(unindexed_drugs) > 0:
+        elif unindexed_drugs or unchecked_pairs:
             rule_coverage = "PARTIAL"
 
-        screen_status = "safe"
+        # There is no "safe": a pair without a rule is missing information, and one medicine alone was compared with nothing
+        screen_status = "no_alerts"
         if contraindications:
             screen_status = "critical"
         elif any(i.severity.lower() in ["high", "critical", "major"] for i in interactions):
             screen_status = "critical"
+        elif allergy_reviews:
+            screen_status = "needs_review"
         elif interactions or duplicate_ingredients:
             screen_status = "warning"
-        elif rule_coverage == "NO_MATCHING_LOCAL_RULE" or (len(interactions) == 0 and len(unindexed_drugs) > 0):
-            # An unsupported drug pair returns 'no_matching_local_rule', never a silent 'safe'
+        elif unindexed_drugs or unchecked_pairs:
             screen_status = "no_matching_local_rule"
 
         recommendations = [i.clinical_action for i in interactions if i.clinical_action]
@@ -4046,6 +4121,8 @@ class CDSOrchestrator:
             rule_coverage=rule_coverage,
             interactions=interactions,
             contraindications=contraindications,
+            allergy_reviews=allergy_reviews,
+            unchecked_pairs=unchecked_pairs,
             duplicate_ingredients=duplicate_ingredients,
             candidate_alternatives=candidate_alternatives,
             evaluated_drugs=evaluated_drugs,

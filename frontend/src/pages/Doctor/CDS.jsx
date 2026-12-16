@@ -363,7 +363,7 @@ export default function DoctorCDS() {
               {/* Synthesized Clinical Answer */}
               <div className="space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Grounded Clinical Assessment
+                  {response.is_grounded ? "Grounded Clinical Assessment" : "Answer (not verified as grounded)"}
                 </h3>
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed prose prose-sm dark:prose-invert max-w-none font-sans">
                   <ReactMarkdown>
@@ -451,7 +451,7 @@ export default function DoctorCDS() {
                           ) : (
                             <span>{c.title || c.source_name || c.source || `Evidence Reference #${idx + 1}`}</span>
                           )}
-                          <span>Score: {typeof c.score === "number" ? c.score.toFixed(3) : "Verified"}</span>
+                          <span>{c.provenance_status === "unreviewed_label_text" ? "Not clinician reviewed" : `Score: ${typeof c.score === "number" ? c.score.toFixed(3) : "Verified"}`}</span>
                         </div>
                         {c.publisher && (
                           <div className="text-[10px] text-slate-400 mt-0.5">Publisher: {c.publisher}</div>

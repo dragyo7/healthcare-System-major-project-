@@ -8,11 +8,16 @@ the drug, or the FDA class it names (the label says "NSAIDs" and ibuprofen is an
 No severity is assigned: only the label section the sentence comes from. These are unreviewed
 extracts for a clinician to check, not rules. A pair with no record is NOT known to be safe.
 
-    venv/Scripts/python scripts/build_interaction_evidence.py            # build
+It also writes pair_quotes.json.gz: the best two quotes per pair plus the drug names, small enough to
+commit. That is the file the application reads (drug_module/label_evidence.py).
+
+    venv/Scripts/python scripts/build_interaction_evidence.py            # build (needs the network)
+    venv/Scripts/python scripts/build_interaction_evidence.py --pairs    # only rewrite pair_quotes.json.gz
     venv/Scripts/python scripts/build_interaction_evidence.py --check    # verify it and the rule files
 """
 import collections
 import concurrent.futures as cf
+import gzip
 import json
 import re
 import sys
@@ -20,6 +25,7 @@ import sys
 from build_real_corpus import OUT, ROOT, RXNORM, get
 
 EVIDENCE = OUT / "interaction_evidence.json"
+PAIRS = OUT / "pair_quotes.json.gz"
 RULES = ROOT / "data" / "rules" / "medication_interactions"
 SECTIONS = ["Contraindications", "Boxed Warning", "Drug Interactions", "Warnings & Precautions"]
 
@@ -114,7 +120,65 @@ def build() -> None:
                                 "spl_set_id": c["spl_set_id"], "url": c["url"]})
     EVIDENCE.write_text(json.dumps({"review_status": "UNREVIEWED_LABEL_EXTRACTS", "fda_classes": classes,
                                     "records": records}, ensure_ascii=False, indent=0), encoding="utf-8")
+    write_pairs()
     check()
+
+
+# A sentence about being allergic to both drugs is not about taking them together.
+NOT_ABOUT_THE_PAIR = re.compile(r"hypersensitiv|allerg|urticaria|anaphyla", re.I)
+WARNS = re.compile(r"contraindicat|avoid|increas|decreas|reduc|risk|monitor|toxicit|do not|should not|not recommended|"
+                   r"potentiat|hypotens|bleed|caution|syndrome", re.I)
+
+
+def write_pairs() -> None:
+    evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+    chunks = json.loads((OUT / "candidate_chunks.json").read_text(encoding="utf-8"))
+    topic_words = {w for c in chunks if not c["drug_name"] for w in re.findall(r"[a-z]+", c["raw_passage"].lower())}
+    names = {}
+    for c in chunks:
+        if c["drug_name"]:
+            drug = plain(c["drug_name"])
+            names[drug] = drug
+            if len(c["drug_alias"]) >= 4:
+                names.setdefault(c["drug_alias"].lower(), drug)
+    for drug in list(names.values()):
+        short = re.sub(r" (sodium|potassium|carbonate|acetate|succinate|fumarate|decanoate|propionate|bromide)$", "", drug)
+        if len(short) >= 5:
+            names.setdefault(short, drug)
+    manifest = json.loads((OUT / "candidate_provenance_manifest.json").read_text(encoding="utf-8"))
+    for brand, generic in manifest["brands"].items():
+        if len(brand) >= 4 and brand not in topic_words and plain(generic) in names:  # "today" is a brand and a word
+            names.setdefault(brand, plain(generic))
+    # Hormone brands are mostly first names and everyday words (Julie, Heather, Restart): useless in free text.
+    hormones = re.compile("estradiol|norethindrone|levonorgestrel|norgest|drospirenone|desogestrel|ethynodiol")
+    names = {n: d for n, d in names.items() if n != "reconcile" and not (hormones.search(d) and " " not in n and n not in d)}
+    # An ingredient sold only in a combination (sulfamethoxazole) is found under that combination.
+    for drug in sorted({d for d in names.values() if "/" in d}, key=lambda d: d.count("/")):
+        for part in drug.split("/"):
+            if len(part) >= 5:
+                names.setdefault(part, drug)
+
+    # Every word the sources use. A word used as a medicine but found nowhere here is one we know nothing about.
+    words = {w for c in chunks for w in re.findall(r"[a-z]{5,}", c["raw_passage"].lower())}
+
+    pairs = collections.defaultdict(list)
+    for r in evidence["records"]:
+        if not NOT_ABOUT_THE_PAIR.search(r["quote"]):
+            pairs["|".join(sorted((r["drug"], r["other"])))].append(r)
+
+    def rank(r: dict) -> tuple:
+        q = r["quote"]
+        return (r["says_no_effect"], not WARNS.search(q), r["via"] != "name", SECTIONS.index(r["section"]),
+                abs(len(q.split()) - 35), q)
+
+    best = {}
+    for key, rows in sorted(pairs.items()):
+        rows.sort(key=rank)
+        best[key] = [{k: r[k] for k in ("drug", "via", "section", "quote", "url", "chunk_id")} for r in rows[:2]]
+    body = json.dumps({"review_status": evidence["review_status"], "names": names, "words": sorted(words),
+                       "fda_classes": evidence["fda_classes"], "pairs": best}, ensure_ascii=False, sort_keys=True)
+    PAIRS.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))
+    print(f"{PAIRS.name}: {len(best)} pairs, {len(names)} names, {PAIRS.stat().st_size / 1e6:.1f} MB")
 
 
 def check() -> None:
@@ -122,6 +186,9 @@ def check() -> None:
     records = json.loads(EVIDENCE.read_text(encoding="utf-8"))["records"]
     for r in records:
         assert r["quote"] in chunks[r["chunk_id"]]["raw_passage"], f"quote not in label: {r}"
+    for rows in json.loads(gzip.decompress(PAIRS.read_bytes()))["pairs"].values():
+        for r in rows:
+            assert r["quote"] in chunks[r["chunk_id"]]["raw_passage"], f"pair quote not in label: {r}"
     labels = collections.defaultdict(str)
     for c in chunks.values():
         labels[c["spl_set_id"]] += " " + " ".join(c["raw_passage"].split())
@@ -141,4 +208,4 @@ def check() -> None:
 
 
 if __name__ == "__main__":
-    check() if "--check" in sys.argv else build()
+    check() if "--check" in sys.argv else write_pairs() if "--pairs" in sys.argv else build()

@@ -164,14 +164,13 @@ sequenceDiagram
 2. Guarded by `authenticateDoctor`.
 3. Express controller `screenPrescriptionSafety` (`src/controllers/doctorController.js:462`):
    - Fetches patient's documented allergies: `SELECT allergies FROM medical_histories WHERE patient_id = ?`.
-   - Checks candidate medications against allergy list via string matching.
    - Forwards medications to FastAPI: `POST http://127.0.0.1:8000/cds/screen-prescription`.
-4. FastAPI route `screen_prescription_endpoint` (`cds_module/router.py:44`) calls `CDSOrchestrator.screen_prescriptions` (`cds_module/orchestrator.py:270`):
-   - Invokes `drug_module.interaction_engine.InteractionEngine.check_interactions(medications)`.
-   - Checks pairwise drug combinations against `data/rules/medication_interactions/rules.json`.
-   - Evaluates Rule `RUL-INT-007`: Severity `major`, mechanism `CYP3A4 inhibition increases statin toxicity`.
-   - Returns in **< 15ms** without invoking any LLM inference.
-5. Express combines DDI alerts with allergy warnings and returns HTTP 200.
+4. FastAPI route `screen_prescription` (`cds_module/router.py`) calls `CDSOrchestrator.screen_prescription`:
+   - Allergies: `drug_module/allergy.py:check_allergies`, the only allergy matcher. It returns confirmed conflicts and, separately, allergy text it could not interpret (`allergy_reviews`).
+   - Pairs: `drug_module/interaction_engine.py` checks each pair against `data/rules/medication_interactions/medication_interactions.json` (8 rules). Pairs without a rule are returned in `unchecked_pairs`, with the exact label sentence from `data/corpus_real/pair_quotes.json.gz` when there is one (`drug_module/label_evidence.py`).
+   - Status: `critical`, `needs_review`, `warning`, `no_matching_local_rule` or `no_alerts`. There is no `safe` status.
+   - No LLM inference.
+5. Express forwards these fields, adds duplicate-ingredient findings and returns HTTP 200.
 6. Frontend displays interactive red alert box with severity badge and clinical guidance.
 
 ---
@@ -192,7 +191,8 @@ sequenceDiagram
     Doc->>UI: Click "Authorize Prescription"
     UI->>GW: POST /api/doctor/prescriptions (JWT)
     Note over GW: Allergy Contraindication Gate
-    GW->>DB: Check allergies (Penicillin check)
+    GW->>GW: POST /cds/screen-prescription (allergies and pairs, see section 5)
+    Note over GW: Screening unavailable: HTTP 503, nothing saved.<br/>Uninterpreted allergy or major interaction: HTTP 422 until a written reason is given.
     alt Patient Allergic to Candidate Drug
         GW-->>UI: HTTP 422 Unprocessable Entity ("Prescription rejected: Patient allergic")
     else Medication Safe
@@ -336,6 +336,7 @@ sequenceDiagram
 1. **Emergency & Triage Check**: `guardrails.py:detect_emergency_triage`. Matches acute red-flag patterns (e.g. crushing chest pain). If matched, returns instant diversion response citing national emergency numbers (**108 / 112**), completely bypassing text generation.
 2. **Prompt-Injection Defense**: `guardrails.py:detect_prompt_injection`. Scans for adversarial boundary-override patterns. If detected, intercepts with security rejection.
 3. **Canonical Normalization**: `multilingual_module/canonicalizer.py:canonicalize_medical_query`. Normalizes generic drug brand names (e.g., *Lipitor $\to$ Atorvastatin*).
+   - *Medicine pair questions* (`cds_module/orchestrator.py:_answer_medicine_pair_question`, `/cds/evaluate` only) stop here: reviewed rule, else quoted label text marked unreviewed, else "Not checked". They do not reach retrieval.
 4. **Hybrid Retrieval**:
    - *Dense*: `retrieval/dense_retriever.py` uses `BAAI/bge-small-en` (384D) against FAISS `index_v2.bin` ($k=20$).
    - *Sparse*: `retrieval/bm25_retriever.py` queries `Rank-BM25` over tokenized DailyMed corpus ($k=20$).
@@ -433,6 +434,12 @@ graph TD
 ---
 
 ## 15. Current Change Section
+
+### 2026-12-16 — DEC-073
+
+- Screening and saving: Express no longer matches allergies itself. Both paths use `/cds/screen-prescription` (section 5). Saving returns 422 for `allergy_reviews` unless a reason is given.
+- Questions about two medicines: name matching (`drug_module/normalizer.py:find_medicines`) -> reviewed rule -> label quote -> "Not checked". Questions about one medicine still use the frozen retrieval path.
+- `scripts/build_interaction_evidence.py --pairs` writes `data/corpus_real/pair_quotes.json.gz`, which the application now reads.
 
 ### 2026-12-16 — DEC-072
 

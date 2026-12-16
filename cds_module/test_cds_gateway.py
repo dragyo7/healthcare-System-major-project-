@@ -225,7 +225,9 @@ class TestCDSGatewayOrchestration:
         res = client.post("/cds/evaluate", json=payload)
         assert res.status_code == 200
         data = res.json()
-        assert data["is_grounded"] is True
+        # DEC-073: no reviewed rule covers this pair, so the label is quoted and not presented as verified
+        assert data["verification_status"] == "label_text_unreviewed"
+        assert data["citations"] and data["citations"][0]["text"] in data["answer"]
         assert "lisinopril" in data["answer"].lower() or "hyperkalemia" in data["answer"].lower() or "potassium" in data["answer"].lower()
         assert "atorvastatin + clarithromycin" not in data["answer"].lower()
         assert any(

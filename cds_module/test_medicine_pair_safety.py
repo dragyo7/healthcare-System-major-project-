@@ -1,0 +1,198 @@
+"""
+Medicine-pair and allergy safety (DEC-073).
+No rule must never look like "safe", and a question about two medicines must never be answered about one.
+"""
+import pytest
+
+from cds_module.models import CDSEvaluateRequest, PatientContext, PrescriptionScreenRequest
+from cds_module.orchestrator import CDSOrchestrator
+
+
+class NoRetrieval:
+    """Pair questions must be settled before any retrieval or generated text."""
+    class guardrails:
+        check_emergency = staticmethod(lambda q: None)
+        detect_injection = staticmethod(lambda q: False)
+
+    def query(self, *args, **kwargs):
+        raise LookupError("reached retrieval")
+
+
+@pytest.fixture(scope="module")
+def cds():
+    return CDSOrchestrator(rag_pipeline=NoRetrieval())
+
+
+def screen(cds, new, active=(), allergies=()):
+    return cds.screen_prescription(PrescriptionScreenRequest(
+        candidate_medications=list(new), active_medications=list(active), allergies=list(allergies)))
+
+
+def ask(cds, question, **extra):
+    return cds.evaluate(CDSEvaluateRequest(clinical_query=question, **extra))
+
+
+# --- every pair is either covered by a rule or reported as unchecked ---
+
+@pytest.mark.parametrize("new,active", [("Warfarin", "Clarithromycin"), ("Lisinopril", "Losartan"),
+                                        ("Sildenafil", "Nitroglycerin"), ("Viagra 50mg", "Nitroglycerin")])
+def test_pair_without_a_rule_is_never_safe(cds, new, active):
+    r = screen(cds, [new], [active])
+    assert r.screen_status == "no_matching_local_rule"
+    assert r.rule_coverage != "FULL"
+    assert len(r.unchecked_pairs) == 1
+    assert r.unchecked_pairs[0].label_quote, "the label has a warning about this pair"
+
+
+def test_one_known_interaction_does_not_hide_an_unchecked_pair(cds):
+    r = screen(cds, ["Warfarin"], ["Aspirin", "Clarithromycin"])
+    assert r.screen_status == "critical"
+    assert r.rule_coverage == "PARTIAL"
+    assert [set(p.drug_pair) for p in r.unchecked_pairs] == [{"warfarin", "clarithromycin"}]
+
+
+def test_pairs_the_patient_already_takes_are_not_listed(cds):
+    r = screen(cds, ["Metformin"], ["Warfarin", "Clarithromycin"])
+    assert all("metformin" in p.drug_pair for p in r.unchecked_pairs)
+
+
+def test_single_medicine_is_not_called_safe(cds):
+    assert screen(cds, ["Metformin"]).screen_status == "no_alerts"
+
+
+# --- allergies ---
+
+@pytest.mark.parametrize("allergy,drug", [
+    ("Penicillin", "Amoxicillin"), ("Penicillin allergy", "Amoxicillin"), ("allergic to penicillin", "Amoxicillin 500mg"),
+    ("penicillin (rash)", "Augmentin"), ("Amoxicillin", "Ampicillin"), ("Sulfa drugs", "Bactrim"), ("nsaids", "Ibuprofen"),
+    ("Cephalosporins", "Cephalexin"), ("Crocin", "Dolo 650"), ("statins", "Atorvastatin"), ("Lipitor", "Atorvastatin"),
+])
+def test_allergy_is_a_hard_stop(cds, allergy, drug):
+    r = screen(cds, [drug], allergies=[allergy])
+    assert r.screen_status == "critical" and r.contraindications
+
+
+@pytest.mark.parametrize("allergy,drug", [("Penicilin", "Amoxicillin"), ("red tablet from childhood", "Amoxicillin"),
+                                          ("not allergic to penicillin", "Amoxicillin"), ("पेनिसिलिन", "Amoxicillin")])
+def test_unclear_allergy_needs_review(cds, allergy, drug):
+    r = screen(cds, [drug], allergies=[allergy])
+    assert r.screen_status == "needs_review" and r.allergy_reviews and not r.contraindications
+
+
+@pytest.mark.parametrize("allergy,drug", [("No known drug allergies", "Amoxicillin"), ("NKDA", "Amoxicillin"), ("None", "Amoxicillin"),
+                                          ("Peanuts", "Amoxicillin"), ("dust allergy", "Metformin"), ("Penicillin allergy", "Metformin")])
+def test_unrelated_or_absent_allergy_is_quiet(cds, allergy, drug):
+    r = screen(cds, [drug], allergies=[allergy])
+    assert not r.contraindications and not r.allergy_reviews
+
+
+def test_allergic_alternative_is_not_offered(cds):
+    plain = screen(cds, ["Ibuprofen"], ["Warfarin"]).candidate_alternatives
+    allergic = screen(cds, ["Ibuprofen"], ["Warfarin"], ["paracetamol allergy"]).candidate_alternatives
+    assert any("paracetamol" in a["candidate_drug"].lower() for a in plain)
+    assert not any("paracetamol" in a["candidate_drug"].lower() for a in allergic)
+
+
+# --- questions that name two medicines ---
+
+@pytest.mark.parametrize("question,must_quote", [
+    ("Is it safe to take sildenafil with nitroglycerin?", "hypotension"),
+    ("Can I take simvastatin with clarithromycin?", "contraindicated"),
+    ("tramadol and sertraline together?", "serotonin"),
+    ("Can my father take Viagra while on nitroglycerin?", "hypotension"),
+    ("What is the maximum dose of simvastatin with amlodipine?", "20 mg"),
+    ("Is sildenafill ok with nitroglycerin?", "hypotension"),
+])
+def test_pair_question_quotes_the_label_without_a_verdict(cds, question, must_quote):
+    r = ask(cds, question)
+    assert must_quote in r.answer.lower()
+    assert r.verification_status == "label_text_unreviewed" and not r.is_grounded
+    assert "not been reviewed" in r.answer
+    assert r.citations and all(c.url.startswith("https://dailymed") and c.text in r.answer for c in r.citations)
+    assert not r.drug_interactions, "no severity may be invented for an unreviewed pair"
+
+
+def test_pair_question_uses_the_rule_when_there_is_one(cds):
+    r = ask(cds, "Can I take aspirin with warfarin?")
+    assert r.drug_interactions[0].rule_id == "RUL-INT-001" and "RUL-INT-001" in r.answer
+    assert r.citations[0].url == r.drug_interactions[0].source_url
+
+
+@pytest.mark.parametrize("question", ["Can I take domperidone with ketoconazole?", "Can I take zombiazole with warfarin?"])
+def test_pair_with_no_information_says_not_checked(cds, question):
+    r = ask(cds, question)
+    assert r.abstained and r.verification_status == "no_reviewed_rule"
+    assert "does not mean" in r.answer and not r.citations
+
+
+def test_question_about_current_medicines_checks_them(cds):
+    r = ask(cds, "Can I take ibuprofen with my current medicines?", mode="patient",
+            patient_context=PatientContext(active_medications=["Lithium carbonate 300mg"]))
+    assert "lithium" in r.answer.lower() and r.citations
+
+
+@pytest.mark.parametrize("language", ["hi", "mr", "gu"])
+def test_not_reviewed_notice_is_localized(cds, language):
+    english = ask(cds, "Is it safe to take sildenafil with nitroglycerin?").answer
+    local = ask(cds, "Is it safe to take sildenafil with nitroglycerin?", language=language).answer
+    assert local != english and "Do not use nitroglycerin" in local
+
+
+@pytest.mark.parametrize("question", [
+    "What is the difference between metformin and glipizide?", "What are the side effects of amlodipine?",
+    "What is oxycodone/acetaminophen?", "What is hydrocodone with paracetamol?", "Symptoms of diabetes and hypertension"])
+def test_other_questions_still_go_to_retrieval(cds, question):
+    with pytest.raises(LookupError):
+        ask(cds, question)
+
+
+# --- found by probing after the first version passed ---
+
+@pytest.mark.parametrize("name,active,rule", [("Ecosprin 75", "Warfarin", "RUL-INT-001"), ("Warfarin sodium 5mg", "Aspirin EC 75 mg", "RUL-INT-001"),
+                                              ("Combiflam", "Warfarin", "RUL-INT-002")])
+def test_rule_is_found_under_the_name_typed(cds, name, active, rule):
+    """The save endpoint blocks on involved_medications, so it must hold the name exactly as entered."""
+    hits = [i for i in screen(cds, [name], [active]).interactions if i.rule_id == rule]
+    assert hits and name in hits[0].involved_medications
+
+
+@pytest.mark.parametrize("allergy,drug,status", [
+    ("penicillin", "Amoxicillin/Clavulanate 625", "critical"), ("penicillin - not severe", "Amoxicillin", "critical"),
+    ("Zerodol", "Zerodol SP", "critical"), ("penicillin", "Amoxicilin 500", "needs_review"), ("Unknown", "Amoxicillin", "needs_review"),
+    ("sulfa", "Furosemide", "no_alerts")])
+def test_more_allergy_wording(cds, allergy, drug, status):
+    assert screen(cds, [drug], allergies=[allergy]).screen_status == status
+
+
+@pytest.mark.parametrize("question", ["My mother Julie takes ibuprofen with milk", "Can I take metformin with food?", "Can I take warfarin with breakfast?",
+                                      "Is it safe to take aspirin?", "Can I drink alcohol while taking sertraline?"])
+def test_one_medicine_questions_are_not_pairs(cds, question):
+    with pytest.raises(LookupError):
+        ask(cds, question)
+
+
+def test_unknown_brand_is_named_as_unchecked(cds):
+    assert "zerodol" in ask(cds, "Can I take Zerodol with warfarin?").answer
+
+
+def test_three_medicines_show_the_rule_and_the_rest(cds):
+    r = ask(cds, "Can I take aspirin, warfarin and clarithromycin together?")
+    assert "RUL-INT-001" in r.answer and "warfarin + clarithromycin" in r.answer and "not been reviewed" in r.answer
+
+
+def test_hindi_question_with_english_setting(cds):
+    assert "RUL-INT-001" in ask(cds, "क्या मैं एस्पिरिन को वारफेरिन के साथ ले सकता हूँ?").answer
+
+
+def test_follow_up_question_keeps_the_medicine(cds):
+    r = ask(cds, "Can I take it with nitroglycerin?", conversation_history=[
+        {"role": "user", "content": "What is sildenafil used for?"}, {"role": "assistant", "content": "Sildenafil treats erectile dysfunction."}])
+    assert "sildenafil" in r.answer.lower() and r.citations
+
+
+def test_missing_label_file_means_not_checked(cds, monkeypatch):
+    from drug_module import label_evidence
+    monkeypatch.setattr(label_evidence, "load", lambda: {"names": {}, "fda_classes": {}, "words": [], "pairs": {}})
+    r = screen(cds, ["Warfarin"], ["Clarithromycin"])
+    assert r.screen_status == "no_matching_local_rule" and r.unchecked_pairs[0].label_quote is None
+    assert screen(cds, ["Amoxicillin"], allergies=["penicillin allergy"]).screen_status == "critical"

@@ -2363,3 +2363,18 @@
 - **Trade-offs**: The live checker still knows 8 pairs, so "no interaction found" is not evidence of safety. Labels are American. Five labels date from before 2020 (aspirin 2015, fexofenadine 2011, levonorgestrel 2019, polyethylene glycol 2012, xylometazoline 2011) because no newer complete one was found.
 - **Source of truth**: `data/corpus_real/` and `data/rules/medication_interactions/`. Superseded but still read by the application: `rag_module/data/faiss_index/`, `data/faiss_index_candidate/`. Unused variants and legacy data: `data/faiss_index_candidate_*` (7), `data/corpus_real_dailymed/`, `rag_module/data/dailymed_raw.json` (template-generated), `drug_module/datasets/*.csv`. None deleted.
 - **Verification**: `python scripts/build_real_corpus.py --check` and `python scripts/build_interaction_evidence.py --check` (fails if a rule quotes text that is not in its label).
+
+### DEC-073: Missing Information Is Never Reported as Safe
+- **Date**: 2026-12-16
+- **Status**: **Implemented and tested without MySQL; not clinically validated**
+- **Context**: Screening returned `safe` / `FULL` when both drugs were known but no rule covered the pair (e.g. warfarin with clarithromycin). Allergies were matched separately in Express and FastAPI by equality, so "Penicillin allergy" or "Penicilin" passed. Combiflam or Ecosprin with warfarin could be saved without an override.
+- **Decision**:
+  - `safe` is removed. Pairs without a reviewed rule are listed as unchecked, with the exact FDA label sentence and link if one exists. They carry no severity and do not block saving.
+  - One allergy matcher, `drug_module/allergy.py`. A confirmed allergy cannot be overridden. Allergy text that cannot be interpreted, including a probable typo, needs a written clinician reason.
+  - Questions about two medicines are answered from a rule, then label text marked unreviewed, then "Not checked". A probable misspelling is stated, not silently corrected.
+  - Medicine names come from the label corpus (2,436 names) plus a short list of Indian brands.
+- **Alternatives**: Assigning severity automatically from label wording was rejected because grading needs a pharmacist. Blocking every unchecked pair was rejected because, with 8 rules, it would block most prescriptions and teach doctors to click through.
+- **Trade-offs**: Doctors will see many unchecked pairs until more rules are reviewed. Labels are American, so many Indian brands are reported as unknown. Unknown-brand detection applies to English questions only and can mistake an unusual ordinary word for a medicine. Cross-reactivity between penicillin and cephalosporins is not checked; this needs a pharmacist's decision. New Hindi, Marathi and Gujarati messages need a native speaker's review.
+- **Changed test**: `cds_module/test_cds_gateway.py::test_10` expected a grounded answer for lisinopril with potassium chloride. No reviewed rule covers that pair, so it now expects quoted label text marked unreviewed.
+- **Not changed**: FAISS index, models, BM25, reranker, thresholds, verifier, emergency and injection logic.
+- **Verification**: `python -m pytest cds_module/ tests/test_clinical_knowledge_ingestion.py multilingual_module -q` and `node tests/test_prescription_save_safety.js` (real controller and screening service, faked database). The MySQL integration suites were not run.

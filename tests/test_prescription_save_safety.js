@@ -1,0 +1,110 @@
+/**
+ * Saving a prescription: real controller + real Python screening, with only the database faked (DEC-073).
+ * Needs no MySQL and starts its own screening service.   node tests/test_prescription_save_safety.js
+ */
+const { spawn } = require("child_process");
+const path = require("path");
+const assert = require("assert");
+
+const root = path.resolve(__dirname, "..");
+const src = path.join(root, "Portal Major P/Bhumi/Doctor portal/backend/src");
+const port = process.env.TEST_SCREEN_PORT || "8017";
+process.env.CDS_SERVICE_URL = `http://127.0.0.1:${port}`;
+
+let patient = { allergies: "", active: [] };
+let saved = null;
+const execute = async (sql, args = []) => {
+  if (sql.includes("GET_LOCK")) return [[{ acquired: 1 }]];
+  if (sql.includes("SELECT allergies")) return [[{ allergies: patient.allergies }]];
+  if (sql.includes("MAX(pr.prescription_date)")) return [patient.active.map((medicine_name) => ({ medicine_name }))];
+  if (sql.includes("INSERT INTO prescriptions")) { saved = { notes: args[3] }; return [{ insertId: 1 }]; }
+  if (/^\s*INSERT|RELEASE_LOCK/.test(sql)) return [{ affectedRows: 1 }];
+  if (sql.includes("FROM prescriptions") || sql.includes("medical_history")) return [[]];
+  throw new Error(`Unexpected SQL: ${sql}`);
+};
+const nothing = async () => {};
+const stub = (file, exports) => {
+  const id = require.resolve(path.join(src, file));
+  require.cache[id] = { id, filename: id, loaded: true, exports };
+};
+stub("config/db", { execute, getConnection: async () => ({ execute, beginTransaction: nothing, commit: nothing, rollback: nothing, release() {} }) });
+stub("services/doctorAuthorizationService", { getDoctorByUserId: async () => ({ doctor_id: 1 }), isDoctorAuthorizedForPatient: async () => true });
+const controller = require(process.env.TEST_CONTROLLER || path.join(src, "controllers/doctorController"));
+
+const call = (handler, body) => new Promise((resolve, reject) => {
+  const res = { status(c) { this.code = c; return this; }, json(data) { resolve({ status: this.code, data }); } };
+  handler({ user: { user_id: 1 }, headers: {}, body }, res).catch(reject);
+});
+const save = (name, p, reason) => {
+  patient = { allergies: "", active: [], ...p };
+  saved = null;
+  return call(controller.createPrescription, {
+    patient_id: 1, medicines: [{ medicine_name: name }], safety_override: Boolean(reason), safety_override_reason: reason
+  });
+};
+
+const tests = {
+  "confirmed allergy blocks and a reason cannot override it": async () => {
+    const r = await save("Amoxicillin 500mg", { allergies: "Penicillin allergy" }, "patient insists on it");
+    assert.deepStrictEqual([r.status, r.data.cannot_override, saved], [422, true, null]);
+  },
+  "members only the old Node list knew still block": async () => {
+    for (const [drug, allergies] of [["Cloxacillin", "penicillin"], ["Ecosprin", "NSAID"], ["Meloxicam", "aspirin"], ["Simvastatin", "statin"], ["Keflex", "cephalexin"]]) {
+      const r = await save(drug, { allergies });
+      assert.strictEqual(r.data.cannot_override, true, `${drug} with ${allergies}: ${JSON.stringify(r)}`);
+    }
+  },
+  "misspelt allergy needs a written reason, which is recorded": async () => {
+    const r = await save("Amoxicillin", { allergies: "Penicilin" });
+    assert.deepStrictEqual([r.status, r.data.rule_id, r.data.safety_override_required, saved], [422, "ALLERGY_REVIEW_RULE", true, null]);
+    const again = await save("Amoxicillin", { allergies: "Penicilin" }, "Confirmed: no penicillin allergy");
+    assert.strictEqual(again.status, 201);
+    assert.ok(saved.notes.includes("Confirmed: no penicillin allergy"));
+  },
+  "major interaction is caught under Indian brand names": async () => {
+    for (const name of ["Combiflam", "Ecosprin 75", "Aspirin"]) {
+      const r = await save(name, { active: ["Warfarin 5mg"] });
+      assert.deepStrictEqual([r.status, r.data.safety_override_required, saved], [422, true, null], `${name}: ${JSON.stringify(r)}`);
+    }
+  },
+  "unchecked pair does not block saving": async () => {
+    assert.strictEqual((await save("Clarithromycin", { active: ["Warfarin"] })).status, 201);
+  },
+  "no known allergies saves": async () => {
+    assert.strictEqual((await save("Amoxicillin", { allergies: "No known drug allergies" })).status, 201);
+  },
+  "interaction between two old medicines does not block a new one": async () => {
+    assert.strictEqual((await save("Metformin", { active: ["Warfarin", "Aspirin"] })).status, 201);
+  },
+  "screening endpoint forwards the new fields": async () => {
+    patient = { allergies: "Penicilin", active: ["Clarithromycin"] };
+    const { data } = await call(controller.screenPrescriptionSafety, { patient_id: 1, candidate_medications: ["Warfarin"] });
+    assert.strictEqual(data.screen_status, "needs_review");
+    assert.strictEqual(data.allergy_reviews.length, 1);
+    assert.ok(data.unchecked_pairs[0].label_quote);
+  },
+  "nothing is saved when screening is down": async () => {
+    service.kill();
+    await new Promise((r) => setTimeout(r, 1500));
+    const r = await save("Amoxicillin", {}, "long enough reason");
+    assert.deepStrictEqual([r.status, saved], [503, null]);
+  }
+};
+
+const service = spawn("python", ["-c", [
+  "import uvicorn", "from fastapi import FastAPI", "from cds_module.router import router",
+  "app = FastAPI()", "app.include_router(router)", `uvicorn.run(app, host='127.0.0.1', port=${port}, log_level='error')`
+].join("\n")], { cwd: root, stdio: ["ignore", "ignore", "inherit"] });
+
+(async () => {
+  let failed = 0;
+  for (let i = 0; i < 120; i++) {
+    try { await fetch(`${process.env.CDS_SERVICE_URL}/openapi.json`); break; } catch { await new Promise((r) => setTimeout(r, 1000)); }
+  }
+  for (const [name, run] of Object.entries(tests)) {
+    try { await run(); console.log(`PASS ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}\n     ${e.message.split("\n").slice(0, 12).join("\n     ")}`); }
+  }
+  service.kill();
+  console.log(`${Object.keys(tests).length - failed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+})();

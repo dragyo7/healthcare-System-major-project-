@@ -877,7 +877,7 @@ export default function DoctorPrescriptions() {
                       {t("Safety Verification Complete") || "Safety Verification Complete"}:{" "}
                     </span>
                     <span>
-                      {safetyData?.interactions?.length || 0} {t("interactions") || "interactions"}, {safetyData?.contraindications?.length || 0} {t("contraindications") || "contraindications"}.
+                      {safetyData?.interactions?.length || 0} {t("interactions") || "interactions"}, {safetyData?.contraindications?.length || 0} {t("contraindications") || "contraindications"}, {safetyData?.unchecked_pairs?.length || 0} {t("pairs not checked")}.
                     </span>
                     {safetyOverrideReason && (
                       <span className="block mt-0.5 text-rose-600 dark:text-rose-400 font-medium">
