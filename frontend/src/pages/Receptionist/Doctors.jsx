@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDoctorName } from "../../utils/formatters";
 import {
   Activity,
   Search,
@@ -305,7 +306,7 @@ export default function ReceptionistDoctors() {
                     <span>Physician Account Provisioned Successfully!</span>
                   </div>
                   <p className="text-xs">
-                    Dr. {createdDoctorInfo.doctor?.full_name} has been enrolled in the active medical roster (#{createdDoctorInfo.doctor?.doctor_id}).
+                    {formatDoctorName(createdDoctorInfo.doctor?.full_name)} has been enrolled in the active medical roster (#{createdDoctorInfo.doctor?.doctor_id}).
                   </p>
                 </div>
 

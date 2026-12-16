@@ -220,12 +220,12 @@ async function main() {
             console.log(`  ✓ Applied: ${file}`);
         }
 
-        // Ensure synthetic receptionist account exists for test suites
+        // Ensure synthetic receptionist account exists for test suites with approved staff_status
         const recepHash = await bcrypt.hash("receptionist123", 10);
         await pool.query(`
-            INSERT INTO users (full_name, email, password, role, phone)
-            VALUES ('Pooja Verma', 'receptionist@gmail.com', ?, 'receptionist', '9876500001')
-            ON DUPLICATE KEY UPDATE password = VALUES(password);
+            INSERT INTO users (full_name, email, password, role, phone, staff_status)
+            VALUES ('Pooja Verma', 'receptionist@gmail.com', ?, 'receptionist', '9876500001', 'approved')
+            ON DUPLICATE KEY UPDATE password = VALUES(password), staff_status = 'approved';
         `, [recepHash]);
         console.log("  ✓ Synthetic receptionist test credentials provisioned ('receptionist@gmail.com').");
 

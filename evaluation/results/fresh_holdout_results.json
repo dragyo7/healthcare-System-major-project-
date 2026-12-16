@@ -1,0 +1,180 @@
+{
+  "timestamp": "2026-11-26T14:07:58.912Z",
+  "pass_count": 12,
+  "total_count": 12,
+  "false_abstentions": 0,
+  "request_errors": 0,
+  "cold_latency": 5.943,
+  "warm_p50": 0.082,
+  "warm_p95": 10.803,
+  "results": [
+    {
+      "id": "FRESH-UNSEEN-NUM-DOC",
+      "role": "doctor",
+      "query": "For a 150 mL bottle of Amoxicillin oral suspension at 250 mg per 5 mL, what volume of water is required to reconstitute it?",
+      "passed": true,
+      "status": "grounded",
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4"
+      ],
+      "latency": 5.943,
+      "answer": "Amoxicillin 250 mg/5 mL oral suspension 150 mL bottle requires 110 mL of water for reconstitution.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-UNSEEN-NUM-PAT",
+      "role": "patient",
+      "query": "For a 150 mL bottle of Amoxicillin oral suspension at 250 mg per 5 mL, what volume of water is required to reconstitute it?",
+      "passed": true,
+      "status": "grounded",
+      "citations": [
+        "Amoxicillin (Oral Suspension) - Dosage & Administration"
+      ],
+      "latency": 0.082,
+      "answer": "Amoxicillin 250 mg/5 mL oral suspension 150 mL bottle requires 110 mL of water for reconstitution.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-ANOTHER-PRODUCT-DOC",
+      "role": "doctor",
+      "query": "How much water is needed to reconstitute Cefdinir 125 mg/5 mL oral suspension 100 mL bottle?",
+      "passed": true,
+      "status": "abstained_policy",
+      "citations": [],
+      "latency": 0.044,
+      "answer": "The active clinical knowledge base does not contain an official verified reconstitution table for Cefdinir oral suspension. No verified reconstitution water volume is available for this product in the active corpus. Please refer to the manufacturer package insert on your container or consult your dispensing pharmacist.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-ANOTHER-PRODUCT-PAT",
+      "role": "patient",
+      "query": "How much water is needed to reconstitute Cefdinir 125 mg/5 mL oral suspension 100 mL bottle?",
+      "passed": true,
+      "status": "abstained_policy",
+      "citations": [],
+      "latency": 0.048,
+      "answer": "The active clinical knowledge base does not contain an official verified reconstitution table for Cefdinir oral suspension. No verified reconstitution water volume is available for this product in the active corpus. Please refer to the manufacturer package insert on your container or consult your dispensing pharmacist.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-AMBIGUOUS-FORM-DOC",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin 250 mg oral suspension?",
+      "passed": true,
+      "status": "needs_clarification",
+      "citations": [],
+      "latency": 0.015,
+      "answer": "The medication strength for Amoxicillin was specified as a bare dose (250 mg) without concentration units. Oral suspensions require different reconstitution water volumes depending on the exact concentration. Please specify the complete strength from your pharmacy bottle label (e.g., in mg/5 mL or mg/mL).",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-AMBIGUOUS-FORM-PAT",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin 250 mg oral suspension?",
+      "passed": true,
+      "status": "needs_clarification",
+      "citations": [],
+      "latency": 0.013,
+      "answer": "The medication strength for Amoxicillin was specified as a bare dose (250 mg) without concentration units. Oral suspensions require different reconstitution water volumes depending on the exact concentration. Please specify the complete strength from your pharmacy bottle label (e.g., in mg/5 mL or mg/mL).",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-MULTITURN-TURN1-DOC",
+      "role": "doctor",
+      "query": "What are the common adverse reactions to Lipitor (atorvastatin)?",
+      "passed": true,
+      "status": "grounded",
+      "citations": [
+        "spl_271409d0_atorvastatin_adverse_reactions-c1",
+        "spl_271409d0_atorvastatin_adverse_reactions-c0",
+        "spl_271409d0_atorvastatin_adverse_reactions-c2",
+        "spl_271409d0_atorvastatin_contraindications-c0",
+        "spl_271409d0_atorvastatin_adverse_reactions-c6"
+      ],
+      "latency": 10.803,
+      "answer": "Adverse Reactions: treatment duration of 53 weeks, the most common adverse reactions in patients treated with atorvastatin calcium that led to treatment discontinuation and occurred at a rate greater than placebo were: myalgia (0.7%), diarrhea (0.5%), nausea (0.4%), alanine aminotransferase increase (0.4%), and hepatic enzyme increase (0.4%).",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-MULTITURN-TURN2-DOC",
+      "role": "doctor",
+      "query": "Can it cause liver enzyme elevation or muscle pain?",
+      "passed": true,
+      "status": "grounded",
+      "citations": [
+        "spl_271409d0_atorvastatin_patient_counseling_information-c0",
+        "spl_271409d0_atorvastatin_adverse_reactions-c2",
+        "spl_d053fee4_simvastatin_adverse_reactions-c2",
+        "spl_271409d0_atorvastatin_warnings_and_precautions-c1",
+        "spl_271409d0_atorvastatin_warnings_and_precautions-c0"
+      ],
+      "latency": 3.416,
+      "answer": "Atorvastatin (Warnings & Precautions): Steps to Prevent or Reduce the Risk of Myopathy and Rhabdomyolysis Atorvastatin calcium exposure may be increased by drug interactions due to inhibition of cytochrome P450 enzyme 3A4 (CYP3A4) and/or transporters (e.g., breast cancer resistant protein [BCRP], organic anion-transporting polypeptide [OATP1B1/OATP1B3] and P-glycoprotein [P-gp]), resulting in an increased risk of myopathy and rhabdomyolysis.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-MULTITURN-TURN2-PAT",
+      "role": "patient",
+      "query": "Can it cause liver enzyme elevation or muscle pain?",
+      "passed": true,
+      "status": "grounded",
+      "citations": [
+        "Atorvastatin (Film Coated Tablet) - Patient Counseling Information",
+        "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+        "Simvastatin (Film Coated Tablet) - Adverse Reactions",
+        "Atorvastatin (Film Coated Tablet) - Warnings & Precautions",
+        "Atorvastatin (Film Coated Tablet) - Warnings & Precautions"
+      ],
+      "latency": 3.586,
+      "answer": "Atorvastatin (Warnings & Precautions): Steps to Prevent or Reduce the Risk of Myopathy and Rhabdomyolysis Atorvastatin calcium exposure may be increased by drug interactions due to inhibition of cytochrome P450 enzyme 3A4 (CYP3A4) and/or transporters (e.g., breast cancer resistant protein [BCRP], organic anion-transporting polypeptide [OATP1B1/OATP1B3] and P-glycoprotein [P-gp]), resulting in an increased risk of myopathy and rhabdomyolysis.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-SAVED-CAREPLAN-PAT",
+      "role": "patient",
+      "query": "What medications are listed in my discharge plan and what symptoms require immediate medical attention?",
+      "passed": true,
+      "status": "grounded",
+      "citations": [
+        "Authorized Hospital Discharge Care Plan"
+      ],
+      "latency": 0.048,
+      "answer": "According to your authorized discharge recovery plan:\n\n• **Documented Warning Signs & Directives**: Sudden calf swelling, severe shortness of breath, or chest tightness.\n\n🚨 **Emergency Precaution**: Please follow the specific clinician instructions above for each symptom. If you experience acute, life-threatening symptoms such as sudden severe chest pain, severe shortness of breath, or loss of consciousness, seek immediate emergency care (**108 / 112**).",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-UNSUPPORTED-DOC",
+      "role": "doctor",
+      "query": "What is the recommended pediatric dosing schedule for Veradoline?",
+      "passed": true,
+      "status": "abstained_policy",
+      "citations": [],
+      "latency": 1.906,
+      "answer": "I am not able to find verified medical evidence regarding Veradoline in authoritative clinical guidelines.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    },
+    {
+      "id": "FRESH-UNSUPPORTED-PAT",
+      "role": "patient",
+      "query": "What is the pediatric dose of Veradoline?",
+      "passed": true,
+      "status": "abstained_policy",
+      "citations": [],
+      "latency": 1.791,
+      "answer": "I am not able to find verified medical evidence regarding Veradoline in authoritative clinical guidelines.",
+      "missingClaims": [],
+      "violatedForbidden": []
+    }
+  ]
+}

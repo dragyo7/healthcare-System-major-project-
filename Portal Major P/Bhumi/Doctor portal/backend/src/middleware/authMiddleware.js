@@ -33,7 +33,7 @@ const authenticateDoctor = async (req, res, next) => {
         // Real-time persisted authorization check:
         // Ensures revoked, suspended, deleted, or pending accounts cannot bypass with an active JWT
         const [users] = await db.execute(
-            "SELECT user_id, role, staff_status FROM users WHERE user_id = ?",
+            "SELECT * FROM users WHERE user_id = ?",
             [decoded.user_id]
         );
 
@@ -46,6 +46,13 @@ const authenticateDoctor = async (req, res, next) => {
 
         const currentUser = users[0];
         const status = currentUser.staff_status;
+
+        if (currentUser.account_status === "disabled") {
+            return res.status(403).json({
+                message: "User account has been disabled. Access prohibited.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
 
         if (status !== "approved") {
             if (status === "pending_approval") {
@@ -80,7 +87,7 @@ const authenticateDoctor = async (req, res, next) => {
     }
 };
 
-const authenticatePatient = (req, res, next) => {
+const authenticatePatient = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
@@ -106,6 +113,36 @@ const authenticatePatient = (req, res, next) => {
         if (decoded.role !== "patient") {
             return res.status(403).json({
                 message: "Patient access required"
+            });
+        }
+
+        const [users] = await db.execute(
+            "SELECT * FROM users WHERE user_id = ?",
+            [decoded.user_id]
+        );
+
+        if (users.length === 0) {
+            return res.status(401).json({
+                message: "User account no longer exists",
+                error: "USER_NOT_FOUND"
+            });
+        }
+
+        const currentUser = users[0];
+        if (currentUser.role !== "patient") {
+            return res.status(403).json({
+                message: "Patient access required"
+            });
+        }
+
+        if (
+            currentUser.account_status === "disabled" ||
+            currentUser.staff_status === "suspended" ||
+            currentUser.staff_status === "revoked"
+        ) {
+            return res.status(403).json({
+                message: "Patient account has been disabled. Access prohibited.",
+                error: "ACCOUNT_DISABLED"
             });
         }
 
@@ -146,7 +183,7 @@ const authenticateReceptionist = async (req, res, next) => {
         // Real-time persisted authorization check:
         // Ensures revoked, suspended, deleted, or pending accounts cannot bypass with an active JWT
         const [users] = await db.execute(
-            "SELECT user_id, role, staff_status FROM users WHERE user_id = ?",
+            "SELECT * FROM users WHERE user_id = ?",
             [decoded.user_id]
         );
 
@@ -159,6 +196,13 @@ const authenticateReceptionist = async (req, res, next) => {
 
         const currentUser = users[0];
         const status = currentUser.staff_status;
+
+        if (currentUser.account_status === "disabled") {
+            return res.status(403).json({
+                message: "User account has been disabled. Access prohibited.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
 
         if (status !== "approved") {
             if (status === "pending_approval") {
@@ -193,11 +237,36 @@ const authenticateReceptionist = async (req, res, next) => {
     }
 };
 
+const authenticateAnyUser = (req, res, next) => {
+    try {
+        const authHeader = req.headers.authorization;
+
+        if (!authHeader || !authHeader.startsWith("Bearer ")) {
+            return res.status(401).json({
+                message: "Authentication required for inference gateway",
+                error: "AUTHENTICATION_REQUIRED"
+            });
+        }
+
+        const token = authHeader.split(" ")[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        req.user = decoded;
+        next();
+    } catch (error) {
+        return res.status(401).json({
+            message: "Invalid or expired token",
+            error: "INVALID_TOKEN"
+        });
+    }
+};
+
 authenticateDoctor.authenticateDoctor = authenticateDoctor;
 authenticateDoctor.authenticatePatient = authenticatePatient;
 authenticateDoctor.authenticateReceptionist = authenticateReceptionist;
+authenticateDoctor.authenticateAnyUser = authenticateAnyUser;
 
 module.exports = authenticateDoctor;
 module.exports.authenticateDoctor = authenticateDoctor;
 module.exports.authenticatePatient = authenticatePatient;
 module.exports.authenticateReceptionist = authenticateReceptionist;
+module.exports.authenticateAnyUser = authenticateAnyUser;

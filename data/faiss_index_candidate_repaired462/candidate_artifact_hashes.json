@@ -1,0 +1,12 @@
+{
+  "corpus_version": "candidate-v2.12.2-batch2-repaired-462",
+  "timestamp": "2026-11-24T23:50:00Z",
+  "total_chunks": 462,
+  "hashes": {
+    "candidate_chunks.json": "1a5f3a005a501eb46f4f58e32ee43e9cb04109ca20d2ae0cdb8e9f3e9aefb1d4",
+    "candidate_provenance_manifest.json": "36734c6de899b7a002772884101dd68598ee5be33e1e6ffbd60eab8120ed3c66",
+    "candidate_index.bin": "764726052b2234edb044f1e74ea1bc3f0cdabf4da099057d8f8db3f3906e62bd",
+    "candidate_bm25.pkl": "f50cae892db4edc39dd8ff5dc37ce4a3a06faeade98f2faa05c6d8369c9bac50",
+    "candidate_meta.pkl": "877a11e0d20c992a36f267447c6c74ab5ca2b4d200aa639a14fe83fa2c1ebe0c"
+  }
+}

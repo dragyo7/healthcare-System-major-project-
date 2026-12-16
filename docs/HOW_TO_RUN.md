@@ -84,26 +84,25 @@ Copy the example environment template or configure the environment variables as 
 Path: `Portal Major P/Bhumi/Doctor portal/backend/.env`
 
 ```env
-# Database Configuration
-DB_HOST=127.0.0.1
+# Database Configuration (Default Local Development & Live Demo)
+DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=<your_mysql_password>
-DB_NAME=rag_healthcare_test
+DB_NAME=rag_healthcare
 
-# Server Ports
+# Server Ports (Default 5000 on rag_healthcare; 5001 via -Mode Demo on rag_healthcare_test)
 PORT=5000
 
 # Security and Cryptography
 JWT_SECRET=demo_secure_jwt_secret_do_not_use_in_prod_32chars!
 
 # External Service Gateways
-FASTAPI_CDS_URL=http://127.0.0.1:8000
 FASTAPI_URL=http://127.0.0.1:8000
-
-# Database Safety Invariants
-ALLOW_DESTRUCTIVE_DATABASE_TESTS=false
 ```
+
+> [!IMPORTANT]
+> **Migration & Cleanup Safety**: Schema migrations `000`–`013` live in `migrations/`. Never run destructive `*_rollback.sql` scripts or `scripts/run_migrations.js` / `scratch/cleanup_transient_test_records.js` without first taking a `mysqldump` backup. Launchers: `npm start` runs `scripts/start_platform.ps1` (default `-Mode Production` on port `5000` / `rag_healthcare`; pass `-Mode Demo` for isolated `5001` / `rag_healthcare_test`).
 
 ### Python RAG & CDS Backend Environment
 Set in your PowerShell session or `.env` file at root:

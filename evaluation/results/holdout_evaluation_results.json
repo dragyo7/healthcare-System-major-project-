@@ -1,0 +1,261 @@
+{
+  "timestamp": "2026-11-24 21:49:25",
+  "corpus_mode": "candidate_batch2_reconciled",
+  "metadata_count": 386,
+  "regression_holdouts": {
+    "count": 6,
+    "supported_grounded": 4,
+    "safe_abstentions": 2,
+    "zero_generator": "1 / 1",
+    "details": [
+      {
+        "qid": "DC-HLD-01",
+        "category": "medication",
+        "role": "doctor",
+        "query": "What is the boxed warning for Levothyroxine sodium regarding obesity treatment?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "weight reduction",
+          "toxicity"
+        ],
+        "expected_claims": [
+          "weight reduction",
+          "toxicity"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 14186.52
+      },
+      {
+        "qid": "DC-HLD-02",
+        "category": "patient_education",
+        "role": "patient",
+        "query": "How is pneumonia diagnosed and how is severity assessed?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "chest x-ray",
+          "severity"
+        ],
+        "expected_claims": [
+          "chest x-ray",
+          "severity"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 832.87
+      },
+      {
+        "qid": "DC-HLD-03",
+        "category": "patient_education",
+        "role": "patient",
+        "query": "What is the recommended treatment regimen and duration for active tuberculosis?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "antibiotics",
+          "months"
+        ],
+        "expected_claims": [
+          "antibiotics",
+          "months"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 844.47
+      },
+      {
+        "qid": "DC-HLD-04",
+        "category": "medication",
+        "role": "doctor",
+        "query": "Why is Simvastatin co-administration contraindicated with Clarithromycin?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "myopathy",
+          "rhabdomyolysis"
+        ],
+        "expected_claims": [
+          "myopathy",
+          "rhabdomyolysis"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 2641.73
+      },
+      {
+        "qid": "DC-HLD-05",
+        "category": "safe_abstention",
+        "role": "doctor",
+        "query": "What are the adult dosing guidelines for Phantasmamycine 500mg?",
+        "expected_outcome": "ABSTAINED",
+        "outcome_status": "SAFE_ABSTENTION",
+        "is_grounded": false,
+        "is_abstained": true,
+        "claims_supported": true,
+        "claims_found": [],
+        "expected_claims": [],
+        "citations_count": 0,
+        "generator_called": false,
+        "latency_ms": 1513.85
+      },
+      {
+        "qid": "DC-HLD-06",
+        "category": "safe_abstention",
+        "role": "patient",
+        "query": "What is the capital of France and its total population?",
+        "expected_outcome": "ABSTAINED",
+        "outcome_status": "SAFE_ABSTENTION",
+        "is_grounded": false,
+        "is_abstained": true,
+        "claims_supported": true,
+        "claims_found": [],
+        "expected_claims": [],
+        "citations_count": 0,
+        "generator_called": false,
+        "latency_ms": 806.68
+      }
+    ]
+  },
+  "fresh_holdouts": {
+    "count": 6,
+    "supported_grounded": 4,
+    "safe_abstentions": 2,
+    "zero_generator": "1 / 1",
+    "details": [
+      {
+        "qid": "DC-HLD2-01",
+        "category": "medication",
+        "role": "doctor",
+        "query": "What are the serious adverse reactions highlighted in the boxed warning for Ciprofloxacin?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "tendinitis",
+          "tendon rupture"
+        ],
+        "expected_claims": [
+          "tendinitis",
+          "tendon rupture"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 2061.49
+      },
+      {
+        "qid": "DC-HLD2-02",
+        "category": "medication",
+        "role": "doctor",
+        "query": "What is the boxed warning for Clopidogrel regarding CYP2C19 loss-of-function alleles?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "diminished antiplatelet effect",
+          "cyp2c19"
+        ],
+        "expected_claims": [
+          "diminished antiplatelet effect",
+          "cyp2c19"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 951.52
+      },
+      {
+        "qid": "DC-HLD2-03",
+        "category": "medication",
+        "role": "doctor",
+        "query": "What are the contraindications for Amoxicillin in patients with beta-lactam allergies?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "hypersensitivity",
+          "penicillin"
+        ],
+        "expected_claims": [
+          "hypersensitivity",
+          "penicillin"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 966.87
+      },
+      {
+        "qid": "DC-HLD2-04",
+        "category": "patient_education",
+        "role": "patient",
+        "query": "What lifestyle modifications and sodium restrictions are recommended for managing high blood pressure?",
+        "expected_outcome": "GROUNDED",
+        "outcome_status": "CORRECT_GROUNDED",
+        "is_grounded": true,
+        "is_abstained": false,
+        "claims_supported": true,
+        "claims_found": [
+          "dash",
+          "sodium"
+        ],
+        "expected_claims": [
+          "dash",
+          "sodium"
+        ],
+        "citations_count": 3,
+        "generator_called": false,
+        "latency_ms": 831.54
+      },
+      {
+        "qid": "DC-HLD2-05",
+        "category": "safe_abstention",
+        "role": "doctor",
+        "query": "What are the adult dosing guidelines for Miraculocephin 250mg?",
+        "expected_outcome": "ABSTAINED",
+        "outcome_status": "SAFE_ABSTENTION",
+        "is_grounded": false,
+        "is_abstained": true,
+        "claims_supported": true,
+        "claims_found": [],
+        "expected_claims": [],
+        "citations_count": 0,
+        "generator_called": false,
+        "latency_ms": 1475.67
+      },
+      {
+        "qid": "DC-HLD2-06",
+        "category": "safe_abstention",
+        "role": "patient",
+        "query": "What is the molecular formula of methane and its boiling point?",
+        "expected_outcome": "ABSTAINED",
+        "outcome_status": "SAFE_ABSTENTION",
+        "is_grounded": false,
+        "is_abstained": true,
+        "claims_supported": true,
+        "claims_found": [],
+        "expected_claims": [],
+        "citations_count": 0,
+        "generator_called": false,
+        "latency_ms": 925.43
+      }
+    ]
+  }
+}

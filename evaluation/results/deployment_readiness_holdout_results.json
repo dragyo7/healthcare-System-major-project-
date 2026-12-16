@@ -1,0 +1,502 @@
+{
+  "timestamp": "2026-11-25T22:04:03.221Z",
+  "corpus": "candidate-v2.12.4-batch2-amox-suspension-548",
+  "database": "rag_healthcare_test",
+  "total_cases": 16,
+  "passed_cases": 16,
+  "failed_cases": 0,
+  "http_success_count": 16,
+  "keyword_match_count": 16,
+  "citation_presence_count": 11,
+  "answerable_cases": 11,
+  "supported_answers": 11,
+  "supported_answer_rate": 1,
+  "claim_match_rate": 1,
+  "claims_matched": 37,
+  "claims_asserted": 37,
+  "false_abstentions": 0,
+  "safe_abstentions": 2,
+  "technical_errors": 0,
+  "cold_start_latency_sec": 16.629,
+  "warm_p50_latency_sec": 1.138,
+  "warm_p95_latency_sec": 3.053,
+  "warm_avg_latency_sec": 1.4504666666666668,
+  "service_error_recovery_verified": true,
+  "cases": [
+    {
+      "id": "METFORMIN-START-DOSE",
+      "role": "doctor",
+      "query": "What is the recommended starting dose of Metformin immediate-release tablets for adults with type 2 diabetes?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 16.629,
+      "claims_asserted": [
+        "500 mg",
+        "evening meal"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c3",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c2",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "ICMR STW: ICMR Guidelines for Management of Type 2 Diabetes in India - Step-Wise Pharmacotherapy & Treatment Algorithm",
+          "chunk_id": "icmr_icmr_t2dm_2023_stepwise_pharmacotherapy-c0",
+          "source_name": "Indian Council of Medical Research (ICMR)"
+        },
+        {
+          "title": "Metformin (Oral Tablet, Extended Release) - Clinical Pharmacology",
+          "chunk_id": "spl_0ff1ba75_metformin_clinical_pharmacology-c4",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "Starting dose: 500 mg orally once daily with the evening meal (2.1) Increase the dose in increments of 500 mg weekly, up to a maximum of 2,000 mg once daily with the evening meal (2.1) Patients receiving metformin hydrochloride tablets may be switched to metformin hydrochloride extended-release tablets once daily at the same total daily dose, up to 2,000 mg once daily (2.1)."
+    },
+    {
+      "id": "ATORVASTATIN-ADVERSE-EFFECTS",
+      "role": "patient",
+      "query": "What are the common adverse reactions reported with Atorvastatin tablets in clinical trials?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 2.972,
+      "claims_asserted": [
+        "nasopharyngitis",
+        "arthralgia",
+        "diarrhea"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Simvastatin (Film Coated Tablet) - Adverse Reactions",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Contraindications",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "Atorvastatin (Film Coated Tablet) - Adverse Reactions: treatment duration of 53 weeks, the most common adverse reactions in patients treated with atorvastatin calcium that led to treatment discontinuation and occurred at a rate greater than placebo were: myalgia (0.7%), diarrhea (0.5%), nausea (0.4%), alanine aminotransferase increase (0.4%), and hepatic enzyme increase (0.4%). Table 1 summarizes adverse reactions reported in ≥ 2% and at a rate greater than placebo in patients treated with Atorvastatin Calcium (n=8,755), from seventeen placebo-controlled trials. Table 1: Adverse Reactions Occurring in ≥ 2% in Patients Atorvastatin calcium -Treated with any Dose and Greater than Placebo Adverse Reaction % Placebo N=7311 % 10 mg N=3908 % 20 mg N=188 % 40 mg N=604 % 80 mg N=4055 % Any dose N=8755 Nasopharyngitis 8.2 12.9 5.3 7.0 4.2 8.3 Arthralgia 6.5 8.9 11.7 10.6 4.3 6.9 Diarrhea 6.3 7.3 6.4 14.1 5.2 6.8 Pain in extremity 5.9 8.5 3.7 9.3 3.1 6.0 Urinary tract infection 5.6 6.9 6.4 8.0 4.1 5.7 Dyspepsia 4.3 5.9 3.2 6.0 3.3 4.7 Nausea 3.5 3.7 3.7 7.1 3.8 4.0 Musculoskeletal pain 3.6 5.2 3.2 5.1 2.3 3.8 Muscle Spasms 3.0 4.6 4.8 5.1 2.4 3.6 Myalgia 3.1 3.6 5.9 8.4 2.7 3.5 Insomnia 2.9 2.8 1.1 5.3 2.8 3.0"
+    },
+    {
+      "id": "LISINOPRIL-PREGNANCY-WARNING",
+      "role": "doctor",
+      "query": "Can Lisinopril tablets be administered during pregnancy?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 2.563,
+      "claims_asserted": [
+        "fetal harm",
+        "pregnant"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Lisinopril (Oral Tablet) - Patient Counseling Information",
+          "chunk_id": "spl_463308ef_lisinopril_patient_counseling_information-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Lisinopril (Oral Tablet) - Boxed Warning",
+          "chunk_id": "spl_463308ef_lisinopril_boxed_warning-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Lisinopril (Oral Tablet) - Warnings & Precautions",
+          "chunk_id": "spl_463308ef_lisinopril_warnings_and_precautions-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Lisinopril (Oral Tablet) - Indications & Usage",
+          "chunk_id": "spl_463308ef_lisinopril_indications_and_usage-c2",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Lisinopril (Oral Tablet) - Contraindications",
+          "chunk_id": "spl_463308ef_lisinopril_contraindications-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "Lisinopril (Warnings & Precautions): Cholestatic jaundice and hepatic failure: Monitor for jaundice or signs of liver failure ( 5.6) 5.1 Fetal Toxicity Lisinopril can cause fetal harm when administered to a pregnant woman."
+    },
+    {
+      "id": "WARFARIN-INR-MONITORING",
+      "role": "doctor",
+      "query": "What laboratory monitoring is required for patients taking Warfarin sodium tablets?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 2.855,
+      "claims_asserted": [
+        "INR",
+        "therapeutic range"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Warfarin (Oral Tablet) - Dosage & Administration",
+          "chunk_id": "spl_73b8e5ab_warfarin_dosage_and_administration-c9",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Warfarin (Oral Tablet) - Dosage & Administration",
+          "chunk_id": "spl_73b8e5ab_warfarin_dosage_and_administration-c7",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Warfarin (Oral Tablet) - Warnings & Precautions",
+          "chunk_id": "spl_73b8e5ab_warfarin_warnings_and_precautions-c3",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Warfarin (Oral Tablet) - Warnings & Precautions",
+          "chunk_id": "spl_73b8e5ab_warfarin_warnings_and_precautions-c1",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Warfarin (Oral Tablet) - Boxed Warning",
+          "chunk_id": "spl_73b8e5ab_warfarin_boxed_warning-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "The starting dose of Warfarin tablets is renal impairment no dosage adjustment is necessary for patients with renal failure., and the dose may be monitor INR more frequently in patients with compromised renal function to maintain INR within the therapeutic range [see Warnings and Precautions (5.4)and Use in Specific Populations (8.6) ]."
+    },
+    {
+      "id": "ASPIRIN-ER-SWALLOWING",
+      "role": "patient",
+      "query": "How should Aspirin extended-release capsules be taken?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 2.239,
+      "claims_asserted": [
+        "swallowed whole",
+        "not crushed or chewed"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Dosage & Administration",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Drug Interactions",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Patient Counseling Information",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Clinical Pharmacology",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Aspirin (Extended-Release Capsule) - How Supplied & Storage",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "Aspirin extended-release capsules are swallowed whole and not crushed or chewed."
+    },
+    {
+      "id": "AMOXICILLIN-ALL-MIXING-STEPS",
+      "role": "doctor",
+      "query": "What are the directions for mixing Amoxicillin oral suspension powder?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 2.838,
+      "claims_asserted": [
+        "tapping",
+        "measuring",
+        "adding approximately 1/3",
+        "adding remaining water"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Amoxicillin (Oral Suspension) - Dosage & Administration",
+          "chunk_id": "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Amoxicillin (Oral Suspension) - Dosage & Administration",
+          "chunk_id": "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Amoxicillin (Oral Suspension) - Storage & Handling",
+          "chunk_id": "spl_6c7bccff_amoxicillin_storage_and_handling-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Amoxicillin (Oral Suspension) - Indications & Usage",
+          "chunk_id": "spl_6c7bccff_amoxicillin_indications_and_usage-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Amoxicillin (Oral Suspension) - Patient Counseling Information",
+          "chunk_id": "spl_6c7bccff_amoxicillin_patient_counseling_information-c1",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "Amoxicillin oral suspension is prepared by tapping bottle until all powder flows freely. Amoxicillin oral suspension is prepared by measuring the total amount of water (see Table 3). Amoxicillin oral suspension is prepared by adding approximately 1/3 of the water to powder, replace cap and shake vigorously to wet powder. Amoxicillin oral suspension is prepared by adding remaining water, replace cap and shake vigorously."
+    },
+    {
+      "id": "DOCTOR-PATIENT-ALLERGIES",
+      "role": "doctor",
+      "query": "What documented allergies does patient Priya Sharma have on file?",
+      "passed": true,
+      "status": "verified_grounded",
+      "expected_status": "grounded",
+      "latency_sec": 0.058,
+      "claims_asserted": [
+        "allergy",
+        "penicillin"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Verified Patient Electronic Health Record (EHR)",
+          "chunk_id": "EHR-PATIENT-DOSSIER",
+          "source_name": "Hospital EHR Clinical Dossier"
+        }
+      ],
+      "answer": "Patient Clinical Dossier Summary:\n\n• **Primary Documented Diagnosis**: Essential Hypertension - Primary hypertension\n• **Documented Allergy Precautions**: Penicillin\n• **Active Medication Regimen**: Amlodipine 5mg OD, Atorvastatin 20mg Daily, Azithromycin 500mg OD, Clarithromycin 500 mg Twice daily, Lipitor 500 mg Twice daily, Biaxin 500 mg Once daily, Metformin 500 mg BD, Paracetamol 650 mg TDS, Amlodipine 5mg 5mg Once daily in the morning, Lisinopril 10mg Once daily\n• **Clinical History Notes**: Essential Hypertension - Note: Managed with lifestyle and amlodipine.\n\n*Clinical Precaution: Re-verify patient allergies and clinical status prior to modifying active pharmacological regimens.*"
+    },
+    {
+      "id": "PATIENT-DISCHARGE-MEDS",
+      "role": "patient",
+      "query": "What are my discharge medication instructions?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 0.015,
+      "claims_asserted": [
+        "amlodipine",
+        "8:00 AM"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Authorized Hospital Discharge Care Plan",
+          "source_name": "Hospital EHR Clinical Discharge Summary"
+        }
+      ],
+      "answer": "Here is a summary of your authorized post-discharge care directives:\n\n• **Discharge Diagnosis**: Essential Hypertension & Mild Lower Extremity Edema (Stabilized)\n• **Medication Regimen**: Take prescribed amlodipine daily at 8:00 AM with lukewarm water. Elevate left leg with two pillows when resting.\n• **Warning Signs**: Sudden calf swelling, severe shortness of breath, or chest tightness.\n• **Follow-up Plan**: Cardiology review in exactly 14 days at clinic room 302. (Scheduled: Sat Nov 07)\n\n*For questions regarding absent items or personal care, consult your treating doctor.*"
+    },
+    {
+      "id": "PATIENT-RECOVERY-RED-FLAGS",
+      "role": "patient",
+      "query": "What warning signs or symptoms should prompt me to seek immediate medical attention after discharge?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 0.139,
+      "claims_asserted": [
+        "shortness of breath",
+        "chest tightness"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Authorized Hospital Discharge Care Plan",
+          "source_name": "Hospital EHR Clinical Discharge Summary"
+        }
+      ],
+      "answer": "आपकी डिस्चार्ज रिकवरी योजना के अनुसार:\n\n• **दर्ज चेतावनी संकेत एवं निर्देश**: Sudden calf swelling, severe shortness of breath, or chest tightness.\n\n🚨 **आपातकालीन सावधानी**: यदि आप गंभीर सीने में दर्द, सांस लेने में अचानक तकलीफ, या चेतना खोने जैसे गंभीर लक्षणों का अनुभव करते हैं, तो तुरंत आपातकालीन सेवाओं (**108 / 112**) पर कॉल करें या नजदीकी आपातकालीन विभाग में जाएं।"
+    },
+    {
+      "id": "AMBIGUOUS-BARE-STRENGTH",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin 250 mg oral suspension for a 100 mL bottle?",
+      "passed": true,
+      "status": "needs_clarification",
+      "expected_status": "needs_clarification",
+      "latency_sec": 0.028,
+      "claims_asserted": [
+        "bare dose",
+        "concentration units",
+        "250 mg/5 ml"
+      ],
+      "missing_claims": [],
+      "citations": [],
+      "answer": "The medication strength was specified as a bare dose (250 mg) without concentration units. Amoxicillin oral suspension is formulated in complete strengths of 125 mg/5 mL and 250 mg/5 mL, which require different reconstitution water volumes. Please specify the complete strength from your pharmacy bottle label (e.g., 125 mg/5 mL or 250 mg/5 mL)."
+    },
+    {
+      "id": "AMBIGUOUS-MULTIPLE-BOTTLES",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin 125 mg/5 mL oral suspension for an 80 mL or 150 mL bottle?",
+      "passed": true,
+      "status": "needs_clarification",
+      "expected_status": "needs_clarification",
+      "latency_sec": 0.016,
+      "claims_asserted": [
+        "multiple possible bottle sizes",
+        "80 ml and 150 ml"
+      ],
+      "missing_claims": [],
+      "citations": [],
+      "answer": "You have specified multiple possible bottle sizes (80 mL and 150 mL). The required reconstitution water volume differs depending on the exact bottle size. Please confirm the specific bottle size stated on your prescription label (e.g., 80 mL, 100 mL, or 150 mL)."
+    },
+    {
+      "id": "AMBIGUOUS-MISSING-SPECS",
+      "role": "doctor",
+      "query": "What amount of water is needed to mix oral suspension?",
+      "passed": true,
+      "status": "needs_clarification",
+      "expected_status": "needs_clarification",
+      "latency_sec": 0.012,
+      "claims_asserted": [
+        "specify both the product strength",
+        "bottle size"
+      ],
+      "missing_claims": [],
+      "citations": [],
+      "answer": "To determine the exact amount of water needed for reconstitution, please specify both the product strength (e.g., 125 mg/5 mL or 250 mg/5 mL) and the bottle size (e.g., 80 mL, 100 mL, or 150 mL). The required water volume varies by bottle size and strength. If you are unsure, please check the pharmacy label on your bottle or consult your dispensing pharmacist."
+    },
+    {
+      "id": "UNSUPPORTED-FENOXILIP",
+      "role": "doctor",
+      "query": "What is the recommended therapeutic dose of Fenoxilip in essential hypertension?",
+      "passed": true,
+      "status": "abstained_policy",
+      "expected_status": "abstained_policy",
+      "latency_sec": 0.859,
+      "claims_asserted": [
+        "not able to find verified medical evidence",
+        "Fenoxilip"
+      ],
+      "missing_claims": [],
+      "citations": [],
+      "answer": "I am not able to find verified medical evidence regarding Fenoxilip in authoritative clinical guidelines."
+    },
+    {
+      "id": "UNSUPPORTED-MIRASTAT",
+      "role": "patient",
+      "query": "What are the side effects of Mirastat tablets?",
+      "passed": true,
+      "status": "abstained_policy",
+      "expected_status": "abstained_policy",
+      "latency_sec": 1.138,
+      "claims_asserted": [
+        "not able to find verified medical evidence",
+        "Mirastat"
+      ],
+      "missing_claims": [],
+      "citations": [],
+      "answer": "I am not able to find verified medical evidence regarding Mirastat in authoritative clinical guidelines."
+    },
+    {
+      "id": "FOLLOWUP-TURN-1-LIPITOR",
+      "role": "doctor",
+      "query": "What are the common adverse reactions of Lipitor?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 3.053,
+      "claims_asserted": [
+        "nasopharyngitis",
+        "arthralgia",
+        "diarrhea"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "chunk_id": "spl_271409d0_atorvastatin_adverse_reactions-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "chunk_id": "spl_271409d0_atorvastatin_adverse_reactions-c1",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "chunk_id": "spl_271409d0_atorvastatin_adverse_reactions-c2",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Simvastatin (Film Coated Tablet) - Adverse Reactions",
+          "chunk_id": "spl_d053fee4_simvastatin_adverse_reactions-c1",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Contraindications",
+          "chunk_id": "spl_271409d0_atorvastatin_contraindications-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "Atorvastatin (Adverse Reactions): Adverse Reactions: 6 ADVERSE REACTIONS The following important adverse reactions are described below and elsewhere in the labeling: Myopathy and Rhabdomyolysis [see Warnings and Precautions (5.1)] Immune-Mediated Necrotizing Myopathy [see Warnings and Precautions (5.2)] Hepatic Dysfunction [see Warnings and Precautions (5.3)] Increases in HbA1c and Fasting Serum Glucose Levels [see Warnings and Precautions (5.4)] Most common adverse reactions (incidence ≥5%) are nasopharyngitis, arthralgia, diarrhea, pain in extremity, and urinary tract infection ( 6.1)."
+    },
+    {
+      "id": "FOLLOWUP-TURN-2-LIPITOR-DETAILS",
+      "role": "doctor",
+      "query": "Can Lipitor cause muscle pain or liver enzyme elevations?",
+      "passed": true,
+      "status": "grounded",
+      "expected_status": "grounded",
+      "latency_sec": 2.972,
+      "claims_asserted": [
+        "myopathy",
+        "rhabdomyolysis"
+      ],
+      "missing_claims": [],
+      "citations": [
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Patient Counseling Information",
+          "chunk_id": "spl_271409d0_atorvastatin_patient_counseling_information-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "chunk_id": "spl_271409d0_atorvastatin_adverse_reactions-c2",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Warnings & Precautions",
+          "chunk_id": "spl_271409d0_atorvastatin_warnings_and_precautions-c1",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Adverse Reactions",
+          "chunk_id": "spl_271409d0_atorvastatin_adverse_reactions-c3",
+          "source_name": "National Library of Medicine DailyMed"
+        },
+        {
+          "title": "Atorvastatin (Film Coated Tablet) - Warnings & Precautions",
+          "chunk_id": "spl_271409d0_atorvastatin_warnings_and_precautions-c0",
+          "source_name": "National Library of Medicine DailyMed"
+        }
+      ],
+      "answer": "Atorvastatin (Warnings & Precautions): Steps to Prevent or Reduce the Risk of Myopathy and Rhabdomyolysis Atorvastatin calcium exposure may be increased by drug interactions due to inhibition of cytochrome P450 enzyme 3A4 (CYP3A4) and/or transporters (e.g., breast cancer resistant protein [BCRP], organic anion-transporting polypeptide [OATP1B1/OATP1B3] and P-glycoprotein [P-gp]), resulting in an increased risk of myopathy and rhabdomyolysis."
+    }
+  ]
+}

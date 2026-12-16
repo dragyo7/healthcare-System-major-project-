@@ -57,6 +57,12 @@ export const patientApi = {
     });
   },
 
+  getConsultationToken: async (appointmentId) => {
+    return await resilientFetch(`/patient/appointments/${appointmentId}/consultation/token`, {
+      method: "POST",
+    });
+  },
+
   rescheduleAppointment: async (appointmentId, rescheduleData) => {
     return await resilientFetch(`/patient/appointments/${appointmentId}/reschedule`, {
       method: "PATCH",
@@ -64,14 +70,19 @@ export const patientApi = {
     });
   },
 
-  evaluateCDS: async ({ clinicalQuery, language = "en", conversationHistory = [] }) => {
+  evaluateCDS: async ({ clinicalQuery, language = "en", conversationHistory = [], corpusTarget }) => {
+    const target = corpusTarget || (typeof window !== "undefined" && window.localStorage.getItem("cds_corpus_target")) || import.meta.env.VITE_CDS_CORPUS_TARGET || "baseline";
     return await resilientFetch("/patient/cds", {
       method: "POST",
       timeoutMs: 90000,
+      headers: {
+        "x-cds-corpus-target": target,
+      },
       body: JSON.stringify({
         clinical_query: clinicalQuery,
         language,
         conversation_history: conversationHistory,
+        corpus_target: target,
       }),
     });
   },

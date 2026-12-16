@@ -1,0 +1,12 @@
+{
+  "bundle_version": "candidate-v2.12.4-batch2-amox-suspension-548",
+  "total_chunks": 548,
+  "files": {
+    "candidate_bm25.pkl": "b0de21f456676576eabc780801741883c69abedafb32a694ba5bc5ac5c1d1fcf",
+    "candidate_chunks.json": "1e5692eebb3843d2288ff844ecd71459664062f2403f642a007ee81942d0b653",
+    "candidate_index.bin": "04d27150d9dc9e8123583a2bfd1577da8bc7f38b57769c3db15c8e55db78d33b",
+    "candidate_meta.pkl": "e4310a41f7ad8b876a81eb4ec27db97b83dde5c608366974f9b778c5e30ddd33",
+    "candidate_provenance_manifest.json": "06d62d26795e6d4ecbdb6e8eee4e8f6e9a0d874035744145b1265def8c1e70ce",
+    "quarantined_citations.json": "0f98a9600dd3cdc90c15aa5e0ba5b0f927903e7023a266c125229bf542e22991"
+  }
+}

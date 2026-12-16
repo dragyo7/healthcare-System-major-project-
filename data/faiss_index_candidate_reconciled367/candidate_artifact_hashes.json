@@ -1,0 +1,12 @@
+{
+  "corpus_version": "candidate-v2.12.0-batch2-reconciled-367",
+  "timestamp": "2026-11-24T20:15:00Z",
+  "total_chunks": 367,
+  "hashes": {
+    "data/faiss_index_candidate_reconciled367\\candidate_chunks.json": "39a22e9900e86a9ec3a1288de3f061411beea3d8e5dc1b37f486618553746f21",
+    "data/faiss_index_candidate_reconciled367\\candidate_provenance_manifest.json": "879810d0f7505c9d4417ebafac37afea46a946a44819dbd8dc86669ef64f860b",
+    "data/faiss_index_candidate_reconciled367\\candidate_index.bin": "aab4797dd5d812f5b27e2cbb46c4e1aad9e0b625a82fcc20cd8d9c3acea5e102",
+    "data/faiss_index_candidate_reconciled367\\candidate_bm25.pkl": "cc0bd44f6fa04ca16af2133abb0ae32340991b5e798fe22c3ad2ac09c24d429b",
+    "data/faiss_index_candidate_reconciled367\\candidate_meta.pkl": "1a433452b668a1c26daef045a94020e3d6c322b0c2f867117c4e125d042536ed"
+  }
+}

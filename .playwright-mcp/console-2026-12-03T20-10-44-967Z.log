@@ -1,0 +1,2 @@
+[    3961ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5177/node_modules/.vite/deps/react-dom_client.js?v=e066133c:14333
+[    5173ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://127.0.0.1:5177/login:1

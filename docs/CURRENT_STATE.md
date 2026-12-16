@@ -259,8 +259,8 @@ The current baseline is proven by the following automated test executions in the
 
 ## 14. Authoritative Verification Reports
 
-* **Doctor Portal E2E**: [`docs/DOCTOR_PORTAL_E2E_VERIFICATION.md`](file:///E:/Major%20Project%20Code/docs/DOCTOR_PORTAL_E2E_VERIFICATION.md)
-* **Android Emulator Acceptance**: [`docs/ANDROID_EMULATOR_ACCEPTANCE_REPORT.md`](file:///E:/Major%20Project%20Code/docs/ANDROID_EMULATOR_ACCEPTANCE_REPORT.md)
-* **Supabase & Deployment Readiness**: [`docs/SUPABASE_DEPLOYMENT_READINESS_REPORT.md`](file:///E:/Major%20Project%20Code/docs/SUPABASE_DEPLOYMENT_READINESS_REPORT.md)
+* **Doctor Portal E2E**: [`docs/archive/phase_audits/DOCTOR_PORTAL_E2E_VERIFICATION.md`](file:///E:/Major%20Project%20Code/docs/archive/phase_audits/DOCTOR_PORTAL_E2E_VERIFICATION.md)
+* **Android Emulator Acceptance**: [`docs/archive/phase_audits/ANDROID_EMULATOR_ACCEPTANCE_REPORT.md`](file:///E:/Major%20Project%20Code/docs/archive/phase_audits/ANDROID_EMULATOR_ACCEPTANCE_REPORT.md)
+* **Supabase & Deployment Readiness**: [`docs/archive/phase_audits/SUPABASE_DEPLOYMENT_READINESS_REPORT.md`](file:///E:/Major%20Project%20Code/docs/archive/phase_audits/SUPABASE_DEPLOYMENT_READINESS_REPORT.md)
 
 

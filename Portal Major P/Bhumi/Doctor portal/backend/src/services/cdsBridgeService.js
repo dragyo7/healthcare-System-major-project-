@@ -147,7 +147,8 @@ const forwardToFastAPICDS = async (payload) => {
         retrieval_mode: "hybrid",
         top_k: 5,
         language: payload.language || "auto",
-        conversation_history: Array.isArray(payload.conversation_history) ? payload.conversation_history : []
+        conversation_history: Array.isArray(payload.conversation_history) ? payload.conversation_history : [],
+        corpus_target: payload.corpus_target || process.env.CDS_CORPUS_TARGET || "baseline"
     };
 
     const controller = new AbortController();

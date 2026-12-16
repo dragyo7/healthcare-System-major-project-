@@ -23,6 +23,7 @@ import Card from "../../components/shared/Card";
 import Button from "../../components/ui/Button";
 import ragApi from "../../api/ragApi";
 import { useAuth } from "../../contexts/AuthContext";
+import { formatDoctorName } from "../../utils/formatters";
 
 const DEMO_PROMPTS = [
   {
@@ -334,7 +335,7 @@ export default function CDSAssistant() {
               {/* User Header */}
               {msg.role === "user" ? (
                 <div className="flex items-center justify-between text-[11px] text-primary-100/90 pb-1 border-b border-primary-500/40">
-                  <span className="font-semibold">Dr. {user?.name || "Clinician"}</span>
+                  <span className="font-semibold">{formatDoctorName(user?.name, "Clinician")}</span>
                   <span>{msg.timestamp}</span>
                 </div>
               ) : (

@@ -75,7 +75,9 @@ async function runE2E() {
         assert(regPatientRes.status === 201 && newPatientId, "1.2 Receptionist registers patient", `-> Patient ID: ${newPatientId}`);
         const newPatientEmail = `e2e_pat_${testTimestamp}@gmail.com`;
 
-        const apptDate = `2027-${String((testTimestamp % 12) + 1).padStart(2, '0')}-${String((testTimestamp % 28) + 1).padStart(2, '0')}`;
+        const apptObj = new Date(Date.UTC(2027, (testTimestamp % 12), ((testTimestamp % 27) + 1)));
+        if (apptObj.getUTCDay() === 0) apptObj.setUTCDate(apptObj.getUTCDate() + 1);
+        const apptDate = apptObj.toISOString().slice(0, 10);
         const startMin = String(testTimestamp % 60).padStart(2, '0');
         const startTime = `14:${startMin}:00`;
 

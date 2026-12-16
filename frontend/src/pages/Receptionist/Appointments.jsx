@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDoctorName } from "../../utils/formatters";
 import {
   Calendar,
   Clock,
@@ -13,6 +14,16 @@ import {
   Loader2,
   Filter,
 } from "lucide-react";
+
+const formatDateSafe = (dStr) => {
+  if (!dStr) return "";
+  const clean = String(dStr).split("T")[0];
+  const parts = clean.split("-");
+  if (parts.length === 3) {
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).toLocaleDateString();
+  }
+  return new Date(dStr).toLocaleDateString();
+};
 
 export default function ReceptionistAppointments() {
   const { t } = useLanguage();
@@ -241,10 +252,10 @@ export default function ReceptionistAppointments() {
                       {a.patient_name || `Patient #${a.patient_id}`}
                     </td>
                     <td className="py-3 px-4 text-muted-foreground">
-                      Dr. {a.doctor_name || "Specialist"}
+                      {formatDoctorName(a.doctor_name, "Specialist")}
                     </td>
                     <td className="py-3 px-4 text-muted-foreground">
-                      {a.appointment_date ? new Date(a.appointment_date).toLocaleDateString() : ""} at {a.start_time || "10:00"}
+                      {formatDateSafe(a.appointment_date)} at {a.start_time || "10:00"}
                     </td>
                     <td className="py-3 px-4 text-foreground font-medium">{a.reason || "General Consult"}</td>
                     <td className="py-3 px-4">
@@ -394,7 +405,7 @@ export default function ReceptionistAppointments() {
                 >
                   {doctors.map((d) => (
                     <option key={d.doctor_id} value={d.doctor_id}>
-                      Dr. {d.name} ({d.specialization || "Clinical Specialist"})
+                      {formatDoctorName(d.name)} ({d.specialization || "Clinical Specialist"})
                     </option>
                   ))}
                 </select>
@@ -492,7 +503,7 @@ export default function ReceptionistAppointments() {
                 {t("Patient")}: {rescheduleModal.appointment.patient_name || `Patient #${rescheduleModal.appointment.patient_id}`}
               </p>
               <p className="text-muted-foreground">
-                {t("Physician")}: Dr. {rescheduleModal.appointment.doctor_name || "Specialist"}
+                {t("Physician")}: {formatDoctorName(rescheduleModal.appointment.doctor_name, "Specialist")}
               </p>
               <p className="text-[11px] text-primary/80 font-medium">
                 Clinic Operating Hours: 09:00 - 17:00 (Mon - Sat)

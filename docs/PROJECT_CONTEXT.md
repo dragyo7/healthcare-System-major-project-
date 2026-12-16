@@ -219,7 +219,7 @@ All of the following suites pass 100% in the live environment:
 1. **Do NOT Rewrite Working Architecture**:
    * Maintain working Express controllers, CDS orchestrator logic, and RAG verification.
 2. **Await Teammate Modules (Phase 4 & Phase 5)**:
-   * When Patient or Receptionist modules arrive, follow [`docs/INTEGRATION_PLAN.md`](file:///E:/Major%20Project%20Code/docs/INTEGRATION_PLAN.md).
+   * When Patient or Receptionist modules arrive, follow [`docs/archive/phase_audits/INTEGRATION_PLAN.md`](file:///E:/Major%20Project%20Code/docs/archive/phase_audits/INTEGRATION_PLAN.md).
    * Verify that new code respects existing foreign keys and passes all regression test gates.
 3. **Maintain Zero-PII Boundary**:
    * Ensure any newly added endpoints sanitize patient data before contacting FastAPI.

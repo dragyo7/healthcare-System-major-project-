@@ -202,6 +202,12 @@ class RAGServiceHealth(BaseModel):
     bm25_ready: bool = Field(..., description="Whether BM25 retriever is ready.")
     hybrid_ready: bool = Field(..., description="Whether hybrid retriever is ready.")
     reranker_status: str = Field(..., description="Reranker operational status.")
+    corpus_mode: str = Field(default="production_frozen", description="Active corpus mode ('production_frozen' or 'candidate').")
+    faiss_index_file: str = Field(default="", description="Active FAISS vector index file.")
+    bm25_index_file: str = Field(default="", description="Active BM25 lexical index file.")
+    metadata_file: str = Field(default="", description="Active metadata file.")
+    manifest_file: str = Field(default="", description="Active manifest file.")
+    corpus_integrity_verified: bool = Field(default=True, description="Whether index, metadata, and manifest counts match fail-closed.")
 
     model_config = ConfigDict(extra="forbid")
 
@@ -310,6 +316,8 @@ class RAGService:
         else:
             reranker_status = "disabled"
 
+        artifact_checks = self.config.validate_active_artifacts()
+
         return RAGServiceHealth(
             status=status,
             version="2.9.1",
@@ -320,7 +328,13 @@ class RAGService:
             dense_ready=dense_ready,
             bm25_ready=bm25_ready,
             hybrid_ready=hybrid_ready,
-            reranker_status=reranker_status
+            reranker_status=reranker_status,
+            corpus_mode=artifact_checks.get("corpus_mode", "production_frozen"),
+            faiss_index_file=self.config.FAISS_INDEX_PATH.name,
+            bm25_index_file=self.config.BM25_INDEX_PATH.name,
+            metadata_file=self.config.METADATA_PATH.name,
+            manifest_file=self.config.MANIFEST_PATH.name,
+            corpus_integrity_verified=artifact_checks.get("counts_match", False)
         )
 
     def retrieve(self, request: RAGQueryRequest) -> RAGQueryResponse:

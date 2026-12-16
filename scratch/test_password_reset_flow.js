@@ -11,7 +11,8 @@
  */
 const assert = require("assert");
 
-const BASE_URL = "http://localhost:5000/api/auth";
+const PORT = parseInt(process.env.TEST_EXPRESS_PORT || process.env.EXPRESS_PORT || "5001", 10);
+const BASE_URL = `http://127.0.0.1:${PORT}/api/auth`;
 
 async function run() {
   console.log("==========================================================================");

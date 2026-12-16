@@ -2,8 +2,8 @@
 
 > **Document Type**: Cross-Cutting Architectural Specification & Engineering Standard  
 > **Subsystem**: `multilingual_module` (Multilingual Foundation Layer)  
-> **Status**: **IMPLEMENTED & VERIFIED (PASS 16/16 Unit & Integration Tests)**  
-> **Supported Languages**: English (`en`), Hindi (`hi`), Marathi (`mr`)  
+> **Status**: **IMPLEMENTED & VERIFIED**  
+> **Supported Languages**: English (`en`), Hindi (`hi`), Marathi (`mr`), Gujarati (`gu`)  
 > **Date**: October 2026  
 
 ---
@@ -143,15 +143,10 @@ The modular design allows straightforward expansion to additional Indian and glo
 
 ---
 
-## 6. Verification & Test Summary
+## 6. Verification, Empirical Variability & Limitations
 
-The multilingual subsystem was verified using `multilingual_module/tests/test_multilingual.py`:
-* **Total Tests Executed**: 16
-* **Results**: **16 PASSED, 0 FAILED** (Duration: 56.94s)
-* **Coverage**:
-  * Language detection for Latin and Devanagari scripts
-  * Marathi unique character detection (`ळ`)
-  * Canonicalization with dosage and entity preservation
-  * Trilingual safety template integrity and emergency number validation
-  * End-to-end CDS evaluation in Hindi and Marathi
-  * Adversarial prompt injection neutralization in Indic script
+The multilingual subsystem is verified using `multilingual_module/tests/test_multilingual.py` (**38/38 passed**):
+* **Coverage**: Script/marker detection (`en`, `hi`, `mr`, `gu`, including Marathi `ळ`), canonicalization preserving drug names and dosages, localized safety templates (`112`/`108` emergency diversion, injection blocks, DDI alerts), and end-to-end orchestration.
+* **Stochastic Generator Boundary**: Deterministic gates (emergency diversion, injection block, unsupported entity abstention, extractive monograph paths) execute consistently with low latency. Unmatched open-ended prose falling back to `TinyLlama-1.1B` is guarded fail-closed by `AnswerGroundingVerifier`.
+* **Explicit Scope Limitations**: Uses a curated deterministic dictionary + controlled localization glossaries (`ENGLISH_TO_INDIC_CORE`), not an unconstrained Seq2Seq neural machine translator or cloud API, so unmatched prose clauses remain in English under a localized header.
+

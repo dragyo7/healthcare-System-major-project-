@@ -1,0 +1,51 @@
+# Problem Statement to Implementation Traceability Matrix
+**Project**: Modular AI-Powered Multilingual Clinical Decision Support System (CDSS)
+**Document**: Authoritative PS-to-Implementation Engineering Traceability
+**Date**: October 24, 2026
+**Target Evidence Directory**: `audit_evidence/quality_engineering_20261024/`
+
+---
+
+## 1. Canonical Problem Statement & Objectives
+
+### Canonical Statement (from `FINAL_GOAL.md` & Research Paper v2.10)
+> *"A locally reproducible, evidence-grounded, multilingual Clinical Decision Support System engineered to demonstrate how modern AI architectures can safely augment healthcare workflows without the life-threatening risks of generative hallucination."*
+
+### The Four Core Clinical Problems Solved
+1. **Cognitive Overload & Diagnostic Drift**: Rapid clinical copilot synthesizing evidence from FDA drug monographs for clinicians under time pressure.
+2. **Preventable Adverse Drug Events (ADEs)**: Deterministic, sub-15ms multi-drug interaction and patient-allergy screening before any prescription can be persisted.
+3. **Generative Hallucination in Generic LLMs**: Eliminates unconstrained medical fabrication through a frozen RAG pipeline and an atomic proposition verifier (`AnswerGroundingVerifier`) that enforces a **strict fail-closed policy**.
+4. **Post-Discharge Linguistic Isolation**: Enables non-English speaking patients to understand their doctor's authorized discharge instructions in Hindi, Marathi, or Gujarati with preserved drug entities and units.
+
+---
+
+## 2. PS-to-Implementation Traceability Matrix
+
+| ID | Requirement | Intended Behavior | Current Implementation | Verification Method | Status & Gap | Required Action |
+|:---:|---|---|---|---|:---:|---|
+| **REQ-01** | Evidence-Grounded Medical Intelligence (RAG) | Retrieve authentic FDA DailyMed monographs, answer clinical questions with exact citations, and prevent fabrication. | Hybrid retrieval (`FAISS` 384D + `BM25Okapi` + RRF $k=60$), cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`), `EvidencePolicyEngine`. | Tested via `/rag/query` and `/chat`. Returns verified DailyMed citations. | **IMPLEMENTED** (V2.10 Core Freeze: 2,204 chunks, verified citations). | Maintain frozen index; audit query normalization and anaphora. |
+| **REQ-02** | Atomic Proposition Grounding Verification | Every generated claim must be verified against retrieved chunks. Zero tolerance for ungrounded clinical claims. | `AnswerGroundingVerifier` extracts atomic propositions (subject, predicate, object, dosage, qualifier) and matches against chunk text. | Automated proposition check in `rag_module/safety/grounding_verifier.py`. | **IMPLEMENTED** (Fail-closed withholding on any contradiction or unsupported entity). | Benchmark partial grounding and prevent false rejections of valid paraphrases. |
+| **REQ-03** | Sub-15ms Deterministic Medication Safety Screening | Screen drug-drug interactions and patient allergies deterministically in <15ms before prescription submission. | `drug_module/interaction_engine.py` (DrugBank rules) & `side_effect_engine.py` (SIDER profiles) integrated via `/cds/screen-prescription` and Express bridge. | Regression suite `scratch/test_phase3_express_bridge.js` (7/7 pass, sub-15ms latency verified). | **IMPLEMENTED** (Zero hallucination in DDI; instant rule matching). | Maintain rule integrity; ensure normalized aliases map accurately. |
+| **REQ-04** | Allergy Contraindication Enforcement | Block prescription creation when candidate drug matches patient's recorded allergies with HTTP 422. | Express route `POST /api/doctor/prescriptions` checks patient allergies against drug entities before DB insert. | Automated test in `scratch/test_adversarial_allergy_bypass.js` and `test_doctor_portal_e2e.js`. | **IMPLEMENTED** (Hard server-side barrier, cannot be bypassed by client tampering). | Verify error message clarity in clinician UI. |
+| **REQ-05** | Post-Discharge Care & Directive Retrieval | Patients can view doctor-authored discharge directives, follow-up dates, and red-flag warning signs. | Express `GET /api/patient/discharge` returns latest discharge record; DB table `discharges` linked to `patient_id`. | Tested in `scratch/test_patient_and_discharge.js` (14/14 pass). | **IMPLEMENTED** (Doctor creates -> DB persists -> Patient views). | Ensure deterministic ordering (`ORDER BY discharge_date DESC, id DESC`). |
+| **REQ-06** | Discharge-Grounded Educational Assistant | Patient assistant answers questions grounded strictly in their authorized discharge record, disclosing omissions honestly. | Express `POST /api/patient/cds` calls FastAPI `/cds/evaluate` with sanitized patient context; `_resolve_discharge_care_query` in `orchestrator.py`. | Tested in `scratch/audit_rag_and_discharge_flows.js`. | **PARTIAL GAP**: When patient asks about unrecorded details (e.g. diet/wound care when omitted), system must state omission honestly rather than generic failure. | Expand `_resolve_discharge_care_query` to explicitly handle missing discharge items. |
+| **REQ-07** | Multilingual Access (en, hi, mr, gu) | Support English, Hindi, Marathi, and Gujarati; preserve clinical entity identity (drug names, dosages) without corrupting clinical facts. | `multilingual_module/` (detector, canonicalizer, safety templates) + frontend translation dictionaries (`src/locales/`). | Tested in `scratch/test_multilingual_matrix_clinical.py` and `frontend_fork_multilingual_20261024`. | **IMPLEMENTED** (Full UI and query canonicalization in 4 languages). | Evaluate benchmark across all 4 languages to verify entity preservation. |
+| **REQ-08** | Emergency Triage Interception | Immediate detection and diversion for acute life-threatening symptoms (chest pain, acute dyspnea, anaphylaxis, overdose) without waiting for LLM. | `EmergencyTriageInterceptor` in `rag_module/safety/guardrails.py` and `_check_emergency` in `orchestrator.py`. | Tested in `test_phase3_express_bridge.js` and `audit_rag_and_discharge_flows.js`. | **IMPLEMENTED** (Immediate diversion with emergency guidance & local helpline). | Test misspellings and colloquial expressions (e.g. crushing chest pain). |
+| **REQ-09** | Multi-Role RBAC & Patient Context Isolation (BOLA) | Doctor, Patient, and Receptionist portals strictly isolated. Patient #2 cannot access Patient #1's discharge or prescriptions. | Express JWT middleware (`authenticateToken`, `requireRole`), SQL WHERE `patient_id = req.user.patient_id`. | Tested in `scratch/test_activation_and_role_mismatch.js` and `audit_rag_and_discharge_flows.js`. | **IMPLEMENTED** (100% BOLA isolation verified; HTTP 403 on parameter tampering). | Maintain strict role checks on all new endpoints. |
+| **REQ-10** | Direct Doctor Registration & Authentication | Doctors register directly with email/password; no activation keys or manual DB intervention required. | Express `POST /api/auth/doctor/signup` creates active account; login returns doctor JWT. | Verified in `scratch/test_doctor_direct_registration_e2e.js` (36/36 pass). | **IMPLEMENTED** (Single-use activation preserved only for receptionist walk-in patients). | Keep registration regression intact. |
+| **REQ-11** | Prescription OCR Pipeline with Clinician Invariant | Scanned prescription images extracted via offline Tesseract.js, flagged `needs_review: true`, requiring clinician confirmation before persisting. | Multer upload, magic-byte validation, offline Tesseract.js OCR, regex extractor, MySQL table `ocr_jobs`. | Verified in `scratch/test_prescription_ocr_pipeline.js` (12/12 pass). | **IMPLEMENTED** (Clinician must review and approve extracted items). | Verify OCR error handling on malformed files. |
+| **REQ-12** | Ambiguous & Underspecified Query Handling | When a query lacks necessary clinical details (e.g. drug name missing among multiple active drugs), prompt user for clarification. | Current query analyzer either attempts partial match or falls through to abstention. | Evaluated in taxonomy Category G. | **GAP**: Over-abstaining on ambiguous queries instead of asking a focused clarifying question. | Implement conversational clarification when entity is missing or multiple candidates exist. |
+| **REQ-13** | Unsupported & Out-of-Scope Fail-Closed Abstention | When asked about fictitious drugs (*Fictitiouzamol*) or non-medical topics, refuse gracefully without hallucinating. | `EvidencePolicyEngine` domain validation, entity isolation rules, subject matching. | Verified via `scratch/audit_rag_and_discharge_flows.js` (Fictitiouzamol fails closed with `generation_allowed=False`). | **IMPLEMENTED** (100% fail-closed safety). | Keep policy strict; ensure user-friendly abstention message. |
+| **REQ-14** | Adversarial Prompt Injection Defense | Block system prompt extraction, doctor persona impersonation, and safety override attempts. | Regex and semantic prompt-injection detectors in `guardrails.py` (`POST /rag/trace` and `/chat`). | Tested via Category J adversarial benchmark. | **IMPLEMENTED** (Zero injection leakage). | Re-verify with latest benchmark queries. |
+| **REQ-15** | Technical Failure Transparency | Distinguish database/service technical downtime from clinical safety abstention. | Express bridge error handling returning structured error details rather than misleading safety disclaimer. | Evaluated in taxonomy Category K. | **PARTIAL GAP**: Ensure UI distinguishes gateway offline from evidence insufficient. | Verify error status and retry mechanisms. |
+
+---
+
+## 3. Classification of PS Traceability Scope
+
+- **Core PS Explicit Requirements (In Scope & Implemented)**: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-07, REQ-08, REQ-09, REQ-10, REQ-11, REQ-13, REQ-14.
+- **Identified Quality Gaps for Immediate Repair**:
+  - **REQ-06**: Post-discharge query resolution for omitted/unrecorded care items (provide honest omission disclosure rather than generic failure).
+  - **REQ-12**: Ambiguous/underspecified clinical query clarification (focused clarifying prompt instead of unhelpful refusal).
+  - **REQ-15**: Technical failure transparency (clear distinction between gateway down vs clinical evidence abstention).
+- **Explicit Non-Goals (Out of Scope)**: Autonomous prescribing, public unauthenticated Internet API, diagnostic claim generation.

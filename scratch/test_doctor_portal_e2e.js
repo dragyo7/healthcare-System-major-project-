@@ -429,14 +429,14 @@ async function runE2E() {
             }
         }, {
             patient_id: 1,
-            appointment_date: "2026-11-15",
+            appointment_date: "2026-12-15",
             start_time: "10:00:00",
             end_time: "10:30:00",
             reason: "Routine cardiovascular checkup"
         });
-        createdAppointmentId = createRes.body?.appointment_id || createRes.body?.appointmentId;
+        createdAppointmentId = createRes.body?.appointment_id || createRes.body?.appointmentId || createRes.body?.data?.appointment_id;
         const createPass = (createRes.status === 201 || createRes.status === 200) && Boolean(createdAppointmentId);
-        record(7.2, "APPOINTMENTS", "Appointment created in MySQL", createPass, `Appointment ID: ${createdAppointmentId}`);
+        record(7.2, "APPOINTMENTS", "Appointment created in MySQL", createPass, `Appointment ID: ${createdAppointmentId}, Status: ${createRes.status}, Message: ${createRes.body?.message}`);
 
         // Update status to 'completed'
         if (createdAppointmentId) {

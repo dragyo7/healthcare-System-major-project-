@@ -17,6 +17,16 @@ export const apiClient = axios.create({
   },
 });
 
+apiClient.interceptors.request.use((config) => {
+  const token =
+    (typeof localStorage !== "undefined" && (localStorage.getItem("cdss_token") || localStorage.getItem("token"))) ||
+    "";
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 export const ragApi = {
   /**
    * Check backend health and indexed chunk count.

@@ -90,5 +90,5 @@ This document records all architectural, provenance, licensing, and clinical sco
 * **Decision**: **DEFER**.
 
 ### DS-012: Multimodal Medical Imaging Datasets
-* **Reason for Deferral**: The scope of this phase is text, structured medication normalization, and India-specific guideline retrieval. Diagnostic image classification (X-Ray/CT) is out of scope. Documented in `docs/FUTURE_MULTIMODAL.md`.
+* **Reason for Deferral**: The scope of this phase is text, structured medication normalization, and India-specific guideline retrieval. Diagnostic image classification (X-Ray/CT) is out of scope. Documented in `docs/archive/FUTURE_MULTIMODAL.md`.
 * **Decision**: **DEFER**.

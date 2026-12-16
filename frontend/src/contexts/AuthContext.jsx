@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { authApi } from "../api/authApi";
+import { supabase, clearOAuthIntent } from "../lib/supabase";
 
 const AuthContext = createContext();
 
@@ -72,30 +73,52 @@ export function AuthProvider({ children }) {
     }
 
     const role = result.user.role || selectedRole;
+    return establishSession(result.token, { ...result.user, role });
+  };
+
+  const establishSession = (token, rawUser) => {
+    const role = rawUser.role;
     const authUser = {
-      ...result.user,
-      token: result.token,
+      ...rawUser,
+      token,
       role,
     };
 
-    // Store authoritative tokens and keys
-    localStorage.setItem("cdss_token", result.token);
+    localStorage.setItem("cdss_token", token);
     localStorage.setItem("cdss_role", role);
     localStorage.setItem("cdss_user", JSON.stringify(authUser));
 
-    // Backward-compatibility keys for legacy teammate submodules
-    localStorage.setItem("token", result.token);
+    localStorage.setItem("token", token);
     if (role === "doctor") {
-      localStorage.setItem("doctor", JSON.stringify(result.user));
+      localStorage.setItem("doctor", JSON.stringify(rawUser));
     } else if (role === "patient") {
-      localStorage.setItem("patient_token", result.token);
+      localStorage.setItem("patient_token", token);
     } else if (role === "receptionist") {
-      localStorage.setItem("receptionist_token", result.token);
-      localStorage.setItem("receptionist_user", JSON.stringify(result.user));
+      localStorage.setItem("receptionist_token", token);
+      localStorage.setItem("receptionist_user", JSON.stringify(rawUser));
     }
 
     setUser(authUser);
-    return { data: { user: authUser } };
+    return { data: { user: authUser, token } };
+  };
+
+  const signInWithSupabaseGoogle = async (supabaseAccessToken) => {
+    const result = await authApi.supabaseLogin(supabaseAccessToken);
+    if (!result?.token || !result?.user) {
+      throw new Error("Google sign-in exchange did not return an application session.");
+    }
+    return establishSession(result.token, { ...result.user, role: "patient" });
+  };
+
+  const activateWithGoogle = async (activationToken, supabaseAccessToken) => {
+    const result = await authApi.activatePatientWithGoogle({
+      token: activationToken,
+      supabase_access_token: supabaseAccessToken,
+    });
+    if (!result?.token || !result?.user) {
+      throw new Error("Google activation exchange did not return an application session.");
+    }
+    return establishSession(result.token, { ...result.user, role: "patient" });
   };
 
   const signOut = async () => {
@@ -107,6 +130,11 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("patient_token");
     localStorage.removeItem("receptionist_token");
     localStorage.removeItem("receptionist_user");
+    localStorage.removeItem("cds_corpus_target");
+    clearOAuthIntent();
+    try {
+      await supabase.auth.signOut({ scope: "local" });
+    } catch (_) {}
     setUser(null);
     return { success: true };
   };
@@ -199,6 +227,8 @@ export function AuthProvider({ children }) {
         token: user?.token,
         loading,
         signIn,
+        signInWithSupabaseGoogle,
+        activateWithGoogle,
         signOut,
         activateAccount,
         signUpDoctor,

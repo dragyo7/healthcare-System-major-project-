@@ -1,0 +1,25 @@
+[PASS] A1. Doctor demo authentication succeeds (Doctor: Dr. Rahul Sharma)
+[PASS] A2. Patient demo authentication succeeds (Patient: Aarav Patil)
+[PASS] A3. Receptionist demo authentication succeeds (Role: receptionist)
+[PASS] A4. Patient credentials rejected at Doctor endpoint (401) (Response: Invalid email or password)
+[PASS] A5. Doctor credentials rejected at Patient endpoint (401) (Response: Invalid email or password)
+[PASS] A6. Receptionist credentials rejected at Doctor endpoint (401) (Response: Invalid email or password)
+[PASS] B1. Doctor prescription PDF download returns status 200 with %PDF- header (Size: 3172 bytes)
+[PASS] B2. PDF text extraction verifies clinical layout, hospital seal & attestation (Pages: 1, Hospital: true, Attestation: true)
+[PASS] B3. Patient downloads own authorized prescription PDF (200 with %PDF-) 
+[PASS] B4. Unauthorized prescription access rejected (403/404, zero PDF bytes) (Status: 404)
+[PASS] C1. Doctor saves discharge plan with distinctive clinical instruction (Discharge ID: 40)
+[PASS] C2. Patient Portal immediately reflects exact doctor-authored instruction (Instructions match: true)
+[PASS] C3. Post-Discharge Assistant provides grounded answer citing authorized care plan (Mentions instruction: true, Citations: 1)
+[PASS] C4. Strict Emergency Interception triggers immediate safety protocol (Emergency flag: undefined, Triage: undefined)
+[PASS] C5. Receptionist strictly prohibited from Patient CDS Assistant (403) 
+[PASS] D1. OCR upload without image rejected with 400 Bad Request 
+[PASS] D2. Magic-byte signature verification blocks spoofed/corrupted image (400) 
+[PASS] D3. Valid prescription image uploaded & processed via local OCR (201) (Job ID: 72, Candidates: 2)
+[PASS] D4. OCR safety invariant: Job defaults to pending_review requiring clinician confirmation 
+[PASS] D5. Clinician confirms OCR job -> Creates verified prescription (201) (New Rx ID: 82)
+[PASS] D6. Duplicate confirmation of same OCR job blocked with 400 Bad Request 
+[PASS] D7. Newly confirmed prescription produces valid %PDF- document (Size: 3263 bytes)
+
+PASSED: 22
+FAILED: 0

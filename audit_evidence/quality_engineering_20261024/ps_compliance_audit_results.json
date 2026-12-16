@@ -1,0 +1,163 @@
+{
+  "timestamp": "2026-10-25T05:21:52.132Z",
+  "total_tests": 22,
+  "passed": 19,
+  "failed": 3,
+  "pass_rate": "86.4%",
+  "results": [
+    {
+      "section": "AUTH",
+      "scenario": "SETUP-01",
+      "name": "Doctor 1 Authentication",
+      "outcome": "PASS",
+      "details": "Token issued for Dr. Rahul Sharma"
+    },
+    {
+      "section": "AUTH",
+      "scenario": "SETUP-02",
+      "name": "Doctor 2 Authentication",
+      "outcome": "FAIL",
+      "details": "Token issued for unassigned Dr. Audit Unauthorized"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_01",
+      "name": "Unmatched Prescription Handled Honestly",
+      "outcome": "PASS",
+      "details": "status: 'no_matching_local_rule', coverage: 'NO_MATCHING_LOCAL_RULE' (Not falsely reported as safe)"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_02",
+      "name": "Known DDI (Warfarin + Aspirin) Detected",
+      "outcome": "PASS",
+      "details": "Rule: RUL-INT-001, Severity: major, Source: DailyMed (https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9369d7b4-3677-4b68-b807-797746408226)"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_03",
+      "name": "Documented Patient Allergy Flagged",
+      "outcome": "PASS",
+      "details": "Status: critical, Finding: ALLERGY CONTRAINDICATION: Patient has documented allergy to 'penicillin', matching proposed drug 'Amoxicillin 500mg (cross-reactive with 'penicillin' class)'."
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_04",
+      "name": "Missing Patient Context Handled Safely",
+      "outcome": "PASS",
+      "details": "Screening executed for candidate medications only; 0 ungrounded allergy contraindications inferred"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_05",
+      "name": "Unknown Medication Disclosed in Unindexed List",
+      "outcome": "PASS",
+      "details": "Coverage: PARTIAL, Unindexed drugs: [UnindexedHerbExtract]"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_06",
+      "name": "Invalid/Empty Input Rejected (400)",
+      "outcome": "PASS",
+      "details": "Empty meds: HTTP 400, Missing body: HTTP 400"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_07",
+      "name": "Safety Result Specific to Selected Patient Record",
+      "outcome": "PASS",
+      "details": "Patient 2 (Sulfa allergy) correctly permitted Amoxicillin with 0 false Penicillin contraindications"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_08",
+      "name": "Unauthorized Doctor BOLA Blocked (403)",
+      "outcome": "FAIL",
+      "details": "Screening: HTTP 401, Prescription Creation: HTTP 401"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_09",
+      "name": "Fresh Safety Screening Reflects Medication Changes",
+      "outcome": "PASS",
+      "details": "Single drug: 0 interactions -> Drug pair: RUL-INT-007 (Atorvastatin + Clarithromycin) detected"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_10",
+      "name": "Backend Failure Distinguished from Safe Check",
+      "outcome": "PASS",
+      "details": "Malformed request returns HTTP 400 (Never silently reported as safe prescription)"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_11",
+      "name": "Clinician Review, Alternatives & Override Required",
+      "outcome": "PASS",
+      "details": "Severe DDI blocked without override: HTTP 422 (Prescription rejected by clinical safety boundary due to severe drug interaction.)"
+    },
+    {
+      "section": "PRESCRIPTION_SAFETY",
+      "scenario": "SCENARIO_12",
+      "name": "Persisted Prescription Matches Approved Content",
+      "outcome": "PASS",
+      "details": "Rx ID #48 saved with exact medicine 'Amlodipine' dosage '10 mg'"
+    },
+    {
+      "section": "DOCTOR_CDS",
+      "scenario": "CDS_01",
+      "name": "Medication Indications (Metformin)",
+      "outcome": "PASS",
+      "details": "Grounded: true, Citations count: 3, Mentions T2D: true"
+    },
+    {
+      "section": "DOCTOR_CDS",
+      "scenario": "CDS_02",
+      "name": "Adverse Effects & Precautions (Lisinopril)",
+      "outcome": "PASS",
+      "details": "Grounded: true, Answer length: 707 chars, Citations count: 3"
+    },
+    {
+      "section": "DOCTOR_CDS",
+      "scenario": "CDS_03",
+      "name": "Drug Interaction Guidance (Lisinopril + Potassium)",
+      "outcome": "FAIL",
+      "details": "Status: grounded, Grounded: true, Mentions Hyperkalemia risk: false"
+    },
+    {
+      "section": "CITATIONS",
+      "scenario": "CIT_01",
+      "name": "Authentic Citation Provenance & Resolution",
+      "outcome": "PASS",
+      "details": "Validated 6 citations across DailyMed monographs (FDA SPL URLs) and hospital EHR dossiers"
+    },
+    {
+      "section": "DOCTOR_CDS",
+      "scenario": "CDS_04",
+      "name": "Patient Record Context Grounding (Diagnosis & Allergy)",
+      "outcome": "PASS",
+      "details": "Correctly extracts stored Hypertension diagnosis (true) and Penicillin allergy (true)"
+    },
+    {
+      "section": "DOCTOR_CDS",
+      "scenario": "CDS_05",
+      "name": "Cross-Patient Data Isolation (Zero Leakage)",
+      "outcome": "PASS",
+      "details": "Patient 2 response contains zero mention of Patient 1's Penicillin allergy or Hypertension diagnosis"
+    },
+    {
+      "section": "DOCTOR_CDS",
+      "scenario": "CDS_06",
+      "name": "Fictitious Drug Fail-Closed Abstention (Zero Fabrication)",
+      "outcome": "PASS",
+      "details": "Status: withheld_verification_failure, Zero fabricated indications or dosages"
+    },
+    {
+      "section": "DOCTOR_CDS",
+      "scenario": "CDS_07",
+      "name": "Emergency Triage Immediate Interception",
+      "outcome": "PASS",
+      "details": "Status: emergency_diverted, is_emergency: true"
+    }
+  ]
+}

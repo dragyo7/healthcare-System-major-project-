@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { patientApi } from "../../api/patientApi";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDoctorName } from "../../utils/formatters";
 import {
   FileText,
   Calendar,
@@ -159,7 +160,7 @@ export default function PatientDashboard() {
               {appointments.map((app, idx) => (
                 <div key={idx} className="p-3 rounded-lg border border-border/60 bg-background flex items-center justify-between gap-3 text-xs">
                   <div>
-                    <p className="font-semibold text-foreground">{t("Dr.")} {app.doctor_name}</p>
+                    <p className="font-semibold text-foreground">{formatDoctorName(app.doctor_name, t("Physician"))}</p>
                     <p className="text-muted-foreground">{app.specialization || t("Clinical Consultation")}</p>
                     <p className="text-muted-foreground flex items-center gap-1 mt-1">
                       <Clock className="w-3 h-3 text-primary" />
@@ -201,7 +202,7 @@ export default function PatientDashboard() {
                 <div key={idx} className="p-3 rounded-lg border border-border/60 bg-background flex items-center justify-between gap-3 text-xs">
                   <div>
                     <p className="font-semibold text-foreground">{rx.diagnosis || t("Clinical Consultation")}</p>
-                    <p className="text-muted-foreground">{t("Prescribed by")} {t("Dr.")} {rx.doctor_name || t("Physician")}</p>
+                    <p className="text-muted-foreground">{t("Prescribed by")} {formatDoctorName(rx.doctor_name, t("Physician"))}</p>
                     <p className="text-muted-foreground mt-0.5">
                       {t("Date")}: {rx.prescription_date ? new Date(rx.prescription_date).toLocaleDateString() : t("Recent")}
                     </p>

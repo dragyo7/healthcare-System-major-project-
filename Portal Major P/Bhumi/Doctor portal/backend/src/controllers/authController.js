@@ -2,6 +2,28 @@ const db = require("../config/db");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
+const { verifySupabaseSessionToken } = require("../services/supabaseAuthService");
+const { isDevTokenEchoAllowed, deliverOutOfBandLink } = require("../services/outOfBandDeliveryService");
+
+const getClientIp = (req) => {
+    const fwd = req.headers["x-forwarded-for"];
+    if (typeof fwd === "string" && fwd.trim()) {
+        return fwd.split(",")[0].trim().slice(0, 64);
+    }
+    return (req.ip || req.socket?.remoteAddress || "").slice(0, 64) || null;
+};
+
+const recordSupabaseAudit = async (executor, { userId = null, supabaseUserId = null, provider = "google", eventType, outcome, reason = null, req = null }) => {
+    try {
+        await executor.execute(
+            `INSERT INTO supabase_identity_audit_log (user_id, supabase_user_id, provider, event_type, outcome, reason, ip_address)
+             VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            [userId, supabaseUserId, provider, eventType, outcome, reason ? String(reason).slice(0, 255) : null, req ? getClientIp(req) : null]
+        );
+    } catch (auditErr) {
+        console.error("Supabase identity audit log warning:", auditErr.message);
+    }
+};
 
 const doctorLogin = async (req, res) => {
     try {
@@ -27,6 +49,13 @@ const doctorLogin = async (req, res) => {
         }
 
         const user = users[0];
+
+        if (user.account_status === "disabled") {
+            return res.status(403).json({
+                message: "Doctor account has been disabled. Clinical access prohibited.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
 
         if (user.password && user.password.startsWith("!ACTIVATION_PENDING$")) {
             return res.status(403).json({
@@ -146,7 +175,18 @@ const patientLogin = async (req, res) => {
 
         const user = users[0];
 
-        // Check for activation pending
+        // Check for account disablement and activation pending
+        if (
+            user.account_status === "disabled" ||
+            user.staff_status === "suspended" ||
+            user.staff_status === "revoked"
+        ) {
+            return res.status(403).json({
+                message: "Patient account has been disabled. Access prohibited.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
+
         if (user.password && user.password.startsWith("!ACTIVATION_PENDING$")) {
             return res.status(403).json({
                 message: "Account activation pending. Please set your password using your activation link."
@@ -224,6 +264,13 @@ const receptionistLogin = async (req, res) => {
         }
 
         const user = users[0];
+
+        if (user.account_status === "disabled") {
+            return res.status(403).json({
+                message: "Receptionist account has been disabled. Administrative access prohibited.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
 
         if (user.password && user.password.startsWith("!ACTIVATION_PENDING$")) {
             return res.status(403).json({
@@ -1156,13 +1203,29 @@ const forgotPassword = async (req, res) => {
             [user.user_id, tokenHash]
         );
 
+        const actionPath = `/reset-password?token=${rawToken}`;
         const responsePayload = {
             message: safeMessage,
             email: normalizedEmail,
-            reset_url: `/reset-password?token=${rawToken}`,
-            reset_token: rawToken,
             expires_in_minutes: 60
         };
+
+        if (isDevTokenEchoAllowed()) {
+            responsePayload.reset_url = actionPath;
+            responsePayload.reset_token = rawToken;
+            responsePayload.delivery = {
+                delivered: true,
+                status: "dev_local_echo",
+                channel: "local_dev_response"
+            };
+        } else {
+            responsePayload.delivery = await deliverOutOfBandLink({
+                purpose: "password_reset",
+                recipientEmail: normalizedEmail,
+                actionPath,
+                expiresInMinutes: 60
+            });
+        }
 
         return res.status(200).json(responsePayload);
 
@@ -1330,17 +1393,642 @@ const resetPassword = async (req, res) => {
     }
 };
 
+/**
+ * POST /api/auth/supabase/login
+ * Body: { supabase_access_token }
+ * Exchanges a server-verified Supabase Google OAuth session for an Express patient JWT
+ * ONLY when an explicit, active link exists in supabase_identity_links.
+ * Never auto-links on email alone and never grants doctor/receptionist access.
+ */
+const supabaseLogin = async (req, res) => {
+    try {
+        const { supabase_access_token } = req.body || {};
+
+        let verified;
+        try {
+            verified = await verifySupabaseSessionToken(supabase_access_token, { requireGoogleProvider: true });
+        } catch (verifyErr) {
+            await recordSupabaseAudit(db, {
+                eventType: "callback_rejected",
+                outcome: "rejected",
+                reason: verifyErr.code || verifyErr.message,
+                req
+            });
+            return res.status(verifyErr.status || 401).json({
+                message: verifyErr.message,
+                error: verifyErr.code || "SUPABASE_VERIFICATION_FAILED"
+            });
+        }
+
+        const [rows] = await db.execute(
+            `SELECT l.link_id, l.user_id, l.provider, l.linked_email, l.link_method,
+                    u.full_name, u.email, u.role, u.password, u.staff_status, u.account_status
+             FROM supabase_identity_links l
+             JOIN users u ON l.user_id = u.user_id
+             WHERE l.supabase_user_id = ? AND l.provider = 'google' AND l.status = 'active' AND l.active_flag = 1
+             LIMIT 1`,
+            [verified.supabaseUserId]
+        );
+
+        if (rows.length === 0) {
+            await recordSupabaseAudit(db, {
+                supabaseUserId: verified.supabaseUserId,
+                provider: verified.provider,
+                eventType: "login_rejected_unlinked",
+                outcome: "rejected",
+                reason: "No active identity link for verified Supabase user",
+                req
+            });
+            return res.status(403).json({
+                message: "This Google account is not linked to an eligible patient account. Sign in with your portal credentials to link it, or use your hospital activation invitation.",
+                error: "GOOGLE_ACCOUNT_NOT_LINKED"
+            });
+        }
+
+        const linked = rows[0];
+
+        if (linked.role !== "patient") {
+            await recordSupabaseAudit(db, {
+                userId: linked.user_id,
+                supabaseUserId: verified.supabaseUserId,
+                provider: verified.provider,
+                eventType: "login_rejected_role",
+                outcome: "rejected",
+                reason: `Role '${linked.role}' is not permitted for Google OAuth login`,
+                req
+            });
+            return res.status(403).json({
+                message: "Google sign-in is restricted to linked patient accounts.",
+                error: "STAFF_GOOGLE_LOGIN_DISABLED"
+            });
+        }
+
+        if (
+            linked.account_status === "disabled" ||
+            linked.staff_status === "suspended" ||
+            linked.staff_status === "revoked"
+        ) {
+            await recordSupabaseAudit(db, {
+                userId: linked.user_id,
+                supabaseUserId: verified.supabaseUserId,
+                provider: verified.provider,
+                eventType: "login_rejected_disabled",
+                outcome: "rejected",
+                reason: "Patient account disabled",
+                req
+            });
+            return res.status(403).json({
+                message: "This patient account has been disabled. Access prohibited.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
+
+        if (linked.password && linked.password.startsWith("!ACTIVATION_PENDING$")) {
+            await recordSupabaseAudit(db, {
+                userId: linked.user_id,
+                supabaseUserId: verified.supabaseUserId,
+                provider: verified.provider,
+                eventType: "login_rejected_unactivated",
+                outcome: "rejected",
+                reason: "Account activation pending",
+                req
+            });
+            return res.status(403).json({
+                message: "Account activation pending. Please complete your activation invitation first.",
+                error: "ACCOUNT_ACTIVATION_PENDING"
+            });
+        }
+
+        await db.execute(
+            "UPDATE supabase_identity_links SET last_login_at = UTC_TIMESTAMP() WHERE link_id = ?",
+            [linked.link_id]
+        );
+
+        await recordSupabaseAudit(db, {
+            userId: linked.user_id,
+            supabaseUserId: verified.supabaseUserId,
+            provider: verified.provider,
+            eventType: "login_succeeded",
+            outcome: "allowed",
+            reason: `link_method=${linked.link_method}`,
+            req
+        });
+
+        const token = jwt.sign(
+            {
+                user_id: linked.user_id,
+                role: "patient"
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "1d"
+            }
+        );
+
+        return res.status(200).json({
+            message: "Patient Google sign-in successful",
+            token,
+            auth_method: "supabase_google",
+            patient: {
+                user_id: linked.user_id,
+                name: linked.full_name,
+                email: linked.email,
+                role: "patient"
+            }
+        });
+    } catch (error) {
+        console.error("supabaseLogin error:", error.message);
+        return res.status(500).json({
+            message: "Server error during Supabase authentication"
+        });
+    }
+};
+
+/**
+ * GET /api/auth/supabase/link
+ * Returns the authenticated patient's active Google identity link status.
+ */
+const getSupabaseLinkStatus = async (req, res) => {
+    try {
+        const [rows] = await db.execute(
+            `SELECT link_id, supabase_user_id, provider, linked_email, link_method, created_at, last_login_at
+             FROM supabase_identity_links
+             WHERE user_id = ? AND provider = 'google' AND status = 'active' AND active_flag = 1
+             LIMIT 1`,
+            [req.user.user_id]
+        );
+
+        return res.status(200).json({
+            linked: rows.length > 0,
+            link: rows[0] || null
+        });
+    } catch (error) {
+        console.error("getSupabaseLinkStatus error:", error.message);
+        return res.status(500).json({
+            message: "Server error retrieving Google link status"
+        });
+    }
+};
+
+/**
+ * POST /api/auth/supabase/link
+ * Explicitly links an already-authenticated, active Patient account to a server-verified
+ * Supabase Google user ID inside a transaction.
+ */
+const linkSupabaseGoogle = async (req, res) => {
+    let connection;
+    try {
+        const { supabase_access_token } = req.body || {};
+
+        let verified;
+        try {
+            verified = await verifySupabaseSessionToken(supabase_access_token, { requireGoogleProvider: true });
+        } catch (verifyErr) {
+            await recordSupabaseAudit(db, {
+                userId: req.user.user_id,
+                eventType: "link_rejected_verification",
+                outcome: "rejected",
+                reason: verifyErr.code || verifyErr.message,
+                req
+            });
+            return res.status(verifyErr.status || 401).json({
+                message: verifyErr.message,
+                error: verifyErr.code || "SUPABASE_VERIFICATION_FAILED"
+            });
+        }
+
+        connection = await db.getConnection();
+        await connection.beginTransaction();
+
+        const [users] = await connection.execute(
+            "SELECT user_id, role, password, staff_status, account_status FROM users WHERE user_id = ? FOR UPDATE",
+            [req.user.user_id]
+        );
+
+        if (users.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({ message: "User account not found" });
+        }
+
+        const user = users[0];
+        if (user.role !== "patient") {
+            await connection.rollback();
+            return res.status(403).json({
+                message: "Only eligible patient accounts can be linked for Google sign-in.",
+                error: "STAFF_GOOGLE_LINK_DISABLED"
+            });
+        }
+
+        if (
+            user.account_status === "disabled" ||
+            user.staff_status === "suspended" ||
+            user.staff_status === "revoked"
+        ) {
+            await connection.rollback();
+            return res.status(403).json({
+                message: "Disabled accounts cannot be linked.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
+
+        if (user.password && user.password.startsWith("!ACTIVATION_PENDING$")) {
+            await connection.rollback();
+            return res.status(403).json({
+                message: "Account must be activated before linking Google sign-in.",
+                error: "ACCOUNT_ACTIVATION_PENDING"
+            });
+        }
+
+        const [existingSb] = await connection.execute(
+            `SELECT link_id, user_id, linked_email, link_method, created_at
+             FROM supabase_identity_links
+             WHERE supabase_user_id = ? AND status = 'active' AND active_flag = 1
+             FOR UPDATE`,
+            [verified.supabaseUserId]
+        );
+
+        if (existingSb.length > 0) {
+            if (existingSb[0].user_id === req.user.user_id) {
+                await connection.commit();
+                return res.status(200).json({
+                    message: "Google account is already linked to this patient profile.",
+                    link: {
+                        link_id: existingSb[0].link_id,
+                        supabase_user_id: verified.supabaseUserId,
+                        provider: "google",
+                        linked_email: existingSb[0].linked_email,
+                        link_method: existingSb[0].link_method,
+                        created_at: existingSb[0].created_at
+                    }
+                });
+            }
+            await connection.rollback();
+            await recordSupabaseAudit(db, {
+                userId: req.user.user_id,
+                supabaseUserId: verified.supabaseUserId,
+                provider: "google",
+                eventType: "link_rejected_conflict",
+                outcome: "rejected",
+                reason: "Supabase user already linked to another account",
+                req
+            });
+            return res.status(409).json({
+                message: "This Google identity is already linked to another portal account.",
+                error: "GOOGLE_IDENTITY_CONFLICT"
+            });
+        }
+
+        const [existingUserLink] = await connection.execute(
+            `SELECT link_id FROM supabase_identity_links
+             WHERE user_id = ? AND provider = 'google' AND status = 'active' AND active_flag = 1
+             FOR UPDATE`,
+            [req.user.user_id]
+        );
+
+        if (existingUserLink.length > 0) {
+            await connection.rollback();
+            return res.status(409).json({
+                message: "This patient account already has an active Google link. Unlink it first to attach a different Google account.",
+                error: "GOOGLE_LINK_ALREADY_EXISTS"
+            });
+        }
+
+        const [insertRes] = await connection.execute(
+            `INSERT INTO supabase_identity_links
+             (user_id, supabase_user_id, provider, linked_email, link_method, linked_by_user_id, status, active_flag)
+             VALUES (?, ?, 'google', ?, 'authenticated_link', ?, 'active', 1)`,
+            [req.user.user_id, verified.supabaseUserId, verified.email, req.user.user_id]
+        );
+
+        await recordSupabaseAudit(connection, {
+            userId: req.user.user_id,
+            supabaseUserId: verified.supabaseUserId,
+            provider: "google",
+            eventType: "link_created",
+            outcome: "allowed",
+            reason: "authenticated_link",
+            req
+        });
+
+        await connection.commit();
+
+        return res.status(201).json({
+            message: "Google account linked successfully.",
+            link: {
+                link_id: insertRes.insertId,
+                supabase_user_id: verified.supabaseUserId,
+                provider: "google",
+                linked_email: verified.email,
+                link_method: "authenticated_link"
+            }
+        });
+    } catch (error) {
+        if (connection) {
+            try { await connection.rollback(); } catch (_) {}
+        }
+        if (error.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({
+                message: "Google identity link conflict.",
+                error: "GOOGLE_IDENTITY_CONFLICT"
+            });
+        }
+        console.error("linkSupabaseGoogle error:", error.message);
+        return res.status(500).json({
+            message: "Server error linking Google account"
+        });
+    } finally {
+        if (connection) connection.release();
+    }
+};
+
+/**
+ * DELETE /api/auth/supabase/link
+ * Revokes the active Google identity link for the authenticated patient.
+ * Note: Prevents future Google sign-ins; does not retroactively invalidate already-issued Express JWTs.
+ */
+const unlinkSupabaseGoogle = async (req, res) => {
+    let connection;
+    try {
+        connection = await db.getConnection();
+        await connection.beginTransaction();
+
+        const [rows] = await connection.execute(
+            `SELECT link_id, supabase_user_id
+             FROM supabase_identity_links
+             WHERE user_id = ? AND provider = 'google' AND status = 'active' AND active_flag = 1
+             FOR UPDATE`,
+            [req.user.user_id]
+        );
+
+        if (rows.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({
+                message: "No active Google account link found.",
+                error: "GOOGLE_LINK_NOT_FOUND"
+            });
+        }
+
+        const activeLink = rows[0];
+        await connection.execute(
+            `UPDATE supabase_identity_links
+             SET status = 'revoked', active_flag = NULL, revoked_at = UTC_TIMESTAMP()
+             WHERE link_id = ?`,
+            [activeLink.link_id]
+        );
+
+        await recordSupabaseAudit(connection, {
+            userId: req.user.user_id,
+            supabaseUserId: activeLink.supabase_user_id,
+            provider: "google",
+            eventType: "link_revoked",
+            outcome: "allowed",
+            reason: "user_unlinked",
+            req
+        });
+
+        await connection.commit();
+
+        return res.status(200).json({
+            message: "Google account unlinked. Future Google sign-ins are blocked; existing portal sessions remain active until sign-out or expiry."
+        });
+    } catch (error) {
+        if (connection) {
+            try { await connection.rollback(); } catch (_) {}
+        }
+        console.error("unlinkSupabaseGoogle error:", error.message);
+        return res.status(500).json({
+            message: "Server error unlinking Google account"
+        });
+    } finally {
+        if (connection) connection.release();
+    }
+};
+
+/**
+ * POST /api/auth/patient/activate-google
+ * Body: { token, supabase_access_token }
+ * Atomically consumes a single-use patient activation invitation token and binds
+ * the verified Supabase Google user ID inside one MySQL transaction.
+ */
+const patientActivateGoogle = async (req, res) => {
+    let connection;
+    try {
+        const { token, supabase_access_token } = req.body || {};
+
+        if (!token || typeof token !== "string" || !token.trim()) {
+            return res.status(400).json({
+                message: "Activation invitation token is required"
+            });
+        }
+
+        let verified;
+        try {
+            verified = await verifySupabaseSessionToken(supabase_access_token, { requireGoogleProvider: true });
+        } catch (verifyErr) {
+            await recordSupabaseAudit(db, {
+                eventType: "activation_google_rejected",
+                outcome: "rejected",
+                reason: verifyErr.code || verifyErr.message,
+                req
+            });
+            return res.status(verifyErr.status || 401).json({
+                message: verifyErr.message,
+                error: verifyErr.code || "SUPABASE_VERIFICATION_FAILED"
+            });
+        }
+
+        const tokenHash = crypto.createHash("sha256").update(token.trim()).digest("hex");
+
+        connection = await db.getConnection();
+        await connection.beginTransaction();
+
+        const [activations] = await connection.execute(
+            `SELECT activation_id, user_id, expires_at, used_at
+             FROM account_activations
+             WHERE token_hash = ?
+             FOR UPDATE`,
+            [tokenHash]
+        );
+
+        if (activations.length === 0) {
+            await connection.rollback();
+            return res.status(400).json({ message: "Invalid activation token" });
+        }
+
+        const activation = activations[0];
+
+        if (activation.used_at) {
+            await connection.rollback();
+            return res.status(400).json({ message: "Activation token has already been used." });
+        }
+
+        if (new Date(activation.expires_at) < new Date()) {
+            await connection.rollback();
+            return res.status(400).json({ message: "Activation token has expired. Please contact reception." });
+        }
+
+        const [users] = await connection.execute(
+            `SELECT user_id, full_name, email, role, password, staff_status, account_status
+             FROM users
+             WHERE user_id = ?
+             FOR UPDATE`,
+            [activation.user_id]
+        );
+
+        if (users.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({ message: "Invited user record no longer exists." });
+        }
+
+        const user = users[0];
+        if (user.role !== "patient") {
+            await connection.rollback();
+            return res.status(403).json({
+                message: "Google activation is restricted to invited patient accounts.",
+                error: "STAFF_GOOGLE_ACTIVATION_DISABLED"
+            });
+        }
+
+        if (
+            user.account_status === "disabled" ||
+            user.staff_status === "suspended" ||
+            user.staff_status === "revoked"
+        ) {
+            await connection.rollback();
+            return res.status(403).json({
+                message: "Invited patient account has been disabled.",
+                error: "ACCOUNT_DISABLED"
+            });
+        }
+
+        const [existingSb] = await connection.execute(
+            `SELECT link_id, user_id FROM supabase_identity_links
+             WHERE supabase_user_id = ? AND status = 'active' AND active_flag = 1
+             FOR UPDATE`,
+            [verified.supabaseUserId]
+        );
+
+        if (existingSb.length > 0 && existingSb[0].user_id !== user.user_id) {
+            await connection.rollback();
+            return res.status(409).json({
+                message: "This Google account is already linked to a different portal account.",
+                error: "GOOGLE_IDENTITY_CONFLICT"
+            });
+        }
+
+        const [existingUserLink] = await connection.execute(
+            `SELECT link_id, supabase_user_id FROM supabase_identity_links
+             WHERE user_id = ? AND provider = 'google' AND status = 'active' AND active_flag = 1
+             FOR UPDATE`,
+            [user.user_id]
+        );
+
+        if (existingUserLink.length > 0 && existingUserLink[0].supabase_user_id !== verified.supabaseUserId) {
+            await connection.rollback();
+            return res.status(409).json({
+                message: "This patient account is already linked to another Google identity.",
+                error: "GOOGLE_LINK_ALREADY_EXISTS"
+            });
+        }
+
+        const [claimResult] = await connection.execute(
+            `UPDATE account_activations
+             SET used_at = NOW()
+             WHERE activation_id = ? AND used_at IS NULL`,
+            [activation.activation_id]
+        );
+
+        if (claimResult.affectedRows === 0) {
+            await connection.rollback();
+            return res.status(400).json({ message: "Activation token has already been used." });
+        }
+
+        if (user.password && user.password.startsWith("!ACTIVATION_PENDING$")) {
+            const oauthSentinel = `!GOOGLE_OAUTH_ACTIVATED$${crypto.randomUUID()}`;
+            await connection.execute(
+                "UPDATE users SET password = ? WHERE user_id = ?",
+                [oauthSentinel, user.user_id]
+            );
+        }
+
+        if (existingSb.length === 0) {
+            await connection.execute(
+                `INSERT INTO supabase_identity_links
+                 (user_id, supabase_user_id, provider, linked_email, link_method, linked_by_user_id, activation_id, status, active_flag, last_login_at)
+                 VALUES (?, ?, 'google', ?, 'activation_invite', ?, ?, 'active', 1, UTC_TIMESTAMP())`,
+                [user.user_id, verified.supabaseUserId, verified.email, user.user_id, activation.activation_id]
+            );
+        }
+
+        await recordSupabaseAudit(connection, {
+            userId: user.user_id,
+            supabaseUserId: verified.supabaseUserId,
+            provider: "google",
+            eventType: "activation_linked",
+            outcome: "allowed",
+            reason: `activation_id=${activation.activation_id}`,
+            req
+        });
+
+        await connection.commit();
+
+        const expressToken = jwt.sign(
+            {
+                user_id: user.user_id,
+                role: "patient"
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "1d"
+            }
+        );
+
+        return res.status(200).json({
+            message: "Patient account activated and linked with Google successfully.",
+            token: expressToken,
+            auth_method: "supabase_google",
+            patient: {
+                user_id: user.user_id,
+                name: user.full_name,
+                email: user.email,
+                role: "patient"
+            }
+        });
+    } catch (error) {
+        if (connection) {
+            try { await connection.rollback(); } catch (_) {}
+        }
+        if (error.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({
+                message: "Google identity link conflict.",
+                error: "GOOGLE_IDENTITY_CONFLICT"
+            });
+        }
+        console.error("patientActivateGoogle error:", error.message);
+        return res.status(500).json({
+            message: "Server error during Google account activation"
+        });
+    } finally {
+        if (connection) connection.release();
+    }
+};
+
 module.exports = {
     doctorLogin,
     doctorSignup,
     patientLogin,
     receptionistLogin,
     patientActivate,
+    patientActivateGoogle,
     patientSignup,
     provisionReceptionist,
     receptionistSignup,
     updateStaffApprovalStatus,
     forgotPassword,
     verifyResetToken,
-    resetPassword
+    resetPassword,
+    supabaseLogin,
+    getSupabaseLinkStatus,
+    linkSupabaseGoogle,
+    unlinkSupabaseGoogle
 };

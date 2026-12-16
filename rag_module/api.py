@@ -265,7 +265,23 @@ def readiness_check():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="RAG Service indexes not ready."
         )
-    return {"status": "ready", "ready": True}
+    health = service.get_health()
+    if not health.corpus_integrity_verified:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Active corpus '{health.corpus_mode}' integrity check failed closed: index/metadata/manifest mismatch."
+        )
+    return {
+        "status": "ready",
+        "ready": True,
+        "corpus_mode": health.corpus_mode,
+        "indexed_chunks_count": health.indexed_chunks_count,
+        "faiss_index_file": health.faiss_index_file,
+        "bm25_index_file": health.bm25_index_file,
+        "metadata_file": health.metadata_file,
+        "manifest_file": health.manifest_file,
+        "corpus_integrity_verified": health.corpus_integrity_verified
+    }
 
 
 # =====================================================================

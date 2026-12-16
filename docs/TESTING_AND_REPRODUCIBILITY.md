@@ -103,11 +103,11 @@ Included test suites:
 
 ### 4.2 Python Pytest Suites
 
-#### A. CDS Gateway & Safety Pipeline (9 Tests)
+#### A. CDS Gateway & Safety Pipeline
 ```powershell
 python -m pytest cds_module/ -v
 ```
-Verifies OpenAPI schema exposure, emergency triage interception (108/112), prompt injection blocking, patient context injection, unsupported entity abstention (`fail-closed`), deterministic DDI screening, and zero patient database leakage.
+Verifies OpenAPI schema exposure, emergency triage interception (108/112), prompt injection blocking, patient context injection, DDI query isolation, missed-dose fail-closed abstention, unsupported entity abstention (`fail-closed`), deterministic DDI screening, and zero patient database leakage.
 
 #### B. Multilingual Foundation Layer (38 Tests)
 ```powershell

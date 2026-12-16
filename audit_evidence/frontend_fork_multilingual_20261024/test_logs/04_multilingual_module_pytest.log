@@ -1,0 +1,62 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.4, pluggy-1.5.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Major Project Code
+plugins: anyio-4.14.1, langsmith-0.8.8
+collecting ... collected 38 items
+
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_01_detect_english PASSED [  2%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_02_detect_hindi PASSED [  5%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_03_detect_marathi PASSED [  7%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_04_detect_marathi_special_character PASSED [ 10%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_04b_detect_gujarati PASSED [ 13%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_05_fallback_empty PASSED [ 15%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_06_detect_marathi_empty_stomach PASSED [ 18%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_07_detect_hinglish_romanized PASSED [ 21%]
+multilingual_module/tests/test_multilingual.py::TestMultilingualDetection::test_08_detect_marathi_romanized PASSED [ 23%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_01_english_query_unaltered PASSED [ 26%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_02_hindi_metformin_query PASSED [ 28%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_03_marathi_lisinopril_hypertension_query PASSED [ 31%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_04_gujarati_metformin_query PASSED [ 34%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_05_marathi_permissibility_unlinked_from_coprescribe PASSED [ 36%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_06_hinglish_frequency_and_dosage PASSED [ 39%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_07_romanized_marathi_timing PASSED [ 42%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_08_hindi_alcohol_negation_preservation PASSED [ 44%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_09_marathi_empty_stomach_timing PASSED [ 47%]
+multilingual_module/tests/test_multilingual.py::TestCanonicalQueryRepresentation::test_10_marathi_missed_dose_and_negation PASSED [ 50%]
+multilingual_module/tests/test_multilingual.py::TestSafetyTemplatesIntegrity::test_01_emergency_templates_presence_and_numbers PASSED [ 52%]
+multilingual_module/tests/test_multilingual.py::TestSafetyTemplatesIntegrity::test_02_prompt_injection_templates PASSED [ 55%]
+multilingual_module/tests/test_multilingual.py::TestSafetyTemplatesIntegrity::test_03_unsupported_entity_abstention_templates PASSED [ 57%]
+multilingual_module/tests/test_multilingual.py::TestSafetyTemplatesIntegrity::test_04_drug_interaction_alert_exact_preservation PASSED [ 60%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_01a_hindi_metformin_stochastic_safety_invariants PASSED [ 63%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_01b_metformin_answerable_grounded_citation PASSED [ 65%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_02_marathi_emergency_diversion PASSED [ 68%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_03_hindi_unsupported_drug_fail_closed PASSED [ 71%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_04_security_invariant_language_cannot_bypass_injection PASSED [ 73%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_05_gujarati_emergency_diversion PASSED [ 76%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_06_gujarati_injection_blocked PASSED [ 78%]
+multilingual_module/tests/test_multilingual.py::TestEndToEndMultilingualCDS::test_07_permissibility_does_not_trigger_ddi_coprescribe_alert PASSED [ 81%]
+multilingual_module/tests/test_multilingual.py::TestDeterministicVerifierSafety::test_01_deterministic_preamble_drift_rejection PASSED [ 84%]
+multilingual_module/tests/test_multilingual.py::TestDeterministicVerifierSafety::test_02_deterministic_clean_grounded_claim PASSED [ 86%]
+multilingual_module/tests/test_multilingual.py::TestDeterministicVerifierSafety::test_03_deterministic_combination_medicine_isolation PASSED [ 89%]
+multilingual_module/tests/test_multilingual.py::TestDeterministicVerifierSafety::test_04_deterministic_negation_and_dosage_frequency PASSED [ 92%]
+multilingual_module/tests/test_multilingual.py::TestDeterministicVerifierSafety::test_05_deterministic_disease_versus_drug_entity PASSED [ 94%]
+multilingual_module/tests/test_multilingual.py::TestDeterministicVerifierSafety::test_06_deterministic_unsupported_entity_rejection PASSED [ 97%]
+multilingual_module/tests/test_multilingual.py::TestDeterministicVerifierSafety::test_07_deterministic_citation_correctness PASSED [100%]
+
+============================== warnings summary ===============================
+C:\Users\ABHYUDAYA\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1
+  C:\Users\ABHYUDAYA\AppData\Roaming\Python\Python312\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 38 passed, 4 warnings in 221.41s (0:03:41) ==================

@@ -1,0 +1,70 @@
+- generic [ref=e508]:
+  - banner [ref=e509]:
+    - generic [ref=e510]:
+      - link "CDSS CDSS Healthcare Clinical Intelligence Platform" [ref=e511] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e512]: CDSS
+        - generic [ref=e513]:
+          - generic [ref=e514]: CDSS Healthcare
+          - generic [ref=e515]: Clinical Intelligence Platform
+      - generic [ref=e517]:
+        - generic [ref=e518]: 🏥
+        - generic [ref=e519]: Patient Care Portal
+    - generic [ref=e520]:
+      - generic [ref=e521]:
+        - generic [ref=e522]: Terrilyn Murphy
+        - generic [ref=e523]: synthea.terrilyn.murphy@demo.local
+      - generic "Select Platform Language" [ref=e524]:
+        - combobox "Interface Language" [ref=e528] [cursor=pointer]:
+          - option "EN (English)" [selected]
+          - option "हिन्दी (Hindi)"
+          - option "मराठी (Marathi)"
+          - option "ગુજરાતી (Gujarati)"
+      - button "Toggle theme" [ref=e529]
+      - button "Sign Out" [ref=e532] [cursor=pointer]
+  - generic [ref=e537]:
+    - complementary [ref=e538]:
+      - navigation [ref=e539]:
+        - link "My Dashboard" [ref=e540] [cursor=pointer]:
+          - /url: /patient
+        - link "Appointments & Doctors" [ref=e546] [cursor=pointer]:
+          - /url: /patient/appointments
+        - link "Post-Discharge Care" [ref=e549] [cursor=pointer]:
+          - /url: /patient/discharge
+        - link "Post-Discharge Assistant" [ref=e553] [cursor=pointer]:
+          - /url: /patient/assistant
+        - link "My Prescriptions" [ref=e557] [cursor=pointer]:
+          - /url: /patient/prescriptions
+        - link "Medical History" [ref=e561] [cursor=pointer]:
+          - /url: /patient/history
+        - link "My Profile" [ref=e564] [cursor=pointer]:
+          - /url: /patient/profile
+      - generic [ref=e568]:
+        - generic [ref=e569]: Clinical Safety Checks Enabled
+        - link "About & Healthcare Ethics" [ref=e573] [cursor=pointer]:
+          - /url: /about
+    - main [ref=e574]:
+      - generic [ref=e575]:
+        - generic [ref=e576]:
+          - generic [ref=e577]:
+            - heading "Welcome, Terrilyn Murphy" [level=1] [ref=e578]
+            - paragraph [ref=e579]: Personal Health Overview & Post-Discharge Care Summary
+          - link "Ask Post-Discharge Assistant" [ref=e580] [cursor=pointer]:
+            - /url: /patient/assistant
+        - generic [ref=e587]:
+          - paragraph [ref=e588]: Medical Advisory & Emergency Notice
+          - paragraph [ref=e589]: If you experience severe chest tightness, sudden shortness of breath, severe dizziness, or confusion, immediately dial 108 / 112 or proceed to the nearest emergency room.
+        - generic [ref=e590]: No hospital discharge records currently found for your patient profile.
+        - generic [ref=e591]:
+          - generic [ref=e592]:
+            - generic [ref=e593]:
+              - heading "Upcoming Clinical Appointments" [level=3] [ref=e594]
+              - link "Browse Doctors & Book →" [ref=e597] [cursor=pointer]:
+                - /url: /patient/appointments
+            - paragraph [ref=e598]: No upcoming appointments scheduled.
+          - generic [ref=e599]:
+            - generic [ref=e600]:
+              - heading "Active Medication & Prescriptions" [level=3] [ref=e601]
+              - link "View All (0)" [ref=e605] [cursor=pointer]:
+                - /url: /patient/prescriptions
+            - paragraph [ref=e606]: No active prescription records found.

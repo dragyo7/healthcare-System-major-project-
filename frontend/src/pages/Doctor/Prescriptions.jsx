@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { Pill, Plus, Trash2, ShieldCheck, ShieldAlert, AlertTriangle, FileText, Upload, CheckCircle2, ArrowRight, Download, Camera, RefreshCw, Loader2 } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { APP_CONFIG } from "../../config/appConfig";
 import PatientSearchSelector from "../../components/doctor/PatientSearchSelector";
 import SafetyAnalysisModal from "../../components/doctor/SafetyAnalysisModal";
 
@@ -15,8 +16,9 @@ export default function DoctorPrescriptions() {
   const [selectedPatientId, setSelectedPatientId] = useState(1);
   const [selectedPatientName, setSelectedPatientName] = useState("Patient");
   const [patientAllergies, setPatientAllergies] = useState([]);
-  const [patientActiveMeds, setPatientActiveMeds] = useState([]);
+  const [recordedMedications, setRecordedMedications] = useState(null);
   const [patientContextLoading, setPatientContextLoading] = useState(false);
+  const patientContextRequest = useRef(0);
 
   // Form states
   const [diagnosis, setDiagnosis] = useState("");
@@ -101,9 +103,13 @@ export default function DoctorPrescriptions() {
   const loadPatientContext = async (patientId) => {
     const pId = patientId || selectedPatientId;
     if (!pId) return;
+    const request = ++patientContextRequest.current;
     setPatientContextLoading(true);
+    setPatientAllergies([]);
+    setRecordedMedications(null);
     try {
       const details = await doctorApi.getPatientDetails(pId);
+      if (request !== patientContextRequest.current) return;
       if (details.patient) {
         setSelectedPatientName(details.patient.full_name || `Patient #${pId}`);
         const allergyStr = details.patient.allergies || "";
@@ -114,14 +120,11 @@ export default function DoctorPrescriptions() {
         setPatientAllergies(parsedAllergies);
       }
 
-      // Extract unique active medication names from prescription history
-      const activeRxMeds = [];
-      for (const rx of details.prescriptions || []) {
-        if (rx.medicine_name && !activeRxMeds.includes(rx.medicine_name)) {
-          activeRxMeds.push(rx.medicine_name);
-        }
-      }
-      setPatientActiveMeds(activeRxMeds);
+      const medicines = (details.prescriptions || [])
+        .flatMap((prescription) => prescription.medicines ?? [prescription])
+        .map((medicine) => medicine.medicine_name?.trim())
+        .filter(Boolean);
+      setRecordedMedications([...new Set(medicines)]);
 
       // Invalidate safety checks when patient changes
       setSafetyPassed(false);
@@ -132,7 +135,7 @@ export default function DoctorPrescriptions() {
     } catch (err) {
       console.warn("Could not load patient clinical context:", err);
     } finally {
-      setPatientContextLoading(false);
+      if (request === patientContextRequest.current) setPatientContextLoading(false);
     }
   };
 
@@ -144,6 +147,7 @@ export default function DoctorPrescriptions() {
 
   // Load prescription history
   const loadHistory = async (patientId) => {
+    if (!APP_CONFIG.enableSavedRxHistory) return;
     const pId = patientId || selectedPatientId;
     if (!pId) return;
     setHistoryLoading(true);
@@ -158,7 +162,15 @@ export default function DoctorPrescriptions() {
   };
 
   useEffect(() => {
-    if (activeTab === "history") {
+    if (!APP_CONFIG.enablePrescriptionOcr && activeTab === "ocr") {
+      setActiveTab("direct");
+      return;
+    }
+    if (!APP_CONFIG.enableSavedRxHistory && activeTab === "history") {
+      setActiveTab("direct");
+      return;
+    }
+    if (APP_CONFIG.enableSavedRxHistory && activeTab === "history") {
       loadHistory();
     }
   }, [activeTab, selectedPatientId]);
@@ -367,7 +379,10 @@ export default function DoctorPrescriptions() {
         if (doseMatch) medName = medName.replace(doseMatch[0], "");
         if (freqMatch) medName = medName.replace(freqMatch[0], "");
         if (durMatch) medName = medName.replace(durMatch[0], "");
-        medName = medName.replace(/\b(?:take|for|tab|tablet|cap|rx|capsule)\b/gi, "").trim();
+        medName = medName
+          .replace(/\b(?:take|for|tab|tablet|cap|rx|capsule)\b\s*:?/gi, "")
+          .replace(/^[\s:\-.,]+|[\s:\-.,]+$/g, "")
+          .trim();
 
         if (medName) {
           extracted.push({
@@ -510,7 +525,9 @@ export default function DoctorPrescriptions() {
             {t("Prescription Authoring & Safety Studio")}
           </h1>
           <p className="text-xs sm:text-sm text-primary-100/80">
-            Create direct electronic prescriptions, draft assisted regimens, and verify physical prescription OCR.
+            {APP_CONFIG.enablePrescriptionOcr
+              ? "Create direct electronic prescriptions, draft assisted regimens, and verify physical prescription OCR."
+              : "Create direct electronic prescriptions and draft assisted regimens with deterministic safety verification."}
           </p>
         </div>
 
@@ -540,9 +557,11 @@ export default function DoctorPrescriptions() {
               loadPatientContext(pId);
               loadHistory(pId);
             } else {
+              ++patientContextRequest.current;
+              setPatientContextLoading(false);
               setSelectedPatientName("Patient");
               setPatientAllergies([]);
-              setPatientActiveMeds([]);
+              setRecordedMedications(null);
               setPrescriptionHistory([]);
             }
           }}
@@ -558,7 +577,11 @@ export default function DoctorPrescriptions() {
                 <span className="font-bold text-slate-800 dark:text-slate-200 block mb-1">
                   {t("Documented Allergies") || "Documented Patient Allergies"}:
                 </span>
-                {patientAllergies.length > 0 ? (
+                {patientContextLoading || recordedMedications === null ? (
+                  <span className="text-slate-500">
+                    {patientContextLoading ? t("Loading allergies…") : t("Allergy history unavailable")}
+                  </span>
+                ) : patientAllergies.length > 0 ? (
                   <div className="flex flex-wrap gap-1">
                     {patientAllergies.map((allergy, i) => (
                       <span
@@ -582,11 +605,15 @@ export default function DoctorPrescriptions() {
               <Pill className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-slate-800 dark:text-slate-200 block mb-1">
-                  {t("Current Active Medications") || "Current Active Regimen"}:
+                  {t("Recorded medications")}:
                 </span>
-                {patientActiveMeds.length > 0 ? (
+                {patientContextLoading || recordedMedications === null ? (
+                  <span className="text-slate-500">
+                    {patientContextLoading ? t("Loading medications…") : t("Medication history unavailable")}
+                  </span>
+                ) : recordedMedications.length > 0 ? (
                   <div className="flex flex-wrap gap-1">
-                    {patientActiveMeds.map((med, i) => (
+                    {recordedMedications.map((med, i) => (
                       <span
                         key={i}
                         className="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 font-semibold text-[11px] border border-blue-200 dark:border-blue-800"
@@ -597,7 +624,7 @@ export default function DoctorPrescriptions() {
                   </div>
                 ) : (
                   <span className="text-slate-400 dark:text-slate-500 text-[11px] italic">
-                    {t("No existing active medications recorded") || "No prior active medications recorded in EHR."}
+                    {t("No medications recorded in prescription history")}
                   </span>
                 )}
               </div>
@@ -634,31 +661,35 @@ export default function DoctorPrescriptions() {
           <span>{t("Natural Text Drafter")}</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab("ocr")}
-          className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            activeTab === "ocr"
-              ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
-          }`}
-        >
-          <Camera className="h-3.5 w-3.5" />
-          <span>{t("Prescription OCR")}</span>
-        </button>
+        {APP_CONFIG.enablePrescriptionOcr && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("ocr")}
+            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              activeTab === "ocr"
+                ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+            }`}
+          >
+            <Camera className="h-3.5 w-3.5" />
+            <span>{t("Prescription OCR")}</span>
+          </button>
+        )}
 
-        <button
-          type="button"
-          onClick={() => setActiveTab("history")}
-          className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            activeTab === "history"
-              ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
-          }`}
-        >
-          <Download className="h-3.5 w-3.5" />
-          <span>{t("Saved History")}</span>
-        </button>
+        {APP_CONFIG.enableSavedRxHistory && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("history")}
+            className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              activeTab === "history"
+                ? "bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+            }`}
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>{t("Saved History")}</span>
+          </button>
+        )}
       </div>
 
       {/* Global Alerts */}
@@ -833,15 +864,6 @@ export default function DoctorPrescriptions() {
                     {t("Prescription medications have been modified or have not yet been evaluated. Click 'Run Safety Analysis' to screen for drug interactions and candidate alternatives.") || "Prescription medications have been modified or have not yet been evaluated. Click 'Run Safety Analysis' to screen for drug interactions and candidate alternatives."}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleRunSafetyCheck}
-                  disabled={safetyChecking}
-                  className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shrink-0 flex items-center gap-1 cursor-pointer transition-colors shadow-xs"
-                >
-                  <RefreshCw className={`h-3 w-3 ${safetyChecking ? "animate-spin" : ""}`} />
-                  <span>{safetyChecking ? "Screening..." : (t("Run Safety Analysis") || "Run Safety Analysis")}</span>
-                </button>
               </div>
             )}
 
@@ -945,7 +967,7 @@ export default function DoctorPrescriptions() {
       )}
 
       {/* TAB 3: PRESCRIPTION OCR UPLOAD */}
-      {activeTab === "ocr" && (
+      {APP_CONFIG.enablePrescriptionOcr && activeTab === "ocr" && (
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1222,7 +1244,7 @@ export default function DoctorPrescriptions() {
       )}
 
       {/* TAB 4: SAVED PRESCRIPTIONS HISTORY */}
-      {activeTab === "history" && (
+      {APP_CONFIG.enableSavedRxHistory && activeTab === "history" && (
         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900 dark:text-white">

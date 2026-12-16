@@ -1,0 +1,12 @@
+{
+  "corpus_version": "candidate-v2.12.3-batch2-aspirin-otc-467",
+  "timestamp": "2026-11-25T01:15:00Z",
+  "total_chunks": 467,
+  "hashes": {
+    "candidate_chunks.json": "752fb783ea3451763187a25a7447e353a13b917c3eb4603fcf8f91ed00bcb453",
+    "candidate_provenance_manifest.json": "30ee1c6f8b8a7a0f48b617e73bb618710923d99f7913115220746e5577db9cbd",
+    "candidate_index.bin": "e3a1ee0db9ca81cc91c7bb772ea3d2b6733986c6cf3509381460a4dc199e7c83",
+    "candidate_bm25.pkl": "3f7e49fe25c709d4f2cf8b7ee8b6610970373423a7a6c51b5358fdba91566a11",
+    "candidate_meta.pkl": "d77bd72ee95beac9531e784454ffb396423297b09ef1383e3d2dc9395c70035f"
+  }
+}

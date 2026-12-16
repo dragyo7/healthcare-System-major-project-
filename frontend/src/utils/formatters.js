@@ -1,16 +1,13 @@
-export const formatDate = (date) => {
-  if (!date) return "";
-  return new Date(date).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-};
-
-export const formatTime = (time) => {
-  if (!time) return "";
-  return new Date(`1970-01-01T${time}`).toLocaleTimeString("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-  });
-};
+/**
+ * Formats a clinician display name without duplicating the "Dr." prefix.
+ * @param {string | null | undefined} name
+ * @param {string} [fallback="Physician"]
+ * @returns {string}
+ */
+export function formatDoctorName(name, fallback = "Physician") {
+  const cleaned = String(name || "").trim();
+  if (!cleaned) {
+    return fallback.startsWith("Dr.") ? fallback : `Dr. ${fallback}`;
+  }
+  return /^dr\.?\s+/i.test(cleaned) ? cleaned : `Dr. ${cleaned}`;
+}

@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { patientApi } from "../../api/patientApi";
+import { authApi } from "../../api/authApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { isSupabaseConfigured, startGoogleOAuth } from "../../lib/supabase";
+import { APP_CONFIG } from "../../config/appConfig";
 import {
   User,
   Mail,
@@ -11,19 +15,40 @@ import {
   Home,
   ShieldCheck,
   Loader2,
+  Link2,
+  Unlink,
+  CheckCircle2,
 } from "lucide-react";
 
 export default function PatientProfile() {
   const { t } = useLanguage();
+  const location = useLocation();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [googleLink, setGoogleLink] = useState(null);
+  const [linkLoading, setLinkLoading] = useState(false);
+  const [linkMsg, setLinkMsg] = useState("");
+  const [linkError, setLinkError] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("google_linked") === "true") {
+      setLinkMsg("Google account linked to your patient profile.");
+    }
+  }, [location.search]);
 
   useEffect(() => {
     async function loadProfile() {
       try {
-        const res = await patientApi.getProfile();
+        const [res, linkRes] = await Promise.all([
+          patientApi.getProfile(),
+          APP_CONFIG.enableGoogleOAuth
+            ? authApi.getSupabaseLinkStatus().catch(() => ({ linked: false, link: null }))
+            : Promise.resolve({ linked: false, link: null }),
+        ]);
         setProfile(res.patient || res);
+        setGoogleLink(linkRes?.linked ? linkRes.link : null);
       } catch (err) {
         setError(err.message || "Failed to load profile details.");
       } finally {
@@ -32,6 +57,32 @@ export default function PatientProfile() {
     }
     loadProfile();
   }, []);
+
+  const handleLinkGoogle = async () => {
+    setLinkError("");
+    setLinkMsg("");
+    setLinkLoading(true);
+    const { error: oauthErr } = await startGoogleOAuth({ mode: "link" });
+    if (oauthErr) {
+      setLinkError(oauthErr.message || "Failed to initiate Google account linking.");
+      setLinkLoading(false);
+    }
+  };
+
+  const handleUnlinkGoogle = async () => {
+    setLinkError("");
+    setLinkMsg("");
+    setLinkLoading(true);
+    try {
+      const res = await authApi.unlinkSupabaseGoogle();
+      setGoogleLink(null);
+      setLinkMsg(res?.message || "Google account unlinked.");
+    } catch (err) {
+      setLinkError(err?.message || "Failed to unlink Google account.");
+    } finally {
+      setLinkLoading(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -149,6 +200,72 @@ export default function PatientProfile() {
           </div>
         </div>
       </div>
+
+      {/* Explicit Google Sign-In Account Link */}
+      {APP_CONFIG.enableGoogleOAuth && (
+      <div className="rounded-xl border border-border bg-card p-6 shadow-sm space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
+              <Link2 className="w-4 h-4 text-primary" />
+              {t("Google Sign-In Link (Optional)") || "Google Sign-In Link (Optional)"}
+            </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              {t("Explicitly link or unlink a verified Google account to sign in to this patient portal without relying on email auto-matching.") ||
+                "Explicitly link or unlink a verified Google account to sign in to this patient portal without relying on email auto-matching."}
+            </p>
+          </div>
+          {googleLink ? (
+            <button
+              type="button"
+              onClick={handleUnlinkGoogle}
+              disabled={linkLoading}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800 cursor-pointer disabled:opacity-50"
+            >
+              <Unlink className="w-3.5 h-3.5" />
+              {linkLoading ? "Unlinking..." : "Unlink Google Account"}
+            </button>
+          ) : isSupabaseConfigured ? (
+            <button
+              type="button"
+              onClick={handleLinkGoogle}
+              disabled={linkLoading}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer disabled:opacity-50"
+            >
+              <Link2 className="w-3.5 h-3.5" />
+              {linkLoading ? "Redirecting..." : "Link Google Account"}
+            </button>
+          ) : (
+            <span className="text-xs text-muted-foreground">Supabase OAuth not configured</span>
+          )}
+        </div>
+
+        {linkMsg && (
+          <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{linkMsg}</span>
+          </div>
+        )}
+
+        {linkError && (
+          <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{linkError}</span>
+          </div>
+        )}
+
+        {googleLink ? (
+          <div className="text-xs text-muted-foreground bg-slate-50 dark:bg-slate-800/50 rounded-lg p-3 border border-border/60">
+            <span className="font-semibold text-foreground">Linked Google Email:</span> {googleLink.linked_email} &bull;{" "}
+            <span className="font-semibold text-foreground">Method:</span> {googleLink.link_method}
+          </div>
+        ) : (
+          <div className="text-xs text-muted-foreground">
+            No Google identity is currently linked to this patient account.
+          </div>
+        )}
+      </div>
+      )}
     </div>
   );
 }

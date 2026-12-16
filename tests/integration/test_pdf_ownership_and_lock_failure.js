@@ -249,23 +249,42 @@ async function runVerification() {
       process.exit(1);
     }
 
-    const chatRes = await httpRequest({
+    // 4.2 Security gate: verify unauthenticated POST /chat is rejected with 401
+    const unauthChatRes = await httpRequest({
       method: "POST",
       path: "/chat",
       headers: { "Content-Type": "application/json" }
     }, {
       query: "What are the common side effects of Lisinopril?"
     });
-    console.log(`  4.2 POST /chat (public demo query) -> Status: ${chatRes.status}`);
+    console.log(`  4.2a POST /chat (unauthenticated) -> Status: ${unauthChatRes.status}`);
+    if (unauthChatRes.status !== 401) {
+      console.error(`[FAIL] Expected 401 Unauthorized for unauthenticated /chat, got ${unauthChatRes.status}`);
+      process.exit(1);
+    }
+    console.log("  [PASS] Unauthenticated /chat access rejected with 401 Unauthorized.");
+
+    // 4.2b Authenticated POST /chat with Doctor token
+    const chatRes = await httpRequest({
+      method: "POST",
+      path: "/chat",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${doc1Token}`
+      }
+    }, {
+      query: "What are the common side effects of Lisinopril?"
+    });
+    console.log(`  4.2b POST /chat (authenticated doctor query) -> Status: ${chatRes.status}`);
     if (chatRes.status === 200) {
-      console.log("  [PASS] Public /chat responded with general medical intelligence.");
+      console.log("  [PASS] Authenticated /chat responded with general medical intelligence.");
       // Ensure no private DB data is leaked
       const responseStr = JSON.stringify(chatRes.data).toLowerCase();
       if (responseStr.includes("aarav") || responseStr.includes("password_hash")) {
-        console.error("[FAIL] Private database records leaked in public /chat!");
+        console.error("[FAIL] Private database records leaked in /chat!");
         process.exit(1);
       }
-      console.log("  [PASS] Zero patient PII or internal database records in public /chat response.");
+      console.log("  [PASS] Zero patient PII or internal database records in /chat response.");
     }
 
     console.log("\n==========================================================================");

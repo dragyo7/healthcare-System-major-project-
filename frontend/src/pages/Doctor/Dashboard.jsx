@@ -4,6 +4,7 @@ import { Users, Calendar, AlertCircle, Sparkles, Pill, FileText, ArrowRight, Che
 import { doctorApi } from "../../api/doctorApi";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDoctorName } from "../../utils/formatters";
 
 export default function DoctorDashboard() {
   const { user } = useAuth();
@@ -51,7 +52,7 @@ export default function DoctorDashboard() {
             <span>Evidence-Grounded Clinical Guidance • Safety Intelligence</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-            Welcome, Dr. {user?.name || "Bhumi Sharma"}
+            Welcome, {formatDoctorName(user?.name, "Bhumi Sharma")}
           </h1>
           <p className="text-xs sm:text-sm text-primary-100/80">
             Automated patient EHR dossiers, multi-drug safety screening, and evidence-grounded decision support.

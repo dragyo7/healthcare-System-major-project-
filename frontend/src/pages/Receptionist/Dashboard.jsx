@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDoctorName } from "../../utils/formatters";
 import {
   Users,
   Calendar,
@@ -187,7 +188,7 @@ export default function ReceptionistDashboard() {
                       {app.patient_name || `Patient #${app.patient_id}`}
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">
-                      Dr. {app.doctor_name || "Physician"}
+                      {formatDoctorName(app.doctor_name, "Physician")}
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">
                       {app.appointment_date ? new Date(app.appointment_date).toLocaleDateString() : ""} {app.start_time || ""}
