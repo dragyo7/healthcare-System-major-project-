@@ -91,3 +91,4 @@ scratch/window_dump.xml
 
 # Rebuilt by scripts/build_real_corpus.py (116 MB, over GitHub's file limit)
 data/corpus_real/candidate_chunks.json
+data/corpus_real/interaction_evidence.json

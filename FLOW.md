@@ -434,6 +434,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-16 — DEC-072
+
+- No code path changed, but the live interaction check and alternatives now show different text and links, because `drug_module/data_loader.py` and `drug_module/alternative_engine.py` read the repaired files in `data/rules/medication_interactions/`.
+- New offline step: `data/corpus_real/` -> `scripts/build_interaction_evidence.py` -> `interaction_evidence.json` (unreviewed label extracts; not read by the application).
+
 ### 2026-12-16 — DEC-071
 
 - No application execution path changed. `scripts/build_real_corpus.py` is an offline step: drug names -> DailyMed search (human labels only) -> label choice -> sections -> sentence-aware passages, plus MedlinePlus topics -> checks -> `data/corpus_real/` (FAISS, BM25, metadata, manifest).

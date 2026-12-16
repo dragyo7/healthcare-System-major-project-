@@ -61,7 +61,29 @@ SECTIONS = {
     "42231-1": "Patient Information",  # medication guide
     "44425-7": "Storage & Handling",
     "34069-5": "How Supplied & Storage",
+    "43678-2": "Dosage Forms & Strengths",
+    "34089-3": "Description",  # inactive ingredients, for allergies
+    "59845-8": "Instructions for Use",  # injections, inhalers, drops
+    "68498-5": "Patient Information",
+    "88436-1": "Patient Counseling Information",
+    "42227-9": "Abuse & Dependence",
+    "34085-1": "Abuse & Dependence",
+    "34086-9": "Abuse & Dependence",
+    "34087-7": "Abuse & Dependence",
+    "50570-1": "Contraindications",  # OTC "Do not use"
+    # The other OTC warning headings: ask a doctor, when using, stop use, pregnancy, children.
+    **dict.fromkeys(["50569-3", "50568-5", "50567-7", "50566-9", "53414-9", "50565-1"], "Warnings & Precautions"),
+    "51727-6": "Description",
 }
+# Some labels give these sections no code, only a heading. Left out on purpose: clinical trials,
+# animal studies, references and package artwork.
+HEADINGS = [(re.compile(p), name) for p, name in [
+    (r"^indications?\b", "Indications & Usage"), (r"^dosage and administration", "Dosage & Administration"),
+    (r"^contraindications?\b", "Contraindications"), (r"^(boxed )?warnings?\b|^(general )?precautions\b", "Warnings & Precautions"),
+    (r"^adverse (reactions|effects)", "Adverse Reactions"), (r"^(clinically significant )?drug[ -]+(drug )?interactions?\b", "Drug Interactions"),
+    (r"^(pregnancy|nursing mothers|lactation|pediatric use|geriatric use)\b", "Use in Specific Populations"),
+    (r"^overdos", "Overdosage"), (r"^(medication guide|patient information)\b", "Patient Information"),
+    (r"^information for patients", "Patient Counseling Information"), (r"^drug abuse and dependence", "Abuse & Dependence")]]
 
 # Labels already reviewed for the candidate corpus. Kept so its fixes still apply.
 PINNED = {
@@ -115,6 +137,7 @@ INDICATED_FOR = {
     "Liraglutide": "glycemic",      # not the weight-loss product
     "Tirzepatide": "glycemic",
     "Paclitaxel": "ovar",           # not the protein-bound product
+    "Midazolam": "sedation",        # not the seizure auto-injector
 }
 
 
@@ -167,13 +190,24 @@ def code_of(section):
     return code.get("code") if code is not None else None
 
 
-def section_text(node):
+def section_name(section):
+    code = code_of(section)
+    if code in SECTIONS:
+        return SECTIONS[code]
+    if code in (None, "42229-5"):  # no code, or "unclassified"
+        title = section.find(f"{NS}title")
+        words = re.sub(r"^[\d.\s]+", "", " ".join("".join(title.itertext()).split())).lower() if title is not None else ""
+        return next((name for pattern, name in HEADINGS if pattern.search(words)), None)
+    return None
+
+
+def section_text(node, whole=False):
     """Label text with one line per paragraph, table row or list, without nested sections."""
     parts = []
 
     def walk(n, inline):
         tag = n.tag.replace(NS, "")
-        if n is not node and tag == "section" and code_of(n) in SECTIONS:
+        if n is not node and tag == "section" and section_name(n) and not whole:
             return
         if tag == "excerpt":  # the "highlights" summary repeats the section
             return
@@ -187,8 +221,11 @@ def section_text(node):
 
     walk(node, False)
     lines = [re.sub(r"\s+", " ", l).strip(" |") for l in "".join(parts).split("\n")]
-    text = "\n".join(l for l in lines if l)
+    text = "\n".join(l for l in lines if l).replace("\uf0a7", "\u2022").replace("\uf0b7", "\u2022")  # symbol-font bullets
     return re.sub(r":\n\u2022", ": \u2022", text)  # keep a list with the line that introduces it
+
+
+NONE_LISTED = re.compile(r"^(\d+\s+)?contraindications\W+none\b", re.I)  # "the label lists none" is an answer
 
 
 def parse_label(xml_bytes: bytes) -> dict:
@@ -207,10 +244,11 @@ def parse_label(xml_bytes: bytes) -> dict:
         routes.add((rc.get("displayName") or "").upper())
     sections = collections.defaultdict(list)
     for sec in root.iter(f"{NS}section"):
-        name = SECTIONS.get(code_of(sec))
+        name = section_name(sec)
         if name:
-            text = section_text(sec)
-            if len(text) >= 40 and text not in sections[name]:
+            # Keep sub-sections: ketoconazole lists its contraindicated drugs under "Drug Interactions" in here.
+            text = section_text(sec, whole=name == "Contraindications")
+            if (len(text) >= 40 or NONE_LISTED.search(text)) and text not in sections[name]:
                 sections[name].append(text)
     product = root.find(f".//{NS}manufacturedProduct/{NS}manufacturedProduct/{NS}name")
     maker = root.find(f"{NS}author//{NS}representedOrganization/{NS}name")
@@ -237,7 +275,7 @@ def matches(drug: str, label: dict) -> bool:
     stems = [w if " " in w else re.sub(r"(ate|ic)$", "", w) for w in want]
     if not all(any(re.match(rf"{re.escape(w)}(ate|ic)?(?![a-z])", n) for n in label["names"]) for w in stems):
         return False
-    described = " ".join([label["title"].lower(), *label["names"]])
+    described = " ".join([label["title"].lower(), label.get("listed_as", ""), *label["names"]])
     if OTHER_DRUG.search(described) and not OTHER_DRUG.search(drug.lower()):
         return False
     # The salt is part of the product: metoprolol tartrate and succinate are dosed differently.
@@ -262,13 +300,16 @@ def usable(label):
                 and (s.get("Warnings & Precautions") or s.get("Contraindications")))
 
 
-def quality(drug: str, label: dict) -> tuple[bool, bool, int, bool, int]:
-    """Prefer FDA-reviewed products; complete labels; oral, then injection; the ordinary tablet or capsule; then the fullest label."""
+def quality(drug: str, label: dict) -> tuple[bool, bool, int, bool, bool, bool, int]:
+    """Prefer FDA-reviewed products; complete labels; oral, then injection; the ordinary tablet or capsule; then a recent,
+    generically named and full label."""
     routes = " ".join(label["routes"])
     route = 2 if drug in ROUTE_OF or "ORAL" in routes else 1 if re.search("INTRAV|INTRAM|SUBCUT", routes) else 0
     ordinary = drug in ROUTE_OF or bool(re.fullmatch(r"(Tablet|Capsule)(, (Film )?Coated|, Liquid Filled)?", label["form"]))
     complete = "Indications & Usage" in label["sections"] and "Dosage & Administration" in label["sections"]
-    return any(APPROVED.search(a) for a in label["approvals"]), complete, route, ordinary, len(label["sections"])
+    # Titled with the drug's own name: brand-only versions are often special products (a bladder implant, a depot kit).
+    generic = all(w[:7] in label["title"].lower() for w in wanted_ingredients(drug))
+    return any(APPROVED.search(a) for a in label["approvals"]), complete, route, ordinary, label["effective"] >= "2020", generic, len(label["sections"])
 
 
 def find_labels(drug: str) -> tuple[str, list[dict]]:
@@ -283,14 +324,17 @@ def find_labels(drug: str) -> tuple[str, list[dict]]:
         return drug, found
 
     want = wanted_ingredients(drug)
+    # The whole name for a single drug: "sodium" alone returns every sodium salt.
+    query = re.sub(r"\(.*?\)", "", drug).strip() if len(want) == 1 else want[0]
     best, tried = None, 0
     for doctype in ("34391-3", "34390-5"):  # human prescription, human OTC. DailyMed ignores unknown filters.
         for page in (1, 2, 3):
-            r = get(f"{API}.json", drug_name=want[0], doctype=doctype, pagesize=100, page=page)
+            r = get(f"{API}.json", drug_name=query, doctype=doctype, pagesize=100, page=page)
             data = r.json() if r else {"data": []}
             for hit in data["data"]:
                 title = hit["title"].lower()
-                if not all(w[:7] in title for w in want[1:]) or (len(want) == 1 and " and " in title.split("[")[0]):
+                if not all(w[:7] in title for w in want[1:]) or (
+                        len(want) == 1 and re.search(r" and |\([^)]*, [a-z][^)]*\)", title.split("[")[0])):
                     continue
                 if want[0].startswith("insulin") and re.search(r"\bmix\b|\b\d\d/\d\d\b|u-?[2-9]00|toujeo", title):
                     continue  # premixed and concentrated insulins list the same ingredient but are dosed differently
@@ -299,12 +343,14 @@ def find_labels(drug: str) -> tuple[str, list[dict]]:
                 xml = fetch_xml(hit["setid"])
                 tried += 1
                 label = parse_label(xml) if xml else None
+                if label:
+                    label["listed_as"] = title
                 if label and matches(drug, label) and usable(label):
                     label["xml_sha256"] = hashlib.sha256(xml).hexdigest()
                     if best is None or quality(drug, label) > quality(drug, best):
                         best = label
-                # A complete label has 9+ of these sections; otherwise stop after a fair sample.
-                if best and (quality(drug, best) >= (True, True, 2, True, 9) or tried >= 10):
+                # A complete label has 11+ of these sections; otherwise stop after a fair sample.
+                if best and (quality(drug, best) >= (True, True, 2, True, True, True, 11) or tried >= 10):
                     return drug, [best]
                 if tried >= 30:
                     return drug, [best] if best else []
@@ -358,6 +404,12 @@ def split_passages(text: str, size: int = 180) -> list[str]:
     return ["".join(sep + t for sep, t in p).strip() for p in passages]
 
 
+def says_something(passage: str) -> bool:
+    """False only for a bare heading or figure name. When unsure keep it: a lost contraindication is worse than clutter."""
+    return (len(passage.split()) > 8 or bool(NONE_LISTED.search(passage))
+            or bool(re.search(r"(?<![A-Za-z])[a-z]{4}|\d\s*(mg|mcg|mL|g|%|\u00b0|\u00ba|degrees)", passage)))
+
+
 def record(**fields) -> dict:
     digest = hashlib.sha256(fields["text"].encode()).hexdigest()
     return {**fields, "set_id": fields["spl_set_id"], "url": fields["canonical_url"],
@@ -372,7 +424,7 @@ def chunks_for(drug: str, alias: str, label: dict):
     shown = f"{drug} ({alias})" if alias else drug
     for section, texts in label["sections"].items():
         sec_slug = section.lower().replace(" ", "_").replace("&", "and")
-        for i, passage in enumerate(p for t in texts for p in split_passages(t)):
+        for i, passage in enumerate(p for p in split_passages("\n".join(texts)) if says_something(p)):
             yield record(
                 chunk_id=f"spl_{sid[:8]}_{slug}_{sec_slug}-c{i}", document_id=f"DailyMed_{sid}",
                 title=f"{drug} ({form}) - {section}", official_label=label["title"][:200] or f"{drug} ({form})",
@@ -447,6 +499,7 @@ def check(chunks: list[dict], labels: dict) -> None:
             xml = fetch_xml(sid)
             assert xml and hashlib.sha256(xml).hexdigest() == labels[sid]["xml_sha256"], f"label changed: {sid}"
             label = parse_label(xml)
+            label["listed_as"] = labels[sid].get("listed_as", "")
             assert label["set_id"] == sid and matches(c["drug_name"], label), f"wrong product: {c['drug_name']} {sid}"
             source[sid] = " ".join(" ".join(t.split()) for ts in label["sections"].values() for t in ts)
         assert " ".join(c["raw_passage"].split()) in source[sid], f"passage is not in its label: {c['chunk_id']}"
@@ -491,7 +544,7 @@ def main():
                     continue
                 chunks.extend(chunks_for(drug, names[drug], label))
                 labels[label["set_id"]] = {
-                    "drug": drug, "title": label["title"], "spl_version": label["version"],
+                    "drug": drug, "title": label["title"], "listed_as": label.get("listed_as", ""), "spl_version": label["version"],
                     "effective": label["effective"], "xml_sha256": label["xml_sha256"],
                     "ingredients": sorted(label["moieties"]), "routes": sorted(label["routes"]), "form": label["form"],
                     "doc_type": label["doc_type"], "approvals": label["approvals"],
