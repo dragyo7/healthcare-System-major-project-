@@ -1,15 +1,15 @@
-import React from "react";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { APP_CONFIG } from "../config/appConfig";
 
 // Auth & Access
 import Login from "../pages/Auth/Login";
-import Signup from "../pages/Auth/Signup";
-import Activate from "../pages/Auth/Activate";
-import ForgotPassword from "../pages/Auth/ForgotPassword";
-import ResetPassword from "../pages/Auth/ResetPassword";
-import AuthCallback from "../pages/Auth/AuthCallback";
+const Signup = lazy(() => import("../pages/Auth/Signup"));
+const Activate = lazy(() => import("../pages/Auth/Activate"));
+const ForgotPassword = lazy(() => import("../pages/Auth/ForgotPassword"));
+const ResetPassword = lazy(() => import("../pages/Auth/ResetPassword"));
+const AuthCallback = lazy(() => import("../pages/Auth/AuthCallback"));
 
 // Route Guards & Layouts
 import ProtectedRoute from "../components/shared/ProtectedRoute";
@@ -18,35 +18,43 @@ import RoleGuard from "../components/shared/RoleGuard";
 import DashboardLayout from "../layouts/DashboardLayout";
 
 // Doctor Workspace
-import DoctorDashboard from "../pages/Doctor/Dashboard";
-import DoctorPatients from "../pages/Doctor/Patients";
-import DoctorCDS from "../pages/Doctor/CDS";
-import DoctorPrescriptions from "../pages/Doctor/Prescriptions";
-import DoctorDischarge from "../pages/Doctor/Discharge";
-import DoctorAppointments from "../pages/Doctor/Appointments";
-import DoctorProfile from "../pages/Doctor/Profile";
+const DoctorDashboard = lazy(() => import("../pages/Doctor/Dashboard"));
+const DoctorPatients = lazy(() => import("../pages/Doctor/Patients"));
+const DoctorCDS = lazy(() => import("../pages/Doctor/CDS"));
+const DoctorPrescriptions = lazy(() => import("../pages/Doctor/Prescriptions"));
+const DoctorDischarge = lazy(() => import("../pages/Doctor/Discharge"));
+const DoctorAppointments = lazy(() => import("../pages/Doctor/Appointments"));
+const DoctorProfile = lazy(() => import("../pages/Doctor/Profile"));
 
 // Patient Workspace
-import PatientDashboard from "../pages/Patient/Dashboard";
-import PatientAppointments from "../pages/Patient/Appointments";
-import PatientDischarge from "../pages/Patient/Discharge";
-import PatientAssistant from "../pages/Patient/Assistant";
-import PatientPrescriptions from "../pages/Patient/Prescriptions";
-import PatientMedicalHistory from "../pages/Patient/MedicalHistory";
-import PatientProfile from "../pages/Patient/Profile";
+const PatientDashboard = lazy(() => import("../pages/Patient/Dashboard"));
+const PatientAppointments = lazy(() => import("../pages/Patient/Appointments"));
+const PatientDischarge = lazy(() => import("../pages/Patient/Discharge"));
+const PatientAssistant = lazy(() => import("../pages/Patient/Assistant"));
+const PatientPrescriptions = lazy(() => import("../pages/Patient/Prescriptions"));
+const PatientMedicalHistory = lazy(() => import("../pages/Patient/MedicalHistory"));
+const PatientProfile = lazy(() => import("../pages/Patient/Profile"));
 
 // Receptionist Workspace
-import ReceptionistDashboard from "../pages/Receptionist/Dashboard";
-import ReceptionistPatients from "../pages/Receptionist/Patients";
-import ReceptionistAppointments from "../pages/Receptionist/Appointments";
-import ReceptionistDoctors from "../pages/Receptionist/Doctors";
+const ReceptionistDashboard = lazy(() => import("../pages/Receptionist/Dashboard"));
+const ReceptionistPatients = lazy(() => import("../pages/Receptionist/Patients"));
+const ReceptionistAppointments = lazy(() => import("../pages/Receptionist/Appointments"));
+const ReceptionistDoctors = lazy(() => import("../pages/Receptionist/Doctors"));
 
 // Error Pages
 import NotFound from "../pages/Common/NotFound";
 import Unauthorized from "../pages/Common/Unauthorized";
 import ServerError from "../pages/Common/ServerError";
-import About from "../pages/Common/About";
-import Home from "../pages/Common/Home";
+const About = lazy(() => import("../pages/Common/About"));
+const Home = lazy(() => import("../pages/Common/Home"));
+
+function PageLoading() {
+  return (
+    <div className="flex items-center justify-center min-h-screen" role="status" aria-label="Loading">
+      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+    </div>
+  );
+}
 
 function RootRedirect() {
   const { user, loading } = useAuth();
@@ -74,6 +82,8 @@ function RootRedirect() {
 export default function AppRoutes() {
   return (
     <BrowserRouter>
+      {/* Each workspace page loads on first visit instead of in one bundle. */}
+      <Suspense fallback={<PageLoading />}>
       <Routes>
         {/* Unified Intelligent Root Entry Point */}
         <Route path="/" element={<RootRedirect />} />
@@ -368,6 +378,7 @@ export default function AppRoutes() {
         <Route path="/server-error" element={<ServerError />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

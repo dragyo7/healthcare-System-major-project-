@@ -98,8 +98,9 @@ export default function ReceptionistPatients() {
       setFormError("Please enter a valid phone number (at least 7 digits).");
       return;
     }
-    if (!formData.password || formData.password.trim().length < 8) {
-      setFormError("Please enter a secure initial password for the patient (at least 8 characters).");
+    // DEC-011: leave the password blank and the patient sets their own through a single-use activation link.
+    if (formData.password && formData.password.trim().length < 8) {
+      setFormError("An initial password must be at least 8 characters. Leave it blank to issue an activation link instead.");
       return;
     }
     if (formData.date_of_birth) {
@@ -121,6 +122,12 @@ export default function ReceptionistPatients() {
         name: created.full_name || (created.patient && created.patient.full_name) || formData.full_name,
         patient_id: created.patient_id || (created.patient && created.patient.patient_id),
         email: formData.email,
+        // Built on this app's address: the backend only knows its own host.
+        activation_url: created.activation_token
+          ? `${window.location.origin}/activate?token=${encodeURIComponent(created.activation_token)}`
+          : null,
+        activation_pending: (created.patient?.account_status || created.account_status) === "activation_pending",
+        delivery: created.activation_delivery?.status || null,
       });
 
       setShowModal(false);
@@ -145,8 +152,8 @@ export default function ReceptionistPatients() {
   };
 
   const copyActivationLink = () => {
-    if (!activationAlert?.activation_url) return;
-    navigator.clipboard.writeText(activationAlert.activation_url);
+    if (!registeredPatientAlert?.activation_url) return;
+    navigator.clipboard.writeText(registeredPatientAlert.activation_url);
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);
   };
@@ -188,9 +195,13 @@ export default function ReceptionistPatients() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
               <CheckCircle2 className="w-5 h-5 shrink-0" />
-              {t("Patient Registered Successfully — Account is Active") || "Patient Registered Successfully — Account is Active"}
+              {registeredPatientAlert.activation_pending
+                ? t("Patient Registered — Activation Required") || "Patient Registered — Activation Required"
+                : t("Patient Registered Successfully — Account is Active") || "Patient Registered Successfully — Account is Active"}
             </div>
             <button
+              type="button"
+              aria-label="Dismiss"
               onClick={() => setRegisteredPatientAlert(null)}
               className="text-muted-foreground hover:text-foreground text-xs p-1"
             >
@@ -205,10 +216,44 @@ export default function ReceptionistPatients() {
             <p>
               {t("Registered Email:") || "Registered Email:"} <strong className="text-foreground">{registeredPatientAlert.email}</strong>
             </p>
-            <p className="text-emerald-700 dark:text-emerald-300 font-medium">
-              {t("The patient account has been created and is active. The patient can sign in directly with their registered email.") || "The patient account has been created and is active. The patient can sign in directly with their registered email."}
-            </p>
+            {!registeredPatientAlert.activation_pending ? (
+              <p className="text-emerald-700 dark:text-emerald-300 font-medium">
+                {t("The patient account has been created and is active. The patient can sign in directly with their registered email.") || "The patient account has been created and is active. The patient can sign in directly with their registered email."}
+              </p>
+            ) : registeredPatientAlert.activation_url ? (
+              <p className="text-emerald-700 dark:text-emerald-300 font-medium">
+                {t("Give this single-use link to the patient. It expires in 72 hours and lets them set their own password.") || "Give this single-use link to the patient. It expires in 72 hours and lets them set their own password."}
+              </p>
+            ) : registeredPatientAlert.delivery === "dispatched" ? (
+              <p className="text-emerald-700 dark:text-emerald-300 font-medium">
+                {t("An activation link has been sent to the patient's email.") || "An activation link has been sent to the patient's email."}
+              </p>
+            ) : (
+              <p className="text-amber-700 dark:text-amber-300 font-medium">
+                {t("The activation link could not be sent. Register the patient again with an initial password, or ask the administrator to set up email delivery.") || "The activation link could not be sent. Register the patient again with an initial password, or ask the administrator to set up email delivery."}
+              </p>
+            )}
           </div>
+
+          {registeredPatientAlert.activation_url && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <input
+                type="text"
+                readOnly
+                aria-label="Activation link"
+                value={registeredPatientAlert.activation_url}
+                className="flex-1 min-w-[280px] px-3 py-1.5 rounded-lg border border-border bg-background text-xs font-mono text-foreground"
+              />
+              <button
+                type="button"
+                onClick={copyActivationLink}
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700 transition"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                {copied ? (t("Copied!") || "Copied!") : (t("Copy Link") || "Copy Link")}
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -364,13 +409,13 @@ export default function ReceptionistPatients() {
 
                 <div>
                   <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1">
-                    Initial Password * (Min 8 chars)
+                    Initial Password (optional, min 8 chars)
                   </label>
                   <input
                     type="password"
-                    required
                     name="password"
-                    placeholder="••••••••"
+                    autoComplete="new-password"
+                    placeholder="Leave blank to issue an activation link"
                     value={formData.password}
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium"

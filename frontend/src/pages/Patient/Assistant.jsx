@@ -21,13 +21,14 @@ import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function PatientAssistant() {
   const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
-  const [language, setLanguage] = useState(globalLanguage || "en");
+  const [language, setLanguage] = useState(globalLanguage && globalLanguage !== "en" ? globalLanguage : "auto");
   const [corpusTarget, setCorpusTarget] = useState(() => {
-    return (typeof window !== "undefined" && window.localStorage.getItem("cds_corpus_target")) || "baseline";
+    // Corpus choice is a developer option; production always uses the default index.
+    return (import.meta.env.DEV && window.localStorage.getItem("cds_corpus_target")) || "baseline";
   });
 
   useEffect(() => {
-    if (globalLanguage) {
+    if (globalLanguage && globalLanguage !== "en") {
       setLanguage(globalLanguage);
     }
   }, [globalLanguage]);
@@ -219,6 +220,7 @@ export default function PatientAssistant() {
 
         {/* Knowledge Base & Language Selection */}
         <div className="flex flex-wrap items-center gap-2">
+          {import.meta.env.DEV && (
           <div className="flex items-center gap-2 bg-card border border-border px-3 py-1.5 rounded-lg shadow-sm">
             <Database className="w-4 h-4 text-primary" />
             <span className="text-xs font-semibold text-muted-foreground">Knowledge Base:</span>
@@ -237,6 +239,7 @@ export default function PatientAssistant() {
               <option value="candidate">Candidate v2.12 (548 chunks)</option>
             </select>
           </div>
+          )}
 
           <div className="flex items-center gap-2 bg-card border border-border px-3 py-1.5 rounded-lg shadow-sm">
             <Globe className="w-4 h-4 text-primary" />
@@ -247,6 +250,7 @@ export default function PatientAssistant() {
               disabled={evaluating}
               className="text-xs font-bold text-foreground bg-transparent focus:outline-none cursor-pointer"
             >
+              <option value="auto">Auto detect</option>
               <option value="en">English (en)</option>
               <option value="hi">हिंदी (hi)</option>
               <option value="mr">मराठी (mr)</option>

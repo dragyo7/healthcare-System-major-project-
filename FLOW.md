@@ -435,6 +435,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-20 — DEC-079
+
+- Receptionist intake (`frontend/src/pages/Receptionist/Patients.jsx`) -> `POST /api/receptionist/patients` without a password -> `account_status: activation_pending` and, in development, `activation_token` -> the page shows `<web app origin>/activate?token=...`. With a password the account is active, as before.
+- `AppRoutes.jsx`: workspace pages are `React.lazy` imports under one `Suspense`.
+- Doctor CDS and patient assistant send `corpus_target: "baseline"` outside development builds. The patient assistant sends `language: "auto"` unless the app language is hi, mr or gu.
+
 ### 2026-12-20 — DEC-078
 
 - `LabelAnswerer.best_passages`: side-effect questions prefer passages naming the common reactions (`COMMON_REACTIONS`), and add the next passage of the same label when the chosen one ends with a colon (`next_passage`, by `chunk_id` suffix `-cN`).

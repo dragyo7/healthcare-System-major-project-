@@ -2476,3 +2476,24 @@
   Refusals unchanged (10/10, 10/10, 15/15). Remaining side-effect failures: cetirizine (its label says "more common than placebo") and prednisone (its label lists reactions alphabetically without naming common ones). The side-effect set was written by the developer, so it is not an unseen test.
 - **Not changed**: FAISS index, models, BM25, reranker, thresholds, verifier, triage, injection logic.
 - **Verification**: `python evaluation/run_answer_facts.py app evaluation/datasets/<set>.json`; `python -m pytest cds_module/test_label_answerer.py -q` (new test `test_side_effects_quote_the_common_ones_and_their_table`); `node scratch/test_patient_and_discharge.js` (new check 5b, failed before the fix with 5 past or closed appointments listed).
+
+### DEC-079: Frontend Fixes From a Browser Walkthrough of All Three Roles
+- **Date**: 2026-12-20
+- **Status**: **Implemented and checked in a browser against the test backend (`rag_healthcare_test`)**
+- **Context**: A walkthrough of the receptionist, doctor and patient workspaces found these problems:
+  - Patient intake required the receptionist to type the patient's password. DEC-011 (binding) says intake issues a single-use activation link instead. Commit `19e213f` removed the link from the page; the backend still supports both.
+  - Clinicians and patients could switch the evidence corpus ("Frozen Baseline" / "Candidate v2.12"), a developer setting.
+  - The patient assistant defaulted to English, so a question typed in Hindi was answered with an English frame. The doctor page already defaulted to auto-detect.
+  - The doctor dashboard's "Active Consultation Queue" shows only today's appointments, so it read "No appointments found." next to "Upcoming consultations: 12".
+  - One 1.8 MB JavaScript bundle held every workspace, so the login page downloaded all of them.
+  - ESLint reported 661 problems, most from Android build output it was not told to skip. One real error: `activationAlert` used but never defined.
+- **Decision**:
+  - Intake: the password is optional. Blank: the banner shows the activation link and a copy button. The link is built on the web app's own address from the returned token, because the backend only knows its own host. Outside development the backend emails the link instead, and the banner says whether it was sent. The link expires after 72 hours (the code; DEC-011 says 48).
+  - The corpus picker and a saved corpus choice apply only in development builds (`import.meta.env.DEV`).
+  - The patient assistant defaults to "Auto detect", like the doctor page.
+  - The dashboard heading reads "Today's Consultation Queue" / "No appointments today.", in all four languages.
+  - Workspace and secondary auth pages load on first visit (`React.lazy` in `AppRoutes.jsx`). Main bundle: 1.83 MB to 767 kB (470 kB to 215 kB gzipped).
+  - ESLint skips `android/`.
+- **Not changed**: 170 unused imports and variables, and React-compiler style warnings (`set-state-in-effect`), remain: dead code is listed, not deleted, until the owner decides. ESLint now reports 215 problems, none of them undefined variables.
+- **Open, owner's decision**: the app has three names: "CareUnity" (login page), "CDSS Healthcare" (header), "MedAI Platform" (`appConfig.appName`).
+- **Verification**: in the browser, a patient registered without a password, opened the link, set a password and signed in; a Hindi question in the patient assistant got a Hindi frame; the patient dashboard listed no past visits. `npx vite build` succeeds and the built files contain neither the corpus picker nor the quick-login buttons. `node tests/run_all_tests.js` on `rag_healthcare_test`: 16/16.

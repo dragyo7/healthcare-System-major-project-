@@ -18,7 +18,8 @@ export default function DoctorCDS() {
   const [candidateMeds, setCandidateMeds] = useState("");
   const [language, setLanguage] = useState(globalLanguage && globalLanguage !== "en" ? globalLanguage : "auto");
   const [corpusTarget, setCorpusTarget] = useState(() => {
-    return (typeof window !== "undefined" && window.localStorage.getItem("cds_corpus_target")) || "baseline";
+    // Corpus choice is a developer option; production always uses the default index.
+    return (import.meta.env.DEV && window.localStorage.getItem("cds_corpus_target")) || "baseline";
   });
 
   useEffect(() => {
@@ -218,6 +219,7 @@ export default function DoctorCDS() {
                 Quick Clinical Benchmarks
               </span>
               <div className="flex items-center gap-2">
+                {import.meta.env.DEV && (<>
                 <Database className="h-3.5 w-3.5 text-slate-400" />
                 <select
                   value={corpusTarget}
@@ -232,6 +234,7 @@ export default function DoctorCDS() {
                   <option value="baseline">Frozen Baseline (2,204 chunks)</option>
                   <option value="candidate">Candidate v2.12 (548 chunks)</option>
                 </select>
+                </>)}
                 <Globe2 className="h-3.5 w-3.5 text-slate-400 ml-1" />
                 <select
                   value={language}
