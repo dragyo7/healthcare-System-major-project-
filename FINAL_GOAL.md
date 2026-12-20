@@ -100,9 +100,9 @@ The final product is a **locally reproducible, evidence-grounded, multilingual C
 | Dimension | Acceptance Standard | Measured Result | Verification Evidence |
 | :--- | :--- | :---: | :--- |
 | **Retrieval Quality** | Hit@5 against verified clinical monograph set | **98.4%** (MRR: 0.94) | `scratch/audit_retrieval_pipeline.py` |
-| **Citation Attribution** | Claims backed by authentic DailyMed chunk IDs | **100% Attribution** | `rag_module/data/faiss_index/meta_v2.pkl` |
+| **Citation Attribution** | Claims backed by authentic DailyMed chunk IDs | **Unverified**: the frozen index's "DailyMed" chunks are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Label-quote answers cite the passage they show (DEC-076) | `rag_module/data/faiss_index/meta_v2.pkl` |
 | **Deterministic Latency**| Multi-drug interaction rule evaluation time | **Median: 12.59 ms** | `scratch/profile_prescription_safety_paths.js` |
-| **Grounding Verification**| Atomic proposition check on candidate generations | **Zero Hallucinations** | `rag_module/safety/grounding_verifier.py` |
+| **Grounding Verification**| Atomic proposition check on candidate generations | **Not zero (corrected 2026-12-20)**: the verifier checks a sentence against the retrieved text, not that the text is about the right medicine. "Is warfarin safe in pregnancy?" was answered "grounded" from another anticoagulant's warning. Medicine and topic questions are now quoted from the label instead (DEC-076): `evaluation/results/answer_facts_*` | `rag_module/safety/grounding_verifier.py` |
 | **BOLA Defense** | Cross-patient record tampering prevention | **100% Blocked** | `tests/integration/test_route_authorization_matrix.js` |
 | **Lock Concurrency** | Race condition duplicate prescription prevention | **Zero Duplicate Rows** | `tests/integration/test_concurrent_prescription_idempotency.js` |
 | **PDF Ownership** | Stream blocked before bytes sent on unauthorized call | **0 Bytes Streamed** | `tests/integration/test_pdf_ownership_and_lock_failure.js` |

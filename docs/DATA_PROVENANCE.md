@@ -48,11 +48,17 @@ In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningle
 ### Expanded Authoritative Corpus (2,204 Chunks)
 | Source Key | Authority / Agency | Verification Level | Document Count | Total Chunks | Valid Provenance |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `DailyMed` | US Food & Drug Administration (FDA) / NLM | **Official Tier-1** | 231 full SPLs | 2,176 | 100.0% (2,176/2,176) |
+| `DailyMed` | US Food & Drug Administration (FDA) / NLM | **Official Tier-1** | 231 drugs (not full SPLs: see note) | 2,176 | Not verified against labels |
 | `ICMR` | Indian Council of Medical Research | **Official Tier-1** | 8 guidelines | 8 | 100.0% (8/8) |
 | `MoHFW_STG` | Ministry of Health & Family Welfare (India) | **Official Tier-1** | 4 guidelines | 4 | 100.0% (4/4) |
 | `MedlinePlus` | National Library of Medicine (NIH) | **Official Tier-1** | 16 topics | 16 | 100.0% (16/16) |
 | **Total Expanded** | — | — | **259 Documents** | **2,204 Chunks** | **100.0% (0 Invalid)** |
+
+> **Correction (2026-12-20, DEC-076).** These 2,176 "DailyMed" chunks are not label text. Each is a one-paragraph
+> summary per label section (median 293 characters), written by `scratch/build_dailymed_200_dataset.py` from a
+> template with computed set IDs (see the docstring of `scripts/build_real_corpus.py`). The real label text is in
+> `data/corpus_real` (39,768 passages from 694 FDA labels and MedlinePlus topics), and medicine and topic questions
+> are answered from it (DEC-076). The frozen index above is kept for the questions that name neither.
 
 ---
 

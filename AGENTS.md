@@ -57,14 +57,15 @@ This project is a **Modular Clinical Decision Support (CDS) System** designed to
   * Data loader: `drug_module/data_loader.py` (loads verified DrugBank and SIDER rules from `data/rules/medication_interactions/`)
   * Interaction engine: `drug_module/interaction_engine.py`
   * Side effect engine: `drug_module/side_effect_engine.py`
-* **`prescription_module/`**: Prescription information extraction engine.
+* **`prescription_module/`**: Prescription information extraction engine. **Not used by the running app**: OCR and
+  extraction run in the Express backend (Node). Kept until the owner decides to remove it (RECTIFICATION_LIST item 12).
   * Entry point: `prescription_module/api.py` (FastAPI app on port 8002)
   * Extraction: `prescription_module/extractor.py` and `regex_rules.py`
 * **`frontend/`**: Patient & Doctor clinical portal.
-  * Entry point: `frontend/src/App.jsx` and `AppRoutes.jsx`
-  * API integration client: `frontend/src/api/ragApi.js`
-  * CDS Assistant component: `frontend/src/pages/Common/CDSAssistant.jsx`
-  * Drug checker component: `frontend/src/pages/Patient/DrugChecker.jsx`
+  * Entry point: `frontend/src/App.jsx` and `frontend/src/routes/AppRoutes.jsx`
+  * Doctor CDS assistant (routed): `frontend/src/pages/Doctor/CDS.jsx`
+  * Patient assistant (routed): `frontend/src/pages/Patient/Assistant.jsx`
+  * Not routed, unused (RECTIFICATION_LIST item 11): `api/ragApi.js`, `pages/Common/CDSAssistant.jsx`, `pages/Patient/DrugChecker.jsx`
 * **`data/`**: Production vector indices, metadata, and clinical interaction rules.
   * `data/faiss_index/` & `rag_module/data/faiss_index/`: Production FAISS index (`index_v2.bin`, `meta_v2.pkl`) with 2,204 chunks.
   * `data/rules/medication_interactions/`: Verified drug-drug interaction and adverse effect JSON rules.
@@ -75,6 +76,12 @@ This project is a **Modular Clinical Decision Support (CDS) System** designed to
 ## 3. What is FROZEN (DO NOT MODIFY)
 
 The RAG backend evaluation state is **HARD FROZEN** at commit `497a547`.
+
+> **Correction (2026-12-20).** The frozen safety and generation files have changed since `497a547`: commits
+> `4453c81`, `b805e7f` and `19e213f` edited `rag_module/safety/` and `rag_module/generation/generator_v2.py`.
+> The working baseline is the current `rag_module/`, not `497a547`. Since DEC-076, questions that name a medicine
+> or health topic are answered by quoting `data/corpus_real` (`cds_module/label_answerer.py`); the frozen pipeline
+> answers the rest.
 
 **DO NOT MODIFY OR REDESIGN:**
 * FAISS index structure (`2,204` production chunks)

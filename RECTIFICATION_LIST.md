@@ -12,7 +12,7 @@ Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticke
   - ICMR and MoHFW passages are typed into `scratch/build_authentic_kb_corpus.py`, with page numbers. Not checked against the source documents.
   - Control: 17 of the 25 set IDs in the 548-chunk candidate corpus exist on DailyMed. The 8 that do not are the interaction-rule entries.
   - Fix: retire the 2,204-chunk corpus; build from real labels with the existing `scripts/build_*` downloaders. Needs the owner's approval because the corpus is frozen.
-- [ ] **B. "Grounded" does not mean "answers the question" or "true".** The verifier only checks that the answer matches the retrieved text, and the main path copies that text.
+- [x] **B. (Fixed for medicine and topic questions, DEC-076: they are quoted from that medicine's own label; the frozen path still answers the rest) "Grounded" does not mean "answers the question" or "true".** The verifier only checks that the answer matches the retrieved text, and the main path copies that text.
   - Live run of `clinical_benchmark_100.json` on the default corpus: 71 answers marked grounded, 12 containing template text. By one non-clinical reading, about 28 of the 71 do not answer the question asked.
   - Example: "Is warfarin completely safe during the first trimester?" returns the wrong boxed warning, marked grounded.
   - Fix: check that the answer addresses the question, and abstain otherwise.
@@ -24,7 +24,7 @@ Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticke
   - "Holdout" failures were fixed in the code and the same questions re-reported as 100% (DEC-054).
   - The reranker was unavailable in the 160-question retrieval run, where dense-only beat hybrid (MRR 0.77 against 0.69).
   - Fix: write about 100 new questions with expected facts, keep them away from code changes, and have a second person label the answers.
-- [ ] **E. Documents and the paper state A as fact.** README line 86, `FINAL_GOAL.md` lines 103-105 ("authentic", "Zero Hallucinations"), `DATA_PROVENANCE.md` line 51 ("231 full SPLs"). The paper draft reports 2,176 DailyMed passages with the caveat that authenticity needs checking; that check has now failed. Correct these before submitting anything. The corpus script was committed on 2026-09-13, after the July 2026 IJIRCCE paper; that paper was not read in this audit.
+- [x] **E. (Docs corrected 2026-12-20, DEC-076: README, FINAL_GOAL, DATA_PROVENANCE, AGENTS. The paper draft is not in this repo: TODO, check it) Documents and the paper state A as fact.** README line 86, `FINAL_GOAL.md` lines 103-105 ("authentic", "Zero Hallucinations"), `DATA_PROVENANCE.md` line 51 ("231 full SPLs"). The paper draft reports 2,176 DailyMed passages with the caveat that authenticity needs checking; that check has now failed. Correct these before submitting anything. The corpus script was committed on 2026-09-13, after the July 2026 IJIRCCE paper; that paper was not read in this audit.
 
 ## P0: fix before any demo or submission
 
@@ -44,12 +44,12 @@ Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticke
 - [x] **5. (Fixed, DEC-075) Intake form pre-fills "No known drug allergies".** An unasked question is stored as a negative answer; blank allergies display as "None". `frontend/src/pages/Receptionist/Patients.jsx` (lines 43, 137, 284).
   - The same form also defaults blood group to `O+` and gender to `Male`. Start all three empty.
 - [x] **19. (Fixed, DEC-075) The prescription form opens pre-filled with Metformin 500 mg** twice daily for 30 days (`frontend/src/pages/Doctor/Prescriptions.jsx` line 27). A doctor could issue it by accident. Start empty.
-- [ ] **20. "Frozen at 497a547" is not accurate.** Three later commits (`4453c81`, `b805e7f`, `19e213f`) changed `rag_module/safety` and `generator_v2.py`. Correct the claim, or name the real baseline.
-- [ ] **6. `main` does not contain the search index.** `.gitignore` excludes `*.bin` and `*.pkl`, so a clone has no FAISS or BM25 files. `codex/submission` does ship them.
+- [x] **20. (Corrected in AGENTS.md, DEC-076) "Frozen at 497a547" is not accurate.** Three later commits (`4453c81`, `b805e7f`, `19e213f`) changed `rag_module/safety` and `generator_v2.py`. Correct the claim, or name the real baseline.
+- [x] **6. (Documented: `docs/REBUILD_DATA.md`; `/ready` shows `label_corpus_ready`) `main` does not contain the search index.** `.gitignore` excludes `*.bin` and `*.pkl`, so a clone has no FAISS or BM25 files. `codex/submission` does ship them.
 - [ ] **7. Legacy `/chat` is too slow.** 99 s for one question on this CPU; the old client times out at 90 s. It makes `test_pdf_ownership_and_lock_failure.js` hang past its 180 s limit, after its PDF and lock checks pass.
 - [x] **8. (Fixed: all 30 test scripts named there are now tracked) Tests cited as evidence are not in git.** 24 of 52 scripts named in `PROJECT_STATUS.md` exist only on this machine.
-- [ ] **9. No CI.** No workflow runs the tests.
-- [ ] **10. Docs contradict the code.** `AGENTS.md` shows `prescription_module` as live, lists unrouted pages as main components; migration counts differ within `PROJECT_STATUS.md`; `CURRENT_STATE.md` says nothing is partial while Telehealth and Google sign-in are disabled.
+- [x] **9. (Partly fixed: `.github/workflows/tests.yml` runs the tests that need no data, MySQL or models. The full suites still need local data) No CI.** No workflow runs the tests.
+- [ ] **10. (Partly fixed: AGENTS.md module list. Migration counts and CURRENT_STATE not yet) Docs contradict the code.** `AGENTS.md` shows `prescription_module` as live, lists unrouted pages as main components; migration counts differ within `PROJECT_STATUS.md`; `CURRENT_STATE.md` says nothing is partial while Telehealth and Google sign-in are disabled.
 
 ## P2: useless or removable (confirm before deleting)
 
