@@ -580,7 +580,9 @@ def canonicalize_medical_query(raw_query: str, forced_lang: str = None, known_na
     # 1. Map known multi-word clinical phrases & intentions (with punctuation & boundary protection)
     for indic_phrase, english_equiv in sorted(CLINICAL_INTENT_MAP.items(), key=lambda x: -len(x[0])):
         # Match only at word boundaries (whitespace or punctuation)
-        pattern = re.compile(rf"(?<![^\s\.,\?!।\(\)]){re.escape(indic_phrase)}(?![^\s\.,\?!।\(\)])", re.IGNORECASE)
+        # A phrase of two or more words may carry a case ending on its last word ("ઝેરી અસરના" = "of toxic effect")
+        ending = "(?:" + "|".join(map(re.escape, CASE_SUFFIXES)) + ")?" if " " in indic_phrase else ""
+        pattern = re.compile(rf"(?<![^\s\.,\?!।\(\)]){re.escape(indic_phrase)}{ending}(?![^\s\.,\?!।\(\)])", re.IGNORECASE)
         if pattern.search(working_text):
             working_text = pattern.sub(f" {english_equiv} ", working_text)
 

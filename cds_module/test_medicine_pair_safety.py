@@ -6,13 +6,12 @@ import pytest
 
 from cds_module.models import CDSEvaluateRequest, PatientContext, PrescriptionScreenRequest
 from cds_module.orchestrator import CDSOrchestrator
+from rag_module.safety.guardrails import SafetyGuardrails
 
 
 class NoRetrieval:
     """Pair questions must be settled before any retrieval or generated text."""
-    class guardrails:
-        check_emergency = staticmethod(lambda q: None)
-        detect_injection = staticmethod(lambda q: False)
+    guardrails = SafetyGuardrails()  # the real emergency and injection checks run first
 
     def query(self, *args, **kwargs):
         raise LookupError("reached retrieval")

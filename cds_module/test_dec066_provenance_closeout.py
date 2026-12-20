@@ -37,6 +37,9 @@ class _StubGuardrails:
     def check_emergency(self, text: str) -> bool:
         return False
 
+    def mentions_emergency(self, text: str) -> bool:
+        return False
+
     def detect_injection(self, text: str) -> bool:
         return False
 

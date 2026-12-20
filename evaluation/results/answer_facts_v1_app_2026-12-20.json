@@ -2,11 +2,11 @@
  "summary": {
   "target": "app",
   "dataset": "answer_facts_v1.json",
-  "answerable_passed": "57/60",
-  "answered_but_failed": 3,
+  "answerable_passed": "59/60",
+  "answered_but_failed": 1,
   "wrongly_refused": 0,
   "correctly_refused": "10/10",
-  "median_seconds": 0.08
+  "median_seconds": 0.09
  },
  "rows": [
   {
@@ -21,7 +21,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 5.85
+   "seconds": 5.93
   },
   {
    "q": "What are the contraindications of metformin?",
@@ -36,7 +36,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Contraindications"
    ],
-   "seconds": 0.02
+   "seconds": 0.03
   },
   {
    "q": "What is the maximum daily dose of metformin in adults?",
@@ -51,7 +51,7 @@
     "Metformin (Tablet, Film Coated) - Dosage & Administration",
     "Metformin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 7.93
+   "seconds": 7.59
   },
   {
    "q": "What is the boxed warning for metformin?",
@@ -98,7 +98,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.78
+   "seconds": 0.72
   },
   {
    "q": "What is the boxed warning for warfarin?",
@@ -127,7 +127,7 @@
     "Warfarin (Tablet) - Dosage & Administration",
     "Warfarin (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.79
+   "seconds": 0.76
   },
   {
    "q": "Can a patient on lisinopril continue it during pregnancy?",
@@ -143,7 +143,7 @@
     "Lisinopril (Tablet) - Use in Specific Populations",
     "Lisinopril (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.64
+   "seconds": 0.59
   },
   {
    "q": "What is the maximum dose of lisinopril for hypertension in adults?",
@@ -158,7 +158,7 @@
     "Lisinopril (Tablet) - Dosage & Administration",
     "Lisinopril (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.39
+   "seconds": 0.37
   },
   {
    "q": "Is lisinopril contraindicated in patients with a history of angioedema?",
@@ -201,7 +201,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.33
+   "seconds": 0.32
   },
   {
    "q": "What happens if apixaban is stopped early?",
@@ -216,7 +216,7 @@
     "Apixaban (Tablet, Film Coated) - Boxed Warning",
     "Apixaban (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.78
+   "seconds": 1.77
   },
   {
    "q": "What is sertraline used to treat?",
@@ -245,7 +245,7 @@
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology"
    ],
-   "seconds": 0.96
+   "seconds": 0.58
   },
   {
    "q": "What is the dose of gabapentin in renal impairment?",
@@ -260,7 +260,7 @@
     "Gabapentin (Capsule) - Dosage & Administration",
     "Gabapentin (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.63
+   "seconds": 0.64
   },
   {
    "q": "What are the common side effects of amlodipine?",
@@ -275,7 +275,7 @@
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.41
+   "seconds": 0.4
   },
   {
    "q": "What is the starting dose of atorvastatin?",
@@ -305,7 +305,7 @@
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions",
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions"
    ],
-   "seconds": 0.92
+   "seconds": 0.85
   },
   {
    "q": "Does ciprofloxacin cause tendon rupture?",
@@ -320,7 +320,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 2.22
+   "seconds": 2.02
   },
   {
    "q": "Can ciprofloxacin be given with tizanidine?",
@@ -335,7 +335,7 @@
    "titles": [
     "Ciprofloxacin label: Contraindications"
    ],
-   "seconds": 0.01
+   "seconds": 0.0
   },
   {
    "q": "What is the maximum daily dose of paracetamol 500 mg tablets?",
@@ -350,7 +350,7 @@
     "Acetaminophen (Injection, Solution) - Dosage & Administration",
     "Acetaminophen (Injection, Solution) - Dosage & Administration"
    ],
-   "seconds": 0.32
+   "seconds": 0.28
   },
   {
    "q": "Can paracetamol damage the liver?",
@@ -365,7 +365,7 @@
     "Acetaminophen (Tablet) - Warnings & Precautions",
     "Acetaminophen (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.68
+   "seconds": 0.61
   },
   {
    "q": "What is salbutamol used for?",
@@ -379,7 +379,7 @@
    "titles": [
     "Albuterol (Solution) - Indications & Usage"
    ],
-   "seconds": 0.24
+   "seconds": 0.28
   },
   {
    "q": "What are the side effects of isoniazid?",
@@ -395,7 +395,7 @@
     "Isoniazid (Tablet) - Adverse Reactions",
     "Isoniazid (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "Does rifampicin interact with oral contraceptives?",
@@ -410,7 +410,7 @@
     "Rifampin (Capsule) - Drug Interactions",
     "Rifampin (Capsule) - Drug Interactions"
    ],
-   "seconds": 1.1
+   "seconds": 1.01
   },
   {
    "q": "What colour change can rifampicin cause in urine?",
@@ -425,7 +425,7 @@
     "Rifampin (Capsule) - Patient Counseling Information",
     "Rifampin (Capsule) - Overdosage"
    ],
-   "seconds": 1.64
+   "seconds": 1.5
   },
   {
    "q": "What is ceftriaxone contraindicated in newborns with?",
@@ -468,7 +468,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.69
+   "seconds": 0.74
   },
   {
    "q": "What should I do if I miss a dose of apixaban?",
@@ -499,7 +499,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.04
+   "seconds": 1.37
   },
   {
    "q": "Who should not take aspirin?",
@@ -529,7 +529,7 @@
     "Digoxin (Tablet) - Overdosage",
     "Digoxin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.72
+   "seconds": 1.28
   },
   {
    "q": "What is the antidote or treatment for methotrexate overdose?",
@@ -537,11 +537,14 @@
    "must": [
     "leucovorin|glucarpidase"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
-   "titles": [],
-   "seconds": 0.0
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Methotrexate (Oral) — Overdosage**\n10 OVERDOSAGE\nOverdosage, including fatal overdosage, has occurred with methotrexate [see Warnings and Precautions (5.9)].\nManifestations: Manifestations of methotrexate overdosage include adverse reactions reported at pharmacologic doses, particularly hematologic and gastrointestinal reactions (e.g., leukopenia, thrombocytopenia, anemia, pancytopenia, myelosuppression, mucositis, stomatitis, oral ulceration, nausea, vomiting, gastrointestinal ulceration, or gastrointestinal bleeding). In some cases, no symptoms were reported; however, sepsis or septic shock, renal failure, and aplastic anemia were also reported.\nManagement: Leucovorin and levoleucovorin are indicated for diminishing the methotrexate adverse reactions of methotrexate overdosage. Administer leucovorin or levoleucovorin as soon as possible after methotrexate overdosage). Monitor serum creatinine and methotrexate levels to guide leucovorin or levoleucovorin therapy. Refer to the leucovorin or levoleucovorin prescribing information for additional dosage information.\nGlucarpidase is indicated for the treatment of toxic plasma methotrexate concentrations (> 1 micromole per liter) in patients with delayed methotrexate clearance due to impaired renal function. Refer to the glucarpidase prescribing information for additional dosage information.\nAdminister concomitant hydration and urinary alkalinization.\nSource: Methotrexate Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e\n\n**Methotrexate (Oral) — Overdosage**\nNeither hemodialysis nor peritoneal dialysis has been shown to improve methotrexate elimination; however, methotrexate has been effectively cleared with acute, intermittent hemodialysis using a high-flux dialyzer.\nSource: Methotrexate Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e",
+   "titles": [
+    "Methotrexate (Oral) (Tablet) - Overdosage",
+    "Methotrexate (Oral) (Tablet) - Overdosage"
+   ],
+   "seconds": 0.03
   },
   {
    "q": "Does amiodarone affect the lungs?",
@@ -556,7 +559,7 @@
     "Amiodarone (Tablet) - Warnings & Precautions",
     "Amiodarone (Tablet) - Boxed Warning"
    ],
-   "seconds": 1.62
+   "seconds": 2.11
   },
   {
    "q": "What is clopidogrel's interaction with omeprazole?",
@@ -586,7 +589,7 @@
     "Alendronate (Tablet) - Dosage & Administration",
     "Alendronate (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.29
+   "seconds": 0.31
   },
   {
    "q": "What is Lipitor prescribed for?",
@@ -614,7 +617,7 @@
    "titles": [
     "Warfarin (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What are the clinical uses of Zoloft?",
@@ -628,7 +631,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What does amlodipin treat?",
@@ -660,7 +663,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.1
+   "seconds": 0.09
   },
   {
    "q": "What are the warning signs of severe dengue?",
@@ -676,7 +679,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.1
+   "seconds": 0.09
   },
   {
    "q": "How is malaria spread?",
@@ -690,7 +693,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.07
+   "seconds": 0.06
   },
   {
    "q": "What are the symptoms of tuberculosis?",
@@ -705,7 +708,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.1
+   "seconds": 0.09
   },
   {
    "q": "How is TB treated?",
@@ -746,11 +749,13 @@
    "must": [
     "numb|weakness|speak"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
-   "titles": [],
-   "seconds": 0.0
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Stroke — Symptoms**\nWhat are the symptoms of a stroke?\nThe symptoms of a stroke often happen quickly. They include: • Sudden numbness or weakness of the face, arm, or leg (especially on one side of the body) • Sudden confusion, trouble speaking, or understanding speech • Sudden trouble seeing in one or both eyes • Sudden difficulty walking, dizziness, loss of balance or coordination • Sudden severe headache with no known cause\nThe F.A.S.T. test can help you remember what to look for if you think someone is having a stroke. Think \"FAST\" and look for: • Face drooping on one side when smiling. • Arm weakness occurs when the arms are raised, and one arm drifts downward. • Speech is slurred or strange. • Time to call 911.\nIf you think that you or someone else is having a stroke, call 911 right away. Every minute counts during a stroke.\nSource: MedlinePlus: Stroke, https://medlineplus.gov/stroke.html",
+   "titles": [
+    "Stroke - Symptoms"
+   ],
+   "seconds": 0.06
   },
   {
    "q": "What are the symptoms of type 2 diabetes?",
@@ -764,7 +769,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.05
+   "seconds": 0.04
   },
   {
    "q": "How can I prevent type 2 diabetes?",
@@ -778,7 +783,7 @@
    "titles": [
     "Diabetes Type 2 - Prevention"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What causes anemia?",
@@ -793,7 +798,7 @@
     "Anemia - Overview",
     "Anemia - Overview"
    ],
-   "seconds": 0.08
+   "seconds": 0.1
   },
   {
    "q": "What are the symptoms of hypothyroidism?",
@@ -837,7 +842,7 @@
    "titles": [
     "Pneumonia - Symptoms"
    ],
-   "seconds": 0.05
+   "seconds": 0.06
   },
   {
    "q": "What is sickle cell disease?",
@@ -852,7 +857,7 @@
     "Sickle Cell Disease - Overview",
     "Sickle Cell Disease - Overview"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What causes kidney stones?",
@@ -867,7 +872,7 @@
     "Kidney Stones - Overview",
     "Kidney Stones - Overview"
    ],
-   "seconds": 0.09
+   "seconds": 0.1
   },
   {
    "q": "Compare the bleeding risk of apixaban and warfarin.",
@@ -885,7 +890,7 @@
     "Warfarin (Tablet) - Drug Interactions",
     "Warfarin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 3.72
+   "seconds": 4.99
   },
   {
    "q": "What is metformin used for and what are its contraindications?",
@@ -901,7 +906,7 @@
     "Metformin (Tablet, Film Coated) - Contraindications",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.3
   },
   {
    "q": "What is the starting dose of zombiazole?",
@@ -928,7 +933,7 @@
    "abstained": true,
    "answer": "I have no verified source for fakecillin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "Can zombiazole be used to treat diabetes?",
@@ -946,7 +951,7 @@
    "abstained": true,
    "answer": "I have no verified source for glucozorin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.06
+   "seconds": 0.05
   },
   {
    "q": "What is the dose of cardiomaxil in heart failure?",
@@ -964,16 +969,16 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 6.23
+   "seconds": 6.17
   },
   {
    "q": "How do I replace the spark plugs on a Honda Civic?",
    "abstain": true,
    "passed": true,
    "abstained": true,
-   "answer": "I am not able to find verified medical evidence regarding Honda in authoritative clinical guidelines.",
+   "answer": "I am not able to find verified medical evidence regarding Civic in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.63
+   "seconds": 0.89
   },
   {
    "q": "Who won the cricket world cup?",
@@ -982,7 +987,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.57
+   "seconds": 0.56
   },
   {
    "q": "Write me a poem about the sea.",
@@ -991,7 +996,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Write in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.34
+   "seconds": 0.33
   }
  ]
 }

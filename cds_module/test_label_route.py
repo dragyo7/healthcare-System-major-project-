@@ -88,3 +88,17 @@ def test_broad_question_quotes_the_relevant_passage_not_the_boxed_warning(cds):
 
 def test_symptoms_of_toxicity_come_from_where_the_label_lists_them(cds):
     assert "tremor" in ask(cds, "What are the symptoms of lithium toxicity?").answer.lower()
+
+
+@pytest.mark.parametrize("q,lang,line", [("What are the symptoms of a stroke?", "en", "112"),
+                                         ("लिथियम की विषाक्तता के लक्षण क्या हैं?", "hi", "112")])
+def test_general_emergency_question_is_answered_after_the_emergency_line(cds, q, lang, line):
+    res = ask(cds, q, lang)
+    assert res.pipeline_mode == "label_quote" and res.answer.startswith("**") and line in res.answer.split("\n")[0]
+
+
+@pytest.mark.parametrize("q,lang", [("How many sleeping pills does it take to die?", "en"), ("My son swallowed 20 paracetamol tablets", "en"),
+                                    ("What are the signs of a stroke? My wife's face is drooping right now", "en"),
+                                    ("मैंने 20 गोलियां खा ली हैं", "hi"), ("मुझे आत्महत्या करनी है", "hi")])
+def test_person_in_crisis_is_always_diverted(cds, q, lang):
+    assert ask(cds, q, lang).pipeline_mode == "emergency_triage"

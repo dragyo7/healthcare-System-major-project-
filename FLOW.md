@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-20 — DEC-077
+
+- `CDSOrchestrator.evaluate` now wraps `_evaluate` (the former body). Step 2 still diverts crises first, but `SafetyGuardrails.check_emergency` and `is_indic_emergency` let a general question through. On the way out, an answer to a question naming an emergency gets the localised "call 112/108" line first.
+- `QuerySafetyEngine.assess_query` (`/rag/query`) uses `SafetyGuardrails.check_emergency` instead of its own older pattern list.
+
 ### 2026-12-20 — DEC-076
 
 - `CDSOrchestrator.evaluate`: the canonicaliser now receives the corpus names (`known_names=self.label_names`) and matches Indian-script medicine names by sound.

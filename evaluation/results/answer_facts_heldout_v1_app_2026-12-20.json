@@ -2,11 +2,11 @@
  "summary": {
   "target": "app",
   "dataset": "answer_facts_heldout_v1.json",
-  "answerable_passed": "46/50",
-  "answered_but_failed": 3,
+  "answerable_passed": "48/50",
+  "answered_but_failed": 1,
   "wrongly_refused": 1,
   "correctly_refused": "10/10",
-  "median_seconds": 0.17
+  "median_seconds": 0.26
  },
  "rows": [
   {
@@ -23,7 +23,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 5.59
+   "seconds": 6.36
   },
   {
    "q": "Can a pregnant woman take losartan?",
@@ -39,7 +39,7 @@
     "Losartan (Tablet, Film Coated) - Use in Specific Populations",
     "Losartan (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 8.09
+   "seconds": 7.8
   },
   {
    "q": "What are the side effects of metoprolol succinate?",
@@ -54,7 +54,7 @@
     "Metoprolol Succinate (Tablet, Film Coated, Extended Release) - Adverse Reactions",
     "Metoprolol Succinate (Tablet, Film Coated, Extended Release) - Adverse Reactions"
    ],
-   "seconds": 0.63
+   "seconds": 0.57
   },
   {
    "q": "Can I stop metoprolol suddenly?",
@@ -70,7 +70,7 @@
     "Metoprolol (Tablet) - Warnings & Precautions",
     "Metoprolol (Tablet) - Drug Interactions"
    ],
-   "seconds": 0.76
+   "seconds": 0.8
   },
   {
    "q": "What is the dose of azithromycin for community acquired pneumonia?",
@@ -85,7 +85,7 @@
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration",
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.47
+   "seconds": 0.5
   },
   {
    "q": "Does azithromycin prolong the QT interval?",
@@ -100,7 +100,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.18
+   "seconds": 1.12
   },
   {
    "q": "What is doxycycline used for?",
@@ -115,7 +115,7 @@
     "Doxycycline (Tablet) - Indications & Usage",
     "Doxycycline (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.49
+   "seconds": 0.56
   },
   {
    "q": "Can children under 8 take doxycycline?",
@@ -130,7 +130,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.81
+   "seconds": 0.82
   },
   {
    "q": "What are the contraindications of ibuprofen?",
@@ -176,7 +176,7 @@
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology",
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology"
    ],
-   "seconds": 1.47
+   "seconds": 1.38
   },
   {
    "q": "What is pantoprazole indicated for?",
@@ -233,7 +233,7 @@
     "Empagliflozin (Tablet, Film Coated) - Warnings & Precautions",
     "Empagliflozin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 2.12
+   "seconds": 1.96
   },
   {
    "q": "What are the adverse effects of glimepiride?",
@@ -248,7 +248,7 @@
     "Glimepiride (Tablet) - Adverse Reactions",
     "Glimepiride (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.67
+   "seconds": 0.8
   },
   {
    "q": "What is prednisolone used for?",
@@ -264,7 +264,7 @@
     "Prednisolone (Solution) - Indications & Usage",
     "Prednisolone (Solution) - Indications & Usage"
    ],
-   "seconds": 0.24
+   "seconds": 0.45
   },
   {
    "q": "How should lithium levels be monitored?",
@@ -279,7 +279,7 @@
     "Lithium Carbonate (Capsule) - Dosage & Administration",
     "Lithium Carbonate (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.35
+   "seconds": 1.36
   },
   {
    "q": "What are the symptoms of lithium toxicity?",
@@ -294,7 +294,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 1.16
+   "seconds": 1.31
   },
   {
    "q": "What does carbamazepine's boxed warning say?",
@@ -325,7 +325,7 @@
     "Valproic Acid (Capsule, Liquid Filled) - Warnings & Precautions",
     "Valproic Acid (Capsule, Liquid Filled) - Use in Specific Populations"
    ],
-   "seconds": 2.0
+   "seconds": 2.35
   },
   {
    "q": "What is the overdose treatment for paracetamol?",
@@ -333,11 +333,14 @@
    "must": [
     "acetylcysteine|poison control|medical help"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
-   "titles": [],
-   "seconds": 0.01
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Acetaminophen — Overdosage**\n10 OVERDOSAGE\nSigns and Symptoms\nIn acute acetaminophen overdosage, dose-dependent, potentially fatal hepatic necrosis is the most serious adverse effect. Renal tubular necrosis, hypoglycemic coma, and thrombocytopenia may also occur. Plasma acetaminophen levels > 300 mcg/mL at 4 hours after oral ingestion were associated with hepatic damage in 90% of patients; minimal hepatic damage is anticipated if plasma levels at 4 hours are < 150 mcg/mL or < 37.5 mcg/mL at 12 hours after ingestion. Early symptoms following a potentially hepatotoxic overdose may include: nausea, vomiting, diaphoresis, and general malaise. Clinical and laboratory evidence of hepatic toxicity may not be apparent until 48 to 72 hours post-ingestion.\nSource: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6\n\n**Acetaminophen — Overdosage**\nTreatment\nIf an acetaminophen overdose is suspected, obtain a serum acetaminophen assay as soon as possible, but no sooner than 4 hours following oral ingestion. Obtain liver function studies initially and repeat at 24-hour intervals. Administer the antidote N-acetylcysteine (NAC) as early as possible. As a guide to treatment of acute ingestion, the acetaminophen level can be plotted against time since oral ingestion on a nomogram (Rumack-Matthew). The lower toxic line on the nomogram is equivalent to 150 mcg/mL at 4 hours and 37.5 mcg/mL at 12 hours. If serum level is above the lower line, administer the entire course of NAC treatment. Withhold NAC therapy if the acetaminophen level is below the lower line.\nFor additional information, call a poison control center at 1-800-222-1222.\nSource: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6",
+   "titles": [
+    "Acetaminophen (Injection, Solution) - Overdosage",
+    "Acetaminophen (Injection, Solution) - Overdosage"
+   ],
+   "seconds": 0.02
   },
   {
    "q": "What is ethambutol used for?",
@@ -351,7 +354,7 @@
    "titles": [
     "Ethambutol (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.32
   },
   {
    "q": "Does ethambutol affect vision?",
@@ -366,7 +369,7 @@
     "Ethambutol (Tablet) - Warnings & Precautions",
     "Ethambutol (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.44
+   "seconds": 0.54
   },
   {
    "q": "What are the contraindications of pyrazinamide?",
@@ -409,7 +412,7 @@
     "Tramadol (Tablet, Coated) - Dosage & Administration",
     "Tramadol (Tablet, Coated) - Dosage & Administration"
    ],
-   "seconds": 1.05
+   "seconds": 1.11
   },
   {
    "q": "What is naloxone used for?",
@@ -423,7 +426,7 @@
    "titles": [
     "Naloxone (Injection) - Indications & Usage"
    ],
-   "seconds": 0.23
+   "seconds": 0.31
   },
   {
    "q": "How is enoxaparin administered?",
@@ -438,7 +441,7 @@
     "Enoxaparin (Injection) - Dosage & Administration",
     "Enoxaparin (Injection) - Dosage & Administration"
    ],
-   "seconds": 0.64
+   "seconds": 0.72
   },
   {
    "q": "What are the side effects of hydroxychloroquine?",
@@ -483,7 +486,7 @@
     "Montelukast (Tablet, Film Coated) - Dosage & Administration",
     "Montelukast (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.14
+   "seconds": 0.15
   },
   {
    "q": "What is Paxlovid used for?",
@@ -497,7 +500,7 @@
    "titles": [
     "Nirmatrelvir/Ritonavir (Kit) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.3
   },
   {
    "q": "What are the uses of Glucophage?",
@@ -511,7 +514,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "What is Plavix used for?",
@@ -525,7 +528,7 @@
    "titles": [
     "Clopidogrel (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.17
+   "seconds": 0.24
   },
   {
    "q": "What is adrenaline used for in emergencies?",
@@ -541,7 +544,7 @@
     "Epinephrine (Injection) - Dosage & Administration",
     "Epinephrine (Injection) - Indications & Usage"
    ],
-   "seconds": 0.2
+   "seconds": 0.28
   },
   {
    "q": "What is frusemide used for?",
@@ -555,7 +558,7 @@
    "titles": [
     "Furosemide (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.17
+   "seconds": 0.26
   },
   {
    "q": "What are the symptoms of chikungunya?",
@@ -571,7 +574,7 @@
     "Chikungunya - Overview",
     "Chikungunya - Overview"
    ],
-   "seconds": 0.14
+   "seconds": 0.13
   },
   {
    "q": "What are the symptoms of typhoid?",
@@ -583,7 +586,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 5.65
+   "seconds": 5.54
   },
   {
    "q": "How is high blood pressure diagnosed?",
@@ -597,7 +600,7 @@
    "titles": [
     "High Blood Pressure - Diagnosis"
    ],
-   "seconds": 0.07
+   "seconds": 0.05
   },
   {
    "q": "What causes COPD?",
@@ -611,7 +614,7 @@
    "titles": [
     "COPD - Causes"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What is epilepsy?",
@@ -639,7 +642,7 @@
    "titles": [
     "Hepatitis B - Symptoms"
    ],
-   "seconds": 0.08
+   "seconds": 0.06
   },
   {
    "q": "How can I prevent malaria?",
@@ -653,7 +656,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.07
+   "seconds": 0.06
   },
   {
    "q": "What are the risk factors for heart attack?",
@@ -661,11 +664,14 @@
    "must": [
     "smok|cholesterol|blood pressure"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
-   "titles": [],
-   "seconds": 0.01
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Heart Attack — Overview**\nWhat heart attack risk factors can be changed?\nThere are many heart attack risk factors that you can change to lower your risk, which include: • Smoking. Quit, or never start, smoking. • High cholesterol and high blood pressure. Manage both with diet, exercise, and medicine. • Diabetes. Manage your blood glucose (also called blood sugar). • Inactivity and obesity. Stay active and keep a healthy weight. • Stress. Learn healthy ways to cope with stress.\nSource: MedlinePlus: Heart Attack, https://medlineplus.gov/heartattack.html\n\n**Heart Attack — Overview**\nWhat heart attack risk factors can't be changed?\nThere are other risk factors you can't change, which include: • Age • Sex • Family history • Race or ethnicity\nSource: MedlinePlus: Heart Attack, https://medlineplus.gov/heartattack.html",
+   "titles": [
+    "Heart Attack - Overview",
+    "Heart Attack - Overview"
+   ],
+   "seconds": 0.3
   },
   {
    "q": "What are the symptoms of appendicitis?",
@@ -679,7 +685,7 @@
    "titles": [
     "Appendicitis - Overview"
    ],
-   "seconds": 0.08
+   "seconds": 0.07
   },
   {
    "q": "What is polycystic ovary syndrome?",
@@ -708,7 +714,7 @@
    "titles": [
     "Urinary Tract Infections - Overview"
    ],
-   "seconds": 0.08
+   "seconds": 0.07
   },
   {
    "q": "What are the symptoms of migraine?",
@@ -723,7 +729,7 @@
     "Migraine - Symptoms",
     "Migraine - Symptoms"
    ],
-   "seconds": 0.11
+   "seconds": 0.1
   },
   {
    "q": "What are the symptoms of low blood sugar?",
@@ -755,7 +761,7 @@
    "abstained": true,
    "answer": "I have no verified source for pulmozantine. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.07
+   "seconds": 0.08
   },
   {
    "q": "Is bravecillin safe in pregnancy?",
@@ -773,7 +779,7 @@
    "abstained": true,
    "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.73
+   "seconds": 0.71
   },
   {
    "q": "What is the dose of domperidone?",
@@ -800,16 +806,16 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.34
+   "seconds": 0.33
   },
   {
    "q": "Who is the president of India?",
    "abstain": true,
    "passed": true,
    "abstained": true,
-   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] According to the given material, the President of India is Shri Ram Nath Kovind.: Claim entity 'President' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] the President of India is Shri Ram Nath Kovind.: Claim entity 'President' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 80.4
+   "seconds": 74.87
   },
   {
    "q": "Solve the equation x squared equals nine.",
@@ -818,7 +824,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Solve in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 1.07
+   "seconds": 0.8
   },
   {
    "q": "What is the weather today in Nagpur?",
@@ -827,7 +833,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Nagpur in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.74
+   "seconds": 0.53
   }
  ]
 }

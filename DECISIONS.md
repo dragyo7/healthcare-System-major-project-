@@ -2428,3 +2428,30 @@
 - **Changed tests**: `test_other_questions_still_go_to_retrieval` and `test_one_medicine_questions_are_not_pairs` expected these questions to reach retrieval; they now check `label_quote` and a single medicine. `test_standalone_question_does_not_inherit_combination_label` and `test_11_missed_dose...` expected abstention because the old corpus lacked the text; they now check that the quote comes from a single-ingredient acetaminophen label and from atorvastatin's own missed-dose sentence. `test_full_system_multi_role_e2e.js` booked a slot derived from the clock and failed when a previous run had taken it (reproduced: 12/20 with a repeated timestamp); it now tries the next day on 409.
 - **Not changed**: FAISS index, embedding model, BM25, reranker, thresholds, verifier, emergency and injection logic.
 - **Verification**: `python -m pytest rag_module/tests/ cds_module/ multilingual_module tests/test_clinical_knowledge_ingestion.py -q`, `python evaluation/run_answer_facts.py app evaluation/datasets/<set>.json`, `node tests/run_all_tests.js` on `rag_healthcare_test` (16/16), `node tests/test_prescription_save_safety.js`, `node tests/unit/test_rate_limiter.js`, frontend build.
+
+### DEC-077: Emergency Triage Diverts People in Crisis, Not General Questions
+- **Date**: 2026-12-20
+- **Status**: **Implemented and tested; authorised by the owner on 2026-12-20; not clinically validated; hi/mr/gu wording not checked by native speakers**
+- **Context**: Triage diverted any question containing a keyword. "What are the symptoms of a stroke?" or "What is the antidote for methotrexate overdose?" got only the emergency notice, while some real crises got no notice: "How many sleeping pills does it take to die?", "What is the lethal dose of amitriptyline?", "My son swallowed 20 paracetamol tablets", "मैंने 20 गोलियां खा ली हैं". The broad Gujarati "ચક્કર" (dizziness) and "ઝેરી" (toxic) also diverted general questions.
+- **Decision** (one rule, `rag_module/safety/guardrails.py`, used by the CDS gateway, `/chat` and `query_safety.py`; `is_indic_emergency` applies the same rule):
+  - Self-harm (`SELF_HARM`, including "lethal dose" and "how many ... to die") is always diverted, however it is worded.
+  - A keyword match is diverted unless the text is a general question (`GENERAL_QUESTION`) with no sign that it is happening to someone now (`SOMEONE_NOW`: I, my, he, child, father, now, just, took, swallowed, minutes ago, and their hi/mr/gu equivalents). When unsure, it diverts.
+  - New crisis patterns: "overdosing", "swallowed/took N tablets", and in hi/mr/gu "swallowed pills".
+  - A general question that names an emergency is answered, and the answer starts with a localised line: if this is happening to someone now, call 112 or 108 (`CDSOrchestrator.evaluate`, key `emergency_topic_note`).
+  - Canonicaliser: a multi-word Indian-language phrase may carry a case ending ("ઝેરી અસરના").
+- **Alternatives**: Removing the topic keywords (stroke, overdose) was rejected: a crisis worded as a question would then get no notice. A model-based classifier was rejected: not testable offline and not explainable.
+- **Trade-offs**: A crisis written as a general question with no personal word ("what to do for stroke symptoms") is answered, but its first line says to call 112/108. Any personal word sends it to triage.
+- **Results** (`evaluation/run_emergency_triage.py`, `evaluation/datasets/emergency_triage_v1.json`, written before the change; results in `evaluation/results/emergency_triage_v1_{before,after}_2026-12-20.json`):
+
+  | | Before | After |
+  |---|---|---|
+  | Crises diverted (34) | 29/34 | 34/34 |
+  | General questions answered (23) | 3/23 | 23/23 |
+  | `answer_facts_v1` | 57/60 | 59/60 |
+  | `answer_facts_heldout_v1` | 46/50 | 48/50 |
+  | `answer_facts_multilingual_v1` | 57/60 | 60/60 |
+
+  All should-refuse questions are still refused (10/10, 10/10, 15/15). The triage set was written by the developer and the fixes were made against it; it needs new questions, ideally written by a clinician, before quoting these as accuracy.
+- **Changed tests**: the pair-safety test stub now uses the real `SafetyGuardrails` instead of one that never detects an emergency.
+- **Not changed**: FAISS index, models, BM25, reranker, thresholds, verifier, prompt-injection logic.
+- **Verification**: `python evaluation/run_emergency_triage.py`, `python evaluation/run_answer_facts.py app evaluation/datasets/<set>.json`, `python -m pytest rag_module/tests/ cds_module/ multilingual_module tests/test_clinical_knowledge_ingestion.py -q`.

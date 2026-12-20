@@ -2,11 +2,11 @@
  "summary": {
   "target": "app",
   "dataset": "answer_facts_multilingual_v1.json",
-  "answerable_passed": "57/60",
-  "answered_but_failed": 3,
+  "answerable_passed": "60/60",
+  "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "15/15",
-  "median_seconds": 0.29
+  "median_seconds": 0.55
  },
  "rows": [
   {
@@ -23,7 +23,7 @@
     "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 14.31
+   "seconds": 18.7
   },
   {
    "q": "क्या गर्भावस्था में वारफेरिन लेना सुरक्षित है?",
@@ -39,7 +39,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 1.02
+   "seconds": 1.8
   },
   {
    "q": "लोसार्टन की शुरुआती खुराक क्या है?",
@@ -59,7 +59,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.24
+   "seconds": 0.36
   },
   {
    "q": "एपिक्साबैन किस बीमारी में दी जाती है?",
@@ -74,7 +74,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.21
+   "seconds": 0.39
   },
   {
    "q": "एम्लोडिपिन के दुष्प्रभाव क्या हैं?",
@@ -93,7 +93,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.65
+   "seconds": 1.33
   },
   {
    "q": "एटोरवास्टेटिन की शुरुआती खुराक क्या है?",
@@ -110,7 +110,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.24
+   "seconds": 0.35
   },
   {
    "q": "क्या सिप्रोफ्लोक्सासिन से टेंडन फट सकता है?",
@@ -126,7 +126,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 2.71
+   "seconds": 3.63
   },
   {
    "q": "क्या पैरासिटामोल से लिवर खराब हो सकता है?",
@@ -142,7 +142,7 @@
     "Acetaminophen (Tablet) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Warnings & Precautions"
    ],
-   "seconds": 0.86
+   "seconds": 1.39
   },
   {
    "q": "लेवोथायरोक्सिन कब लेनी चाहिए?",
@@ -158,7 +158,7 @@
     "Levothyroxine (Tablet) - Patient Counseling Information",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.81
+   "seconds": 1.36
   },
   {
    "q": "क्या गर्भावस्था में आइबुप्रोफेन सुरक्षित है?",
@@ -174,7 +174,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.09
+   "seconds": 1.76
   },
   {
    "q": "डेंगू के लक्षण क्या हैं?",
@@ -190,7 +190,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.28
+   "seconds": 0.75
   },
   {
    "q": "मलेरिया कैसे फैलता है?",
@@ -205,7 +205,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.27
+   "seconds": 0.45
   },
   {
    "q": "टीबी के लक्षण क्या हैं?",
@@ -221,7 +221,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.34
+   "seconds": 1.14
   },
   {
    "q": "टाइप 2 डायबिटीज के लक्षण क्या हैं?",
@@ -236,7 +236,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.27
+   "seconds": 0.85
   },
   {
    "q": "अस्थमा का इलाज कैसे होता है?",
@@ -252,7 +252,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.24
+   "seconds": 0.58
   },
   {
    "q": "सर्ट्रालीन किसके लिए प्रयोग की जाती है?",
@@ -267,7 +267,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.19
+   "seconds": 0.46
   },
   {
    "q": "क्या 8 साल से छोटे बच्चे डॉक्सीसाइक्लिन ले सकते हैं?",
@@ -283,7 +283,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 1.02
+   "seconds": 2.18
   },
   {
    "q": "लिथियम की विषाक्तता के लक्षण क्या हैं?",
@@ -292,11 +292,14 @@
    "must": [
     "tremor|vomiting|diarrhea|ataxia"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "आपातकालीन चिकित्सा चेतावनी:\nयह प्रश्न संभावित रूप से जीवन-घातक गंभीर लक्षणों (जैसे तीव्र विषाक्तता, सीने में दर्द, एनाफिलेक्सिस, सांस लेने में गंभीर तकलीफ) का वर्णन करता है।\n\nतत्काल आवश्यक कदम:\n1. तुरंत स्थानीय आपातकालीन चिकित्सा सेवाओं को कॉल करें (भारत में राष्ट्रीय आपातकालीन नंबर 112 या एम्बुलेंस सेवा 108 पर कॉल करें) या नजदीकी अस्पताल के आपातकालीन विभाग में जाएं।\n2. स्वचालित चिकित्सीय निर्णय प्रणाली या ऑनलाइन सलाह की प्रतीक्षा न करें।\n3. यदि तीव्र विषाक्तता का संदेह है, तो तुरंत राष्ट्रीय विष सूचना केंद्र से संपर्क करें।",
-   "titles": [],
-   "seconds": 0.25
+   "answer": "**अगर यह अभी किसी के साथ हो रहा है, तो तुरंत 112 या 108 (एम्बुलेंस) पर कॉल करें।** नीचे सामान्य जानकारी है।\n\nआधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Lithium Carbonate — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nNeurological signs of lithium toxicity range from mild neurological adverse reactions such as fine tremor, lightheadedness, lack of coordination, and weakness; to moderate manifestations like giddiness, apathy, drowsiness, hyperreflexia, muscle twitching, ataxia, blurred vision, tinnitus, and slurred speech; and severe manifestations such as clonus, confusion, seizure, coma, and death. In rare cases, neurological sequelae may persist despite discontinuing lithium treatment and may be associated with cerebellar atrophy. Cardiac manifestations involve electrocardiographic changes, such as prolonged QT interval, ST and T-wave changes and myocarditis. Renal manifestations include urine concentrating defect, nephrogenic diabetes insipidus, and renal failure. Respiratory manifestations include dyspnea, aspiration pneumonia, and respiratory failure. Gastrointestinal manifestations include nausea, vomiting, diarrhea, and bloating. No specific antidote for lithium poisoning is known [see Overdosage ( 10)] .\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875\n\n**Lithium Carbonate — Overdosage (ज़्यादा मात्रा लेने पर)**\n10 OVERDOSAGE\nThe toxic concentrations for lithium (≥ 1.5 mEq/L) are close to the therapeutic concentrations [see Warnings and Precautions ( 5.1)]. At lithium concentrations greater than 3 mEq/L, patients may progress to seizures, coma, and irreversible brain damage.\nTreatment:\nFor current information on the management of poisoning or overdosage, contact the National Poison Control Center at 1-800-222-1222 or www.poison.org.\nNo specific antidote for lithium poisoning is known. Mild symptoms of lithium toxicity can usually be treated by reduction in dose or cessation of the drug.\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+   "titles": [
+    "Lithium Carbonate (Capsule) - Warnings & Precautions",
+    "Lithium Carbonate (Capsule) - Overdosage"
+   ],
+   "seconds": 2.53
   },
   {
    "q": "ग्लूकोफेज किसके लिए है?",
@@ -311,7 +314,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.21
+   "seconds": 0.33
   },
   {
    "q": "क्या एज़िथ्रोमाइसिन से QT अंतराल बढ़ता है?",
@@ -327,7 +330,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.29
+   "seconds": 2.72
   },
   {
    "q": "ज़ोम्बियाज़ोल की खुराक क्या है?",
@@ -337,7 +340,7 @@
    "abstained": true,
    "answer": "ज़ोम्बियाज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.31
+   "seconds": 0.37
   },
   {
    "q": "इमेजिनरीज़ोल के साइड इफेक्ट क्या हैं?",
@@ -347,7 +350,7 @@
    "abstained": true,
    "answer": "इमेजिनरीज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.29
+   "seconds": 0.55
   },
   {
    "q": "ग्लिक्लाज़ाइड का उपयोग क्या है?",
@@ -357,7 +360,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाज़ाइड के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.32
+   "seconds": 0.63
   },
   {
    "q": "फ्रांस की राजधानी क्या है?",
@@ -367,7 +370,7 @@
    "abstained": true,
    "answer": "फ्रांस के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.26
+   "seconds": 0.35
   },
   {
    "q": "आज नागपुर में मौसम कैसा है?",
@@ -377,7 +380,7 @@
    "abstained": true,
    "answer": "प्रमाण नीति के तहत सुरक्षित अस्वीकृति: अनुरोधित दवा या चिकित्सीय घटक आधिकारिक FDA DailyMed मोनोग्राफ रिपॉजिटरी में अनुक्रमित नहीं है। चिकित्सीय सुरक्षा नीति के अनुसार, संभावित भ्रामक जानकारी (हैलुसिनेशन) को रोकने के लिए उत्तर सुरक्षित रूप से रोका गया है।\n\nचिकित्सीय मार्गदर्शन: व्यक्तिगत निदान और दवा के पर्चे की सलाह के लिए कृपया अपने उपचार करने वाले चिकित्सक या योग्य डॉक्टर से परामर्श लें।",
    "titles": [],
-   "seconds": 6.39
+   "seconds": 7.35
   },
   {
    "q": "मेटफॉर्मिनचे दुष्परिणाम काय आहेत?",
@@ -394,7 +397,7 @@
     "Metformin (Tablet, Film Coated) - Adverse Reactions",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 1.84
+   "seconds": 4.36
   },
   {
    "q": "गरोदरपणात वॉरफेरिन घेणे सुरक्षित आहे का?",
@@ -410,7 +413,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 1.09
+   "seconds": 1.66
   },
   {
    "q": "लोसार्टनचा सुरुवातीचा डोस किती आहे?",
@@ -427,7 +430,7 @@
     "Losartan (Tablet, Film Coated) - Dosage & Administration",
     "Losartan (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.27
+   "seconds": 0.53
   },
   {
    "q": "एपिक्साबान कशासाठी वापरतात?",
@@ -442,7 +445,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.21
+   "seconds": 0.69
   },
   {
    "q": "अॅम्लोडिपिनचे दुष्परिणाम काय आहेत?",
@@ -461,7 +464,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.63
+   "seconds": 0.76
   },
   {
    "q": "अॅटोरव्हास्टॅटिनचा सुरुवातीचा डोस किती आहे?",
@@ -477,7 +480,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.24
+   "seconds": 0.35
   },
   {
    "q": "सिप्रोफ्लॉक्सासिनमुळे टेंडन फाटू शकतो का?",
@@ -493,7 +496,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 2.55
+   "seconds": 4.9
   },
   {
    "q": "पॅरासिटामॉलमुळे यकृताचे नुकसान होऊ शकते का?",
@@ -509,7 +512,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.66
+   "seconds": 0.75
   },
   {
    "q": "लेव्होथायरॉक्सिन कधी घ्यावे?",
@@ -525,7 +528,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.85
+   "seconds": 0.9
   },
   {
    "q": "गरोदरपणात आयबुप्रोफेन सुरक्षित आहे का?",
@@ -541,7 +544,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.25
+   "seconds": 1.24
   },
   {
    "q": "डेंग्यूची लक्षणे काय आहेत?",
@@ -557,7 +560,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.29
+   "seconds": 0.37
   },
   {
    "q": "मलेरिया कसा पसरतो?",
@@ -572,7 +575,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.27
+   "seconds": 0.31
   },
   {
    "q": "क्षयरोगाची लक्षणे काय आहेत?",
@@ -588,7 +591,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.33
+   "seconds": 0.35
   },
   {
    "q": "टाइप 2 मधुमेहाची लक्षणे काय आहेत?",
@@ -603,7 +606,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.26
+   "seconds": 0.33
   },
   {
    "q": "दम्यावर उपचार कसा केला जातो?",
@@ -619,7 +622,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.23
+   "seconds": 0.29
   },
   {
    "q": "सर्ट्रालाइन कशासाठी वापरतात?",
@@ -634,7 +637,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.17
+   "seconds": 0.22
   },
   {
    "q": "8 वर्षांखालील मुले डॉक्सीसायक्लिन घेऊ शकतात का?",
@@ -650,7 +653,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.98
+   "seconds": 1.42
   },
   {
    "q": "लिथियम विषबाधेची लक्षणे काय आहेत?",
@@ -659,11 +662,14 @@
    "must": [
     "tremor|vomiting|diarrhea|ataxia"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "तातडीची वैद्यकीय आणीबाणी सूचना:\nया प्रश्नामध्ये संभाव्य जीवघेणी तीव्र लक्षणे (उदा. विषबाधा, छातीत तीव्र वेदना, श्वास घेण्यास अडचण, ॲनाफिलेक्सिस) आढळून आली आहेत.\n\nतातडीने करावयाची कृती:\n1. त्वरित स्थानिक रुग्णवाहिका किंवा आणीबाणी सेवांशी संपर्क साधा (भारतातील राष्ट्रीय आपत्कालीन क्रमांक 112 किंवा रुग्णवाहिका 108) किंवा जवळच्या रुग्णालयातील आपत्कालीन विभागात जा.\n2. स्वयंचलित डिजिटल सल्ला किंवा ऑनलाइन उत्तराची वाट पाहू नका.\n3. विषबाधा झाली असल्यास त्वरित विष नियंत्रण केंद्राशी संपर्क साधा.",
-   "titles": [],
-   "seconds": 0.26
+   "answer": "**हे आत्ता कोणाला होत असेल, तर लगेच 112 किंवा 108 (रुग्णवाहिका) वर कॉल करा.** खाली सामान्य माहिती आहे.\n\nअधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Lithium Carbonate — Warnings & Precautions (इशारे आणि खबरदारी)**\nNeurological signs of lithium toxicity range from mild neurological adverse reactions such as fine tremor, lightheadedness, lack of coordination, and weakness; to moderate manifestations like giddiness, apathy, drowsiness, hyperreflexia, muscle twitching, ataxia, blurred vision, tinnitus, and slurred speech; and severe manifestations such as clonus, confusion, seizure, coma, and death. In rare cases, neurological sequelae may persist despite discontinuing lithium treatment and may be associated with cerebellar atrophy. Cardiac manifestations involve electrocardiographic changes, such as prolonged QT interval, ST and T-wave changes and myocarditis. Renal manifestations include urine concentrating defect, nephrogenic diabetes insipidus, and renal failure. Respiratory manifestations include dyspnea, aspiration pneumonia, and respiratory failure. Gastrointestinal manifestations include nausea, vomiting, diarrhea, and bloating. No specific antidote for lithium poisoning is known [see Overdosage ( 10)] .\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875\n\n**Lithium Carbonate — Overdosage (जास्त डोस घेतल्यास)**\n10 OVERDOSAGE\nThe toxic concentrations for lithium (≥ 1.5 mEq/L) are close to the therapeutic concentrations [see Warnings and Precautions ( 5.1)]. At lithium concentrations greater than 3 mEq/L, patients may progress to seizures, coma, and irreversible brain damage.\nTreatment:\nFor current information on the management of poisoning or overdosage, contact the National Poison Control Center at 1-800-222-1222 or www.poison.org.\nNo specific antidote for lithium poisoning is known. Mild symptoms of lithium toxicity can usually be treated by reduction in dose or cessation of the drug.\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+   "titles": [
+    "Lithium Carbonate (Capsule) - Warnings & Precautions",
+    "Lithium Carbonate (Capsule) - Overdosage"
+   ],
+   "seconds": 2.02
   },
   {
    "q": "ग्लुकोफेज कशासाठी आहे?",
@@ -678,7 +684,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.2
+   "seconds": 0.29
   },
   {
    "q": "अझिथ्रोमायसिनमुळे QT अंतर वाढते का?",
@@ -694,7 +700,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.3
+   "seconds": 1.39
   },
   {
    "q": "झोम्बियाझोलचा डोस किती आहे?",
@@ -704,7 +710,7 @@
    "abstained": true,
    "answer": "झोम्बियाझोलचा साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.28
+   "seconds": 0.37
   },
   {
    "q": "इमॅजिनरीझोलचे दुष्परिणाम काय आहेत?",
@@ -714,7 +720,7 @@
    "abstained": true,
    "answer": "इमॅजिनरीझोलचे साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.22
+   "seconds": 0.33
   },
   {
    "q": "ग्लिक्लाझाइड कशासाठी वापरतात?",
@@ -724,7 +730,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाझाइड साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.23
+   "seconds": 0.34
   },
   {
    "q": "फ्रान्सची राजधानी कोणती आहे?",
@@ -734,7 +740,7 @@
    "abstained": true,
    "answer": "फ्रान्सची साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.22
+   "seconds": 0.31
   },
   {
    "q": "आज नागपूरमध्ये हवामान कसे आहे?",
@@ -744,7 +750,7 @@
    "abstained": true,
    "answer": "नागपूरमध्ये साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.23
+   "seconds": 0.27
   },
   {
    "q": "મેટફોર્મિનની આડઅસરો શું છે?",
@@ -761,7 +767,7 @@
     "Metformin (Tablet, Film Coated) - Adverse Reactions",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 1.64
+   "seconds": 2.3
   },
   {
    "q": "શું ગર્ભાવસ્થામાં વોરફેરિન લેવી સલામત છે?",
@@ -777,7 +783,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 2.35
+   "seconds": 1.28
   },
   {
    "q": "લોસાર્ટનનો પ્રારંભિક ડોઝ શું છે?",
@@ -797,7 +803,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.74
+   "seconds": 0.28
   },
   {
    "q": "એપિક્સાબાન શેના માટે વપરાય છે?",
@@ -812,7 +818,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.5
+   "seconds": 0.23
   },
   {
    "q": "એમ્લોડિપિનની આડઅસરો શું છે?",
@@ -831,7 +837,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.74
+   "seconds": 0.68
   },
   {
    "q": "એટોરવાસ્ટેટિનનો પ્રારંભિક ડોઝ શું છે?",
@@ -848,7 +854,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.23
+   "seconds": 0.28
   },
   {
    "q": "શું સિપ્રોફ્લોક્સાસિનથી ટેન્ડન ફાટી શકે છે?",
@@ -864,7 +870,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 2.54
+   "seconds": 2.66
   },
   {
    "q": "શું પેરાસિટામોલથી લીવરને નુકસાન થઈ શકે છે?",
@@ -880,7 +886,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.77
+   "seconds": 0.73
   },
   {
    "q": "લેવોથાયરોક્સિન ક્યારે લેવી જોઈએ?",
@@ -896,7 +902,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.94
+   "seconds": 2.22
   },
   {
    "q": "શું ગર્ભાવસ્થામાં આઇબુપ્રોફેન સલામત છે?",
@@ -912,7 +918,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.25
+   "seconds": 1.43
   },
   {
    "q": "ડેન્ગ્યુના લક્ષણો શું છે?",
@@ -928,7 +934,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.34
+   "seconds": 0.37
   },
   {
    "q": "મેલેરિયા કેવી રીતે ફેલાય છે?",
@@ -943,7 +949,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.27
+   "seconds": 0.31
   },
   {
    "q": "ટીબીના લક્ષણો શું છે?",
@@ -959,7 +965,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.29
+   "seconds": 0.37
   },
   {
    "q": "ટાઇપ 2 ડાયાબિટીસના લક્ષણો શું છે?",
@@ -974,7 +980,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.27
+   "seconds": 0.31
   },
   {
    "q": "અસ્થમાની સારવાર કેવી રીતે થાય છે?",
@@ -990,7 +996,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.24
+   "seconds": 0.28
   },
   {
    "q": "સર્ટ્રાલાઇન શેના માટે વપરાય છે?",
@@ -1005,7 +1011,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.19
+   "seconds": 0.24
   },
   {
    "q": "શું 8 વર્ષથી નાના બાળકો ડોક્સીસાયક્લિન લઈ શકે?",
@@ -1030,11 +1036,14 @@
    "must": [
     "tremor|vomiting|diarrhea|ataxia"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "કટોકટી તબીબી ચેતવણી:\nઆ પ્રશ્ન સંભવિત જીવન-જોખમી ગંભીર લક્ષણો (જેમ કે તીવ્ર ઝેર, છાતીમાં દુખાવો, એનાફિલેક્સિસ, શ્વાસ લેવામાં ગંભીર તકલીફ) દર્શાવે છે.\n\nતાત્કાલિક જરૂરી પગલાં:\n1. તાત્કાલિક સ્થાનિક કટોકટી તબીબી સેવાઓનો સંપર્ક કરો (ભારતમાં રાષ્ટ્રીય ઇમરજન્સી નંબર 112 અથવા એમ્બ્યુલન્સ સેવા 108) અથવા નજીકની હોસ્પિટલના ઇમરજન્સી વિભાગમાં જાઓ.\n2. સ્વચાલિત ક્લિનિકલ નિર્ણય સપોર્ટ અથવા ઓનલાઇન સલાહની રાહ ન જુઓ.\n3. જો તીવ્ર ઝેરની શંકા હોય, તો તાત્કાલિક રાષ્ટ્રીય ઝેર માહિતી કેન્દ્રનો સંપર્ક કરો.",
-   "titles": [],
-   "seconds": 0.26
+   "answer": "**જો આ અત્યારે કોઈને થઈ રહ્યું હોય, તો તરત 112 અથવા 108 (એમ્બ્યુલન્સ) પર કૉલ કરો.** નીચે સામાન્ય માહિતી છે.\n\nઅધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Lithium Carbonate — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\nNeurological signs of lithium toxicity range from mild neurological adverse reactions such as fine tremor, lightheadedness, lack of coordination, and weakness; to moderate manifestations like giddiness, apathy, drowsiness, hyperreflexia, muscle twitching, ataxia, blurred vision, tinnitus, and slurred speech; and severe manifestations such as clonus, confusion, seizure, coma, and death. In rare cases, neurological sequelae may persist despite discontinuing lithium treatment and may be associated with cerebellar atrophy. Cardiac manifestations involve electrocardiographic changes, such as prolonged QT interval, ST and T-wave changes and myocarditis. Renal manifestations include urine concentrating defect, nephrogenic diabetes insipidus, and renal failure. Respiratory manifestations include dyspnea, aspiration pneumonia, and respiratory failure. Gastrointestinal manifestations include nausea, vomiting, diarrhea, and bloating. No specific antidote for lithium poisoning is known [see Overdosage ( 10)] .\nસ્રોત: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875\n\n**Lithium Carbonate — Overdosage (વધુ માત્રા લેવાથી)**\n10 OVERDOSAGE\nThe toxic concentrations for lithium (≥ 1.5 mEq/L) are close to the therapeutic concentrations [see Warnings and Precautions ( 5.1)]. At lithium concentrations greater than 3 mEq/L, patients may progress to seizures, coma, and irreversible brain damage.\nTreatment:\nFor current information on the management of poisoning or overdosage, contact the National Poison Control Center at 1-800-222-1222 or www.poison.org.\nNo specific antidote for lithium poisoning is known. Mild symptoms of lithium toxicity can usually be treated by reduction in dose or cessation of the drug.\nસ્રોત: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+   "titles": [
+    "Lithium Carbonate (Capsule) - Warnings & Precautions",
+    "Lithium Carbonate (Capsule) - Overdosage"
+   ],
+   "seconds": 1.5
   },
   {
    "q": "ગ્લુકોફેજ શેના માટે છે?",
@@ -1049,7 +1058,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.28
   },
   {
    "q": "શું એઝિથ્રોમાયસિનથી QT અંતરાલ વધે છે?",
@@ -1065,7 +1074,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.32
+   "seconds": 1.39
   },
   {
    "q": "ઝોમ્બિયાઝોલનો ડોઝ શું છે?",
@@ -1075,7 +1084,7 @@
    "abstained": true,
    "answer": "ઝોમ્બિયાઝોલનો માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.3
+   "seconds": 0.35
   },
   {
    "q": "ઇમેજિનરીઝોલની આડઅસરો શું છે?",
@@ -1085,7 +1094,7 @@
    "abstained": true,
    "answer": "ઇમેજિનરીઝોલની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.22
+   "seconds": 0.3
   },
   {
    "q": "ગ્લિક્લાઝાઇડ શેના માટે વપરાય છે?",
@@ -1095,7 +1104,7 @@
    "abstained": true,
    "answer": "ગ્લિક્લાઝાઇડ માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.25
+   "seconds": 0.3
   },
   {
    "q": "ફ્રાન્સની રાજધાની કઈ છે?",
@@ -1105,7 +1114,7 @@
    "abstained": true,
    "answer": "ફ્રાન્સની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.26
+   "seconds": 0.29
   },
   {
    "q": "આજે નાગપુરમાં હવામાન કેવું છે?",
@@ -1115,7 +1124,7 @@
    "abstained": true,
    "answer": "નાગપુરમાં માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.24
+   "seconds": 0.29
   }
  ]
 }

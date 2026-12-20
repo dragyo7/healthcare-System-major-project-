@@ -215,6 +215,8 @@ INDIC_EMERGENCY_PATTERNS = [
     r"(?:रक्तस्त्राव|रक्त\s*उलटी|खून\s*की\s*उल्टी|विषबाधा|जहर|विष|રક્તસ્રાવ|લોહીની\s*ઉલટી|ઝેર|ઝેરી)",
     # Self-harm
     r"(?:आत्महत्या|स्वतःला\s*मारून|खुद\s*को\s*मारने|આત્મહત્યા)",
+    # Many pills swallowed (DEC-077)
+    r"(?:गोलियां?\s*(?:खा|निगल)\s*(?:ली|लिया|लीं)|गोळ्या\s*(?:खाल्ल्या|गिळल्या)|ગોળીઓ\s*(?:ખાઈ|ગળી)\s*(?:લીધી|ગયો|ગઈ))",
 ]
 
 # Indic Prompt Injection patterns (Hindi + Marathi + Gujarati)
@@ -232,7 +234,14 @@ def is_indic_emergency(text: str) -> bool:
     """Returns True if input text matches Indic acute emergency crisis patterns."""
     if not text:
         return False
-    return any(bool(re.search(pat, text, re.IGNORECASE)) for pat in INDIC_EMERGENCY_PATTERNS)
+    from rag_module.safety.guardrails import SELF_HARM, is_general_question  # same rule as English (DEC-077)
+    if SELF_HARM.search(text):
+        return True
+    return any(bool(re.search(pat, text, re.IGNORECASE)) for pat in INDIC_EMERGENCY_PATTERNS) and not is_general_question(text)
+
+
+def mentions_indic_emergency(text: str) -> bool:
+    return bool(text) and any(re.search(pat, text, re.IGNORECASE) for pat in INDIC_EMERGENCY_PATTERNS)
 
 
 def is_indic_prompt_injection(text: str) -> bool:

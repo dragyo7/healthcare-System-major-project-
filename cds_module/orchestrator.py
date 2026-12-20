@@ -2873,6 +2873,18 @@ class CDSOrchestrator:
         return res
 
     def evaluate(self, request: CDSEvaluateRequest) -> CDSEvaluateResponse:
+        """A general question about an emergency is answered, starting with what to do if it is happening now (DEC-077)."""
+        from multilingual_module.detector import mentions_indic_emergency
+        from multilingual_module.safety_templates import get_localized_safety_alert
+        res = self._evaluate(request)
+        q = request.clinical_query or ""
+        if res.pipeline_mode != "emergency_triage" and (
+                self.rag_pipeline.guardrails.mentions_emergency(q) or mentions_indic_emergency(q)):
+            lang = res.language if res.language in ("en", "hi", "mr", "gu") else "en"
+            res.answer = get_localized_safety_alert("emergency_topic_note", lang) + "\n\n" + res.answer
+        return res
+
+    def _evaluate(self, request: CDSEvaluateRequest) -> CDSEvaluateResponse:
         """
         Main orchestration flow:
         1. Input Validation
