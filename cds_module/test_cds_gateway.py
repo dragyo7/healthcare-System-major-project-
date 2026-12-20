@@ -40,10 +40,9 @@ def test_standalone_question_does_not_inherit_combination_label(client, mode, in
     })
     assert response.status_code == 200
     result = response.json()
-    assert result["abstained"] is True
-    assert result["is_grounded"] is False
-    assert result["citations"] == []
-    assert "single-ingredient" in result["answer"].lower()
+    # DEC-076: quoted from a single-ingredient acetaminophen label, never from a combination product's label
+    assert result["citations"] and all("/" not in c["title"] for c in result["citations"])
+    assert all(c["title"].startswith("Acetaminophen") for c in result["citations"])
 
 
 @pytest.mark.parametrize("query", [
@@ -245,10 +244,10 @@ class TestCDSGatewayOrchestration:
         res = client.post("/cds/evaluate", json=payload)
         assert res.status_code == 200
         data = res.json()
-        assert data["abstained"] is True
-        assert data["is_grounded"] is False
+        # DEC-076: the label's own missed-dose sentence is quoted; never a starting dose
         assert "starting dose" not in data["answer"].lower()
-        assert "missed-dose" in data["answer"].lower() or "consult" in data["answer"].lower()
+        assert "if you miss a dose" in data["answer"].lower()
+        assert all(c["title"].startswith("Atorvastatin") for c in data["citations"])
 
     def test_12_tuberculosis_symptoms_grounded_extract(self, client):
         """Verify disease symptom queries retrieve Symptom sections over Overview when present."""

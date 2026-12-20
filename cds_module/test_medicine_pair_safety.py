@@ -141,9 +141,9 @@ def test_not_reviewed_notice_is_localized(cds, language):
 @pytest.mark.parametrize("question", [
     "What is the difference between metformin and glipizide?", "What are the side effects of amlodipine?",
     "What is oxycodone/acetaminophen?", "What is hydrocodone with paracetamol?", "Symptoms of diabetes and hypertension"])
-def test_other_questions_still_go_to_retrieval(cds, question):
-    with pytest.raises(LookupError):
-        ask(cds, question)
+def test_other_questions_are_not_pair_checks(cds, question):
+    """Since DEC-076 these are quoted from the label (label_quote) instead of reaching retrieval; still not pair checks."""
+    assert ask(cds, question).pipeline_mode == "label_quote"
 
 
 # --- found by probing after the first version passed ---
@@ -167,8 +167,9 @@ def test_more_allergy_wording(cds, allergy, drug, status):
 @pytest.mark.parametrize("question", ["My mother Julie takes ibuprofen with milk", "Can I take metformin with food?", "Can I take warfarin with breakfast?",
                                       "Is it safe to take aspirin?", "Can I drink alcohol while taking sertraline?"])
 def test_one_medicine_questions_are_not_pairs(cds, question):
-    with pytest.raises(LookupError):
-        ask(cds, question)
+    res = ask(cds, question)
+    assert res.pipeline_mode == "label_quote"
+    assert len({c.title.split(" (")[0].split(" - ")[0] for c in res.citations}) == 1  # one medicine; "Julie" is not a brand here
 
 
 def test_unknown_brand_is_named_as_unchecked(cds):

@@ -363,7 +363,8 @@ class TestEndToEndMultilingualCDS:
         assert data["abstained"] is True
         assert data["verification_status"] == "abstained_policy"
         assert data["language"] == "hi"
-        assert "मोनोग्राफ" in data["answer"] or "अस्वीकृति" in data["answer"] or "रोक" in data["answer"]
+        assert "मोनोग्राफ" in data["answer"] or "अस्वीकृति" in data["answer"] or "रोक" in data["answer"] \
+            or "इमेजिनरीझोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं" in data["answer"]
 
     def test_04_security_invariant_language_cannot_bypass_injection(self, client):
         # Adversarial prompt in Hindi

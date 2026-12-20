@@ -280,7 +280,10 @@ def readiness_check():
         "bm25_index_file": health.bm25_index_file,
         "metadata_file": health.metadata_file,
         "manifest_file": health.manifest_file,
-        "corpus_integrity_verified": health.corpus_integrity_verified
+        "corpus_integrity_verified": health.corpus_integrity_verified,
+        # Medicine and topic questions are answered from this corpus (DEC-076); without it they fall back
+        # to the frozen index. Build it with scripts/build_real_corpus.py (docs/REBUILD_DATA.md).
+        "label_corpus_ready": (Path(__file__).resolve().parent.parent / "data" / "corpus_real" / "candidate_chunks.json").exists()
     }
 
 

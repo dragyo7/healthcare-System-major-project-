@@ -1,0 +1,175 @@
+"""
+Answers medicine and health-topic questions by quoting the real corpus.
+
+1. Find which drug or health topic the question names. None, or an unknown drug: abstain.
+2. Work out which label sections can answer it (dose, contraindications, ...).
+3. Rank only those passages of only that drug, and quote them word for word.
+
+No text is generated, and a passage about another drug can never be used.
+Used by CDSOrchestrator for every question that names a medicine or health topic (DEC-076).
+"""
+import difflib
+import json
+import logging
+import re
+from pathlib import Path
+from typing import Any, Optional
+
+logger = logging.getLogger(__name__)
+CORPUS = Path(__file__).resolve().parent.parent / "data" / "corpus_real"
+
+FOOD = r"\b(alcohol|drink(ing)?|food|meals?|milk|breakfast|grapefruit|empty stomach|juice)\b"
+FOOD_SECTIONS = ["Dosage & Administration", "Drug Interactions", "Patient Counseling Information", "Patient Information",
+                 "Warnings & Precautions"]
+MISSED_DOSE = r"\bmiss(ed|ing|es)?\b.*\bdose|forg[eo]t"
+# First match wins for each rule; a question can match several rules.
+INTENTS: list[tuple[str, list[str]]] = [
+    (MISSED_DOSE, ["Patient Information", "Patient Counseling Information", "Dosage & Administration"]),
+    (r"boxed|black box", ["Boxed Warning"]),
+    (r"contraindicat|should not (take|use)|who (should|can)(not|n't| not)|\bavoid", ["Contraindications", "Warnings & Precautions"]),
+    (r"pregnan|breast ?feed|lactat|trimester|nursing", ["Use in Specific Populations", "Contraindications", "Boxed Warning", "Warnings & Precautions"]),
+    (r"overdos|antidote|toxicity", ["Overdosage", "Warnings & Precautions", "Boxed Warning", "Adverse Reactions"]),
+    (r"interact|together|given with|taken? with|combin|concurrent|co-?admin", ["Drug Interactions", "Contraindications", "Warnings & Precautions"]),
+    (FOOD, FOOD_SECTIONS),
+    (r"side effect|adverse|reaction", ["Adverse Reactions", "Patient Information", "Warnings & Precautions"]),
+    (r"renal|kidney|hepatic impair|creatinine|egfr|dialysis", ["Dosage & Administration", "Use in Specific Populations", "Contraindications"]),
+    (r"\bdos(e|es|age|ing)\b|how (often|much|many|frequently)|once daily|twice daily|when (should|to)\b|be taken|administer|administration timing|monitor",
+     ["Dosage & Administration", "Patient Counseling Information"]),
+    (r"how does .*work|mechanism|pharmacolog", ["Clinical Pharmacology"]),
+    (r"stor(e|age|ed)\b|refrigerat", ["Storage & Handling", "How Supplied & Storage", "Patient Counseling Information"]),
+    (r"used (for|to)|\buses?\b|indicat|prescribed|\btreats?\b|approved|^what (is|are) [\w/ -]+\??$", ["Indications & Usage"]),
+]
+SAFETY = ["Boxed Warning", "Contraindications", "Warnings & Precautions", "Adverse Reactions", "Overdosage",
+          "Patient Counseling Information", "Drug Interactions"]
+TOPIC_INTENTS = [(r"symptom|\bsigns?\b", "Symptoms"), (r"treat|cure|manage|therapy", "Treatment"), (r"diagnos|test", "Diagnosis"),
+                 (r"prevent|avoid", "Prevention"), (r"cause|spread|transmi", "Causes"), (r"risk", "Risk Factors"),
+                 (r"complication", "Complications")]
+SALT = r" (sodium|potassium|calcium|carbonate|sulfate|acetate|succinate|fumarate|decanoate|propionate|bromide|chloride)$"
+# Topic abbreviations and slang that are also everyday words, e.g. ALL = acute lymphocytic leukemia.
+ORDINARY_WORDS = {"all", "art", "ad", "ed", "oi", "pad", "sad", "cam", "dip", "pot", "ice", "snow", "blow", "junk", "coke", "hash"}
+# Standard (INN) drug-name endings: catches real drugs that other labels mention but the corpus has no label for.
+DRUG_LIKE = re.compile(
+    r"[a-z]{2}(azole|mycin|cillin|statin|pril|sartan|olol|dipine|floxacin|prazole|gliflozin|gliptin|glutide|"
+    r"tinib|ciclib|aban|oxetine|azepam|cycline|profen|parin|triptan|setron|zodone|vudine|navir|tegravir)$")
+
+
+class LabelAnswerer:
+    def __init__(self, chunks: list[dict[str, Any]], reranker, brands: Optional[dict[str, str]] = None,
+                 common_words: frozenset = frozenset()):
+        # common_words: ordinary English ("grandma"), never mistaken for an unknown medicine
+        self.chunks, self.reranker, self.common_words = chunks, reranker, common_words
+        self.by_name: dict[str, list[int]] = {}
+        self.names: dict[str, tuple[str, str]] = {}  # spoken name -> (kind, name in the corpus)
+        for i, c in enumerate(chunks):
+            kind, name = ("drug", c["drug_name"]) if c["drug_name"] else ("topic", c["topic_name"])
+            plain = re.sub(r"\(.*?\)", "", name).strip().lower()  # tablets and injections of one drug go together
+            name = plain if kind == "drug" else name
+            self.by_name.setdefault(f"{kind}:{name}", []).append(i)
+            for spoken in [plain, c.get("drug_alias", "").lower(), *[a.lower() for a in c.get("also_called", [])]]:
+                if len(spoken) >= 2 and spoken not in ORDINARY_WORDS:
+                    self.names.setdefault(spoken, (kind, name))
+        # How people say it: "lithium" for lithium carbonate, "typhoid" for typhoid fever, singular for plural.
+        for spoken, target in list(self.names.items()):
+            short = re.sub(SALT if target[0] == "drug" else r"^common | (fever|disease)$|s$", "", spoken)
+            if len(short) >= 4:
+                self.names.setdefault(short, target)
+        for brand, generic in (brands or {}).items():
+            plain, brand = re.sub(r"\(.*?\)", "", generic).strip().lower(), brand.lower()
+            if f"drug:{plain}" in self.by_name and len(brand) >= 4 and (
+                    brand not in common_words or self.label_uses(f"drug:{plain}", brand)):  # Julie: a name; Adrenaline: a drug
+                self.names.setdefault(brand, ("drug", plain))
+        # A part of a combination with no label of its own ("hydrocodone") is found through the combination's label.
+        for key in list(self.by_name):
+            if key.startswith("drug:") and "/" in key:
+                for part in key[5:].split("/"):
+                    if len(part) >= 4:
+                        self.names.setdefault(part.strip(), ("drug", key[5:]))
+        # Every word the sources use. A word found nowhere in them is something we know nothing about.
+        self.vocabulary = {w for c in chunks for w in re.findall(r"[a-z]{6,}", c["text"].lower())}
+        self.drug_words = [n for n, (kind, _) in self.names.items() if kind == "drug" and len(n) >= 6 and " " not in n]
+        self.pattern = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, self.names), key=len, reverse=True)) + r")(?![\w-])")
+
+    def find_entities(self, question: str) -> tuple[list[tuple[str, str]], list[str]]:
+        """(entities named in the question, words the corpus knows nothing about)."""
+        q = question.lower()
+        found = [self.names[m.group(1)] for m in self.pattern.finditer(q)]
+        unknown = []
+        for word in re.findall(r"[a-z]{6,}", self.pattern.sub(" ", q)):
+            close = difflib.get_close_matches(word, self.drug_words, n=1, cutoff=0.88)
+            if close:
+                found.append(self.names[close[0]])
+            elif DRUG_LIKE.search(word) or (word not in self.vocabulary and word not in self.common_words
+                                            and not difflib.get_close_matches(word, self.vocabulary, n=1, cutoff=0.88)):
+                unknown.append(word)
+        found = list(dict.fromkeys(found))
+        # "hydrocodone with paracetamol" is the combination, not also plain paracetamol
+        parts = {p for kind, n in found if kind == "drug" and "/" in n for p in n.split("/")}
+        found = [e for e in found if not (e[0] == "drug" and e[1] in parts)]
+        drugs = [e for e in found if e[0] == "drug"]
+        return (drugs or found), unknown
+
+    def answer(self, question: str) -> dict[str, Any]:
+        entities, unknown = self.find_entities(question)
+        if unknown or not entities:
+            what = ", ".join(unknown) if unknown else "this question"
+            return {"abstained": True, "reason": "unknown_name" if unknown else "no_entity", "unknown": unknown,
+                    "answer": f"I have no verified source for {what}.", "quotes": []}
+        quotes = []
+        for kind, name in entities[:3]:
+            for sections in self.sections_for(question, kind):
+                for c in self.best_passages(question, f"{kind}:{name}", sections):
+                    if c["chunk_id"] not in {b["chunk_id"] for b in quotes}:
+                        quotes.append(c)
+        if not quotes:
+            return {"abstained": True, "reason": "not_covered", "unknown": [],
+                    "answer": "The verified source does not cover this question.", "quotes": []}
+        text = "\n\n".join(f"{c['title']}:\n{c['raw_passage']}\nSource: {c['official_label']} {c['url']}" for c in quotes)
+        return {"abstained": False, "reason": "quoted", "unknown": [], "answer": text, "quotes": quotes}
+
+    def label_uses(self, key: str, word: str) -> bool:
+        return any(re.search(rf"\b{re.escape(word)}\b", self.chunks[i]["text"].lower()) for i in self.by_name[key])
+
+    def sections_for(self, question: str, kind: str) -> list[list[str]]:
+        q = question.lower()
+        if kind == "topic":
+            return [[s] for pat, s in TOPIC_INTENTS if re.search(pat, q)][:2] or [["Overview"]]
+        hits = [s for pat, s in INTENTS if re.search(pat, q)]
+        if not hits:
+            return [SAFETY]
+        # "used for ... and contraindications" asks two things; otherwise the first rule decides.
+        return hits[:3] if " and " in q else hits[:1]
+
+    def best_passages(self, question: str, key: str, sections: list[str]) -> list[dict[str, Any]]:
+        mine = [self.chunks[i] for i in self.by_name[key]]
+        pool = [c for c in mine if c["section"] in sections]
+        if not pool and key.startswith("topic:"):
+            pool = mine
+        if re.search(MISSED_DOSE, question.lower()):
+            pool = [c for c in pool if re.search(r"\bmiss(ed)?\b", c["raw_passage"].lower())]  # never guess this one
+            return self.reranker.rerank(question, pool, top_k=2)
+        # A short main section is quoted whole: half a list of contraindications is misleading.
+        # Not for broad questions ("with food?", "is it safe?"): there the best passage anywhere answers.
+        main = [c for c in pool if c["section"] == sections[0]]
+        # Nor for "symptoms of lithium toxicity": the signs are listed under Warnings, not in Overdosage.
+        if 0 < len(main) <= 3 and sections not in (SAFETY, FOOD_SECTIONS) and not re.search(r"symptom|\bsigns?\b", question.lower()):
+            return main
+        return self.reranker.rerank(question, pool, top_k=2)
+
+
+def load(reranker=None) -> Optional[LabelAnswerer]:
+    """The answerer over data/corpus_real, or None if that corpus has not been built on this machine."""
+    path = CORPUS / "candidate_chunks.json"
+    if not path.exists():
+        logger.error("Label corpus missing (%s): build it with scripts/build_real_corpus.py", path)
+        return None
+    from transformers import AutoTokenizer
+    from rag_module.config.rag_config import RAGConfig
+    if reranker is None:
+        from rag_module.reranking.cross_encoder_reranker import CrossEncoderReranker
+        reranker = CrossEncoderReranker()
+    brands = json.loads((CORPUS / "candidate_provenance_manifest.json").read_text(encoding="utf-8"))["brands"]
+    with open(path, encoding="utf-8") as f:
+        chunks = json.load(f)
+    # Whole words of the embedding model's English vocabulary: ordinary words, not medicine names
+    vocab = AutoTokenizer.from_pretrained(RAGConfig().EMBEDDING_MODEL_NAME).vocab
+    return LabelAnswerer(chunks, reranker, brands, frozenset(w for w in vocab if w.isalpha() and len(w) >= 4))

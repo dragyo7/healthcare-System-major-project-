@@ -76,27 +76,31 @@ async function runE2E() {
         const newPatientEmail = `e2e_pat_${testTimestamp}@gmail.com`;
 
         const apptObj = new Date(Date.UTC(2027, (testTimestamp % 12), ((testTimestamp % 27) + 1)));
-        if (apptObj.getUTCDay() === 0) apptObj.setUTCDate(apptObj.getUTCDate() + 1);
-        const apptDate = apptObj.toISOString().slice(0, 10);
         const startMin = String(testTimestamp % 60).padStart(2, '0');
         const startTime = `14:${startMin}:00`;
 
-        const apptRes = await fetch(`${BASE_URL}/api/receptionist/appointments`, {
-            method: "POST",
-            headers: {
-                "Authorization": `Bearer ${recToken}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                doctor_id: 1,
-                patient_id: newPatientId,
-                appointment_date: apptDate,
-                start_time: startTime,
-                end_time: `15:${startMin}:00`,
-                reason: "Hypertension follow-up consultation"
-            })
-        });
-        const apptData = await apptRes.json();
+        // Earlier runs leave their 14:xx booking in the test database; a taken day answers 409, so try the next one
+        let apptRes, apptData;
+        for (let tries = 0; tries < 60; tries++, apptObj.setUTCDate(apptObj.getUTCDate() + 1)) {
+            if (apptObj.getUTCDay() === 0) continue;
+            apptRes = await fetch(`${BASE_URL}/api/receptionist/appointments`, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${recToken}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    doctor_id: 1,
+                    patient_id: newPatientId,
+                    appointment_date: apptObj.toISOString().slice(0, 10),
+                    start_time: startTime,
+                    end_time: `15:${startMin}:00`,
+                    reason: "Hypertension follow-up consultation"
+                })
+            });
+            apptData = await apptRes.json();
+            if (apptRes.status !== 409) break;
+        }
         assert(apptRes.status === 201 && apptData.appointment_id, "1.3 Receptionist schedules appointment with Dr. Rahul Sharma", `-> Appt ID: ${apptData.appointment_id}`);
 
         // -------------------------------------------------------------

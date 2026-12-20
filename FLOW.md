@@ -435,6 +435,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-20 — DEC-076
+
+- `CDSOrchestrator.evaluate`: the canonicaliser now receives the corpus names (`known_names=self.label_names`) and matches Indian-script medicine names by sound.
+- New Step 4.7, after emergency, injection, pair, clarification and discharge steps: `_answer_from_label` -> `LabelAnswerer.answer` (`cds_module/label_answerer.py`) -> quotes from `data/corpus_real/candidate_chunks.json` -> `render_label_answer` (`multilingual_module/localizer.py`) frames them in the user's language. `pipeline_mode="label_quote"`. Questions with no medicine or topic name continue to Step 5 (frozen pipeline) as before.
+- `/ready` adds `label_corpus_ready`.
+
 ### 2026-12-20 — DEC-075
 
 - Saving (`executePrescriptionSafetyGateAndPersist`) first rejects medicines without a name, dose or frequency (HTTP 400), before any lock or screening.

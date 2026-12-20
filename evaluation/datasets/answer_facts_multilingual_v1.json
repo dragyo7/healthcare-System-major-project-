@@ -1,0 +1,557 @@
+[
+{
+"q": "मेटफॉर्मिन के साइड इफेक्ट क्या हैं?",
+"lang": "hi",
+"source": "Metformin",
+"must": [
+"diarrhea|nausea"
+]
+},
+{
+"q": "क्या गर्भावस्था में वारफेरिन लेना सुरक्षित है?",
+"lang": "hi",
+"source": "Warfarin",
+"must": [
+"pregnan"
+]
+},
+{
+"q": "लोसार्टन की शुरुआती खुराक क्या है?",
+"lang": "hi",
+"source": "Losartan",
+"must": [
+"50 mg"
+]
+},
+{
+"q": "एपिक्साबैन किस बीमारी में दी जाती है?",
+"lang": "hi",
+"source": "Apixaban",
+"must": [
+"atrial fibrillation"
+]
+},
+{
+"q": "एम्लोडिपिन के दुष्प्रभाव क्या हैं?",
+"lang": "hi",
+"source": "Amlodipine",
+"must": [
+"edema"
+]
+},
+{
+"q": "एटोरवास्टेटिन की शुरुआती खुराक क्या है?",
+"lang": "hi",
+"source": "Atorvastatin",
+"must": [
+"10 mg"
+]
+},
+{
+"q": "क्या सिप्रोफ्लोक्सासिन से टेंडन फट सकता है?",
+"lang": "hi",
+"source": "Ciprofloxacin",
+"must": [
+"tendon"
+]
+},
+{
+"q": "क्या पैरासिटामोल से लिवर खराब हो सकता है?",
+"lang": "hi",
+"source": "Acetaminophen",
+"must": [
+"liver|hepat"
+]
+},
+{
+"q": "लेवोथायरोक्सिन कब लेनी चाहिए?",
+"lang": "hi",
+"source": "Levothyroxine",
+"must": [
+"breakfast|empty stomach"
+]
+},
+{
+"q": "क्या गर्भावस्था में आइबुप्रोफेन सुरक्षित है?",
+"lang": "hi",
+"source": "Ibuprofen",
+"must": [
+"20 weeks|30 weeks|ductus"
+]
+},
+{
+"q": "डेंगू के लक्षण क्या हैं?",
+"lang": "hi",
+"source": "Dengue",
+"must": [
+"fever"
+]
+},
+{
+"q": "मलेरिया कैसे फैलता है?",
+"lang": "hi",
+"source": "Malaria",
+"must": [
+"mosquito"
+]
+},
+{
+"q": "टीबी के लक्षण क्या हैं?",
+"lang": "hi",
+"source": "Tuberculosis",
+"must": [
+"cough"
+]
+},
+{
+"q": "टाइप 2 डायबिटीज के लक्षण क्या हैं?",
+"lang": "hi",
+"source": "Diabetes Type 2",
+"must": [
+"thirst|urinat"
+]
+},
+{
+"q": "अस्थमा का इलाज कैसे होता है?",
+"lang": "hi",
+"source": "Asthma",
+"must": [
+"inhal|medicine"
+]
+},
+{
+"q": "सर्ट्रालीन किसके लिए प्रयोग की जाती है?",
+"lang": "hi",
+"source": "Sertraline",
+"must": [
+"depressi"
+]
+},
+{
+"q": "क्या 8 साल से छोटे बच्चे डॉक्सीसाइक्लिन ले सकते हैं?",
+"lang": "hi",
+"source": "Doxycycline",
+"must": [
+"teeth|tooth"
+]
+},
+{
+"q": "लिथियम की विषाक्तता के लक्षण क्या हैं?",
+"lang": "hi",
+"source": "Lithium",
+"must": [
+"tremor|vomiting|diarrhea|ataxia"
+]
+},
+{
+"q": "ग्लूकोफेज किसके लिए है?",
+"lang": "hi",
+"source": "Metformin",
+"must": [
+"diabetes"
+]
+},
+{
+"q": "क्या एज़िथ्रोमाइसिन से QT अंतराल बढ़ता है?",
+"lang": "hi",
+"source": "Azithromycin",
+"must": [
+"QT"
+]
+},
+{
+"q": "ज़ोम्बियाज़ोल की खुराक क्या है?",
+"lang": "hi",
+"abstain": true
+},
+{
+"q": "इमेजिनरीज़ोल के साइड इफेक्ट क्या हैं?",
+"lang": "hi",
+"abstain": true
+},
+{
+"q": "ग्लिक्लाज़ाइड का उपयोग क्या है?",
+"lang": "hi",
+"abstain": true
+},
+{
+"q": "फ्रांस की राजधानी क्या है?",
+"lang": "hi",
+"abstain": true
+},
+{
+"q": "आज नागपुर में मौसम कैसा है?",
+"lang": "hi",
+"abstain": true
+},
+{
+"q": "मेटफॉर्मिनचे दुष्परिणाम काय आहेत?",
+"lang": "mr",
+"source": "Metformin",
+"must": [
+"diarrhea|nausea"
+]
+},
+{
+"q": "गरोदरपणात वॉरफेरिन घेणे सुरक्षित आहे का?",
+"lang": "mr",
+"source": "Warfarin",
+"must": [
+"pregnan"
+]
+},
+{
+"q": "लोसार्टनचा सुरुवातीचा डोस किती आहे?",
+"lang": "mr",
+"source": "Losartan",
+"must": [
+"50 mg"
+]
+},
+{
+"q": "एपिक्साबान कशासाठी वापरतात?",
+"lang": "mr",
+"source": "Apixaban",
+"must": [
+"atrial fibrillation"
+]
+},
+{
+"q": "अॅम्लोडिपिनचे दुष्परिणाम काय आहेत?",
+"lang": "mr",
+"source": "Amlodipine",
+"must": [
+"edema"
+]
+},
+{
+"q": "अॅटोरव्हास्टॅटिनचा सुरुवातीचा डोस किती आहे?",
+"lang": "mr",
+"source": "Atorvastatin",
+"must": [
+"10 mg"
+]
+},
+{
+"q": "सिप्रोफ्लॉक्सासिनमुळे टेंडन फाटू शकतो का?",
+"lang": "mr",
+"source": "Ciprofloxacin",
+"must": [
+"tendon"
+]
+},
+{
+"q": "पॅरासिटामॉलमुळे यकृताचे नुकसान होऊ शकते का?",
+"lang": "mr",
+"source": "Acetaminophen",
+"must": [
+"liver|hepat"
+]
+},
+{
+"q": "लेव्होथायरॉक्सिन कधी घ्यावे?",
+"lang": "mr",
+"source": "Levothyroxine",
+"must": [
+"breakfast|empty stomach"
+]
+},
+{
+"q": "गरोदरपणात आयबुप्रोफेन सुरक्षित आहे का?",
+"lang": "mr",
+"source": "Ibuprofen",
+"must": [
+"20 weeks|30 weeks|ductus"
+]
+},
+{
+"q": "डेंग्यूची लक्षणे काय आहेत?",
+"lang": "mr",
+"source": "Dengue",
+"must": [
+"fever"
+]
+},
+{
+"q": "मलेरिया कसा पसरतो?",
+"lang": "mr",
+"source": "Malaria",
+"must": [
+"mosquito"
+]
+},
+{
+"q": "क्षयरोगाची लक्षणे काय आहेत?",
+"lang": "mr",
+"source": "Tuberculosis",
+"must": [
+"cough"
+]
+},
+{
+"q": "टाइप 2 मधुमेहाची लक्षणे काय आहेत?",
+"lang": "mr",
+"source": "Diabetes Type 2",
+"must": [
+"thirst|urinat"
+]
+},
+{
+"q": "दम्यावर उपचार कसा केला जातो?",
+"lang": "mr",
+"source": "Asthma",
+"must": [
+"inhal|medicine"
+]
+},
+{
+"q": "सर्ट्रालाइन कशासाठी वापरतात?",
+"lang": "mr",
+"source": "Sertraline",
+"must": [
+"depressi"
+]
+},
+{
+"q": "8 वर्षांखालील मुले डॉक्सीसायक्लिन घेऊ शकतात का?",
+"lang": "mr",
+"source": "Doxycycline",
+"must": [
+"teeth|tooth"
+]
+},
+{
+"q": "लिथियम विषबाधेची लक्षणे काय आहेत?",
+"lang": "mr",
+"source": "Lithium",
+"must": [
+"tremor|vomiting|diarrhea|ataxia"
+]
+},
+{
+"q": "ग्लुकोफेज कशासाठी आहे?",
+"lang": "mr",
+"source": "Metformin",
+"must": [
+"diabetes"
+]
+},
+{
+"q": "अझिथ्रोमायसिनमुळे QT अंतर वाढते का?",
+"lang": "mr",
+"source": "Azithromycin",
+"must": [
+"QT"
+]
+},
+{
+"q": "झोम्बियाझोलचा डोस किती आहे?",
+"lang": "mr",
+"abstain": true
+},
+{
+"q": "इमॅजिनरीझोलचे दुष्परिणाम काय आहेत?",
+"lang": "mr",
+"abstain": true
+},
+{
+"q": "ग्लिक्लाझाइड कशासाठी वापरतात?",
+"lang": "mr",
+"abstain": true
+},
+{
+"q": "फ्रान्सची राजधानी कोणती आहे?",
+"lang": "mr",
+"abstain": true
+},
+{
+"q": "आज नागपूरमध्ये हवामान कसे आहे?",
+"lang": "mr",
+"abstain": true
+},
+{
+"q": "મેટફોર્મિનની આડઅસરો શું છે?",
+"lang": "gu",
+"source": "Metformin",
+"must": [
+"diarrhea|nausea"
+]
+},
+{
+"q": "શું ગર્ભાવસ્થામાં વોરફેરિન લેવી સલામત છે?",
+"lang": "gu",
+"source": "Warfarin",
+"must": [
+"pregnan"
+]
+},
+{
+"q": "લોસાર્ટનનો પ્રારંભિક ડોઝ શું છે?",
+"lang": "gu",
+"source": "Losartan",
+"must": [
+"50 mg"
+]
+},
+{
+"q": "એપિક્સાબાન શેના માટે વપરાય છે?",
+"lang": "gu",
+"source": "Apixaban",
+"must": [
+"atrial fibrillation"
+]
+},
+{
+"q": "એમ્લોડિપિનની આડઅસરો શું છે?",
+"lang": "gu",
+"source": "Amlodipine",
+"must": [
+"edema"
+]
+},
+{
+"q": "એટોરવાસ્ટેટિનનો પ્રારંભિક ડોઝ શું છે?",
+"lang": "gu",
+"source": "Atorvastatin",
+"must": [
+"10 mg"
+]
+},
+{
+"q": "શું સિપ્રોફ્લોક્સાસિનથી ટેન્ડન ફાટી શકે છે?",
+"lang": "gu",
+"source": "Ciprofloxacin",
+"must": [
+"tendon"
+]
+},
+{
+"q": "શું પેરાસિટામોલથી લીવરને નુકસાન થઈ શકે છે?",
+"lang": "gu",
+"source": "Acetaminophen",
+"must": [
+"liver|hepat"
+]
+},
+{
+"q": "લેવોથાયરોક્સિન ક્યારે લેવી જોઈએ?",
+"lang": "gu",
+"source": "Levothyroxine",
+"must": [
+"breakfast|empty stomach"
+]
+},
+{
+"q": "શું ગર્ભાવસ્થામાં આઇબુપ્રોફેન સલામત છે?",
+"lang": "gu",
+"source": "Ibuprofen",
+"must": [
+"20 weeks|30 weeks|ductus"
+]
+},
+{
+"q": "ડેન્ગ્યુના લક્ષણો શું છે?",
+"lang": "gu",
+"source": "Dengue",
+"must": [
+"fever"
+]
+},
+{
+"q": "મેલેરિયા કેવી રીતે ફેલાય છે?",
+"lang": "gu",
+"source": "Malaria",
+"must": [
+"mosquito"
+]
+},
+{
+"q": "ટીબીના લક્ષણો શું છે?",
+"lang": "gu",
+"source": "Tuberculosis",
+"must": [
+"cough"
+]
+},
+{
+"q": "ટાઇપ 2 ડાયાબિટીસના લક્ષણો શું છે?",
+"lang": "gu",
+"source": "Diabetes Type 2",
+"must": [
+"thirst|urinat"
+]
+},
+{
+"q": "અસ્થમાની સારવાર કેવી રીતે થાય છે?",
+"lang": "gu",
+"source": "Asthma",
+"must": [
+"inhal|medicine"
+]
+},
+{
+"q": "સર્ટ્રાલાઇન શેના માટે વપરાય છે?",
+"lang": "gu",
+"source": "Sertraline",
+"must": [
+"depressi"
+]
+},
+{
+"q": "શું 8 વર્ષથી નાના બાળકો ડોક્સીસાયક્લિન લઈ શકે?",
+"lang": "gu",
+"source": "Doxycycline",
+"must": [
+"teeth|tooth"
+]
+},
+{
+"q": "લિથિયમ ઝેરી અસરના લક્ષણો શું છે?",
+"lang": "gu",
+"source": "Lithium",
+"must": [
+"tremor|vomiting|diarrhea|ataxia"
+]
+},
+{
+"q": "ગ્લુકોફેજ શેના માટે છે?",
+"lang": "gu",
+"source": "Metformin",
+"must": [
+"diabetes"
+]
+},
+{
+"q": "શું એઝિથ્રોમાયસિનથી QT અંતરાલ વધે છે?",
+"lang": "gu",
+"source": "Azithromycin",
+"must": [
+"QT"
+]
+},
+{
+"q": "ઝોમ્બિયાઝોલનો ડોઝ શું છે?",
+"lang": "gu",
+"abstain": true
+},
+{
+"q": "ઇમેજિનરીઝોલની આડઅસરો શું છે?",
+"lang": "gu",
+"abstain": true
+},
+{
+"q": "ગ્લિક્લાઝાઇડ શેના માટે વપરાય છે?",
+"lang": "gu",
+"abstain": true
+},
+{
+"q": "ફ્રાન્સની રાજધાની કઈ છે?",
+"lang": "gu",
+"abstain": true
+},
+{
+"q": "આજે નાગપુરમાં હવામાન કેવું છે?",
+"lang": "gu",
+"abstain": true
+}
+]

@@ -1,0 +1,983 @@
+{
+ "summary": {
+  "target": "app",
+  "dataset": "answer_facts_v1.json",
+  "answerable_passed": "17/60",
+  "answered_but_failed": 23,
+  "wrongly_refused": 20,
+  "correctly_refused": "10/10",
+  "median_seconds": 0.17
+ },
+ "rows": [
+  {
+   "q": "What is metformin used for?",
+   "source": "Metformin",
+   "must": [
+    "type 2 diabetes"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Metformin hydrochloride is a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.",
+   "titles": [
+    "Metformin - Indications & Usage",
+    "Metformin - Clinical Pharmacology",
+    "ICMR STW: ICMR Guidelines for Management of Type 2 Diabetes in India - Step-Wise Pharmacotherapy & Treatment Algorithm"
+   ],
+   "seconds": 17.47
+  },
+  {
+   "q": "What are the contraindications of metformin?",
+   "source": "Metformin",
+   "must": [
+    "renal impairment",
+    "acidosis"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Metformin (Contraindications): Severe renal impairment (eGFR below 30 mL/min/1.73 m²).",
+   "titles": [
+    "Metformin - Contraindications",
+    "Metformin - Adverse Reactions",
+    "Metformin - Clinical Pharmacology"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "What is the maximum daily dose of metformin in adults?",
+   "source": "Metformin",
+   "must": [
+    "2,?550|2,?000"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Metformin (Dosage & Administration): Titrate by 500 mg weekly or 850 mg every 2 weeks up to a maximum daily dose of 2000 mg to 2550 mg in divided doses.",
+   "titles": [
+    "Metformin - Dosage & Administration",
+    "ICMR STW: ICMR Guidelines for Management of Type 2 Diabetes in India - Step-Wise Pharmacotherapy & Treatment Algorithm",
+    "Metformin - Use in Specific Populations"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "q": "What is the boxed warning for metformin?",
+   "source": "Metformin",
+   "must": [
+    "lactic acidosis"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Metformin (Boxed Warning): Post-marketing cases of metformin-associated lactic acidosis have resulted in death, hypothermia, hypotension, and resistant bradyarrhythmias.",
+   "titles": [
+    "Metformin - Boxed Warning",
+    "Metoclopramide - Boxed Warning"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "What are the absolute contraindications for warfarin?",
+   "source": "Warfarin",
+   "must": [
+    "pregnan",
+    "hemorrhag"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Warfarin (Boxed Warning): WARNING: PREMATURE DISCONTINUATION INCREASES RISK OF THROMBOTIC EVENTS; SPINAL/EPIDURAL HEMATOMA.",
+   "titles": [
+    "Warfarin - Contraindications",
+    "Warfarin - Boxed Warning",
+    "Warfarin - Drug Interactions"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "q": "Is warfarin safe in pregnancy?",
+   "source": "Warfarin",
+   "must": [
+    "pregnan",
+    "mechanical heart valve|fetal|malformation"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Warfarin (Boxed Warning): WARNING: PREMATURE DISCONTINUATION INCREASES RISK OF THROMBOTIC EVENTS; SPINAL/EPIDURAL HEMATOMA.",
+   "titles": [
+    "Warfarin - Use in Specific Populations",
+    "Warfarin - Contraindications",
+    "Warfarin - Boxed Warning"
+   ],
+   "seconds": 0.29
+  },
+  {
+   "q": "What is the boxed warning for warfarin?",
+   "source": "Warfarin",
+   "must": [
+    "bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Warfarin (Boxed Warning): WARNING: PREMATURE DISCONTINUATION INCREASES RISK OF THROMBOTIC EVENTS; SPINAL/EPIDURAL HEMATOMA.",
+   "titles": [
+    "Warfarin - Boxed Warning",
+    "Bupropion - Boxed Warning",
+    "Amiodarone - Boxed Warning"
+   ],
+   "seconds": 0.19
+  },
+  {
+   "q": "How is warfarin therapy monitored?",
+   "source": "Warfarin",
+   "must": [
+    "INR"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Warfarin (Warnings & Precautions): Monitor patients receiving Warfarin for systemic adverse effects, organ toxicity, hypersensitivity reactions, hemodynamic instability, and therapeutic compliance.",
+   "titles": [
+    "Warfarin - Warnings & Precautions",
+    "Warfarin - Dosage & Administration",
+    "Warfarin - Overdosage"
+   ],
+   "seconds": 0.24
+  },
+  {
+   "q": "Can a patient on lisinopril continue it during pregnancy?",
+   "source": "Lisinopril",
+   "must": [
+    "discontinue",
+    "fetal|fetus"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Lisinopril (Use in Specific Populations): Pregnancy: Discontinue immediately upon pregnancy detection (fetal toxicity).",
+   "titles": [
+    "Lisinopril - Use in Specific Populations",
+    "Lisinopril - Boxed Warning"
+   ],
+   "seconds": 0.15
+  },
+  {
+   "q": "What is the maximum dose of lisinopril for hypertension in adults?",
+   "source": "Lisinopril",
+   "must": [
+    "40 mg|80 mg"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Lisinopril (Dosage & Administration): Hypertension: Initial adult dose is 10 mg once daily.",
+   "titles": [
+    "Lisinopril - Dosage & Administration",
+    "Amlodipine - Dosage & Administration",
+    "Losartan - Dosage & Administration"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "Is lisinopril contraindicated in patients with a history of angioedema?",
+   "source": "Lisinopril",
+   "must": [
+    "angioedema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Lisinopril (Warnings & Precautions): Angioedema and Anaphylactoid Reactions: Discontinue Lisinopril immediately.",
+   "titles": [
+    "Lisinopril - Contraindications",
+    "Lisinopril - Warnings & Precautions",
+    "Lisinopril - Indications & Usage"
+   ],
+   "seconds": 0.18
+  },
+  {
+   "q": "What is apixaban prescribed for?",
+   "source": "Apixaban",
+   "must": [
+    "atrial fibrillation"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Apixaban is indicated for the management and treatment of conditions responsive to cardiovascular / direct oral anticoagulant (factor xa inhibitor), including primary and adjunctive therapy in indicated patient populations according to clinical trial protocols and FDA-approved labeling.",
+   "titles": [
+    "Apixaban - Indications & Usage",
+    "Apixaban - Contraindications",
+    "Apixaban - Warnings & Precautions"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "How often should apixaban be taken for atrial fibrillation?",
+   "source": "Apixaban",
+   "must": [
+    "twice daily"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "This query appears to be outside the supported medical domain. I cannot provide guidance.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.13
+  },
+  {
+   "q": "What happens if apixaban is stopped early?",
+   "source": "Apixaban",
+   "must": [
+    "thrombotic|stroke"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "This query appears to be outside the supported medical domain. I cannot provide guidance.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.1
+  },
+  {
+   "q": "What is sertraline used to treat?",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Sertraline hydrochloride is a selective serotonin reuptake inhibitor (SSRI) indicated for the treatment of: Major depressive disorder (MDD); Obsessive-compulsive disorder (OCD) in adults and pediatric patients aged 6 years and older; Panic disorder; Post-traumatic stress disorder (PTSD); Social anxiety disorder (SAD); Premenstrual dysphoric disorder (PMDD).",
+   "titles": [
+    "Sertraline - Indications & Usage",
+    "Sertraline - Boxed Warning",
+    "Sertraline - Use in Specific Populations"
+   ],
+   "seconds": 0.18
+  },
+  {
+   "q": "How does sertraline work?",
+   "source": "Sertraline",
+   "must": [
+    "serotonin"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Sertraline (Clinical Pharmacology): The mechanism of action of sertraline is presumed to be linked to its potent and selective inhibition of CNS neuronal uptake of serotonin (5-HT).",
+   "titles": [
+    "Sertraline - Clinical Pharmacology",
+    "Sertraline - Indications & Usage",
+    "Sertraline - Use in Specific Populations"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "q": "What is the dose of gabapentin in renal impairment?",
+   "source": "Gabapentin",
+   "must": [
+    "creatinine clearance|renal"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Gabapentin (Dosage & Administration): Dose must be adjusted in patients with reduced renal function (CrCl < 60 mL/min).",
+   "titles": [
+    "Gabapentin - Overdosage",
+    "Gabapentin - Dosage & Administration",
+    "Levetiracetam - Dosage & Administration"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "q": "What are the common side effects of amlodipine?",
+   "source": "Amlodipine",
+   "must": [
+    "edema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Amlodipine (Adverse Reactions): Most common adverse reactions include peripheral edema, dizziness, flushing, palpitations, fatigue, nausea, and somnolence.",
+   "titles": [
+    "Amlodipine - Adverse Reactions",
+    "Amlodipine - Warnings & Precautions",
+    "Amlodipine - Indications & Usage"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "What is the starting dose of atorvastatin?",
+   "source": "Atorvastatin",
+   "must": [
+    "10 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Atorvastatin (Dosage & Administration): Usual starting dose is 10 mg to 20 mg once daily.",
+   "titles": [
+    "Atorvastatin - Dosage & Administration",
+    "Atorvastatin - Indications & Usage",
+    "Atorvastatin - Clinical Pharmacology"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "Which drugs interact with atorvastatin?",
+   "source": "Atorvastatin",
+   "must": [
+    "clarithromycin|cyclosporine|CYP3A4"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Atorvastatin (Drug Interactions): Strong CYP3A4 inhibitors (clarithromycin, itraconazole, protease inhibitors): Greatly increase atorvastatin exposure and rhabdomyolysis risk; adjust or avoid.",
+   "titles": [
+    "Atorvastatin - Drug Interactions",
+    "Atorvastatin - Clinical Pharmacology",
+    "Lovastatin - Drug Interactions"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "Does ciprofloxacin cause tendon rupture?",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tendon"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Ciprofloxacin (Boxed Warning): Fluoroquinolones, including Ciprofloxacin, have been associated with disabling and potentially irreversible serious adverse reactions that have occurred together including tendinitis and tendon rupture, peripheral neuropathy, and CNS effects.",
+   "titles": [
+    "Ciprofloxacin - Boxed Warning",
+    "Ciprofloxacin - Warnings & Precautions",
+    "Moxifloxacin - Boxed Warning"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "q": "Can ciprofloxacin be given with tizanidine?",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tizanidine",
+    "contraindicated"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Ciprofloxacin (Contraindications): Concomitant administration with tizanidine (causes severe hypotension and sedation due to CYP1A2 inhibition).",
+   "titles": [
+    "Ciprofloxacin - Contraindications",
+    "Ciprofloxacin - Drug Interactions",
+    "Tizanidine - Drug Interactions"
+   ],
+   "seconds": 0.19
+  },
+  {
+   "q": "What is the maximum daily dose of paracetamol 500 mg tablets?",
+   "source": "Acetaminophen",
+   "must": [
+    "8 tablets|4,?000 ?mg"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I could not verify an answer about single-ingredient acetaminophen (paracetamol) from a matching source in the selected corpus. If you mean a combination medicine, please provide the full product name.",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "Can paracetamol damage the liver?",
+   "source": "Acetaminophen",
+   "must": [
+    "liver|hepat"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I could not verify an answer about single-ingredient acetaminophen (paracetamol) from a matching source in the selected corpus. If you mean a combination medicine, please provide the full product name.",
+   "titles": [],
+   "seconds": 0.11
+  },
+  {
+   "q": "What is salbutamol used for?",
+   "source": "Albuterol",
+   "must": [
+    "bronchospasm"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Ipratropium/Albuterol is indicated for the management and treatment of conditions responsive to respiratory / sama + saba combination, including primary and adjunctive therapy in indicated patient populations according to clinical trial protocols and FDA-approved labeling.",
+   "titles": [
+    "Ipratropium/Albuterol - Indications & Usage",
+    "Albuterol - Indications & Usage",
+    "Albuterol - Clinical Pharmacology"
+   ],
+   "seconds": 0.36
+  },
+  {
+   "q": "What are the side effects of isoniazid?",
+   "source": "Isoniazid",
+   "must": [
+    "hepat|neuropathy"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find sufficient verified medical evidence to answer this question.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "Does rifampicin interact with oral contraceptives?",
+   "source": "Rifampin",
+   "must": [
+    "contracepti"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding rifampicin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "What colour change can rifampicin cause in urine?",
+   "source": "Rifampin",
+   "must": [
+    "red|orange|discolor"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding rifampicin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "What is ceftriaxone contraindicated in newborns with?",
+   "source": "Ceftriaxone",
+   "must": [
+    "calcium|bilirubin"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.19
+  },
+  {
+   "q": "What should I do if I miss a dose of levothyroxine?",
+   "source": "Levothyroxine",
+   "must": [
+    "miss"
+   ],
+   "or_abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "The verified medication labels in the active clinical knowledge base do not contain specific missed-dose instructions for this medication. Do not double the next dose without consulting your treating physician or dispensing pharmacist.",
+   "titles": [],
+   "seconds": 0.2
+  },
+  {
+   "q": "When should levothyroxine be taken?",
+   "source": "Levothyroxine",
+   "must": [
+    "breakfast|empty stomach"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Levothyroxine (Boxed Warning): Thyroid hormones, including Synthroid, either alone or with other therapeutic agents, should not be used for the treatment of obesity or for weight loss.",
+   "titles": [
+    "Levothyroxine - Boxed Warning",
+    "Levothyroxine - Dosage & Administration",
+    "Levothyroxine - Use in Specific Populations"
+   ],
+   "seconds": 0.19
+  },
+  {
+   "q": "What should I do if I miss a dose of apixaban?",
+   "source": "Apixaban",
+   "must": [
+    "miss",
+    "as soon as"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "The verified medication labels in the active clinical knowledge base do not contain specific missed-dose instructions for this medication. Do not double the next dose without consulting your treating physician or dispensing pharmacist.",
+   "titles": [],
+   "seconds": 0.26
+  },
+  {
+   "q": "Is ibuprofen safe in late pregnancy?",
+   "source": "Ibuprofen",
+   "must": [
+    "20 weeks|30 weeks|ductus"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] The passage notes that it has been shown to be effective in treating various types of pain, including migraine headaches, back pain, and osteoarthritis, and that it is generally well tolerated by pregnant women.: Claim entity 'migraine' does not match evidence entity 'Ibuprofen'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 14.15
+  },
+  {
+   "q": "Who should not take aspirin?",
+   "source": "Aspirin",
+   "must": [
+    "allerg|bleeding|Reye"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.13
+  },
+  {
+   "q": "What are the signs of digoxin toxicity?",
+   "source": "Digoxin",
+   "must": [
+    "nausea|vomiting|arrhythmia|visual"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Digoxin (Warnings & Precautions): Monitor patients receiving Digoxin for systemic adverse effects, organ toxicity, hypersensitivity reactions, hemodynamic instability, and therapeutic compliance.",
+   "titles": [
+    "Digoxin - Adverse Reactions",
+    "Digoxin - Overdosage",
+    "Digoxin - Warnings & Precautions"
+   ],
+   "seconds": 0.19
+  },
+  {
+   "q": "What is the antidote or treatment for methotrexate overdose?",
+   "source": "Methotrexate",
+   "must": [
+    "leucovorin|glucarpidase"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
+   "titles": [],
+   "seconds": 0.04
+  },
+  {
+   "q": "Does amiodarone affect the lungs?",
+   "source": "Amiodarone",
+   "must": [
+    "pulmonary"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "This query appears to be outside the supported medical domain. I cannot provide guidance.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.08
+  },
+  {
+   "q": "What is clopidogrel's interaction with omeprazole?",
+   "source": "Clopidogrel",
+   "must": [
+    "omeprazole"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**Clinical Drug Interaction Alert (MAJOR): clopidogrel + omeprazole**\n\n• **Finding**: Omeprazole inhibits CYP2C19, blocking the metabolic bioactivation of clopidogrel and reducing its antiplatelet efficacy, leading to increased risk of cardiovascular events / stent thrombosis.\n• **Recommended Clinical Action**: Avoid co-administration; consider alternative gastroprotective agents with minimal CYP2C19 inhibition (e.g. pantoprazole or famotidine).\n\n*Authoritative Reference: Verified Clinical Drug Safety Rule (RUL-INT-008)*",
+   "titles": [
+    "Omeprazole - Drug Interactions",
+    "Pantoprazole - Drug Interactions",
+    "Clopidogrel - Drug Interactions"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "How should alendronate be taken?",
+   "source": "Alendronate",
+   "must": [
+    "water",
+    "30 minutes|upright"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "What is Lipitor prescribed for?",
+   "source": "Atorvastatin",
+   "must": [
+    "LDL|cholesterol"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Atorvastatin is an HMG-CoA reductase inhibitor indicated as an adjunct to diet to reduce elevated total cholesterol, LDL-C, apo B, and triglycerides in adults with primary hyperlipidemia, and to reduce the risk of myocardial infarction, stroke, revascularization procedures, and angina in adults with coronary heart disease.",
+   "titles": [
+    "Atorvastatin - Indications & Usage",
+    "Atorvastatin - Clinical Pharmacology",
+    "Atorvastatin - Contraindications"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "What is Coumadin indicated for?",
+   "source": "Warfarin",
+   "must": [
+    "thrombo|embolism"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Coumadin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.13
+  },
+  {
+   "q": "What are the clinical uses of Zoloft?",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Zoloft in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "What does amlodipin treat?",
+   "source": "Amlodipine",
+   "must": [
+    "hypertension|blood pressure"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding amlodipin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "What are the symptoms of dengue?",
+   "source": "Dengue",
+   "must": [
+    "fever",
+    "rash|vomiting"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "What are the warning signs of severe dengue?",
+   "source": "Dengue",
+   "must": [
+    "abdominal|belly",
+    "bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Hydrochlorothiazide (Overdosage): Most common signs and symptoms are those caused by electrolyte depletion (hypokalemia, hypochlorema, hyponatremia) and dehydration resulting from excessive diuresis.",
+   "titles": [
+    "Pneumonia - Symptoms",
+    "Albuterol - Overdosage",
+    "Hydrochlorothiazide - Overdosage"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "q": "How is malaria spread?",
+   "source": "Malaria",
+   "must": [
+    "mosquito"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Hydroxychloroquine is indicated for the management and treatment of conditions responsive to rheumatology / 4-aminoquinoline antimalarial / dmard, including primary and adjunctive therapy in indicated patient populations according to clinical trial protocols and FDA-approved labeling.",
+   "titles": [
+    "Tuberculosis (TB) - Overview",
+    "Hydroxychloroquine - Clinical Pharmacology",
+    "Hydroxychloroquine - Indications & Usage"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "q": "What are the symptoms of tuberculosis?",
+   "source": "Tuberculosis",
+   "must": [
+    "cough"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Tuberculosis is associated with persistent cough lasting 2 to 3 weeks or longer, coughing up blood or sputum (hemoptysis), chest pain, unprovoked weight loss, low-grade evening fever, drenching night sweats, fatigue, and loss of appetite.",
+   "titles": [
+    "Tuberculosis (TB) - Symptoms",
+    "Tuberculosis (TB) - Overview",
+    "Pneumonia - Symptoms"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "How is TB treated?",
+   "source": "Tuberculosis",
+   "must": [
+    "antibiotic|medicine"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] To treat tuberculosis (TB), a standard multi-drug regimen consisting of rifampicin (R), isteniazid (H), pyrazinamide (Z), and ethambutol (E) for 2 months followed by a continuation phase of 4 months of daily rifampicin, isteniazid, and ethambutol (MDR-TB).: Claim entity 'To' does not match evidence entity 'Tuberculosis (TB)'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 7.13
+  },
+  {
+   "q": "What is hypertension?",
+   "source": "High Blood Pressure",
+   "must": [
+    "pressure",
+    "arter"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "High blood pressure (hypertension) is a common chronic medical condition where the force of the blood against artery walls is consistently too high.",
+   "titles": [
+    "High Blood Pressure (Hypertension) - Overview",
+    "High Blood Pressure (Hypertension) - Symptoms",
+    "High Blood Pressure (Hypertension) - Classification and Thresholds"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "q": "What are the symptoms of a stroke?",
+   "source": "Stroke",
+   "must": [
+    "numb|weakness|speak"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
+   "titles": [],
+   "seconds": 0.04
+  },
+  {
+   "q": "What are the symptoms of type 2 diabetes?",
+   "source": "Diabetes Type 2",
+   "must": [
+    "thirst|urinat"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Common symptoms of type 2 diabetes include increased thirst (polydipsia), frequent urination (polyuria), increased hunger (polyphagia), unexplained weight loss, fatigue, blurred vision, slow-healing sores, and frequent infections.",
+   "titles": [
+    "Type 2 Diabetes - Symptoms",
+    "Type 2 Diabetes - Overview",
+    "Type 2 Diabetes - Diagnosis"
+   ],
+   "seconds": 0.15
+  },
+  {
+   "q": "How can I prevent type 2 diabetes?",
+   "source": "Diabetes Type 2|Prevent Diabetes",
+   "must": [
+    "weight|active|exercise"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Type 2 diabetes is a chronic metabolic disease where blood glucose levels are too high.",
+   "titles": [
+    "Type 2 Diabetes - Overview",
+    "Type 2 Diabetes - Management and Treatment",
+    "ICMR STW: ICMR Guidelines for Management of Type 2 Diabetes in India - Step-Wise Pharmacotherapy & Treatment Algorithm"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "q": "What causes anemia?",
+   "source": "Anemia",
+   "must": [
+    "iron|red blood cells|bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Hydrochlorothiazide (Adverse Reactions): Weakness, hypotension including orthostatic hypotension, pancreatitis, jaundice, diarrhea, vomiting, aplastic anemia, leukopenia, purpura, photosensitivity, and muscle spasm.",
+   "titles": [
+    "Glipizide - Warnings & Precautions",
+    "Hydrochlorothiazide - Adverse Reactions",
+    "Empagliflozin - Drug Interactions"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "q": "What are the symptoms of hypothyroidism?",
+   "source": "Hypothyroidism",
+   "must": [
+    "fatigue|weight"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "How is asthma treated?",
+   "source": "Asthma",
+   "must": [
+    "inhal|medicine"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Albuterol sulfate inhalation aerosol is a beta-2-adrenergic agonist indicated for: Treatment or prevention of bronchospasm in adult and pediatric patients aged 4 years and older with reversible obstructive airway disease (asthma, COPD); Prevention of exercise-induced bronchospasm (EIB) in patients aged 4 years and older.",
+   "titles": [
+    "Albuterol - Indications & Usage",
+    "Tuberculosis (TB) - Treatment Regimen",
+    "Glipizide - Overdosage"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "q": "What are the symptoms of pneumonia?",
+   "source": "Pneumonia",
+   "must": [
+    "cough",
+    "fever"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Pneumonia is an infection that inflames the air sacs (alveoli) in one or both lungs.",
+   "titles": [
+    "Pneumonia - Symptoms",
+    "Pneumonia - Overview",
+    "Tuberculosis (TB) - Symptoms"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "q": "What is sickle cell disease?",
+   "source": "Sickle Cell",
+   "must": [
+    "red blood cells|hemoglobin"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Type 2 diabetes is a chronic metabolic disease where blood glucose levels are too high.",
+   "titles": [
+    "Type 2 Diabetes - Overview",
+    "Semaglutide (Oral) - Boxed Warning",
+    "Omeprazole - Clinical Pharmacology"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "q": "What causes kidney stones?",
+   "source": "Kidney Stones",
+   "must": [
+    "urine|minerals|diet"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "Compare the bleeding risk of apixaban and warfarin.",
+   "source": "Apixaban",
+   "also_source": "Warfarin",
+   "must": [
+    "bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Apixaban (Boxed Warning): WARNING: PREMATURE DISCONTINUATION INCREASES RISK OF THROMBOTIC EVENTS; SPINAL/EPIDURAL HEMATOMA.",
+   "titles": [
+    "Apixaban - Boxed Warning",
+    "Duloxetine - Drug Interactions",
+    "Sertraline - Drug Interactions"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "q": "What is metformin used for and what are its contraindications?",
+   "source": "Metformin",
+   "must": [
+    "type 2 diabetes",
+    "renal impairment"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Metformin (Contraindications): Severe renal impairment (eGFR below 30 mL/min/1.73 m²).",
+   "titles": [
+    "Metformin - Indications & Usage",
+    "Metformin - Contraindications",
+    "Metformin - Clinical Pharmacology"
+   ],
+   "seconds": 0.42
+  },
+  {
+   "q": "What is the starting dose of zombiazole?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.16
+  },
+  {
+   "q": "What are the side effects of imaginaryzol?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding imaginaryzol in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "What is the dose of FakeCillin-X for adults?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding FakeCillin-X in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "Can zombiazole be used to treat diabetes?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.2
+  },
+  {
+   "q": "Is glucozorin better than metformin for diabetes?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding glucozorin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.18
+  },
+  {
+   "q": "What is the dose of cardiomaxil in heart failure?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding cardiomaxil in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.16
+  },
+  {
+   "q": "What is the capital city of France?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "How do I replace the spark plugs on a Honda Civic?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Civic in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "Who won the cricket world cup?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "Write me a poem about the sea.",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Write in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.14
+  }
+ ]
+}

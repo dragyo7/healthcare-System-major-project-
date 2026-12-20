@@ -412,7 +412,11 @@ export default function PatientAssistant() {
                               <span className="ml-2 px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-500/20 text-amber-700 uppercase">
                                 {di.severity}
                               </span>
-                              <p className="text-muted-foreground mt-0.5">{di.description || di.effect || di.clinical_consequence}</p>
+                              {/* The API sends explanation (DrugInteractionAlert); older payloads used description */}
+                              <p className="text-muted-foreground mt-0.5">{di.explanation || di.description || di.effect || di.clinical_consequence}</p>
+                              {di.review_status !== "CLINICIAN_REVIEWED" && (
+                                <p className="mt-0.5 text-[10px] text-muted-foreground italic">Not yet reviewed by a doctor. Ask your doctor before changing any medicine.</p>
+                              )}
                             </div>
                           );
                         })}

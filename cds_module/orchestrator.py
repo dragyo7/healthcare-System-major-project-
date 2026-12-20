@@ -61,6 +61,22 @@ class CDSOrchestrator:
         self.entity_normalizer = ClinicalEntityNormalizer()
 
     @property
+    def label_answerer(self):
+        """Quotes data/corpus_real. None when that corpus is not built: questions then go to the RAG pipeline."""
+        if not hasattr(self, "_label_answerer"):
+            from cds_module.label_answerer import load
+            self._label_answerer = load(getattr(self.rag_pipeline, "reranker", None))
+        return self._label_answerer
+
+    @property
+    def label_names(self) -> Optional[List[str]]:
+        """Medicine and topic names the label corpus can answer about, for matching names typed in Indian scripts."""
+        if not hasattr(self, "_label_names"):
+            answerer = self.label_answerer
+            self._label_names = sorted(n for n in answerer.names if len(n) >= 4 and n.isalpha()) if answerer else None
+        return self._label_names
+
+    @property
     def candidate_pipeline(self):
         if not hasattr(self, "_candidate_pipeline_initialized") or not self._candidate_pipeline_initialized:
             import os
@@ -2892,7 +2908,7 @@ class CDSOrchestrator:
         # Canonicalize to English for the frozen RAG engine if input is Indic
         # The language typed can differ from the language chosen for the reply (Hindi text, English setting)
         typed_lang = detected_info["language"] if effective_lang == "en" and not query_text.isascii() else effective_lang
-        canon_info = canonicalize_medical_query(query_text, forced_lang=typed_lang)
+        canon_info = canonicalize_medical_query(query_text, forced_lang=typed_lang, known_names=self.label_names)
         retrieval_query = canon_info["canonical_query"] if canon_info["was_canonicalized"] else query_text
 
         # Resolve commercial brand names (e.g. Lipitor -> Atorvastatin) for retriever alignment
@@ -3426,6 +3442,14 @@ class CDSOrchestrator:
                 doctor_dossier_res.corpus_target = "candidate" if is_candidate else "baseline"
                 return doctor_dossier_res
 
+        # Step 4.7: A question that names a medicine or health topic is answered with its label's own words
+        label_res = self._answer_from_label(
+            retrieval_query or query_text, request, effective_lang, detected_info["language"], canon_info,
+            detected_interactions, safety_alerts
+        )
+        if label_res is not None:
+            return label_res
+
         # Step 5: Request-Scoped Context Packaging (No PII, never indexed)
         patient_context_dict: Dict[str, Any] = {}
         if request.patient_context:
@@ -3932,6 +3956,68 @@ class CDSOrchestrator:
         q = quotes[0] if quotes else {}
         return UncheckedPair(**pair, label_quote=q.get("quote"), label_drug=q.get("drug"),
                              label_section=q.get("section"), label_url=q.get("url"))
+
+    def _answer_from_label(
+        self,
+        question: str,
+        request: CDSEvaluateRequest,
+        lang: str,
+        detected_lang: str,
+        canon_info: Dict[str, Any],
+        interactions: List[DrugInteractionAlert],
+        safety_alerts: List[str],
+    ) -> Optional[CDSEvaluateResponse]:
+        """Verbatim label passages for the named medicine or topic; None if the question names neither (DEC-076)."""
+        from multilingual_module.localizer import render_label_answer
+        from multilingual_module.safety_templates import get_localized_safety_alert
+
+        answerer = self.label_answerer
+        if answerer is None:
+            return None
+        found = answerer.answer(question)
+        if found["reason"] == "no_entity":
+            return None
+        if found["reason"] == "unknown_name":
+            # Name the word as the user typed it, not as transliterated for matching
+            from multilingual_module.canonicalizer import transliterate_token
+            typed = {transliterate_token(w).lower(): w for w in re.findall(r"[^\s?,.!।]+", request.clinical_query)}
+            answer = get_localized_safety_alert(
+                "label_unknown_name", lang, names=", ".join(typed.get(u, u) for u in found["unknown"]))
+        elif found["reason"] == "not_covered":
+            answer = get_localized_safety_alert("label_not_covered", lang)
+        else:
+            answer = render_label_answer(found["quotes"], lang, request.mode)
+        citations = [
+            CDSCitation(
+                source_index=i, title=c["title"], source_name=c.get("source_name", ""), publisher=c.get("publisher", ""),
+                url=c["url"], chunk_id=c["chunk_id"], qtype=c["section"], score=c.get("rerank_score"),
+                text=c["raw_passage"], official_label=c["official_label"], formulation=c.get("formulation"),
+                spl_version=c.get("spl_version"), section=c["section"],
+                provenance_verified=c.get("provenance_status") == "verified_authoritative",
+                provenance_status=c.get("provenance_status"),
+            )
+            for i, c in enumerate(found["quotes"], 1)
+        ]
+        quoted = not found["abstained"]
+        return CDSEvaluateResponse(
+            clinical_query=request.clinical_query,
+            answer=answer,
+            # Every sentence is the cited passage itself, so nothing needs grounding checks
+            verification_status="grounded" if quoted else "abstained_policy",
+            is_grounded=quoted,
+            abstained=not quoted,
+            citations=citations,
+            drug_interactions=interactions,
+            safety_alerts=safety_alerts,
+            abstention_reason=None if quoted else found["answer"],
+            execution_mode=request.mode,
+            retrieved_chunks_count=len(citations),
+            pipeline_mode="label_quote",
+            language=lang,
+            detected_language=detected_lang,
+            canonical_query=canon_info["canonical_query"] if canon_info.get("was_canonicalized") else None,
+            corpus_target="label_corpus",
+        )
 
     def _answer_medicine_pair_question(
         self,

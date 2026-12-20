@@ -2402,3 +2402,29 @@
   - The rate limiter ignores request headers. Only `NODE_ENV=test` on the server disables it.
 - **Alternatives**: Blocking prescriptions when allergies are not recorded was rejected: most imported records have no allergy data, and the check would be clicked through.
 - **Verification**: `node tests/unit/test_rate_limiter.js`, `node tests/test_prescription_save_safety.js` (11 passed), `pytest cds_module/test_medicine_pair_safety.py`, frontend build.
+
+### DEC-076: Medicine and Topic Questions Are Quoted From Real Labels, in Every Supported Language
+- **Date**: 2026-12-20
+- **Status**: **Implemented and tested; not clinically validated; translations not checked by native speakers**
+- **Context**: Questions about one medicine went to the frozen pipeline, whose "DailyMed" chunks are template summaries (DEC-071). Its verifier checks that an answer matches the retrieved text, not that the text is about the medicine asked: "Is warfarin safe in pregnancy?" was answered "grounded" from another anticoagulant's warning. On `answer_facts_v1` the app passed 17/60 answerable questions (`evaluation/results/answer_facts_v1_app_2026-12-16.json`).
+- **Decision**:
+  - Step 4.7 of `CDSOrchestrator.evaluate`, after emergency, injection, pair, clarification and discharge handling: `cds_module/label_answerer.py` finds the medicine or MedlinePlus topic named, picks the label sections that answer the kind of question, and quotes passages of that medicine only, word for word, from `data/corpus_real` (39,768 passages, 694 labels). Nothing is generated. `pipeline_mode="label_quote"`.
+  - A question naming no medicine or topic goes on to the frozen pipeline unchanged. A name the corpus does not know is refused, naming the word as typed.
+  - Brand names that are ordinary words ("Julie", "Option") count only if the drug's own label uses the word ("Adrenaline", "Tabloid"). A part of a combination with no label of its own ("hydrocodone") is found through the combination's label, and then plain paracetamol is not quoted as well.
+  - Hindi, Marathi, Gujarati: medicine names are matched by sound against the corpus's own names (`phonetic_key`: एपिक्साबैन and apixaban both give `pksbn`), case endings are removed first, and only Indian-script words are matched this way (fuzzy matching of English words had turned "what" into "wart"). The quote stays in English, because a word-list translation could change its meaning; the frame around it (intro, section names, source, disclaimer, refusals) is localised.
+  - `/ready` reports `label_corpus_ready`. Without the corpus the route logs an error and every question uses the frozen pipeline. `docs/REBUILD_DATA.md` lists how to rebuild each ignored data file.
+  - CI (`.github/workflows/tests.yml`) runs the tests that need no data, MySQL or models.
+- **Alternatives**: Translating the quote was rejected (no reviewed medical translation). Retraining or replacing the frozen index was not needed: the new route sits before it.
+- **Results** (from the files in `evaluation/results/`, same questions before and after):
+
+  | Question set | Before (2026-12-16) | After (2026-12-20) | Should refuse |
+  |---|---|---|---|
+  | `answer_facts_v1` (60 answerable) | 17/60 | 57/60 | 10/10 |
+  | `answer_facts_heldout_v1` (50) | 11/50 | 46/50 | 10/10 |
+  | `answer_facts_multilingual_v1` (60, hi/mr/gu) | not run | 57/60 | 15/15 |
+
+  The held-out and multilingual sets were looked at while fixing this route, so they are no longer unseen; a new held-out set is needed before quoting these as accuracy. The multilingual set was written by the developer and has not been checked by native speakers.
+- **Remaining failures**: emergency triage (frozen) diverts informational questions about overdose, stroke, heart-attack risk factors and Indian-language "lithium toxicity"; typhoid is not in the corpus; the reranker picks a biotin passage for "When should levothyroxine be taken?"; simvastatin + clarithromycin is answered from the clarithromycin label (correct text, but the dataset expects the simvastatin label).
+- **Changed tests**: `test_other_questions_still_go_to_retrieval` and `test_one_medicine_questions_are_not_pairs` expected these questions to reach retrieval; they now check `label_quote` and a single medicine. `test_standalone_question_does_not_inherit_combination_label` and `test_11_missed_dose...` expected abstention because the old corpus lacked the text; they now check that the quote comes from a single-ingredient acetaminophen label and from atorvastatin's own missed-dose sentence. `test_full_system_multi_role_e2e.js` booked a slot derived from the clock and failed when a previous run had taken it (reproduced: 12/20 with a repeated timestamp); it now tries the next day on 409.
+- **Not changed**: FAISS index, embedding model, BM25, reranker, thresholds, verifier, emergency and injection logic.
+- **Verification**: `python -m pytest rag_module/tests/ cds_module/ multilingual_module tests/test_clinical_knowledge_ingestion.py -q`, `python evaluation/run_answer_facts.py app evaluation/datasets/<set>.json`, `node tests/run_all_tests.js` on `rag_healthcare_test` (16/16), `node tests/test_prescription_save_safety.js`, `node tests/unit/test_rate_limiter.js`, frontend build.
