@@ -580,7 +580,7 @@ Request:
 ```json
 {
   "email": "doctor@gmail.com",
-  "password": "doctor123"
+  "password": "<your-password>"
 }
 ```
 
