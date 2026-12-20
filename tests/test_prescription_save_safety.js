@@ -39,7 +39,7 @@ const save = (name, p, reason) => {
   patient = { allergies: "", active: [], ...p };
   saved = null;
   return call(controller.createPrescription, {
-    patient_id: 1, medicines: [{ medicine_name: name }], safety_override: Boolean(reason), safety_override_reason: reason
+    patient_id: 1, medicines: [{ medicine_name: name, dosage: "1 tablet", frequency: "Once daily" }], safety_override: Boolean(reason), safety_override_reason: reason
   });
 };
 
@@ -82,6 +82,17 @@ const tests = {
     assert.strictEqual(data.screen_status, "needs_review");
     assert.strictEqual(data.allergy_reviews.length, 1);
     assert.ok(data.unchecked_pairs[0].label_quote);
+  },
+  "a medicine without dose or frequency is refused": async () => {
+    patient = { allergies: "", active: [] };
+    saved = null;
+    const r = await call(controller.createPrescription, { patient_id: 1, medicines: [{ medicine_name: "Metformin" }] });
+    assert.deepStrictEqual([r.status, saved], [400, null]);
+  },
+  "allergies never recorded are reported as such": async () => {
+    patient = { allergies: null, active: [] };
+    const { data } = await call(controller.screenPrescriptionSafety, { patient_id: 1, candidate_medications: ["Amoxicillin"] });
+    assert.strictEqual(data.allergy_status, "not_recorded");
   },
   "nothing is saved when screening is down": async () => {
     service.kill();

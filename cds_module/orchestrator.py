@@ -4026,7 +4026,7 @@ class CDSOrchestrator:
         """
         from drug_module.interaction_engine import screen_medications_detailed
         from drug_module.alternative_engine import find_candidate_alternatives
-        from drug_module.allergy import check_allergies
+        from drug_module.allergy import allergy_status, check_allergies
 
         candidate_med_names = []
         for med in request.candidate_medications:
@@ -4119,6 +4119,7 @@ class CDSOrchestrator:
             recommendations.append(dup["clinical_action"])
 
         return PrescriptionScreenResponse(
+            allergy_status=allergy_status(request.allergies),
             screen_status=screen_status,
             rule_coverage=rule_coverage,
             interactions=interactions,

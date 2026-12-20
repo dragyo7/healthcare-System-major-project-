@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-20 — DEC-075
+
+- Saving (`executePrescriptionSafetyGateAndPersist`) first rejects medicines without a name, dose or frequency (HTTP 400), before any lock or screening.
+- Screening receives the allergy text unchanged, or `null` when never recorded, and returns `allergy_status`.
+
 ### 2026-12-16 — DEC-074
 
 - `CDSOrchestrator.evaluate` normalises Indian-script text by the language typed, not only the language selected. The reply still uses the selected language.

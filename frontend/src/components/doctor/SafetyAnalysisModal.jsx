@@ -56,6 +56,7 @@ export default function SafetyAnalysisModal({
     interactions = [],
     contraindications = [],
     allergy_reviews = [],
+    allergy_status = "not_recorded",
     unchecked_pairs = [],
     duplicate_ingredients = [],
     candidate_alternatives = [],
@@ -223,6 +224,14 @@ export default function SafetyAnalysisModal({
                   <li key={idx} className="font-medium leading-relaxed">{c}</li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* Allergies never asked: nothing could be checked */}
+          {allergy_status === "not_recorded" && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <p className="font-bold text-sm mb-1">{t("Allergies not recorded")}</p>
+              <p>{t("This patient's allergies have never been recorded, so no allergy check was possible. Ask the patient and update the record.")}</p>
             </div>
           )}
 

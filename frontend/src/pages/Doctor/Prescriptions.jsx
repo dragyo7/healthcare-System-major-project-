@@ -7,6 +7,9 @@ import { APP_CONFIG } from "../../config/appConfig";
 import PatientSearchSelector from "../../components/doctor/PatientSearchSelector";
 import SafetyAnalysisModal from "../../components/doctor/SafetyAnalysisModal";
 
+// Dose, frequency and duration are never guessed: whatever the doctor or the parser did not supply stays empty
+const EMPTY_MEDICINE = { medicine_name: "", dosage: "", frequency: "", duration: "", instructions: "" };
+
 export default function DoctorPrescriptions() {
   const location = useLocation();
   const { t } = useLanguage();
@@ -23,8 +26,9 @@ export default function DoctorPrescriptions() {
   // Form states
   const [diagnosis, setDiagnosis] = useState("");
   const [notes, setNotes] = useState("");
+  // Every field starts empty: a pre-filled medicine can be issued by accident
   const [medicines, setMedicines] = useState([
-    { medicine_name: "Metformin", dosage: "500 mg", frequency: "Twice daily", duration: "30 days", instructions: "Take with meals" }
+    { ...EMPTY_MEDICINE }
   ]);
 
   // Safety Screening & Dialogue state
@@ -83,11 +87,8 @@ export default function DoctorPrescriptions() {
           if (medNames.length > 0) {
             setMedicines(
               medNames.map((name) => ({
-                medicine_name: name,
-                dosage: "Standard dose",
-                frequency: "Once daily",
-                duration: "30 days",
-                instructions: "As directed"
+                ...EMPTY_MEDICINE,
+                medicine_name: name
               }))
             );
           }
@@ -179,7 +180,7 @@ export default function DoctorPrescriptions() {
   const handleAddMedicine = () => {
     setMedicines([
       ...medicines,
-      { medicine_name: "", dosage: "", frequency: "Once daily", duration: "7 days", instructions: "" }
+      { ...EMPTY_MEDICINE }
     ]);
     setSafetyPassed(false);
     setStaleAnalysis(true);
@@ -387,10 +388,10 @@ export default function DoctorPrescriptions() {
         if (medName) {
           extracted.push({
             medicine_name: medName,
-            dosage: doseMatch ? doseMatch[0] : "As directed",
-            frequency: freqMatch ? freqMatch[0] : "Once daily",
-            duration: durMatch ? durMatch[0] : "14 days",
-            instructions: "Take after meals"
+            dosage: doseMatch ? doseMatch[0] : "",
+            frequency: freqMatch ? freqMatch[0] : "",
+            duration: durMatch ? durMatch[0] : "",
+            instructions: ""
           });
         }
       }
@@ -455,11 +456,11 @@ export default function DoctorPrescriptions() {
         setOcrConfirmedMeds(
           candidates.map((c) => ({
             medicine_name: c.medicine_name || "",
-            dosage: c.dosage || "Standard dose",
-            frequency: c.frequency || "Once daily",
-            duration: c.duration || "7 days",
-            route: c.route || "Oral",
-            instructions: c.instructions || "As directed"
+            dosage: c.dosage || "",
+            frequency: c.frequency || "",
+            duration: c.duration || "",
+            route: c.route || "",
+            instructions: c.instructions || ""
           }))
         );
       } else {
@@ -1086,7 +1087,7 @@ export default function DoctorPrescriptions() {
                     onClick={() =>
                       setOcrConfirmedMeds([
                         ...ocrConfirmedMeds,
-                        { medicine_name: "", dosage: "Standard dose", frequency: "Once daily", duration: "7 days", route: "Oral", instructions: "As directed" }
+                        { ...EMPTY_MEDICINE, route: "" }
                       ])
                     }
                     className="text-xs font-bold text-primary-600 hover:text-primary-500 cursor-pointer flex items-center gap-1"

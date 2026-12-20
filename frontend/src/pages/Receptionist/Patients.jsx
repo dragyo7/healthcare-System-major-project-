@@ -36,11 +36,11 @@ export default function ReceptionistPatients() {
     password: "",
     phone: "",
     date_of_birth: "",
-    gender: "Male",
-    blood_group: "O+",
+    gender: "",
+    blood_group: "",
     address: "",
     emergency_contact: "",
-    allergies: "No known drug allergies",
+    allergies: "",
   });
 
   const loadPatients = async () => {
@@ -130,11 +130,11 @@ export default function ReceptionistPatients() {
         password: "",
         phone: "",
         date_of_birth: "",
-        gender: "Male",
-        blood_group: "O+",
+        gender: "",
+        blood_group: "",
         address: "",
         emergency_contact: "",
-        allergies: "No known drug allergies",
+        allergies: "",
       });
       loadPatients();
     } catch (err) {
@@ -281,7 +281,7 @@ export default function ReceptionistPatients() {
                       <span className="font-bold text-rose-600">{p.blood_group}</span>
                     </td>
                     <td className="py-3 px-4 text-amber-600 font-medium">
-                      {p.allergies || "None"}
+                      {p.allergies || "Not recorded"}
                     </td>
                   </tr>
                 ))}
@@ -418,6 +418,7 @@ export default function ReceptionistPatients() {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
                   >
+                    <option value="">Not recorded</option>
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
                     <option value="Other">Other</option>
@@ -434,6 +435,7 @@ export default function ReceptionistPatients() {
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
                   >
+                    <option value="">Unknown</option>
                     <option value="A+">A+</option>
                     <option value="A-">A-</option>
                     <option value="B+">B+</option>
@@ -480,7 +482,7 @@ export default function ReceptionistPatients() {
                   <input
                     type="text"
                     name="allergies"
-                    placeholder="e.g. Penicillin, Sulfa, Aspirin (or 'No known drug allergies')"
+                    placeholder="Ask the patient. e.g. Penicillin, Sulfa. Write 'No known drug allergies' only if they say so. Blank = not asked."
                     value={formData.allergies}
                     onChange={handleInputChange}
                     className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium"

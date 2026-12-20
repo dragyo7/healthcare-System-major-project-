@@ -2390,3 +2390,15 @@
 - **Alternatives**: Detecting brands that are ordinary words from label text was tried and rejected: it misses "Reconcile" and would remove "ella". A short named list is kept.
 - **Trade-offs**: Quotes are chosen automatically, so some are still indirect or are table rows. The link to the label is always shown.
 - **Verification**: `tests/run_all_tests.js` on `rag_healthcare_test`, the Python suites, `tests/test_prescription_save_safety.js`, and the logged-in prescription screen in a browser.
+
+### DEC-075: Forms Record Only What Was Asked; Rate Limit Cannot Be Switched Off by a Request
+- **Date**: 2026-12-20
+- **Status**: **Implemented and tested**
+- **Context**: The prescription form opened with Metformin 500 mg twice daily, and the text and OCR paths filled in "Once daily", "Standard dose" or "14 days" when nothing was found. The intake form stored "No known drug allergies", O+ and Male unless changed. Any caller could skip the login rate limit with the header `x-test-bypass-rate-limit`.
+- **Decision**:
+  - Prescription rows start empty (`EMPTY_MEDICINE`). Parsers leave missing fields empty. Saving requires a name, dose and frequency for every medicine (HTTP 400 otherwise).
+  - Intake fields start empty. A blank allergy field is stored as NULL and means "not asked". Screening reports `allergy_status`: `recorded`, `none_known` or `not_recorded`, and the safety report says when allergies were never recorded. It does not block saving.
+  - Node sends the allergy text as recorded. Only `drug_module/allergy.py` splits and reads it.
+  - The rate limiter ignores request headers. Only `NODE_ENV=test` on the server disables it.
+- **Alternatives**: Blocking prescriptions when allergies are not recorded was rejected: most imported records have no allergy data, and the check would be clicked through.
+- **Verification**: `node tests/unit/test_rate_limiter.js`, `node tests/test_prescription_save_safety.js` (11 passed), `pytest cds_module/test_medicine_pair_safety.py`, frontend build.

@@ -6,7 +6,7 @@ reviews: the text is misspelt, negated or not understood. A person must decide; 
 """
 import difflib
 import re
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from drug_module.label_evidence import drugs_in_class
 from drug_module.normalizer import closest_drug_name, find_medicines, get_drug_identity
@@ -65,11 +65,20 @@ def _probable_meaning(allergy: str) -> str:
     return ""
 
 
-def check_allergies(medicines: List[str], allergies: List[str]) -> Dict[str, List[str]]:
+def allergy_status(allergies: Optional[List[str]]) -> str:
+    """'not_recorded' (never asked), 'none_known' (asked: no allergies) or 'recorded'."""
+    texts = [str(a or "").strip().lower() for a in allergies or []]
+    texts = [t for t in texts if t]
+    if not texts:
+        return "not_recorded"
+    return "none_known" if all(NO_ALLERGY.fullmatch(t) for t in texts) else "recorded"
+
+
+def check_allergies(medicines: List[str], allergies: Optional[List[str]]) -> Dict[str, List[str]]:
     contraindications: List[str] = []
     reviews: List[str] = []
     entries: List[str] = []
-    for text in allergies:
+    for text in allergies or []:
         text = str(text or "").strip().lower()
         if text and not NO_ALLERGY.fullmatch(text):
             entries += [e.strip() for e in re.split(r"[,;/\n&|+]|\band\b", text)]

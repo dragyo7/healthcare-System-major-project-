@@ -248,3 +248,16 @@ def test_label_quote_is_the_warning_not_a_table_heading():
     """"[See Warnings and Precautions]" is a cross-reference; it must not outrank the sentence that warns."""
     from drug_module.label_evidence import label_quotes
     assert "hypotension" in label_quotes("clarithromycin", "amlodipine")[0]["quote"]
+
+
+# --- intake defaults (DEC-075): "never asked" is not "no allergies" ---
+
+@pytest.mark.parametrize("allergies,status", [(None, "not_recorded"), ([""], "not_recorded"), (["NKDA"], "none_known"),
+                                              (["No known drug allergies"], "none_known"), (["Penicillin, sulfa"], "recorded")])
+def test_allergy_status_tells_never_asked_from_none(cds, allergies, status):
+    assert cds.screen_prescription(PrescriptionScreenRequest(candidate_medications=["Metformin"], allergies=allergies)).allergy_status == status
+
+
+def test_one_allergy_string_is_split_by_python_not_by_callers(cds):
+    r = screen(cds, ["Amoxicillin", "Bactrim"], allergies=["Penicillin allergy, sulfa drugs (rash)"])
+    assert len(r.contraindications) == 2

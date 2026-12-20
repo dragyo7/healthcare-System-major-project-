@@ -564,6 +564,19 @@ async function executePrescriptionSafetyGateAndPersist({
     source = "direct",
     ocrJobId = null
 }) {
+    // A prescription without a dose or frequency cannot be followed; nothing fills them in for the doctor
+    const incomplete = (medicines || []).filter(m => !String(m.medicine_name || "").trim() ||
+        !String(m.dosage || "").trim() || !String(m.frequency || "").trim());
+    if (!Array.isArray(medicines) || medicines.length === 0 || incomplete.length > 0) {
+        return {
+            status: 400,
+            data: {
+                message: "Every medicine needs a name, a dose and a frequency.",
+                incomplete_medicines: incomplete.map(m => m.medicine_name || "(no name)")
+            }
+        };
+    }
+
     const connection = await db.getConnection();
     let lockName = null;
     let lockAcquired = false;
@@ -705,10 +718,9 @@ async function executePrescriptionSafetyGateAndPersist({
             `SELECT allergies FROM patients WHERE patient_id = ?`,
             [patientId]
         );
-        const allergiesStr = patientAllergyRows[0]?.allergies || "";
-        const patientAllergies = allergiesStr
-            ? allergiesStr.split(",").map(a => a.trim().toLowerCase()).filter(a => a && a !== "none" && a !== "nil")
-            : [];
+        // Sent as recorded; Python decides what it means. null = never recorded, which is not "no allergies".
+        const recordedAllergies = patientAllergyRows[0]?.allergies;
+        const patientAllergies = recordedAllergies ? [recordedAllergies] : null;
 
         // Allergy matching lives in one place: drug_module/allergy.py, reached through the screening call below.
         // If that call fails, nothing is saved (invariant 2).
@@ -1875,7 +1887,7 @@ const screenPrescriptionSafety = async (req, res) => {
             });
         }
 
-        let allergies = [];
+        let allergies = null;  // null = never recorded
         let activeConditions = [];
         let allMedicationsToScreen = [...candidate_medications];
 
@@ -1896,10 +1908,7 @@ const screenPrescriptionSafety = async (req, res) => {
                 [patient_id]
             );
             if (patientRows.length > 0 && patientRows[0].allergies) {
-                allergies = patientRows[0].allergies
-                    .split(",")
-                    .map(a => a.trim())
-                    .filter(a => a && a.toLowerCase() !== "none" && a.toLowerCase() !== "nil");
+                allergies = [patientRows[0].allergies];
             }
 
             // Fetch patient active medical conditions
@@ -1976,6 +1985,7 @@ const screenPrescriptionSafety = async (req, res) => {
             interactions: screenResponse.interactions || [],
             contraindications: screenResponse.contraindications || [],
             allergy_reviews: screenResponse.allergy_reviews || [],
+            allergy_status: screenResponse.allergy_status,
             unchecked_pairs: screenResponse.unchecked_pairs || [],
             duplicate_ingredients: screenResponse.duplicate_ingredients || [],
             candidate_alternatives: screenResponse.candidate_alternatives || [],

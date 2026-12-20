@@ -35,15 +35,15 @@ Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticke
 - [x] **2. (Fixed, DEC-073 and DEC-074; MySQL suites pass) "safe / FULL coverage" when no rule exists for the pair.** Coverage only checks that each drug is known. `Warfarin + Clarithromycin` and `Lisinopril + Losartan` both return `safe`, `FULL`. The rulebase has 8 pairs.
   - Fix: return `no_matching_local_rule` for pairs with no rule. Have a clinician or the drug labels confirm any new rules.
   - Also: `SafetyAnalysisModal.jsx` (lines 55-56) defaults to `safe` and `FULL` if the response lacks those fields. Default to "not verified".
-- [ ] **3. Rate limiting can be switched off by the caller.** Header `x-test-bypass-rate-limit: true` skips it (500 calls: 440 blocked normally, 0 blocked with the header). No frontend, `tests/` or `scratch/` JS uses the header. `middleware/rateLimiter.js`.
+- [x] **3. (Fixed, DEC-075) Rate limiting can be switched off by the caller.** Header `x-test-bypass-rate-limit: true` skips it (500 calls: 440 blocked normally, 0 blocked with the header). No frontend, `tests/` or `scratch/` JS uses the header. `middleware/rateLimiter.js`.
 - [ ] **4. Two diverged versions, neither complete.** Local `main` has uncommitted work up to 2026-12-04, including 275 added lines in `orchestrator.py` that differ from `codex/submission`. That branch has its own later i18n and signup commits. Local `main` is also 2 commits behind `origin/main`.
   - Fix: commit local work to a branch, then reconcile into one branch. Items 1 and 3 exist on `codex/submission` and `origin/main` too.
 
 ## P1: correctness and reproducibility
 
-- [ ] **5. Intake form pre-fills "No known drug allergies".** An unasked question is stored as a negative answer; blank allergies display as "None". `frontend/src/pages/Receptionist/Patients.jsx` (lines 43, 137, 284).
+- [x] **5. (Fixed, DEC-075) Intake form pre-fills "No known drug allergies".** An unasked question is stored as a negative answer; blank allergies display as "None". `frontend/src/pages/Receptionist/Patients.jsx` (lines 43, 137, 284).
   - The same form also defaults blood group to `O+` and gender to `Male`. Start all three empty.
-- [ ] **19. The prescription form opens pre-filled with Metformin 500 mg** twice daily for 30 days (`frontend/src/pages/Doctor/Prescriptions.jsx` line 27). A doctor could issue it by accident. Start empty.
+- [x] **19. (Fixed, DEC-075) The prescription form opens pre-filled with Metformin 500 mg** twice daily for 30 days (`frontend/src/pages/Doctor/Prescriptions.jsx` line 27). A doctor could issue it by accident. Start empty.
 - [ ] **20. "Frozen at 497a547" is not accurate.** Three later commits (`4453c81`, `b805e7f`, `19e213f`) changed `rag_module/safety` and `generator_v2.py`. Correct the claim, or name the real baseline.
 - [ ] **6. `main` does not contain the search index.** `.gitignore` excludes `*.bin` and `*.pkl`, so a clone has no FAISS or BM25 files. `codex/submission` does ship them.
 - [ ] **7. Legacy `/chat` is too slow.** 99 s for one question on this CPU; the old client times out at 90 s. It makes `test_pdf_ownership_and_lock_failure.js` hang past its 180 s limit, after its PDF and lock checks pass.

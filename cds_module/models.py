@@ -195,7 +195,7 @@ class CDSEvaluateResponse(BaseModel):
 
 # Auxiliary prescription screening models matching docs/archive/phase_audits/API_SURFACE.md Section 3.2
 class PrescriptionScreenRequest(BaseModel):
-    allergies: List[str] = Field(default_factory=list, description="Documented patient allergies.")
+    allergies: Optional[List[str]] = Field(default=None, description="Allergies as recorded, in free text. None: never recorded.")
     active_conditions: List[str] = Field(default_factory=list, description="Active diagnosed conditions.")
     candidate_medications: List[Union[str, Dict[str, Any]]] = Field(..., min_length=1, description="Proposed newly prescribed medications.")
     active_medications: Optional[List[Union[str, Dict[str, Any]]]] = Field(
@@ -223,6 +223,7 @@ class PrescriptionScreenResponse(BaseModel):
     interactions: List[DrugInteractionAlert] = Field(default_factory=list)
     contraindications: List[str] = Field(default_factory=list)
     allergy_reviews: List[str] = Field(default_factory=list, description="Allergy text a person must confirm before saving.")
+    allergy_status: str = Field(default="not_recorded", description="'recorded', 'none_known' (recorded as no allergies) or 'not_recorded' (never asked).")
     unchecked_pairs: List[UncheckedPair] = Field(default_factory=list, description="New-medicine pairs that no rule covers.")
     duplicate_ingredients: List[Dict[str, Any]] = Field(default_factory=list)
     candidate_alternatives: List[Dict[str, Any]] = Field(default_factory=list)
