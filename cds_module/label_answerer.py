@@ -39,6 +39,7 @@ INTENTS: list[tuple[str, list[str]]] = [
     (r"stor(e|age|ed)\b|refrigerat", ["Storage & Handling", "How Supplied & Storage", "Patient Counseling Information"]),
     (r"used (for|to)|\buses?\b|indicat|prescribed|\btreats?\b|approved|^what (is|are) [\w/ -]+\??$", ["Indications & Usage"]),
 ]
+COMMON_REACTIONS = re.compile(r"(most )?common(ly reported)? (adverse reactions|side effects)", re.IGNORECASE)
 SAFETY = ["Boxed Warning", "Contraindications", "Warnings & Precautions", "Adverse Reactions", "Overdosage",
           "Patient Counseling Information", "Drug Interactions"]
 TOPIC_INTENTS = [(r"symptom|\bsigns?\b", "Symptoms"), (r"treat|cure|manage|therapy", "Treatment"), (r"diagnos|test", "Diagnosis"),
@@ -58,6 +59,7 @@ class LabelAnswerer:
                  common_words: frozenset = frozenset()):
         # common_words: ordinary English ("grandma"), never mistaken for an unknown medicine
         self.chunks, self.reranker, self.common_words = chunks, reranker, common_words
+        self.by_id = {c["chunk_id"]: c for c in chunks}
         self.by_name: dict[str, list[int]] = {}
         self.names: dict[str, tuple[str, str]] = {}  # spoken name -> (kind, name in the corpus)
         for i, c in enumerate(chunks):
@@ -153,7 +155,21 @@ class LabelAnswerer:
         # Nor for "symptoms of lithium toxicity": the signs are listed under Warnings, not in Overdosage.
         if 0 < len(main) <= 3 and sections not in (SAFETY, FOOD_SECTIONS) and not re.search(r"symptom|\bsigns?\b", question.lower()):
             return main
+        # "Side effects?" means the common ones. Rerankers favour any passage saying "side effects",
+        # often a list of rare post-marketing reports, so prefer the passages naming the common reactions.
+        if sections[0] == "Adverse Reactions":
+            common = [c for c in pool if COMMON_REACTIONS.search(c["raw_passage"])]
+            if common:
+                best = self.reranker.rerank(question, common, top_k=2)
+                following = self.next_passage(best[0])  # "... are as follows:" then the table
+                if following and best[0]["raw_passage"].rstrip().endswith(":"):
+                    return [best[0], following]
+                return best
         return self.reranker.rerank(question, pool, top_k=2)
+
+    def next_passage(self, chunk: dict[str, Any]) -> Optional[dict[str, Any]]:
+        m = re.match(r"(.*-c)(\d+)$", chunk["chunk_id"])
+        return self.by_id.get(f"{m.group(1)}{int(m.group(2)) + 1}") if m else None
 
 
 def load(reranker=None) -> Optional[LabelAnswerer]:

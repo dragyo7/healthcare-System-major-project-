@@ -75,6 +75,11 @@ async function runTests() {
         });
         const dashData = await dashRes.json();
         assert(dashRes.status === 200 && dashData.patient_id === 1, "5. Get Patient Dashboard", `-> Upcoming: ${dashData.upcoming_appointments?.length}, Prescriptions: ${dashData.recent_prescriptions?.length}, Active Discharge: ${!!dashData.active_discharge}`);
+        const todayStr = new Date().toLocaleDateString("en-CA");
+        const notUpcoming = (dashData.upcoming_appointments || []).filter((a) =>
+            !["scheduled", "confirmed"].includes(a.status) || new Date(a.appointment_date).toLocaleDateString("en-CA") < todayStr
+        );
+        assert(notUpcoming.length === 0, "5b. Dashboard lists only future scheduled appointments", `-> Past or closed listed: ${notUpcoming.length}`);
 
         // 6. Patient Medical History
         const histRes = await fetch(`${BASE_URL}/api/patient/medical-history`, {

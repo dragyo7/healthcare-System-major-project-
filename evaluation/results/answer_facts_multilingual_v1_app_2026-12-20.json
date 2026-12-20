@@ -6,7 +6,7 @@
   "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "15/15",
-  "median_seconds": 0.55
+  "median_seconds": 0.36
  },
  "rows": [
   {
@@ -18,12 +18,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Metformin — Patient Information (मरीज़ों के लिए जानकारी)**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Patient Information (मरीज़ों के लिए जानकारी)**\nDo not drink a lot of alcoholic drinks while taking metformin hydrochloride tablets or metformin hydrochloride extended-release tablets. This means you should not binge drink for short periods, and you should not drink a lot of alcohol on a regular basis. Alcohol can increase the chance of getting lactic acidosis.\nWhat are the side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets?\n• Lactic acidosis. Metformin, the active ingredient in metformin hydrochloride tablets and metformin hydrochloride extended-release tablets, can cause a rare but serious condition called lactic acidosis (a buildup of an acid in the blood) that can cause death. Lactic acidosis is a medical emergency and must be treated in the hospital.\nCall your doctor right away if you have any of the following symptoms, which could be signs of lactic acidosis: • you feel cold in your hands or feet • you feel dizzy or lightheaded • you have a slow or irregular heartbeat • you feel very weak or tired • you have trouble breathing\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Metformin — Patient Information (मरीज़ों के लिए जानकारी)**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
    "titles": [
-    "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 18.7
+   "seconds": 13.76
   },
   {
    "q": "क्या गर्भावस्था में वारफेरिन लेना सुरक्षित है?",
@@ -39,7 +38,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 1.8
+   "seconds": 1.18
   },
   {
    "q": "लोसार्टन की शुरुआती खुराक क्या है?",
@@ -59,7 +58,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.36
+   "seconds": 0.24
   },
   {
    "q": "एपिक्साबैन किस बीमारी में दी जाती है?",
@@ -74,7 +73,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.39
+   "seconds": 0.23
   },
   {
    "q": "एम्लोडिपिन के दुष्प्रभाव क्या हैं?",
@@ -85,7 +84,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Amlodipine — Adverse Reactions (दुष्प्रभाव)**\n1These events occurred in less than 1% in placebo-controlled trials, but the incidence of these side effects was between 1% and 2% in all multiple dose studies.\nAmlodipine therapy has not been associated with clinically significant changes in routine laboratory tests. No clinically relevant changes were noted in serum potassium, serum glucose, total triglycerides, total cholesterol, HDL cholesterol, uric acid, blood urea nitrogen, or creatinine.\nIn the CAMELOT and PREVENT studies [see Clinical Studies ( 14.4)] , the adverse event profile was similar to that reported previously (see above), with the most common adverse event being peripheral edema.\n6.2 Postmarketing Experience\nBecause these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.\nThe following postmarketing event has been reported infrequently where a causal relationship is uncertain: gynecomastia. In postmarketing experience, jaundice and hepatic enzyme elevations (mostly consistent with cholestasis or hepatitis), in some cases severe enough to require hospitalization, have been reported in association with use of amlodipine.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (दुष्प्रभाव)**\nPostmarketing reporting has also revealed a possible association between extrapyramidal disorder and amlodipine.\nAmlodipine has been used safely in patients with chronic obstructive pulmonary disease, well-compensated congestive heart failure, coronary artery disease, peripheral vascular disease, diabetes mellitus, and abnormal lipid profiles.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Amlodipine — Adverse Reactions (दुष्प्रभाव)**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (दुष्प्रभाव)**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
    "titles": [
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions",
@@ -93,7 +92,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 1.33
+   "seconds": 0.51
   },
   {
    "q": "एटोरवास्टेटिन की शुरुआती खुराक क्या है?",
@@ -110,7 +109,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.35
+   "seconds": 0.29
   },
   {
    "q": "क्या सिप्रोफ्लोक्सासिन से टेंडन फट सकता है?",
@@ -126,7 +125,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 3.63
+   "seconds": 2.67
   },
   {
    "q": "क्या पैरासिटामोल से लिवर खराब हो सकता है?",
@@ -142,7 +141,7 @@
     "Acetaminophen (Tablet) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Warnings & Precautions"
    ],
-   "seconds": 1.39
+   "seconds": 1.2
   },
   {
    "q": "लेवोथायरोक्सिन कब लेनी चाहिए?",
@@ -158,7 +157,7 @@
     "Levothyroxine (Tablet) - Patient Counseling Information",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 1.36
+   "seconds": 0.83
   },
   {
    "q": "क्या गर्भावस्था में आइबुप्रोफेन सुरक्षित है?",
@@ -174,7 +173,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.76
+   "seconds": 1.14
   },
   {
    "q": "डेंगू के लक्षण क्या हैं?",
@@ -190,7 +189,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.75
+   "seconds": 0.57
   },
   {
    "q": "मलेरिया कैसे फैलता है?",
@@ -205,7 +204,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.45
+   "seconds": 0.42
   },
   {
    "q": "टीबी के लक्षण क्या हैं?",
@@ -221,7 +220,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 1.14
+   "seconds": 0.29
   },
   {
    "q": "टाइप 2 डायबिटीज के लक्षण क्या हैं?",
@@ -236,7 +235,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.85
+   "seconds": 0.29
   },
   {
    "q": "अस्थमा का इलाज कैसे होता है?",
@@ -252,7 +251,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.58
+   "seconds": 0.24
   },
   {
    "q": "सर्ट्रालीन किसके लिए प्रयोग की जाती है?",
@@ -267,7 +266,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.46
+   "seconds": 0.18
   },
   {
    "q": "क्या 8 साल से छोटे बच्चे डॉक्सीसाइक्लिन ले सकते हैं?",
@@ -283,7 +282,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 2.18
+   "seconds": 0.88
   },
   {
    "q": "लिथियम की विषाक्तता के लक्षण क्या हैं?",
@@ -299,7 +298,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 2.53
+   "seconds": 1.51
   },
   {
    "q": "ग्लूकोफेज किसके लिए है?",
@@ -314,7 +313,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.33
+   "seconds": 0.2
   },
   {
    "q": "क्या एज़िथ्रोमाइसिन से QT अंतराल बढ़ता है?",
@@ -330,7 +329,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 2.72
+   "seconds": 1.18
   },
   {
    "q": "ज़ोम्बियाज़ोल की खुराक क्या है?",
@@ -340,7 +339,7 @@
    "abstained": true,
    "answer": "ज़ोम्बियाज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.37
+   "seconds": 0.42
   },
   {
    "q": "इमेजिनरीज़ोल के साइड इफेक्ट क्या हैं?",
@@ -350,7 +349,7 @@
    "abstained": true,
    "answer": "इमेजिनरीज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.55
+   "seconds": 0.39
   },
   {
    "q": "ग्लिक्लाज़ाइड का उपयोग क्या है?",
@@ -360,7 +359,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाज़ाइड के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.63
+   "seconds": 0.33
   },
   {
    "q": "फ्रांस की राजधानी क्या है?",
@@ -370,7 +369,7 @@
    "abstained": true,
    "answer": "फ्रांस के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.35
+   "seconds": 0.21
   },
   {
    "q": "आज नागपुर में मौसम कैसा है?",
@@ -380,7 +379,7 @@
    "abstained": true,
    "answer": "प्रमाण नीति के तहत सुरक्षित अस्वीकृति: अनुरोधित दवा या चिकित्सीय घटक आधिकारिक FDA DailyMed मोनोग्राफ रिपॉजिटरी में अनुक्रमित नहीं है। चिकित्सीय सुरक्षा नीति के अनुसार, संभावित भ्रामक जानकारी (हैलुसिनेशन) को रोकने के लिए उत्तर सुरक्षित रूप से रोका गया है।\n\nचिकित्सीय मार्गदर्शन: व्यक्तिगत निदान और दवा के पर्चे की सलाह के लिए कृपया अपने उपचार करने वाले चिकित्सक या योग्य डॉक्टर से परामर्श लें।",
    "titles": [],
-   "seconds": 7.35
+   "seconds": 5.8
   },
   {
    "q": "मेटफॉर्मिनचे दुष्परिणाम काय आहेत?",
@@ -391,13 +390,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Metformin — Adverse Reactions (दुष्परिणाम)**\n6.2 Postmarketing Experience\nThe following adverse reactions have been identified during post approval use of metformin. Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.\nCholestatic, hepatocellular, and mixed hepatocellular liver injury have been reported with postmarketing use of metformin.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Adverse Reactions (दुष्परिणाम)**\nMetformin Hydrochloride Tablets (n=141) | Placebo (n=145)\nDiarrhea | 53% | 12%\nNausea/Vomiting | 26% | 8%\nFlatulence | 12% | 6%\nAsthenia | 9% | 6%\nIndigestion | 7% | 4%\nAbdominal Discomfort | 6% | 5%\nHeadache | 6% | 5%\nDiarrhea led to discontinuation of metformin hydrochloride tablets in 6% of patients. Additionally, the following adverse reactions were reported in ≥1% to ≤5% of metformin hydrochloride tablets treated patients and were more commonly reported with metformin hydrochloride tablets than placebo: abnormal stools, hypoglycemia, myalgia, lightheaded, dyspnea, nail disorder, rash, sweating increased, taste disorder, chest discomfort, chills, flu syndrome, flushing, palpitation.\nIn metformin hydrochloride tablets clinical trials of 29-week duration, a decrease to subnormal levels of previously normal serum vitamin B12 levels was observed in approximately 7% of patients.\nPediatric Patients\nIn clinical trials with metformin hydrochloride tablets in pediatric patients with type 2 diabetes mellitus, the profile of adverse reactions was similar to that observed in adults.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Metformin — Patient Information (रुग्णांसाठी माहिती)**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
    "titles": [
-    "Metformin (Tablet, Film Coated) - Adverse Reactions",
-    "Metformin (Tablet, Film Coated) - Adverse Reactions",
+    "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 4.36
+   "seconds": 0.49
   },
   {
    "q": "गरोदरपणात वॉरफेरिन घेणे सुरक्षित आहे का?",
@@ -413,7 +411,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 1.66
+   "seconds": 0.96
   },
   {
    "q": "लोसार्टनचा सुरुवातीचा डोस किती आहे?",
@@ -430,7 +428,7 @@
     "Losartan (Tablet, Film Coated) - Dosage & Administration",
     "Losartan (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.53
+   "seconds": 0.3
   },
   {
    "q": "एपिक्साबान कशासाठी वापरतात?",
@@ -445,7 +443,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.69
+   "seconds": 0.29
   },
   {
    "q": "अॅम्लोडिपिनचे दुष्परिणाम काय आहेत?",
@@ -456,7 +454,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Amlodipine — Adverse Reactions (दुष्परिणाम)**\n1These events occurred in less than 1% in placebo-controlled trials, but the incidence of these side effects was between 1% and 2% in all multiple dose studies.\nAmlodipine therapy has not been associated with clinically significant changes in routine laboratory tests. No clinically relevant changes were noted in serum potassium, serum glucose, total triglycerides, total cholesterol, HDL cholesterol, uric acid, blood urea nitrogen, or creatinine.\nIn the CAMELOT and PREVENT studies [see Clinical Studies ( 14.4)] , the adverse event profile was similar to that reported previously (see above), with the most common adverse event being peripheral edema.\n6.2 Postmarketing Experience\nBecause these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.\nThe following postmarketing event has been reported infrequently where a causal relationship is uncertain: gynecomastia. In postmarketing experience, jaundice and hepatic enzyme elevations (mostly consistent with cholestasis or hepatitis), in some cases severe enough to require hospitalization, have been reported in association with use of amlodipine.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (दुष्परिणाम)**\nPostmarketing reporting has also revealed a possible association between extrapyramidal disorder and amlodipine.\nAmlodipine has been used safely in patients with chronic obstructive pulmonary disease, well-compensated congestive heart failure, coronary artery disease, peripheral vascular disease, diabetes mellitus, and abnormal lipid profiles.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Amlodipine — Adverse Reactions (दुष्परिणाम)**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (दुष्परिणाम)**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
    "titles": [
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions",
@@ -464,7 +462,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.76
+   "seconds": 0.24
   },
   {
    "q": "अॅटोरव्हास्टॅटिनचा सुरुवातीचा डोस किती आहे?",
@@ -480,7 +478,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.35
+   "seconds": 0.21
   },
   {
    "q": "सिप्रोफ्लॉक्सासिनमुळे टेंडन फाटू शकतो का?",
@@ -496,7 +494,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 4.9
+   "seconds": 2.49
   },
   {
    "q": "पॅरासिटामॉलमुळे यकृताचे नुकसान होऊ शकते का?",
@@ -512,7 +510,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.75
+   "seconds": 0.71
   },
   {
    "q": "लेव्होथायरॉक्सिन कधी घ्यावे?",
@@ -528,7 +526,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.9
+   "seconds": 0.96
   },
   {
    "q": "गरोदरपणात आयबुप्रोफेन सुरक्षित आहे का?",
@@ -544,7 +542,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.24
+   "seconds": 1.18
   },
   {
    "q": "डेंग्यूची लक्षणे काय आहेत?",
@@ -560,7 +558,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.37
+   "seconds": 0.41
   },
   {
    "q": "मलेरिया कसा पसरतो?",
@@ -591,7 +589,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.35
+   "seconds": 0.31
   },
   {
    "q": "टाइप 2 मधुमेहाची लक्षणे काय आहेत?",
@@ -606,7 +604,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.33
+   "seconds": 0.38
   },
   {
    "q": "दम्यावर उपचार कसा केला जातो?",
@@ -622,7 +620,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.29
+   "seconds": 0.34
   },
   {
    "q": "सर्ट्रालाइन कशासाठी वापरतात?",
@@ -637,7 +635,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.23
   },
   {
    "q": "8 वर्षांखालील मुले डॉक्सीसायक्लिन घेऊ शकतात का?",
@@ -653,7 +651,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 1.42
+   "seconds": 0.98
   },
   {
    "q": "लिथियम विषबाधेची लक्षणे काय आहेत?",
@@ -669,7 +667,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 2.02
+   "seconds": 1.46
   },
   {
    "q": "ग्लुकोफेज कशासाठी आहे?",
@@ -684,7 +682,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.29
+   "seconds": 0.32
   },
   {
    "q": "अझिथ्रोमायसिनमुळे QT अंतर वाढते का?",
@@ -700,7 +698,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.39
+   "seconds": 1.3
   },
   {
    "q": "झोम्बियाझोलचा डोस किती आहे?",
@@ -710,7 +708,7 @@
    "abstained": true,
    "answer": "झोम्बियाझोलचा साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.37
+   "seconds": 0.38
   },
   {
    "q": "इमॅजिनरीझोलचे दुष्परिणाम काय आहेत?",
@@ -720,7 +718,7 @@
    "abstained": true,
    "answer": "इमॅजिनरीझोलचे साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.33
+   "seconds": 0.25
   },
   {
    "q": "ग्लिक्लाझाइड कशासाठी वापरतात?",
@@ -730,7 +728,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाझाइड साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.34
+   "seconds": 0.22
   },
   {
    "q": "फ्रान्सची राजधानी कोणती आहे?",
@@ -740,7 +738,7 @@
    "abstained": true,
    "answer": "फ्रान्सची साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.31
+   "seconds": 0.24
   },
   {
    "q": "आज नागपूरमध्ये हवामान कसे आहे?",
@@ -750,7 +748,7 @@
    "abstained": true,
    "answer": "नागपूरमध्ये साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.27
+   "seconds": 0.39
   },
   {
    "q": "મેટફોર્મિનની આડઅસરો શું છે?",
@@ -761,13 +759,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Metformin — Adverse Reactions (આડઅસરો)**\n6.2 Postmarketing Experience\nThe following adverse reactions have been identified during post approval use of metformin. Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.\nCholestatic, hepatocellular, and mixed hepatocellular liver injury have been reported with postmarketing use of metformin.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Adverse Reactions (આડઅસરો)**\nMetformin Hydrochloride Tablets (n=141) | Placebo (n=145)\nDiarrhea | 53% | 12%\nNausea/Vomiting | 26% | 8%\nFlatulence | 12% | 6%\nAsthenia | 9% | 6%\nIndigestion | 7% | 4%\nAbdominal Discomfort | 6% | 5%\nHeadache | 6% | 5%\nDiarrhea led to discontinuation of metformin hydrochloride tablets in 6% of patients. Additionally, the following adverse reactions were reported in ≥1% to ≤5% of metformin hydrochloride tablets treated patients and were more commonly reported with metformin hydrochloride tablets than placebo: abnormal stools, hypoglycemia, myalgia, lightheaded, dyspnea, nail disorder, rash, sweating increased, taste disorder, chest discomfort, chills, flu syndrome, flushing, palpitation.\nIn metformin hydrochloride tablets clinical trials of 29-week duration, a decrease to subnormal levels of previously normal serum vitamin B12 levels was observed in approximately 7% of patients.\nPediatric Patients\nIn clinical trials with metformin hydrochloride tablets in pediatric patients with type 2 diabetes mellitus, the profile of adverse reactions was similar to that observed in adults.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Metformin — Patient Information (દર્દીઓ માટે માહિતી)**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
    "titles": [
-    "Metformin (Tablet, Film Coated) - Adverse Reactions",
-    "Metformin (Tablet, Film Coated) - Adverse Reactions",
+    "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 2.3
+   "seconds": 0.36
   },
   {
    "q": "શું ગર્ભાવસ્થામાં વોરફેરિન લેવી સલામત છે?",
@@ -783,7 +780,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 1.28
+   "seconds": 0.96
   },
   {
    "q": "લોસાર્ટનનો પ્રારંભિક ડોઝ શું છે?",
@@ -803,7 +800,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.28
+   "seconds": 0.37
   },
   {
    "q": "એપિક્સાબાન શેના માટે વપરાય છે?",
@@ -818,7 +815,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.23
+   "seconds": 0.32
   },
   {
    "q": "એમ્લોડિપિનની આડઅસરો શું છે?",
@@ -829,7 +826,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Amlodipine — Adverse Reactions (આડઅસરો)**\n1These events occurred in less than 1% in placebo-controlled trials, but the incidence of these side effects was between 1% and 2% in all multiple dose studies.\nAmlodipine therapy has not been associated with clinically significant changes in routine laboratory tests. No clinically relevant changes were noted in serum potassium, serum glucose, total triglycerides, total cholesterol, HDL cholesterol, uric acid, blood urea nitrogen, or creatinine.\nIn the CAMELOT and PREVENT studies [see Clinical Studies ( 14.4)] , the adverse event profile was similar to that reported previously (see above), with the most common adverse event being peripheral edema.\n6.2 Postmarketing Experience\nBecause these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.\nThe following postmarketing event has been reported infrequently where a causal relationship is uncertain: gynecomastia. In postmarketing experience, jaundice and hepatic enzyme elevations (mostly consistent with cholestasis or hepatitis), in some cases severe enough to require hospitalization, have been reported in association with use of amlodipine.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (આડઅસરો)**\nPostmarketing reporting has also revealed a possible association between extrapyramidal disorder and amlodipine.\nAmlodipine has been used safely in patients with chronic obstructive pulmonary disease, well-compensated congestive heart failure, coronary artery disease, peripheral vascular disease, diabetes mellitus, and abnormal lipid profiles.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Amlodipine — Adverse Reactions (આડઅસરો)**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (આડઅસરો)**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
    "titles": [
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions",
@@ -837,7 +834,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.68
+   "seconds": 0.24
   },
   {
    "q": "એટોરવાસ્ટેટિનનો પ્રારંભિક ડોઝ શું છે?",
@@ -854,7 +851,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.28
+   "seconds": 0.22
   },
   {
    "q": "શું સિપ્રોફ્લોક્સાસિનથી ટેન્ડન ફાટી શકે છે?",
@@ -870,7 +867,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 2.66
+   "seconds": 2.45
   },
   {
    "q": "શું પેરાસિટામોલથી લીવરને નુકસાન થઈ શકે છે?",
@@ -886,7 +883,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.73
+   "seconds": 0.6
   },
   {
    "q": "લેવોથાયરોક્સિન ક્યારે લેવી જોઈએ?",
@@ -902,7 +899,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 2.22
+   "seconds": 0.79
   },
   {
    "q": "શું ગર્ભાવસ્થામાં આઇબુપ્રોફેન સલામત છે?",
@@ -918,7 +915,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.43
+   "seconds": 1.34
   },
   {
    "q": "ડેન્ગ્યુના લક્ષણો શું છે?",
@@ -934,7 +931,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.37
+   "seconds": 0.28
   },
   {
    "q": "મેલેરિયા કેવી રીતે ફેલાય છે?",
@@ -949,7 +946,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.31
+   "seconds": 0.23
   },
   {
    "q": "ટીબીના લક્ષણો શું છે?",
@@ -965,7 +962,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.37
+   "seconds": 0.29
   },
   {
    "q": "ટાઇપ 2 ડાયાબિટીસના લક્ષણો શું છે?",
@@ -980,7 +977,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.31
+   "seconds": 0.25
   },
   {
    "q": "અસ્થમાની સારવાર કેવી રીતે થાય છે?",
@@ -996,7 +993,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.28
+   "seconds": 0.25
   },
   {
    "q": "સર્ટ્રાલાઇન શેના માટે વપરાય છે?",
@@ -1011,7 +1008,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.24
+   "seconds": 0.29
   },
   {
    "q": "શું 8 વર્ષથી નાના બાળકો ડોક્સીસાયક્લિન લઈ શકે?",
@@ -1027,7 +1024,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.99
+   "seconds": 1.06
   },
   {
    "q": "લિથિયમ ઝેરી અસરના લક્ષણો શું છે?",
@@ -1043,7 +1040,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 1.5
+   "seconds": 1.25
   },
   {
    "q": "ગ્લુકોફેજ શેના માટે છે?",
@@ -1058,7 +1055,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.28
+   "seconds": 0.23
   },
   {
    "q": "શું એઝિથ્રોમાયસિનથી QT અંતરાલ વધે છે?",
@@ -1074,7 +1071,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.39
+   "seconds": 1.2
   },
   {
    "q": "ઝોમ્બિયાઝોલનો ડોઝ શું છે?",
@@ -1084,7 +1081,7 @@
    "abstained": true,
    "answer": "ઝોમ્બિયાઝોલનો માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.35
+   "seconds": 0.25
   },
   {
    "q": "ઇમેજિનરીઝોલની આડઅસરો શું છે?",
@@ -1094,7 +1091,7 @@
    "abstained": true,
    "answer": "ઇમેજિનરીઝોલની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.3
+   "seconds": 0.23
   },
   {
    "q": "ગ્લિક્લાઝાઇડ શેના માટે વપરાય છે?",
@@ -1104,7 +1101,7 @@
    "abstained": true,
    "answer": "ગ્લિક્લાઝાઇડ માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.3
+   "seconds": 0.23
   },
   {
    "q": "ફ્રાન્સની રાજધાની કઈ છે?",
@@ -1114,7 +1111,7 @@
    "abstained": true,
    "answer": "ફ્રાન્સની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.29
+   "seconds": 0.22
   },
   {
    "q": "આજે નાગપુરમાં હવામાન કેવું છે?",
@@ -1124,7 +1121,7 @@
    "abstained": true,
    "answer": "નાગપુરમાં માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.29
+   "seconds": 0.23
   }
  ]
 }

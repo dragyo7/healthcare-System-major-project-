@@ -45,3 +45,17 @@ def test_refuses_unknown_and_unnamed():
 
 def test_missed_dose_is_never_guessed():
     assert A.answer("What if I miss a dose of warfarin?")["abstained"]
+
+
+def test_side_effects_quote_the_common_ones_and_their_table():
+    chunks = [
+        chunk("a-c0", "Adverse Reactions", "Rare post-marketing side effects: gynecomastia.", "Amlodipine"),
+        chunk("a-c1", "Adverse Reactions", "The most commonly reported side effects are as follows:", "Amlodipine"),
+        chunk("a-c2", "Adverse Reactions", "Edema | 10.8 Dizziness | 3.4", "Amlodipine"),
+        chunk("a-c3", "Adverse Reactions", "Other events: jaundice.", "Amlodipine"),  # >3: no whole-section quote
+        chunk("m-c0", "Adverse Reactions", "Lactic acidosis has been reported.", "Metformin"),
+    ]
+    a = LabelAnswerer(chunks, FirstK())
+    assert [c["chunk_id"] for c in a.answer("What are the side effects of amlodipine?")["quotes"]] == ["a-c1", "a-c2"]
+    # No passage names the common reactions: rank the section as before.
+    assert [c["chunk_id"] for c in a.answer("metformin side effects")["quotes"]] == ["m-c0"]

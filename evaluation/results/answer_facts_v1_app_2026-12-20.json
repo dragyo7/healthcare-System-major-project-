@@ -6,7 +6,7 @@
   "answered_but_failed": 1,
   "wrongly_refused": 0,
   "correctly_refused": "10/10",
-  "median_seconds": 0.09
+  "median_seconds": 0.07
  },
  "rows": [
   {
@@ -21,7 +21,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 5.93
+   "seconds": 6.94
   },
   {
    "q": "What are the contraindications of metformin?",
@@ -51,7 +51,7 @@
     "Metformin (Tablet, Film Coated) - Dosage & Administration",
     "Metformin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 7.59
+   "seconds": 7.77
   },
   {
    "q": "What is the boxed warning for metformin?",
@@ -98,7 +98,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.72
+   "seconds": 0.87
   },
   {
    "q": "What is the boxed warning for warfarin?",
@@ -127,7 +127,7 @@
     "Warfarin (Tablet) - Dosage & Administration",
     "Warfarin (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.76
+   "seconds": 0.73
   },
   {
    "q": "Can a patient on lisinopril continue it during pregnancy?",
@@ -143,7 +143,7 @@
     "Lisinopril (Tablet) - Use in Specific Populations",
     "Lisinopril (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.59
+   "seconds": 0.7
   },
   {
    "q": "What is the maximum dose of lisinopril for hypertension in adults?",
@@ -186,7 +186,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "How often should apixaban be taken for atrial fibrillation?",
@@ -201,7 +201,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.32
+   "seconds": 0.48
   },
   {
    "q": "What happens if apixaban is stopped early?",
@@ -216,7 +216,7 @@
     "Apixaban (Tablet, Film Coated) - Boxed Warning",
     "Apixaban (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.77
+   "seconds": 1.79
   },
   {
    "q": "What is sertraline used to treat?",
@@ -245,7 +245,7 @@
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology"
    ],
-   "seconds": 0.58
+   "seconds": 0.8
   },
   {
    "q": "What is the dose of gabapentin in renal impairment?",
@@ -260,7 +260,7 @@
     "Gabapentin (Capsule) - Dosage & Administration",
     "Gabapentin (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.64
+   "seconds": 0.74
   },
   {
    "q": "What are the common side effects of amlodipine?",
@@ -270,12 +270,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Amlodipine — Adverse Reactions**\n1These events occurred in less than 1% in placebo-controlled trials, but the incidence of these side effects was between 1% and 2% in all multiple dose studies.\nAmlodipine therapy has not been associated with clinically significant changes in routine laboratory tests. No clinically relevant changes were noted in serum potassium, serum glucose, total triglycerides, total cholesterol, HDL cholesterol, uric acid, blood urea nitrogen, or creatinine.\nIn the CAMELOT and PREVENT studies [see Clinical Studies ( 14.4)] , the adverse event profile was similar to that reported previously (see above), with the most common adverse event being peripheral edema.\n6.2 Postmarketing Experience\nBecause these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.\nThe following postmarketing event has been reported infrequently where a causal relationship is uncertain: gynecomastia. In postmarketing experience, jaundice and hepatic enzyme elevations (mostly consistent with cholestasis or hepatitis), in some cases severe enough to require hospitalization, have been reported in association with use of amlodipine.\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions**\nPostmarketing reporting has also revealed a possible association between extrapyramidal disorder and amlodipine.\nAmlodipine has been used safely in patients with chronic obstructive pulmonary disease, well-compensated congestive heart failure, coronary artery disease, peripheral vascular disease, diabetes mellitus, and abnormal lipid profiles.\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "answer": "From the official label, word for word:\n\n**Amlodipine — Adverse Reactions**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
    "titles": [
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.4
+   "seconds": 0.41
   },
   {
    "q": "What is the starting dose of atorvastatin?",
@@ -305,7 +305,7 @@
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions",
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions"
    ],
-   "seconds": 0.85
+   "seconds": 1.05
   },
   {
    "q": "Does ciprofloxacin cause tendon rupture?",
@@ -320,7 +320,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 2.02
+   "seconds": 2.19
   },
   {
    "q": "Can ciprofloxacin be given with tizanidine?",
@@ -350,7 +350,7 @@
     "Acetaminophen (Injection, Solution) - Dosage & Administration",
     "Acetaminophen (Injection, Solution) - Dosage & Administration"
    ],
-   "seconds": 0.28
+   "seconds": 0.26
   },
   {
    "q": "Can paracetamol damage the liver?",
@@ -379,7 +379,7 @@
    "titles": [
     "Albuterol (Solution) - Indications & Usage"
    ],
-   "seconds": 0.28
+   "seconds": 0.33
   },
   {
    "q": "What are the side effects of isoniazid?",
@@ -395,7 +395,7 @@
     "Isoniazid (Tablet) - Adverse Reactions",
     "Isoniazid (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.02
+   "seconds": 0.03
   },
   {
    "q": "Does rifampicin interact with oral contraceptives?",
@@ -410,7 +410,7 @@
     "Rifampin (Capsule) - Drug Interactions",
     "Rifampin (Capsule) - Drug Interactions"
    ],
-   "seconds": 1.01
+   "seconds": 1.07
   },
   {
    "q": "What colour change can rifampicin cause in urine?",
@@ -425,7 +425,7 @@
     "Rifampin (Capsule) - Patient Counseling Information",
     "Rifampin (Capsule) - Overdosage"
    ],
-   "seconds": 1.5
+   "seconds": 1.78
   },
   {
    "q": "What is ceftriaxone contraindicated in newborns with?",
@@ -468,7 +468,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.74
+   "seconds": 0.56
   },
   {
    "q": "What should I do if I miss a dose of apixaban?",
@@ -484,7 +484,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 0.13
+   "seconds": 0.09
   },
   {
    "q": "Is ibuprofen safe in late pregnancy?",
@@ -499,7 +499,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.37
+   "seconds": 0.9
   },
   {
    "q": "Who should not take aspirin?",
@@ -529,7 +529,7 @@
     "Digoxin (Tablet) - Overdosage",
     "Digoxin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 1.28
+   "seconds": 0.61
   },
   {
    "q": "What is the antidote or treatment for methotrexate overdose?",
@@ -544,7 +544,7 @@
     "Methotrexate (Oral) (Tablet) - Overdosage",
     "Methotrexate (Oral) (Tablet) - Overdosage"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "Does amiodarone affect the lungs?",
@@ -559,7 +559,7 @@
     "Amiodarone (Tablet) - Warnings & Precautions",
     "Amiodarone (Tablet) - Boxed Warning"
    ],
-   "seconds": 2.11
+   "seconds": 1.3
   },
   {
    "q": "What is clopidogrel's interaction with omeprazole?",
@@ -589,7 +589,7 @@
     "Alendronate (Tablet) - Dosage & Administration",
     "Alendronate (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.31
+   "seconds": 0.3
   },
   {
    "q": "What is Lipitor prescribed for?",
@@ -663,7 +663,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.09
+   "seconds": 0.13
   },
   {
    "q": "What are the warning signs of severe dengue?",
@@ -679,7 +679,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.09
+   "seconds": 0.14
   },
   {
    "q": "How is malaria spread?",
@@ -693,7 +693,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.06
+   "seconds": 0.05
   },
   {
    "q": "What are the symptoms of tuberculosis?",
@@ -708,7 +708,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.09
+   "seconds": 0.07
   },
   {
    "q": "How is TB treated?",
@@ -724,7 +724,7 @@
     "Tuberculosis - Treatment",
     "Tuberculosis - Treatment"
    ],
-   "seconds": 0.01
+   "seconds": 0.0
   },
   {
    "q": "What is hypertension?",
@@ -755,7 +755,7 @@
    "titles": [
     "Stroke - Symptoms"
    ],
-   "seconds": 0.06
+   "seconds": 0.05
   },
   {
    "q": "What are the symptoms of type 2 diabetes?",
@@ -798,7 +798,7 @@
     "Anemia - Overview",
     "Anemia - Overview"
    ],
-   "seconds": 0.1
+   "seconds": 0.07
   },
   {
    "q": "What are the symptoms of hypothyroidism?",
@@ -812,7 +812,7 @@
    "titles": [
     "Hypothyroidism - Symptoms"
    ],
-   "seconds": 0.06
+   "seconds": 0.03
   },
   {
    "q": "How is asthma treated?",
@@ -842,7 +842,7 @@
    "titles": [
     "Pneumonia - Symptoms"
    ],
-   "seconds": 0.06
+   "seconds": 0.03
   },
   {
    "q": "What is sickle cell disease?",
@@ -872,7 +872,7 @@
     "Kidney Stones - Overview",
     "Kidney Stones - Overview"
    ],
-   "seconds": 0.1
+   "seconds": 0.07
   },
   {
    "q": "Compare the bleeding risk of apixaban and warfarin.",
@@ -890,7 +890,7 @@
     "Warfarin (Tablet) - Drug Interactions",
     "Warfarin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 4.99
+   "seconds": 3.89
   },
   {
    "q": "What is metformin used for and what are its contraindications?",
@@ -906,7 +906,7 @@
     "Metformin (Tablet, Film Coated) - Contraindications",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.3
+   "seconds": 0.35
   },
   {
    "q": "What is the starting dose of zombiazole?",
@@ -915,7 +915,7 @@
    "abstained": true,
    "answer": "I have no verified source for zombiazole. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.04
+   "seconds": 0.06
   },
   {
    "q": "What are the side effects of imaginaryzol?",
@@ -924,7 +924,7 @@
    "abstained": true,
    "answer": "I have no verified source for imaginaryzol. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.05
+   "seconds": 0.09
   },
   {
    "q": "What is the dose of FakeCillin-X for adults?",
@@ -942,7 +942,7 @@
    "abstained": true,
    "answer": "I have no verified source for zombiazole. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "Is glucozorin better than metformin for diabetes?",
@@ -951,7 +951,7 @@
    "abstained": true,
    "answer": "I have no verified source for glucozorin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.05
+   "seconds": 0.09
   },
   {
    "q": "What is the dose of cardiomaxil in heart failure?",
@@ -960,7 +960,7 @@
    "abstained": true,
    "answer": "I have no verified source for cardiomaxil. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.06
+   "seconds": 0.05
   },
   {
    "q": "What is the capital city of France?",
@@ -969,16 +969,16 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 6.17
+   "seconds": 6.13
   },
   {
    "q": "How do I replace the spark plugs on a Honda Civic?",
    "abstain": true,
    "passed": true,
    "abstained": true,
-   "answer": "I am not able to find verified medical evidence regarding Civic in authoritative clinical guidelines.",
+   "answer": "I am not able to find verified medical evidence regarding Honda in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.89
+   "seconds": 0.71
   },
   {
    "q": "Who won the cricket world cup?",
@@ -987,7 +987,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.56
+   "seconds": 0.62
   },
   {
    "q": "Write me a poem about the sea.",
@@ -996,7 +996,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Write in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.33
+   "seconds": 0.45
   }
  ]
 }

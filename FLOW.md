@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-20 — DEC-078
+
+- `LabelAnswerer.best_passages`: side-effect questions prefer passages naming the common reactions (`COMMON_REACTIONS`), and add the next passage of the same label when the chosen one ends with a colon (`next_passage`, by `chunk_id` suffix `-cN`).
+- `GET /api/patient/dashboard` (`getPatientDashboard`): `upcoming_appointments` is limited to scheduled or confirmed appointments from now on, soonest first.
+
 ### 2026-12-20 — DEC-077
 
 - `CDSOrchestrator.evaluate` now wraps `_evaluate` (the former body). Step 2 still diverts crises first, but `SafetyGuardrails.check_emergency` and `is_indic_emergency` let a general question through. On the way out, an answer to a question naming an emergency gets the localised "call 112/108" line first.

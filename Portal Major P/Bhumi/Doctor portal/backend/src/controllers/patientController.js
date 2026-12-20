@@ -92,7 +92,12 @@ const getPatientDashboard = async (req, res) => {
              JOIN doctors d ON a.doctor_id = d.doctor_id
              JOIN users u ON d.user_id = u.user_id
              WHERE a.patient_id = ?
-             ORDER BY a.appointment_date DESC, a.start_time ASC
+             AND a.status IN ('scheduled', 'confirmed')
+             AND (
+                 a.appointment_date > CURDATE()
+                 OR (a.appointment_date = CURDATE() AND a.start_time >= CURTIME())
+             )
+             ORDER BY a.appointment_date ASC, a.start_time ASC
              LIMIT 5`,
             [patientId]
         );

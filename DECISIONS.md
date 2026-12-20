@@ -2455,3 +2455,24 @@
 - **Changed tests**: the pair-safety test stub now uses the real `SafetyGuardrails` instead of one that never detects an emergency.
 - **Not changed**: FAISS index, models, BM25, reranker, thresholds, verifier, prompt-injection logic.
 - **Verification**: `python evaluation/run_emergency_triage.py`, `python evaluation/run_answer_facts.py app evaluation/datasets/<set>.json`, `python -m pytest rag_module/tests/ cds_module/ multilingual_module tests/test_clinical_knowledge_ingestion.py -q`.
+
+### DEC-078: Side-Effect Questions Quote the Common Reactions; Patient Dashboard Lists Only Upcoming Visits
+- **Date**: 2026-12-20
+- **Status**: **Implemented and tested; not clinically validated**
+- **Context**: Found while testing the app in a browser. "What are the side effects of amlodipine?" quoted a footnote about reactions under 1%, not the common ones (edema, dizziness, flushing). The rerankers favour any passage containing the words "side effects", often a list of rare post-marketing reports. None of the three answer benchmarks had a side-effect question. Separately, the patient dashboard's "Upcoming Clinical Appointments" showed the last five appointments of any status, including past, completed and cancelled ones.
+- **Decision**:
+  - `LabelAnswerer.best_passages`: for side-effect questions, passages that name the common reactions ("most common adverse reactions", "common side effects", "most commonly reported side effects") are ranked first, top two. When the best one ends with a colon ("are as follows:"), the next passage of the same label is quoted with it, because it holds the table. Without such a passage, ranking is unchanged.
+  - `getPatientDashboard`: only `scheduled`/`confirmed` appointments from now on, soonest first, the same filter the doctor's count already used.
+- **Alternatives**: Matching a bare "most common" was rejected: it picked "high blood pressure is the most common cause of LVH" for losartan. Widening the pattern to "more common than placebo" would fix cetirizine, but was not done: that would be tuning to a question set written by the same person.
+- **Results** (new set `evaluation/datasets/answer_facts_side_effects_v1.json`, 20 questions, written before the change; each expected fact was checked to appear in that medicine's own label):
+
+  | Set | Before | After |
+  |---|---|---|
+  | `answer_facts_side_effects_v1` | 15/20 | 18/20 |
+  | `answer_facts_v1` | 59/60 | 59/60 |
+  | `answer_facts_heldout_v1` | 48/50 | 48/50 |
+  | `answer_facts_multilingual_v1` | 60/60 | 60/60 |
+
+  Refusals unchanged (10/10, 10/10, 15/15). Remaining side-effect failures: cetirizine (its label says "more common than placebo") and prednisone (its label lists reactions alphabetically without naming common ones). The side-effect set was written by the developer, so it is not an unseen test.
+- **Not changed**: FAISS index, models, BM25, reranker, thresholds, verifier, triage, injection logic.
+- **Verification**: `python evaluation/run_answer_facts.py app evaluation/datasets/<set>.json`; `python -m pytest cds_module/test_label_answerer.py -q` (new test `test_side_effects_quote_the_common_ones_and_their_table`); `node scratch/test_patient_and_discharge.js` (new check 5b, failed before the fix with 5 past or closed appointments listed).
