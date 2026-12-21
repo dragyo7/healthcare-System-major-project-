@@ -394,7 +394,7 @@ export default function ReceptionistAppointments() {
                 >
                   {doctors.map((d) => (
                     <option key={d.doctor_id} value={d.doctor_id}>
-                      {formatDoctorName(d.name)} ({d.specialization || "Clinical Specialist"})
+                      {formatDoctorName(d.full_name || d.name)} ({d.specialization || "Clinical Specialist"})
                     </option>
                   ))}
                 </select>

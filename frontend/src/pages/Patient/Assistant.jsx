@@ -5,7 +5,7 @@ import { Bot, User, Send, Loader2, AlertTriangle, ShieldAlert, BookOpen, Globe, 
 import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function PatientAssistant() {
-  const { language: globalLanguage } = useLanguage();
+  const { language: globalLanguage, t } = useLanguage();
   const [language, setLanguage] = useState(globalLanguage && globalLanguage !== "en" ? globalLanguage : "auto");
   const [corpusTarget, setCorpusTarget] = useState(() => {
     // Corpus choice is a developer option; production always uses the default index.
@@ -30,6 +30,15 @@ export default function PatientAssistant() {
   const [careContext, setCareContext] = useState({ discharge: null, medications: [] });
   const activeRequestRef = useRef(0);
   const mountedRef = useRef(true);
+  const listRef = useRef(null);
+
+  // Keep the newest message in view; on a phone the reply otherwise lands below the fold (DEC-091)
+  useEffect(() => {
+    // Align the start of the newest message (where an allergy warning sits) with the top of the list
+    const list = listRef.current;
+    const last = list && list.lastElementChild;
+    if (last) list.scrollTop += last.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  }, [messages]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -267,7 +276,7 @@ export default function PatientAssistant() {
 
       {/* Chat Messages Frame */}
       <div className="rounded-xl border border-border bg-card p-4 sm:p-6 shadow-sm min-h-[460px] flex flex-col justify-between space-y-4">
-        <div className="space-y-4 overflow-y-auto max-h-[520px] pr-2">
+        <div ref={listRef} className="space-y-4 overflow-y-auto max-h-[520px] pr-2">
           {messages.map((msg, idx) => {
             const isUser = msg.role === "user";
             return (
@@ -288,6 +297,18 @@ export default function PatientAssistant() {
                       : "bg-muted/50 border border-border/80 text-foreground rounded-tl-none shadow-sm space-y-3"
                   }`}
                 >
+                  {/* Allergy contraindication from the patient's record, shown before the quoted text (found on Android, DEC-091) */}
+                  {!isUser && (msg.safety_alerts || []).filter((a) => a.startsWith("ALLERGY CONTRAINDICATION")).map((a, aIdx) => (
+                    <div key={`allergy-${aIdx}`} role="alert" className="p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-1">
+                      <p className="font-bold flex items-center gap-1.5">
+                        <AlertOctagon className="w-4 h-4 text-rose-600" />
+                        {t("Allergy warning from your medical record")}
+                      </p>
+                      <p>{a.replace(/^ALLERGY CONTRAINDICATION:\s*/, "")}</p>
+                      <p className="font-semibold">{t("Talk to your doctor or pharmacist before taking this medicine.")}</p>
+                    </div>
+                  ))}
+
                   {isUser ? (
                     <p className="whitespace-pre-wrap">{msg.content}</p>
                   ) : (

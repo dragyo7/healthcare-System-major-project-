@@ -435,6 +435,15 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-091
+
+- Android `MainActivity.onCreate` → `OnBackPressedDispatcher` callback: `WebView.canGoBack()` → `goBack()`, else the default (leave the app). `Login.handleSubmit` and `DashboardLayout.handleLogout` navigate with `{ replace: true }`.
+- `GET /api/patient/medical-history` (and the second patient endpoint returning symptoms) → `withSymptomName(rows)` adds `symptom_name`.
+- `detect_language` → romanized-Hindi score is 0 when only English-word markers (`ENGLISH_WORD_MARKERS`) matched.
+- Doctor `CDS.jsx`: `response.safety_alerts` starting `ALLERGY CONTRAINDICATION` → banner above the answer; patient-list load failure → `setError(...)`.
+- Patient `Assistant.jsx`: each bot message renders its allergy `safety_alerts`; `useEffect([messages])` scrolls the list so the newest message starts at the top.
+- Reception `Appointments.jsx` doctor option → `full_name || name`; doctor `Discharge.jsx` warning signs `required`.
+
 ### 2026-12-21 — DEC-090
 
 - Express `knowledgeController.publish`/`rollback` → `withReleaseLock` (dedicated pool connection, `GET_LOCK`) → `reconcile()` (`runAdmin stats` → insert versions from `releases[*]` (`release.json`) → digest check) → re-check proposals → `runAdmin publish|rollback --performed-by --recover-stale` → version row and statuses (`published_by`, `published_at`) → `RELEASE_LOCK`. `publish` refuses the reviewer; `rollback` refuses targets whose live proposals are not live now.

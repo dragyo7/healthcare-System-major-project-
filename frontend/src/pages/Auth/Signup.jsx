@@ -289,6 +289,8 @@ export default function Signup() {
                   ? t("Register as an attending physician for immediate Clinical Decision Support access.")
                   : roleTab === "patient"
                   ? t("Create a personal patient care account to access health records.")
+                  : roleTab === "pharmacist"
+                  ? t("Register as a pharmacist. Access starts after staff approval and a granted knowledge permission.")
                   : t("Administrative front desk access for hospital reception staff.")}
               </p>
             </div>

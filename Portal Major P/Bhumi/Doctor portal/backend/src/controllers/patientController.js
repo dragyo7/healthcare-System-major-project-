@@ -143,6 +143,9 @@ const getPatientDashboard = async (req, res) => {
     }
 };
 
+// Same symptom shape as the doctor dossier (doctorController): screens read symptom_name.
+const withSymptomName = (rows) => rows.map((s) => ({ ...s, symptom_name: s.symptoms || s.description || "Unspecified symptom" }));
+
 /**
  * GET /api/patient/medical-history
  * Authorized medical records, symptoms, and lab reports.
@@ -182,7 +185,7 @@ const getPatientMedicalHistory = async (req, res) => {
 
         return res.status(200).json({
             medical_history: medicalHistory,
-            symptoms: symptoms,
+            symptoms: withSymptomName(symptoms),
             reports: reports
         });
     } catch (error) {
@@ -878,7 +881,7 @@ const evaluatePatientCDS = async (req, res) => {
         const rawData = {
             patient: ownPatient,
             medical_history: medicalHistory,
-            symptoms: symptoms,
+            symptoms: withSymptomName(symptoms),
             medical_reports: reports,
             prescriptions: prescriptions,
             discharge: discharges.length > 0 ? discharges[0] : null

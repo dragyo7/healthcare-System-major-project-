@@ -71,6 +71,9 @@ ROMANIZED_HINDI_MARKERS = {
     "khurak", "sharab"
 }
 
+# Romanized Hindi markers that are also everyday English words ("show me", "my pet")
+ENGLISH_WORD_MARKERS = {"me", "pet", "din", "le"}
+
 # Distinctive grammatical markers for Gujarati
 GUJARATI_MARKERS = {
     # Auxiliary verbs & copulas
@@ -118,6 +121,9 @@ def detect_language(text: str) -> Dict[str, Any]:
         tokens_lower = [re.sub(r"^[\s,.!?।;:\"'()\[\]{}]+|[\s,.!?।;:\"'()\[\]{}]+$", "", t).lower() for t in raw.split()]
         rom_marathi_score = sum(1 for t in tokens_lower if t in ROMANIZED_MARATHI_MARKERS)
         rom_hindi_score = sum(1 for t in tokens_lower if t in ROMANIZED_HINDI_MARKERS)
+        # Markers that are also English words count only next to a marker that is not
+        if not any(t in ROMANIZED_HINDI_MARKERS - ENGLISH_WORD_MARKERS for t in tokens_lower):
+            rom_hindi_score = 0
 
         if rom_marathi_score > rom_hindi_score:
             return {

@@ -332,8 +332,10 @@ export default function DoctorDischarge() {
                   <ShieldAlert className="w-3.5 h-3.5" />
                   {t("Red-Flag Warning Signs (Urgent ER Escalation)") || "Red-Flag Warning Signs (Urgent ER Escalation)"}
                 </label>
+                {/* required like the backend (doctorController: warning_signs are required); found on Android, DEC-091 */}
                 <textarea
                   rows={2}
+                  required
                   placeholder="Severe chest tightness, sudden shortness of breath, systolic BP > 180 mmHg."
                   value={formData.warning_signs}
                   onChange={(e) => setFormData({ ...formData, warning_signs: e.target.value })}

@@ -76,6 +76,8 @@ export default function DoctorCDS() {
         }
       } catch (err) {
         console.error("Failed to load patients for CDS:", err);
+        // Without a patient there is no allergy or medicine screening, so say so (found offline on Android, DEC-091)
+        setError("Could not load your patient list, so answers will not be checked against a patient's allergies or medicines. Check the connection and reopen this screen.");
       }
     }
     init();
@@ -362,6 +364,17 @@ export default function DoctorCDS() {
                   </div>
                 </div>
               )}
+
+              {/* Allergy contraindications lead the result: the quoted answer below can be about something else (found on Android, DEC-091) */}
+              {(response.safety_alerts || []).filter((a) => a.startsWith("ALLERGY CONTRAINDICATION")).map((a, idx) => (
+                <div key={`allergy-${idx}`} role="alert" className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-start gap-3">
+                  <AlertOctagon className="h-5 w-5 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-bold text-sm">Allergy Contraindication</h3>
+                    <p className="text-xs mt-1">{a.replace(/^ALLERGY CONTRAINDICATION:\s*/, "")}</p>
+                  </div>
+                </div>
+              ))}
 
               {/* Synthesized Clinical Answer */}
               <div className="space-y-2">

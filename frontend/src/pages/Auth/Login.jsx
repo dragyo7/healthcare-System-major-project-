@@ -69,11 +69,11 @@ export default function Login() {
       const { data } = await signIn(demoEmail, demoPass, selectedRole);
       const userRole = data?.user?.role || selectedRole;
       if (userRole === "doctor") {
-        navigate("/doctor");
+        navigate("/doctor", { replace: true });
       } else if (userRole === "receptionist") {
-        navigate("/receptionist");
+        navigate("/receptionist", { replace: true });
       } else {
-        navigate("/patient");
+        navigate("/patient", { replace: true });
       }
     } catch (err) {
       setError(err?.message || t("Authentication failed. Please check credentials."));
@@ -107,13 +107,13 @@ export default function Login() {
       const userRole = data?.user?.role || role;
 
       if (userRole === "doctor") {
-        navigate("/doctor");
+        navigate("/doctor", { replace: true });
       } else if (userRole === "pharmacist") {
-        navigate("/knowledge");
+        navigate("/knowledge", { replace: true });
       } else if (userRole === "receptionist") {
-        navigate("/receptionist");
+        navigate("/receptionist", { replace: true });
       } else {
-        navigate("/patient");
+        navigate("/patient", { replace: true });
       }
     } catch (err) {
       setError(err?.message || t("Authentication failed. Please check credentials."));
@@ -394,6 +394,11 @@ export default function Login() {
                   >
                     {showPassword ? t("Hide") : t("Show")}
                   </button>
+                </div>
+                <div className="mt-1.5 text-right">
+                  <Link to="/forgot-password" className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
+                    {t("Forgot password?")}
+                  </Link>
                 </div>
               </div>
 

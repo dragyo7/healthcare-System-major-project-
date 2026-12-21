@@ -2661,3 +2661,22 @@
   - Route census, 325 benchmark questions: quote answerer 301 (267 answered), earlier steps 12, frozen RAG 12 (all abstained).
   - PR #1 head `fe36f4a` (before these changes): 4/4 checks green, mergeable.
   - Primary `rag_healthcare` data files unchanged (MD5, 18 files); real knowledge data unchanged.
+
+### DEC-091: Fixes From Hands-On Android Emulator Testing
+- **Date**: 2026-12-22
+- **Status**: **Implemented; verified on a Pixel 8 emulator (Android 15, API 35) against the test backend and `rag_healthcare_test`, and in a desktop browser.**
+- **Context**: Every role was driven through the debug APK with real taps and typing (`tests/android/`), screenshots in `docs/testing/android/`. Each defect below was reproduced on the device, fixed, rebuilt, reinstalled and repeated.
+- **Decision** (one fix per defect, smallest change at the cause):
+  1. *No way to reset a password*: the "Forgot password?" link on the sign-in form was lost in the `4453c81` consolidation; restored (`Login.jsx`). The reset flow itself already worked.
+  2. *Pharmacist signup said "receptionist"*: the subtitle had no pharmacist case; added (`Signup.jsx`, translations).
+  3. *Patient Medical History showed "Severity: Moderate" with no symptom*: patient endpoints returned `symptoms` without the `symptom_name` field the screens read (the doctor dossier had it); `withSymptomName` in `patientController.js`. Test 6b in `scratch/test_patient_and_discharge.js`.
+  4. *Doctor CDS: allergy contraindication two screens below a GROUNDED answer*: a red banner for each `ALLERGY CONTRAINDICATION` safety alert above the answer (`CDS.jsx`).
+  5. *Patient assistant never showed safety alerts* (stored, not rendered), and on a phone the reply landed below the fold: an allergy warning box at the top of each reply, and the list scrolls to the start of the newest message (`Assistant.jsx`).
+  6. *"show me …" answered with a Hindi refusal*: the romanized-Hindi markers "me", "pet", "din", "le" are also English words; they now count only next to another Hindi marker (`multilingual_module/detector.py`, test `test_07b`).
+  7. *Every doctor shown as "Dr. Physician" when booking*: the reception scheduling dropdown read `d.name`, the API sends `full_name` (`Receptionist/Appointments.jsx`, same pattern as the roster page).
+  8. *Discharge without red-flag warning signs failed with a message at the top of a long form*: the backend requires `warning_signs`; the field is now `required`, so the form stops at it (`Doctor/Discharge.jsx`).
+  9. *Android Back left the app from any screen*: `MainActivity` registers an `OnBackPressedCallback` that goes back in the WebView history and leaves the app only from the first screen. Sign-in and sign-out navigate with `replace`, so Back from a dashboard does not return to the sign-in form (`Login.jsx`, `DashboardLayout.jsx`).
+  10. *CDS offline: empty patient list, no message*: without a patient there is no allergy or medicine screening, so the failure is now shown (`CDS.jsx`).
+- **Alternatives rejected**: `@capacitor/app` for Back (a new dependency for ten lines of platform API); scrolling to the bottom of the chat (puts the end of a long label quote in view and hides the allergy warning above it); translating the clinician alert text for patients (alert text comes from the gateway; changing it there affects the doctor view and tests — left as a limitation).
+- **Trade-offs**: WebView history from before a sign-out is kept, so Back after signing in as another user can reach an older screen; route guards still refuse it. The CDS Retry button re-runs the query, not the patient load; the message says to reopen the screen.
+- **Not changed**: frozen RAG, index, thresholds, release network security (cleartext only for loopback hosts; mixed content allowed only in debuggable builds).

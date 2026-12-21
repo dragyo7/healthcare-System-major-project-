@@ -40,7 +40,7 @@ export default function DashboardLayout({ children, role }) {
 
   const handleLogout = async () => {
     await signOut();
-    navigate("/login");
+    navigate("/login", { replace: true });
   };
 
   return (
