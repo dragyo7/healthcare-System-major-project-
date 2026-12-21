@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Mail, Lock, User, Phone, Globe, Sun, Moon, CheckCircle2, AlertCircle, GraduationCap, Award, FileBadge } from "lucide-react";
+import { authApi } from "../../api/authApi";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { useTheme } from "../../contexts/ThemeContext";
@@ -86,6 +87,18 @@ export default function Signup() {
             navigate("/doctor");
           }, 800);
         }
+      } else if (roleTab === "pharmacist") {
+        await authApi.signupPharmacist({
+          full_name: fullName.trim(),
+          email: email.trim().toLowerCase(),
+          password,
+          phone: phone.trim() || undefined,
+          terms_accepted: true,
+        });
+        setSuccess(true);
+        setTimeout(() => {
+          navigate("/login?pending_approval=true&role=pharmacist");
+        }, 1200);
       } else if (roleTab === "receptionist") {
         const res = await signUpReceptionist({
           full_name: fullName.trim(),
@@ -306,7 +319,7 @@ export default function Signup() {
             </div>
 
             {/* Role Switch Grid */}
-            <div className="grid grid-cols-3 gap-2 mb-4" role="group">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4" role="group">
               <button
                 type="button"
                 onClick={() => {
@@ -342,6 +355,18 @@ export default function Signup() {
                 <span className="role-card-symbol">▦</span>
                 <span className="text-xs font-bold">{t("Reception")}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRoleTab("pharmacist");
+                  setError("");
+                }}
+                className={`role-card-btn ${roleTab === "pharmacist" ? "selected" : ""}`}
+              >
+                <span className="role-card-symbol">℞</span>
+                <span className="text-xs font-bold">{t("Pharmacist")}</span>
+              </button>
             </div>
 
             {/* Success & Error Messages */}
@@ -351,6 +376,8 @@ export default function Signup() {
                 <span>
                   {roleTab === "doctor"
                     ? t("Doctor account registered successfully! Entering clinician workspace...")
+                    : roleTab === "pharmacist"
+                    ? t("Pharmacist registration received. Access is pending administration approval.")
                     : roleTab === "receptionist"
                     ? t("Receptionist account registered successfully! Entering administrative front desk...")
                     : t("Patient account registered successfully! Entering patient portal...")}
@@ -557,6 +584,8 @@ export default function Signup() {
                     <span>
                       {roleTab === "doctor"
                         ? t("Register as Attending Doctor")
+                        : roleTab === "pharmacist"
+                        ? t("Register as Pharmacist")
                         : roleTab === "receptionist"
                         ? t("Register as Front Desk Staff")
                         : t("Create Patient Account")}{" "}

@@ -15,6 +15,8 @@ export default function GuestRoute({ children }) {
       dest = "/patient";
     } else if (user.role === "receptionist") {
       dest = "/receptionist";
+    } else if (user.role === "pharmacist") {
+      dest = "/knowledge";
     }
     return <Navigate to={dest} replace />;
   }

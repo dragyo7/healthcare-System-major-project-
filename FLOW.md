@@ -435,6 +435,14 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-089
+
+- Express: `/api/knowledge` (`knowledgeRoutes.js`). `authenticateKnowledgeUser` checks the JWT, the account (doctor, pharmacist or receptionist; approved; not disabled) and loads active grants from `knowledge_permission_grants`; `requireKnowledgePermission` refuses and audits. Handlers in `knowledgeController.js` change proposal status with conditional updates and write `knowledge_audit_log`; `knowledgeService.runAdmin` runs `scripts/knowledge_admin.py` with `execFile`. Pharmacist signup/login in `authController.js`.
+- Python: `knowledge_admin.py` `draft-source` → `add_knowledge_source.py --out data/knowledge_drafts/<id>`; `validate-*`; `preview` (answerer over the draft only); `publish`/`rollback` → `release()`: staging copy → `rebuild_sources()` (check) → snapshot to `data/knowledge_versions/<N>` → `os.replace` swap with restore on failure.
+- Gateway: `CDSOrchestrator.label_answerer` reloads when `candidate_chunks.json`, the manifest or the names file change. `KNOWLEDGE_DATA_ROOT` moves the data root for tests.
+- Build: `build_real_corpus.py --sources --no-index` skips the evaluation-only index.
+- Frontend: `/knowledge` (`pages/Knowledge/Workspace.jsx`) for doctor, pharmacist, receptionist; pharmacist login/signup; `GuestRoute` sends pharmacists to `/knowledge`.
+
 ### 2026-12-21 — DEC-088
 
 - Android: `MainActivity.onCreate` sets `MIXED_CONTENT_ALWAYS_ALLOW` on the Capacitor WebView only when the app is debuggable, so `https://localhost` can call the local HTTP backend; `network_security_config.xml` still limits cleartext hosts.

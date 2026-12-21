@@ -47,6 +47,22 @@ export const authApi = {
     };
   },
 
+  loginPharmacist: async (email, password) => {
+    const data = await resilientFetch("/auth/pharmacist/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    });
+    const pharmData = data.pharmacist || {};
+    return { token: data.token, user: { ...pharmData, role: "pharmacist", name: pharmData.name } };
+  },
+
+  signupPharmacist: async (pharmacistData) => {
+    return await resilientFetch("/auth/pharmacist/signup", {
+      method: "POST",
+      body: JSON.stringify(pharmacistData),
+    });
+  },
+
   signupPatient: async (patientData) => {
     return await resilientFetch("/auth/patient/signup", {
       method: "POST",

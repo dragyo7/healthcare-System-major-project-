@@ -35,7 +35,7 @@ export default function Login() {
     } else if (params.get("pending_approval") === "true") {
       setSuccessMessage("Staff registration received. Your account is pending administrative verification before privileged access is granted.");
       const regRole = params.get("role");
-      if (regRole === "doctor" || regRole === "receptionist") {
+      if (regRole === "doctor" || regRole === "receptionist" || regRole === "pharmacist") {
         setRole(regRole);
       }
       setEmail("");
@@ -108,6 +108,8 @@ export default function Login() {
 
       if (userRole === "doctor") {
         navigate("/doctor");
+      } else if (userRole === "pharmacist") {
+        navigate("/knowledge");
       } else if (userRole === "receptionist") {
         navigate("/receptionist");
       } else {
@@ -288,7 +290,7 @@ export default function Login() {
             </div>
 
             {/* Role Switch Grid */}
-            <div className="grid grid-cols-3 gap-2 mb-2" role="group">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2" role="group">
               <button
                 type="button"
                 onClick={() => handleRoleChange("patient")}
@@ -315,6 +317,15 @@ export default function Login() {
                 <span className="role-card-symbol">✚</span>
                 <span className="text-xs font-bold">{t("Doctor")}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => handleRoleChange("pharmacist")}
+                className={`role-card-btn ${role === "pharmacist" ? "selected" : ""}`}
+              >
+                <span className="role-card-symbol">℞</span>
+                <span className="text-xs font-bold">{t("Pharmacist")}</span>
+              </button>
             </div>
 
             {/* Role Switch Contextual Help */}
@@ -323,6 +334,8 @@ export default function Login() {
                 ? t("Sign in as a patient, or create a patient account.")
                 : role === "doctor"
                 ? t("Already approved? Sign in. New doctors can submit an application for Receptionist verification.")
+                : role === "pharmacist"
+                ? t("Pharmacists review medicine knowledge. Access needs staff approval and a knowledge permission.")
                 : t("Sign in with the existing Receptionist account. Receptionist access must be provisioned by an administrator.")}
             </p>
 

@@ -83,6 +83,7 @@ def main():
     ap.add_argument("--also", default="", help="other names, separated by ;")
     ap.add_argument("--publisher", required=True)
     ap.add_argument("--license", required=True)
+    ap.add_argument("--out", default=str(SOURCES), help="folder to write to (the knowledge module writes drafts elsewhere)")
     a = ap.parse_args()
     pages = []
     for arg in a.urls:
@@ -92,8 +93,8 @@ def main():
         pages.append({"url": url, **info, "retrieved": time.strftime("%Y-%m-%d"), "sections": sections,
                       "text_sha256": hashlib.sha256(json.dumps(sections, sort_keys=True).encode()).hexdigest()})
         print(f"{url}: {len(sections)} sections, {sum(len(s['text'].split()) for s in sections)} words")
-    SOURCES.mkdir(parents=True, exist_ok=True)
-    out = SOURCES / (re.sub(r"[^a-z0-9]+", "_", a.topic.lower()).strip("_") + ".json")
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    out = Path(a.out) / (re.sub(r"[^a-z0-9]+", "_", a.topic.lower()).strip("_") + ".json")
     out.write_text(json.dumps({"topic": a.topic, "also_called": [s.strip() for s in a.also.split(";") if s.strip()],
                                "publisher": a.publisher, "license": a.license, "pages": pages},
                               ensure_ascii=False, indent=1), encoding="utf-8")

@@ -2013,6 +2013,89 @@ const patientActivateGoogle = async (req, res) => {
     }
 };
 
+/**
+ * POST /api/auth/pharmacist/signup and /api/auth/pharmacist/login (DEC-089)
+ * A pharmacist account reviews medicine knowledge and nothing else: every EHR route checks for its own role,
+ * so it reaches no patient record. Signup gives no token; the account waits for staff approval
+ * (PATCH /api/auth/staff/:userId/approval) and then for explicit knowledge permissions.
+ */
+const pharmacistSignup = async (req, res) => {
+    try {
+        const { full_name, email, password, phone } = req.body;
+        if (!(req.body.terms_accepted === true || req.body.termsAccepted === true)) {
+            return res.status(400).json({ message: "Affirmative consent to the academic research disclaimer and terms (terms_accepted: true) is strictly required for registration." });
+        }
+        if (typeof full_name !== "string" || full_name.trim().length < 2 || !email || typeof password !== "string") {
+            return res.status(400).json({ message: "Full name, email, and password are required" });
+        }
+        const normalizedEmail = String(email).trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            return res.status(400).json({ message: "A valid email address is required" });
+        }
+        if (password.length < 8) {
+            return res.status(400).json({ message: "Password must be at least 8 characters long" });
+        }
+        const [existing] = await db.execute("SELECT user_id FROM users WHERE email = ?", [normalizedEmail]);
+        if (existing.length > 0) {
+            return res.status(400).json({ message: "Email is already registered. Please sign in or use another email." });
+        }
+        const hashedPassword = await bcrypt.hash(password.trim(), 10);
+        const [result] = await db.execute(
+            `INSERT INTO users (full_name, email, password, role, phone, staff_status, consent_timestamp, consent_version)
+             VALUES (?, ?, ?, 'pharmacist', ?, 'pending_approval', UTC_TIMESTAMP(), 'v1.0-2026-10')`,
+            [full_name.trim(), normalizedEmail, hashedPassword, phone ? String(phone).trim() : null]
+        );
+        return res.status(201).json({
+            message: "Pharmacist registration submitted. Access is pending administration approval.",
+            staff_status: "pending_approval",
+            token: null,
+            pharmacist: { user_id: result.insertId, name: full_name.trim(), email: normalizedEmail, role: "pharmacist", staff_status: "pending_approval" }
+        });
+    } catch (error) {
+        console.error("Pharmacist signup error:", error);
+        return res.status(500).json({ message: "Server error during pharmacist registration" });
+    }
+};
+
+const pharmacistLogin = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+        if (!email || !password) {
+            return res.status(400).json({ message: "Email and password are required" });
+        }
+        const [users] = await db.execute("SELECT * FROM users WHERE email = ? AND role = 'pharmacist'", [email]);
+        const user = users[0];
+        let passwordMatch = false;
+        try {
+            passwordMatch = Boolean(user && user.password && await bcrypt.compare(password, user.password));
+        } catch (_) {
+            passwordMatch = false;
+        }
+        if (!passwordMatch) {
+            return res.status(401).json({ message: "Invalid email or password" });
+        }
+        if (user.account_status === "disabled") {
+            return res.status(403).json({ message: "Pharmacist account has been disabled.", error: "ACCOUNT_DISABLED" });
+        }
+        if (user.staff_status !== "approved") {
+            const pending = user.staff_status === "pending_approval";
+            return res.status(403).json({
+                message: pending ? "Pharmacist account registration is pending administration approval." : `Pharmacist account access is ${user.staff_status || "not approved"}.`,
+                error: pending ? "STAFF_APPROVAL_PENDING" : "STAFF_AUTHORIZATION_REQUIRED"
+            });
+        }
+        const token = jwt.sign({ user_id: user.user_id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "1d" });
+        return res.status(200).json({
+            message: "Pharmacist login successful",
+            token,
+            pharmacist: { user_id: user.user_id, name: user.full_name, email: user.email, role: user.role }
+        });
+    } catch (error) {
+        console.error("Pharmacist login error:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+};
+
 module.exports = {
     doctorLogin,
     doctorSignup,
@@ -2023,6 +2106,8 @@ module.exports = {
     patientSignup,
     provisionReceptionist,
     receptionistSignup,
+    pharmacistSignup,
+    pharmacistLogin,
     updateStaffApprovalStatus,
     forgotPassword,
     verifyResetToken,

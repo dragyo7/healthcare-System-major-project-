@@ -13,6 +13,7 @@ file. A drug with no matching label is reported as missing; it is never filled i
     venv/Scripts/python scripts/build_real_corpus.py --index    # index saved passages again
     venv/Scripts/python scripts/build_real_corpus.py --check    # verify the output
     venv/Scripts/python scripts/build_real_corpus.py --sources  # health topics and source files only; labels kept
+    venv/Scripts/python scripts/build_real_corpus.py --sources --no-index  # the same, without the evaluation index
 
 Use the project venv: it has GPU PyTorch. Output uses the candidate bundle's file
 names and fields. The frozen index and the 548-chunk candidate are not touched.
@@ -22,6 +23,7 @@ import concurrent.futures as cf
 import hashlib
 import html
 import json
+import os
 import pickle
 import re
 import sys
@@ -561,20 +563,31 @@ def check(chunks: list[dict], labels: dict) -> None:
           f"{len({c['document_id'] for c in chunks if not c['drug_name']})} health topics")
 
 
+def rebuild_sources(read_dir: Path, write_dir: Path) -> list[dict]:
+    """Drug-label passages from read_dir, health topics and SOURCES rebuilt, checked, written to write_dir.
+    Each file is written whole and then moved into place, so a failed run leaves the published files as they were."""
+    manifest = json.loads((read_dir / "candidate_provenance_manifest.json").read_text(encoding="utf-8"))
+    chunks = [c for c in json.loads((read_dir / "candidate_chunks.json").read_text(encoding="utf-8")) if c["drug_name"]]
+    chunks += [*topic_chunks(), *source_chunks()]
+    check(chunks, manifest["labels"])
+    manifest["total_chunks"] = len(chunks)
+    manifest["sources"] = source_manifest()
+    write_dir.mkdir(parents=True, exist_ok=True)
+    for name, data, indent in [("candidate_chunks.json", chunks, 0), ("candidate_provenance_manifest.json", manifest, 1)]:
+        tmp = write_dir / (name + ".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=indent), encoding="utf-8")
+        os.replace(tmp, write_dir / name)
+    return chunks
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     chunks_path, manifest_path = OUT / "candidate_chunks.json", OUT / "candidate_provenance_manifest.json"
     if "--sources" in sys.argv:  # health topics and source files only; the drug labels are kept as they are
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        chunks = [c for c in json.loads(chunks_path.read_text(encoding="utf-8")) if c["drug_name"]]
-        chunks += [*topic_chunks(), *source_chunks()]
-        check(chunks, manifest["labels"])
-        manifest["total_chunks"] = len(chunks)
-        manifest["sources"] = source_manifest()
-        chunks_path.write_text(json.dumps(chunks, ensure_ascii=False, indent=0), encoding="utf-8")
-        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
-        return build_index(chunks)
+        chunks = rebuild_sources(OUT, OUT)
+        # The evaluation index (evaluation/run_answer_facts.py) is not read by the app: --no-index skips it (DEC-089)
+        return None if "--no-index" in sys.argv else build_index(chunks)
     if "--check" in sys.argv or "--index" in sys.argv:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         chunks = json.loads(chunks_path.read_text(encoding="utf-8"))

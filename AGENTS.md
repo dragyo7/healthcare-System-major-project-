@@ -160,7 +160,7 @@ The Node suites below, and eight more, run together against MySQL `rag_healthcar
 ```powershell
 $env:ALLOW_DESTRUCTIVE_DATABASE_TESTS="true"; $env:DB_NAME="rag_healthcare_test"; $env:DB_USER="cdss_test_user"; $env:TEST_EXPRESS_PORT="5001"; node tests/run_all_tests.js
 ```
-Last run 2026-12-21: 16/16 suites passed. Per-assertion counts for the Node suites were not re-counted on that date.
+Last run 2026-12-21: 17/17 suites passed (the knowledge suite needs `OPERATOR_SECRET` set to the test backend's value). Per-assertion counts for the Node suites were not re-counted on that date.
 
 1. **RAG Core Regression (193 passed, 2 skipped, 2026-12-21)**:
    ```powershell

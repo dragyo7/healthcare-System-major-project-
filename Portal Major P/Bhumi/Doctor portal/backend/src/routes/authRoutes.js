@@ -10,6 +10,8 @@ const {
     patientSignup,
     provisionReceptionist,
     receptionistSignup,
+    pharmacistSignup,
+    pharmacistLogin,
     updateStaffApprovalStatus,
     forgotPassword,
     verifyResetToken,
@@ -35,6 +37,8 @@ router.post("/patient/signup", patientSignup);
 router.post("/receptionist/login", receptionistLogin);
 router.post("/receptionist/signup", receptionistSignup);
 router.post("/receptionist/provision", provisionReceptionist);
+router.post("/pharmacist/login", pharmacistLogin);
+router.post("/pharmacist/signup", pharmacistSignup);
 router.patch("/staff/:userId/approval", updateStaffApprovalStatus);
 router.post("/forgot-password", forgotPassword);
 router.get("/verify-reset-token", verifyResetToken);

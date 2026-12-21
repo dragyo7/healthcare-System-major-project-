@@ -55,6 +55,8 @@ export function AuthProvider({ children }) {
       result = await authApi.loginPatient(email, password);
     } else if (selectedRole === "receptionist") {
       result = await authApi.loginReceptionist(email, password);
+    } else if (selectedRole === "pharmacist") {
+      result = await authApi.loginPharmacist(email, password);
     } else {
       // Auto-detect role
       try {

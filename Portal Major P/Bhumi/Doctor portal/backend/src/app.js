@@ -7,6 +7,7 @@ const authRoutes = require("./routes/authRoutes");
 const doctorRoutes = require("./routes/doctorRoutes");
 const patientRoutes = require("./routes/patientRoutes");
 const receptionistRoutes = require("./routes/receptionistRoutes");
+const knowledgeRoutes = require("./routes/knowledgeRoutes");
 const { getHub, getHealth } = require("./controllers/hubController");
 const { authenticateAnyUser } = require("./middleware/authMiddleware");
 
@@ -153,6 +154,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/doctor", doctorRoutes);
 app.use("/api/patient", patientRoutes);
 app.use("/api/receptionist", receptionistRoutes);
+app.use("/api/knowledge", knowledgeRoutes);
 
 // Unknown API routes answer in JSON like every other API error, not with an HTML page.
 app.use("/api", (req, res) => res.status(404).json({ message: "Not found" }));

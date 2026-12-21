@@ -95,3 +95,8 @@ data/corpus_real/interaction_evidence.json
 
 # Database dumps hold patient data (scripts/db_backup.py, DEC-087)
 backups/
+
+# Knowledge module working folders (DEC-089): drafts are never served; versions hold release inputs
+data/knowledge_drafts/
+data/knowledge_staging/
+data/knowledge_versions/

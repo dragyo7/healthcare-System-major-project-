@@ -41,6 +41,9 @@ const ReceptionistPatients = lazy(() => import("../pages/Receptionist/Patients")
 const ReceptionistAppointments = lazy(() => import("../pages/Receptionist/Appointments"));
 const ReceptionistDoctors = lazy(() => import("../pages/Receptionist/Doctors"));
 
+// Knowledge Management (staff with explicit knowledge permissions; checked again by the server)
+const KnowledgeWorkspace = lazy(() => import("../pages/Knowledge/Workspace"));
+
 // Error Pages
 import NotFound from "../pages/Common/NotFound";
 import Unauthorized from "../pages/Common/Unauthorized";
@@ -75,6 +78,7 @@ function RootRedirect() {
   if (role === "doctor") return <Navigate to="/doctor" replace />;
   if (role === "patient") return <Navigate to="/patient" replace />;
   if (role === "receptionist") return <Navigate to="/receptionist" replace />;
+  if (role === "pharmacist") return <Navigate to="/knowledge" replace />;
 
   return <Navigate to="/login" replace />;
 }
@@ -223,6 +227,19 @@ export default function AppRoutes() {
               <RoleGuard allowedRoles={["doctor"]}>
                 <DashboardLayout role="doctor">
                   <DoctorProfile />
+                </DashboardLayout>
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/knowledge"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["doctor", "pharmacist", "receptionist"]}>
+                <DashboardLayout>
+                  <KnowledgeWorkspace />
                 </DashboardLayout>
               </RoleGuard>
             </ProtectedRoute>

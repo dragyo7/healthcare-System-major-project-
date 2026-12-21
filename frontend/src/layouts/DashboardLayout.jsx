@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { LogOut, Sun, Moon, Menu, X, Shield, Globe } from "lucide-react";
-import { DOCTOR_NAV, PATIENT_NAV, RECEPTIONIST_NAV } from "../constants/navigation";
+import { DOCTOR_NAV, PATIENT_NAV, RECEPTIONIST_NAV, PHARMACIST_NAV } from "../constants/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useTheme } from "../hooks/useTheme";
@@ -32,6 +32,10 @@ export default function DashboardLayout({ children, role }) {
     workspaceTitle = "Administrative Front Desk";
     badgeColor = "bg-emerald-600/10 text-emerald-800 dark:text-emerald-300 border-emerald-600/20";
     roleIcon = "📋";
+  } else if (currentRole === "pharmacist") {
+    navigation = PHARMACIST_NAV;
+    workspaceTitle = "Pharmacy Knowledge Review";
+    roleIcon = "℞";
   }
 
   const handleLogout = async () => {

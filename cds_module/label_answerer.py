@@ -10,14 +10,17 @@ Used by CDSOrchestrator for every question that names a medicine or health topic
 """
 import difflib
 import json
+import os
 import logging
 import re
 from pathlib import Path
 from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
-CORPUS = Path(__file__).resolve().parent.parent / "data" / "corpus_real"
-DRUG_LIST = Path(__file__).resolve().parent.parent / "scripts" / "corpus_drug_names.txt"
+# KNOWLEDGE_DATA_ROOT: the same folder scripts/knowledge_admin.py publishes to (tests use a copy)
+_DATA = os.getenv("KNOWLEDGE_DATA_ROOT")
+CORPUS = Path(_DATA) / "corpus_real" if _DATA else Path(__file__).resolve().parent.parent / "data" / "corpus_real"
+DRUG_LIST = Path(_DATA) / "corpus_drug_names.txt" if _DATA else Path(__file__).resolve().parent.parent / "scripts" / "corpus_drug_names.txt"
 
 FOOD = r"\b(alcohol|drink(ing)?|food|meals?|milk|breakfast|grapefruit|empty stomach|juice)\b"
 FOOD_SECTIONS = ["Dosage & Administration", "Drug Interactions", "Patient Counseling Information", "Patient Information",

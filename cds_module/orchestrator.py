@@ -62,10 +62,15 @@ class CDSOrchestrator:
 
     @property
     def label_answerer(self):
-        """Quotes data/corpus_real. None when that corpus is not built: questions then go to the RAG pipeline."""
-        if not hasattr(self, "_label_answerer"):
-            from cds_module.label_answerer import load
-            self._label_answerer = load(getattr(self.rag_pipeline, "reranker", None))
+        """Quotes data/corpus_real. None when that corpus is not built: questions then go to the RAG pipeline.
+        Loaded again when a knowledge release changes the published files, so no restart is needed (DEC-089)."""
+        from cds_module.label_answerer import CORPUS, DRUG_LIST, load
+        stamp = tuple(p.stat().st_mtime_ns if p.exists() else None for p in (
+            CORPUS / "candidate_chunks.json", CORPUS / "candidate_provenance_manifest.json", DRUG_LIST))
+        if not hasattr(self, "_label_answerer") or getattr(self, "_label_stamp", stamp) != stamp:
+            answerer = load(getattr(self.rag_pipeline, "reranker", None))  # built first; questions meanwhile use the old one
+            self.__dict__.pop("_label_names", None)
+            self._label_answerer, self._label_stamp = answerer, stamp
         return self._label_answerer
 
     @property

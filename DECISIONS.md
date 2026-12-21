@@ -2607,7 +2607,7 @@
 ### DEC-088: Application-Wide Verification Fixes (Web and Android)
 - **Date**: 2026-12-21
 - **Status**: **Implemented; found by verifying the production web build and the Android app on an emulator against the test database**
-- **Context**: Second verification pass covering signup, password reset, rescheduling, appointment status, responsive layout, and, for the first time, the Android app built, installed and driven on an emulator (Pixel 8, Android 15, WebView 159) through its WebView DevTools socket. Synthetic accounts only. Results: `docs/HOSPITAL_READINESS_AUDIT.md` §9.
+- **Context**: Second verification pass covering signup, password reset, rescheduling, appointment status, responsive layout, and, for the first time, the Android app built, installed and driven on an emulator (Pixel 8, Android 15, WebView 159) through its WebView DevTools socket. Synthetic accounts only. Results: `docs/HOSPITAL_READINESS_AUDIT.md` §8.
 - **Defects fixed** (each reproduced first):
   1. *Android app could not reach the backend at all*: the app page is `https://localhost`, so the WebView blocked every `http://` API call as mixed content ("EHR API Gateway unavailable" on sign-in). `network_security_config.xml` allowed cleartext to the emulator host but was never reached. `MainActivity` now allows mixed content only in debuggable builds; cleartext stays limited to localhost, 127.0.0.1 and 10.0.2.2 by the network config. Release builds keep the WebView default and need an HTTPS backend.
   2. *Expired or invalid session left the user stuck*: a 401 on a signed-in request showed "Invalid or expired token" inside the dashboard and kept the dead token. `resilientFetch` now raises `cdss:session-expired` on a 401 for a request that carried a token and is not under `/auth/`; `AuthProvider` calls its existing `signOut`, and `ProtectedRoute` returns the user to login. Wrong-password sign-in still shows its message.
@@ -2618,3 +2618,24 @@
   - Tests: `cds_module` + `multilingual_module` 189 passed. Node suites not re-run: no Express code changed. Frontend build passes. Android debug and release builds succeed.
   - Live: ibuprofen question now cites RUL-INT-002; the aspirin question still cites RUL-INT-001.
   - Primary `rag_healthcare` data files unchanged (MD5, 18 files).
+
+### DEC-089: Knowledge Management Module (Reviewed, Versioned Knowledge Updates)
+- **Date**: 2026-12-21
+- **Status**: **Implemented; verified on the test database and a scratch copy of the knowledge data. Not yet used by real clinical or pharmacist reviewers.**
+- **Context**: Sources and local medicine names could only be added from the command line, with no review, version history or audit, and the gateway had to be restarted to serve them. Each source addition also re-embedded ~40k passages into a ~320 MB index. Design: `docs/KNOWLEDGE_MANAGEMENT_DESIGN.md`.
+- **Indexing audit (before building)**: the ~320 MB `data/corpus_real/candidate_index.bin` + BM25 + meta are read only by `evaluation/run_answer_facts.py`, not by the app; `data/faiss_index/` and `data/indices/production/` are byte-identical copies of the frozen runtime index in `rag_module/data/faiss_index/`; `data/faiss_index_candidate/candidate_chunks.json` is read at runtime by the citation verifier and must stay. Nothing deleted. `build_real_corpus.py --sources --no-index` skips the evaluation index; `--index` rebuilds it on demand.
+- **Decision**:
+  1. *Permissions*: five grants (`knowledge.contribute`, `.review`, `.publish`, `.manage_sources`, `.rollback`) on existing staff accounts in `knowledge_permission_grants`, separate from clinical permissions, none implied by a role. Granted and revoked only with the operator secret.
+  2. *Reviewers*: `knowledge.review` needs a scope and a qualification. `clinical` only for doctor accounts (source pages), `pharmaceutical` only for pharmacist accounts (medicine names). A `pharmacist` account type was added because none existed; it has no EHR access.
+  3. *Two-person rule*: the author can never approve or publish their own proposal; publication needs an approval by someone else and re-validates (an edited draft is refused).
+  4. *Releases*: drafts in `data/knowledge_drafts/` are never read by the answerer. A release builds in staging, runs the full corpus check, snapshots its inputs as a version, then swaps files with `os.replace` and restores them on failure. The gateway reloads the answerer when the files change.
+  5. *Rollback*: planned (reason ≥10) and emergency (`emergency_rollback`, reason ≥20) use the same release mechanics and are both audited; rolled-back content must be reviewed again.
+  6. *Provenance*: URLs must be https on a trusted publisher domain (`data/knowledge_trusted_publishers.json`); publisher and licence come from that list; non-reusable licences are refused.
+- **Alternatives rejected**: new admin login types (the user asked for grants on existing accounts); granting grants from the web UI (self-escalation path); a reviewer role open to any staff member; deleting the duplicate index folders without the owner's check; adding CAG/KAG/graph storage (nothing in the current problem needs it).
+- **Trade-offs**: grants need the operator secret (no screen yet); one release at a time (lock file); a release takes about 15 s because the full corpus check runs every time.
+- **Also fixed**: `GuestRoute` sent signed-in pharmacists to `/doctor`, which refused them (found in the browser run).
+- **Database**: migration 014 adds four tables and appends `pharmacist` to `users.role`. It is applied only by `node scripts/run_migrations.js`; it was applied to `rag_healthcare_test` only. The server start-up check does not require it.
+- **Results**:
+  - Tests: `cds_module` + `multilingual_module` 191 passed (2 new); knowledge suite 60/60, twice against the same data copy; Node runner 17/17 suites against the test DB; frontend build passes.
+  - Browser (production build): doctor drafts and previews a page; the assistant does not answer from the draft; a second doctor approves; a receptionist with publish permission publishes; the assistant quotes it word for word with no restart; emergency rollback; the assistant abstains again; audit lists every step. Pharmacist sign-in at phone width.
+  - Primary `rag_healthcare` data files unchanged (MD5, 18 files); the real `data/knowledge_sources`, names file and passages unchanged.

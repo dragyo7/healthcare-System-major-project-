@@ -1,9 +1,9 @@
-# Knowledge Management Module — Architecture and Implementation Plan
+# Knowledge Management Module — Design and Implementation
 
-> Status: **design, not implemented** (2026-12-21). Written after the application-wide verification
-> (DEC-088). Implementation starts only after the open decisions in §11 are answered.
+> Status: **implemented and verified on the test database and a scratch data copy** (2026-12-21, DEC-089).
+> Not yet used with real reviewers: no doctor or pharmacist has reviewed real content through it.
 
-## 1. What exists today (verified from source, not from older docs)
+## 1. What exists (verified from source)
 
 | Layer | What it is | Where | Serves |
 |---|---|---|---|
@@ -11,140 +11,141 @@
 | Quote answerer | Finds the medicine/topic named, quotes passages word for word | `cds_module/label_answerer.py` over `data/corpus_real/candidate_chunks.json` | Questions that name a medicine or topic |
 | Rules | 8 interaction rules, allergy classes, label pair quotes | `drug_module/`, `data/rules/` | Interaction and allergy alerts |
 
-**CAG and KAG do not exist** in the code or the active docs (the only matches were "WCAG"). A graph is
-a future storage idea in `docs/FUTURE_ARCHITECTURE.md` §1. This module does not add either.
+**CAG and KAG do not exist** in the code or the active docs, and this module does not add them, or any graph
+store, to satisfy terminology. The verified RAG + quote answerer remain the foundation. Graph storage for
+images and patient-linked data is a future item in `docs/FUTURE_ARCHITECTURE.md` §1.
 
-Current, CLI-only ingestion (DEC-086):
+## 2. Indexing audit (done before building the module)
 
-1. `scripts/add_knowledge_source.py URL[@saved.html] --topic … --also … --publisher … --license …`
-   writes `data/knowledge_sources/<topic>.json`: page text verbatim, split at headings, with URL,
-   retrieval date, page date and `text_sha256`.
-2. `scripts/build_real_corpus.py --sources` keeps the drug labels as they are, rebuilds the health-topic and
-   source passages, runs `check()` (every passage must be found in its source; hashes must match; no
-   duplicate IDs), writes `candidate_chunks.json` + manifest, then calls `build_index()`.
-3. `scripts/corpus_drug_names.txt` lines `Name = other name` become aliases through `name_aliases()`.
-4. The gateway loads the answerer once, on first use (`CDSOrchestrator.label_answerer`).
+| Files | Size | Written by | Read by | Verdict |
+|---|---|---|---|---|
+| `rag_module/data/faiss_index/` (`index_v2.bin`, `meta_v2.pkl`, `bm25_index.pkl`) | 5.5 MB | frozen | **the gateway** (`rag_config.FAISS_INDEX_DIR`) | runtime, frozen |
+| `data/faiss_index/` | 5.5 MB | — (git-ignored) | old docs only | byte-identical copy (MD5) of the runtime index; unused |
+| `data/indices/production/` | 12 MB | `scripts/build_and_lock_indices.py` | `scratch/run_full_datasource_audit.py` | same index (MD5) plus archive; tooling only |
+| `data/faiss_index_candidate/` index + BM25 | 8.9 MB | November experiment | gateway only when `corpus_target=candidate` or `RAG_USE_CANDIDATE_INDEX` (default `baseline`) | opt-in experiment |
+| `data/faiss_index_candidate/candidate_chunks.json` | — | November experiment | **the default `CitationProvenanceVerifier`** (orchestrator) | runtime; must stay |
+| `data/corpus_real/candidate_index.bin` + `candidate_bm25.pkl` + `candidate_meta.pkl` | ~320 MB | every `build_real_corpus.py` run, including `--sources` | `evaluation/run_answer_facts.py` "real" mode only | evaluation only |
+| `data/corpus_real/candidate_chunks.json` + manifest | — | `build_real_corpus.py` | **the quote answerer** | runtime |
 
-Two facts found while designing this, which shape the plan:
+So adding a source re-embedded ~40k passages (~320 MB) that the app never reads. The fix is a flag, not a
+deletion: `build_real_corpus.py --sources --no-index` rebuilds the passages without the evaluation index;
+`--index` still rebuilds it on demand, and the Knowledge dashboard says when it is older than the passages.
+Nothing was deleted. The duplicate copies (`data/faiss_index/`, `data/indices/production/`) can be removed
+by the owner after checking no external script uses them.
 
-- **`build_index()` output is not used at runtime.** It re-embeds all ~40k passages into
-  `data/corpus_real/candidate_index.bin` (+ BM25 + meta, ~320 MB). The gateway's candidate pipeline reads a
-  different, older index in `data/faiss_index_candidate/`, and only when `corpus_target=candidate`
-  (default `baseline`). The answerer reads `candidate_chunks.json` directly. Publishing a source therefore
-  needs no re-embedding.
-- **`check()` is fast enough to run on every publication**: 16.5 s for 40,368 passages on this machine with
-  the cached labels (2026-12-21, CHECK PASSED). Publishing can run in the request, behind a lock.
-- **Publication is not picked up until the gateway restarts**, because the answerer is cached.
+## 3. Principles
 
-## 2. Principles
-
-1. **Unreviewed knowledge is never served.** Drafts live in `data/knowledge_drafts/`, which nothing at
-   runtime reads. Only publication writes to `data/knowledge_sources/` or `corpus_drug_names.txt`, and
-   publication requires an approval by someone other than the author.
-2. **One ingestion path.** The backend calls the existing scripts; it does not parse pages, split passages
-   or check hashes itself. Script changes are limited to the flags in §5.
-3. **Provenance is never rewritten.** Text stays verbatim; `text_sha256` is checked at build time; publisher,
-   licence, URL, page date and retrieval date travel with every passage.
-4. **No unrelated rebuilds.** Adding a source or alias touches only source/topic passages or the name map;
+1. **Unreviewed knowledge is never served.** Drafts live in `data/knowledge_drafts/<id>/`; nothing at
+   runtime reads that folder. Only a release writes `data/knowledge_sources/`, `corpus_drug_names.txt` and the
+   passages.
+2. **One ingestion path.** The backend runs `scripts/knowledge_admin.py`, which calls the existing
+   `add_knowledge_source.py` and `build_real_corpus.py` functions. The CLI keeps working unchanged
+   (`test_knowledge_lifecycle.py`).
+3. **Provenance is never rewritten.** Text stays verbatim; `text_sha256` is checked at build; publisher, licence,
+   URL, page date and retrieval date travel with every passage.
+4. **No unrelated rebuilds.** Sources rebuild only topic/source passages; alias-only releases rebuild nothing;
    drug labels, interaction evidence and the frozen RAG index are untouched.
-5. **Patient data is separate.** New tables hold no patient data; knowledge routes cannot read EHR tables.
+5. **Patient data is separate.** The four new tables hold no patient data; knowledge routes read no EHR table.
 
-## 3. Roles
+## 4. Permissions (granular, on existing staff accounts)
 
-Assumption (decision §11-1): roles are **grants on existing staff accounts**, not new login types. Login,
-JWT and the existing RBAC stay unchanged; knowledge routes additionally check a grant row.
+Five permissions, held in `knowledge_permission_grants`, separate from clinical and patient permissions:
 
-| Role | Can | Cannot |
-|---|---|---|
-| Contributor | Create, edit, submit, withdraw own drafts; run previews | Approve, publish |
-| Clinical Reviewer | Approve or reject submitted drafts with a note | Review own drafts; publish |
-| Knowledge Administrator | Publish approved items, roll back versions, re-run the corpus check | Approve |
-| System Administrator | Grant and revoke the roles above; view audit | Grant roles to themself |
+| Permission | Allows |
+|---|---|
+| `knowledge.contribute` | create, re-fetch, submit, withdraw own proposals; preview |
+| `knowledge.review` | approve or reject others' proposals within the granted **review scope**; preview |
+| `knowledge.publish` | publish approved proposals |
+| `knowledge.manage_sources` | add or remove trusted publishers |
+| `knowledge.rollback` | restore an earlier version (planned or emergency) |
 
-The first System Administrator is created by a CLI script run on the server (`scripts/grant_knowledge_role.js`),
-so there is no web path to self-escalation. Every grant and revoke is audited.
+- **No permission is implied by a role.** A doctor or pharmacist has none until one is granted.
+- **Review scope** must match the account type and needs a recorded qualification:
+  `clinical` (doctor accounts: diseases, symptoms, guidelines, treatment workflows → `source` proposals) and
+  `pharmaceutical` (pharmacist accounts: medicine names, dosage references, interactions → `medicine_alias`
+  proposals).
+- **Pharmacist account type.** Pharmacists did not exist, so `users.role` gains `pharmacist`
+  (signup → `pending_approval`, approved like other staff). It has no EHR access: every EHR route checks its
+  own role. This is the only new account type.
+- **Grants are issued and revoked only through the operator secret** (`x-operator-secret`, constant-time
+  compare) on `/api/knowledge/grants`, so no web account can grant itself anything. Revocation is immediate:
+  grants are read from the database on every request.
 
-## 4. Data model (migration `014_create_knowledge_management.sql` + rollback)
+## 5. Two-person rule
 
-- `knowledge_role_grants(user_id, role, granted_by, granted_at)` — unique `(user_id, role)`.
-- `knowledge_proposals(id, kind ENUM('source','alias'), title, payload JSON, draft_path, status
-  ENUM('draft','submitted','approved','rejected','published','withdrawn','superseded'), created_by,
-  reviewed_by, review_note, published_version, created_at, updated_at)`.
-- `knowledge_versions(version, published_by, published_at, proposal_ids JSON, inputs_sha256,
-  chunks_total, snapshot_path, rolled_back_from NULL)`.
-- `knowledge_audit_log(id, actor_user_id, action, proposal_id NULL, version NULL, details JSON, at)` —
-  insert-only from the application; no update or delete route exists.
+1. A contributor creates a draft (URL on a trusted publisher, or an uploaded saved HTML page) and submits it.
+   Drafts that fail validation cannot be submitted.
+2. A reviewer with the matching scope, who is **not the author**, approves or rejects with a note (≥10 characters).
+3. A holder of `knowledge.publish` who is **not the author** publishes. Publication requires status `approved`
+   and a recorded reviewer, re-validates, and refuses a draft whose text hash changed after review.
+   (The reviewer may also publish if granted `knowledge.publish`; the author never can.)
 
-## 5. Changes to the existing scripts (small, reused, not duplicated)
+Every step, including each refusal, is written to `knowledge_audit_log`.
 
-- `add_knowledge_source.py`: `--out DIR` (default unchanged) so drafts can be written to
-  `data/knowledge_drafts/<proposal_id>/`.
-- `build_real_corpus.py`: `--no-index` with `--sources`, skipping `build_index()` (see §1).
-- `label_answerer`: reload when `candidate_chunks.json` or `corpus_drug_names.txt` changes (modification
-  time), so publication takes effect without a restart and without a new unauthenticated gateway endpoint.
-- New `scripts/knowledge_admin.py` (thin wrapper, JSON in/out), importing the functions above:
-  `validate DRAFT` (required fields, hash, duplicate URL/topic/name against the corpus and other sources),
-  `preview DRAFT "question"` (answers the question from that draft alone, with the existing answerer),
-  `publish …`, `rollback VERSION`, `stats`.
+## 6. Releases, rollback and emergency correction
 
-## 6. Workflow
+- One release at a time (lock file). A release builds in `data/knowledge_staging/v<N>`, runs the full corpus
+  `check()`, snapshots the inputs to `data/knowledge_versions/<N>/`, then swaps files into place with
+  `os.replace`, restoring the previous files if any step fails. A failed release leaves the served knowledge
+  byte-identical and records no version. The first release also saves the pre-module state as version 0.
+- The gateway reloads the answerer when the passages, manifest or names file change (modification time):
+  no restart.
+- **Planned rollback** (`knowledge.rollback`, reason ≥10 characters): restores the inputs of version V,
+  re-checks, publishes as a new version. History is kept.
+- **Emergency correction** (same permission, `emergency: true`, reason ≥20 characters): the same mechanics,
+  recorded as `emergency_rollback` and shown separately in versions and audit. It does not need a reviewer,
+  because it removes content rather than adding it. Content removed this way returns to `rolled_back` and
+  must be reviewed and published again.
 
-```
-Contributor: register URL or upload saved HTML ──► draft (fetched by add_knowledge_source.py --out)
-            ──► validate ──► edit metadata ──► submit
-Reviewer (≠ author): read verbatim text + provenance + validation + preview ──► approve | reject (note)
-Knowledge Admin: publish approved items ──► snapshot inputs ──► copy into data/knowledge_sources
-            ──► build_real_corpus.py --sources --no-index (check() must pass)
-            ──► on failure: restore snapshot, nothing changes ──► on success: record version
-Gateway: answerer reloads on the next question
-```
+## 7. Source provenance and licensing
 
-- Aliases ("Crocin = paracetamol", local disease names): appended to `corpus_drug_names.txt` /
-  `also_called`. Validation rejects a name already owned by another medicine or topic.
-- Editing a published source = a new proposal that supersedes it; the old file is kept in the snapshot.
-- One publish at a time (DB lock row). Publishing is the only step that changes served knowledge.
+- `data/knowledge_trusted_publishers.json` lists domains with publisher name and licence (seeded with
+  `cdc.gov`, public domain). URLs must be `https`, with no credentials or port, on a listed domain or its
+  subdomain (this also blocks requests to internal addresses). Publisher and licence come from the list, not
+  the contributor.
+- Validation refuses a licence that is not reusable (public domain, Creative Commons, open government
+  licence, or a recorded permission), a duplicate URL, a topic that is a medicine name, and name collisions.
+- Uploads: saved HTML only (≤1.5 MB, must start with `<!doctype html` or `<html`). PDFs are not accepted yet.
 
-## 7. Versions and rollback
+## 8. API (`/api/knowledge`, staff JWT + database grant check)
 
-Snapshot only the **inputs** (`data/knowledge_sources/`, `corpus_drug_names.txt`) per version: kilobytes,
-not the 125 MB chunk file. Rollback restores a snapshot and re-runs `--sources --no-index`; drug labels are
-untouched, so the rebuild is deterministic for the published part. Rollback creates a new version that
-records `rolled_back_from`; history is never deleted.
+`GET /me` · `GET /stats` · `GET|POST /proposals` · `GET /proposals/:id` ·
+`POST /proposals/:id/{redraft,submit,withdraw,preview,approve,reject}` · `POST /publish` · `GET /versions` ·
+`POST /versions/:v/rollback` · `GET /audit` · `GET|POST /trusted-publishers` ·
+`DELETE /trusted-publishers/:domain` · operator only: `GET|POST /grants`, `POST /grants/:id/revoke`.
 
-## 8. API (Express, under `/api/knowledge`, staff JWT + grant check, all audited)
-
-`GET /stats` · `GET /proposals` · `POST /proposals` · `GET /proposals/:id` · `PATCH /proposals/:id` ·
-`POST /proposals/:id/{validate,preview,submit,withdraw,approve,reject}` · `POST /publish` ·
-`GET /versions` · `POST /versions/:v/rollback` · `GET /audit` · `GET|POST|DELETE /roles`.
-
-Express runs `knowledge_admin.py` with `child_process.execFile` (argument array, no shell), a timeout, and
-JSON output; the Python side never receives SQL or credentials.
+Express runs `knowledge_admin.py` with `execFile` (argument array, no shell) and a timeout; Python receives no
+SQL or credentials. `KNOWLEDGE_DATA_ROOT` points the backend, the CLI and the answerer at a copy of the data
+folder, for tests.
 
 ## 9. Frontend
 
-New role-guarded route group `/knowledge` in the existing app: Dashboard (passages, topics, sources, labels,
-last publication, pending reviews, per-source status), Proposals (list, create, detail with verbatim text,
-provenance, validation result, preview box, review actions), Versions (history, rollback), Audit, Roles.
+`/knowledge` for doctor, pharmacist and receptionist accounts (sidebar "Knowledge Base"; pharmacists land
+there). Tabs: Overview (counts, sources with the version that published them, evaluation-index age), Proposals
+(create, verbatim draft text with provenance, validation, preview, submit/withdraw/approve/reject/publish),
+Versions (restore, emergency checkbox), Audit, Trusted publishers. Buttons follow the permissions the server
+reports; the server checks again.
 
-## 10. Security and safety
+## 10. Verified (2026-12-21)
 
-- URL registration accepts `https` only and an allowlist of publisher domains held in config, which blocks
-  requests to internal addresses (SSRF). Uploads: saved HTML only, size-limited, magic-checked; PDFs are
-  later (extraction feasibility not established).
-- Licence must be recorded; publication of a source marked "All rights reserved" is refused unless a
-  permission note is attached (NFI, ICMR and NCDC cases in `docs/INDIAN_SOURCE_RESEARCH.md`).
-- The answer frame already labels such text "From the official source, word for word" with the citation.
+- `cds_module/test_knowledge_admin.py`: draft not served, validation, licence refusal, publish, edited-draft
+  refusal, forced check failure leaves everything unchanged, rollback restores the original bytes.
+- `scratch/test_knowledge_management.js` (60 checks, in `tests/run_all_tests.js`): pending pharmacist cannot
+  sign in, 401/403 paths, pharmacist blocked from EHR routes, untrusted/http URLs refused, self-review and
+  self-publish refused, cross-scope review refused, emergency reason rule, statuses after rollback, audit rows,
+  immediate revocation.
+- Browser (production build, test DB, scratch data copy): doctor drafts and previews → draft not answered by
+  the assistant → second doctor approves → receptionist publishes → assistant quotes it with no restart →
+  emergency rollback → assistant abstains → audit shows every step; pharmacist sign-in at phone width.
 
-## 11. Open decisions (need the owner)
+## 11. Backlog (retained, not done here)
 
-1. Role model: grants on existing staff accounts (recommended) vs new admin account types.
-2. Who may be a Clinical Reviewer: doctor accounts only (recommended), or any granted staff.
-3. Whether the Knowledge Administrator may also be the reviewer of the same item (recommended: no).
-
-## 12. Phasing
-
-- **MVP**: §3–§9 for `source` and `alias` proposals; dashboard from the manifest; preview; publish;
-  rollback; audit; tests (Python: validate/publish/rollback on a temp copy, as `test_knowledge_lifecycle.py`;
-  Node: route permissions and four-eyes rule against the test DB; browser run).
-- **Later**: new medicines (fetch their DailyMed label through `find_labels`, then rebuild pair quotes),
-  PDF uploads, scheduled re-fetch with change detection, coverage analytics, graph storage, images.
+- Android: session lost when the app process is killed; signup and password-reset testing; signed release
+  build; HTTPS deployment.
+- Email delivery for activation and password reset.
+- Staff approval screen (approval is still operator secret or receptionist API); a screen for knowledge grants.
+- Doctor schedules vs the fixed Mon–Sat 09:00–17:00 booking rule.
+- Wider CI coverage; scheduled and off-site backups; load testing.
+- Clinical and pharmacist validation of the content and of this workflow with real reviewers.
+- New medicines through the module (fetch the DailyMed label, rebuild pair quotes), PDF sources, scheduled
+  re-fetch with change detection, coverage analytics.

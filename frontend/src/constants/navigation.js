@@ -8,6 +8,7 @@ import {
   Pill,
   Bot,
   User,
+  Library,
 } from "lucide-react";
 
 export const DOCTOR_NAV = [
@@ -18,6 +19,7 @@ export const DOCTOR_NAV = [
   { label: "Discharge Care", path: "/doctor/discharge", icon: FileText },
   { label: "Appointments & Schedule", path: "/doctor/appointments", icon: Calendar },
   { label: "Profile", path: "/doctor/profile", icon: User },
+  { label: "Knowledge Base", path: "/knowledge", icon: Library },
 ];
 
 export const PATIENT_NAV = [
@@ -35,4 +37,9 @@ export const RECEPTIONIST_NAV = [
   { label: "Patient Directory & Reg", path: "/receptionist/patients", icon: Users },
   { label: "Appointment Queue", path: "/receptionist/appointments", icon: Calendar },
   { label: "Doctor Roster", path: "/receptionist/doctors", icon: Activity },
+  { label: "Knowledge Base", path: "/knowledge", icon: Library },
+];
+
+export const PHARMACIST_NAV = [
+  { label: "Knowledge Base", path: "/knowledge", icon: Library },
 ];

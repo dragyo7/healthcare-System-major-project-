@@ -40,6 +40,7 @@ const suites = [
   { name: "Prescription PDF Ownership & Lock Failure", script: "tests/integration/test_pdf_ownership_and_lock_failure.js" },
   { name: "JWT Security & Fail-Closed Configuration", script: "tests/test_jwt_security_configuration.js" },
   { name: "Destructive Test Guard Rejection & Safety Invariants", script: "tests/test_destructive_guard_rejection.js" },
+  { name: "Knowledge Management Permissions & Workflow", script: "scratch/test_knowledge_management.js" },
 ];
 
 const {
