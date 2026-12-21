@@ -17,6 +17,7 @@ from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 CORPUS = Path(__file__).resolve().parent.parent / "data" / "corpus_real"
+DRUG_LIST = Path(__file__).resolve().parent.parent / "scripts" / "corpus_drug_names.txt"
 
 FOOD = r"\b(alcohol|drink(ing)?|food|meals?|milk|breakfast|grapefruit|empty stomach|juice)\b"
 FOOD_SECTIONS = ["Dosage & Administration", "Drug Interactions", "Patient Counseling Information", "Patient Information",
@@ -63,6 +64,11 @@ DRUG_LIKE = re.compile(
     r"tinib|ciclib|aban|oxetine|azepam|cycline|profen|parin|triptan|setron|zodone|vudine|navir|tegravir)$")
 
 
+def british_to_us(text: str) -> str:
+    """Indian prescriptions use British spelling; US labels do not ("ferrous sulphate" -> "ferrous sulfate")."""
+    return re.sub(r"sulph", "sulf", text)
+
+
 class LabelAnswerer:
     def __init__(self, chunks: list[dict[str, Any]], reranker, brands: Optional[dict[str, str]] = None,
                  common_words: frozenset = frozenset()):
@@ -79,6 +85,10 @@ class LabelAnswerer:
             for spoken in [plain, c.get("drug_alias", "").lower(), *[a.lower() for a in c.get("also_called", [])]]:
                 if len(spoken) >= 2 and spoken not in ORDINARY_WORDS:
                     self.names.setdefault(spoken, (kind, name))
+        # Another name that is also an ordinary word ("Joint" for cannabis, "Period" for menstruation) is weak:
+        # it counts only when the question names nothing else.
+        self.weak = {s for s, (kind, name) in self.names.items()
+                     if kind == "topic" and s in common_words and s != name.lower()}
         # How people say it: "lithium" for lithium carbonate, "typhoid" for typhoid fever, singular for plural.
         for spoken, target in list(self.names.items()):
             short = re.sub(SALT if target[0] == "drug" else r"^common | (fever|disease)$|s$", "", spoken)
@@ -102,8 +112,10 @@ class LabelAnswerer:
 
     def find_entities(self, question: str) -> tuple[list[tuple[str, str]], list[str]]:
         """(entities named in the question, words the corpus knows nothing about)."""
-        q = question.lower()
-        found = [self.names[m.group(1)] for m in self.pattern.finditer(q)]
+        q = british_to_us(question.lower())
+        spoken = [m.group(1) for m in self.pattern.finditer(q)]
+        strong = [s for s in spoken if s not in self.weak]
+        found = [self.names[s] for s in (strong or spoken)]
         unknown = []
         for word in re.findall(r"[a-z]{6,}", self.pattern.sub(" ", q)):
             close = difflib.get_close_matches(word, self.drug_words, n=1, cutoff=0.88)
@@ -202,6 +214,17 @@ class LabelAnswerer:
         return self.by_id.get(f"{m.group(1)}{int(m.group(2)) + 1}") if m else None
 
 
+def name_aliases(path: Path = DRUG_LIST) -> dict[str, str]:
+    """Other names for corpus drugs, from "Name = alias; alias" lines. Read at start-up, so a clinic can add
+    the names its doctors use (Indian names, local spellings) without rebuilding the corpus."""
+    found = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if " = " in line and not line.startswith("#"):
+            name, others = line.split(" = ", 1)
+            found.update({a.strip().lower(): name.strip() for a in others.split(";") if a.strip()})
+    return found
+
+
 def load(reranker=None) -> Optional[LabelAnswerer]:
     """The answerer over data/corpus_real, or None if that corpus has not been built on this machine."""
     path = CORPUS / "candidate_chunks.json"
@@ -214,6 +237,7 @@ def load(reranker=None) -> Optional[LabelAnswerer]:
         from rag_module.reranking.cross_encoder_reranker import CrossEncoderReranker
         reranker = CrossEncoderReranker()
     brands = json.loads((CORPUS / "candidate_provenance_manifest.json").read_text(encoding="utf-8"))["brands"]
+    brands = {**brands, **name_aliases()}
     with open(path, encoding="utf-8") as f:
         chunks = json.load(f)
     # Whole words of the embedding model's English vocabulary: ordinary words, not medicine names

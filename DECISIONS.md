@@ -2562,3 +2562,22 @@
   - Whole corpus, pairs both labels discuss: both quoted in 2,166 of 2,186 (was 1,248).
   - Benchmarks (`evaluation/run_answer_facts.py app`): v1 60/60 + 10/10 refusals (was 59/60); held-out 49/50 + 10/10 (was 48/50; typhoid left); multilingual 60/60 + 15/15; side effects 20/20 (was 18/20).
   - Tests: Python 387 passed + 2 skipped before the last rule step, then `cds_module` + `multilingual_module` 180 passed after it; Node 16/16 suites; save safety 11/0.
+
+### DEC-086: Extensible Knowledge Base — Local Names, Source Files, Weak Aliases
+- **Date**: 2026-12-21
+- **Status**: **Implemented; coverage measured against India's NLEM 2022 and ICMR's Standard Treatment Workflows**
+- **Context**: The goal is a knowledge base a clinic can extend, not a fixed list. A gap audit against NLEM 2022 (365 medicines, `nppa.gov.in`) and ICMR's 157 STW conditions (`stw.icmr.org.in`) found three kinds of gap: names the system did not recognise (Indian and British names, MedlinePlus synonyms), medicines missing from the build list, and diseases with no source at all (typhoid, scrub typhus, leptospirosis, Japanese encephalitis, lymphatic filariasis). It also found a wrong match: "osteoarthritis of the knee joint" was read as cannabis, because MedlinePlus lists "Joint" as a street name.
+- **Decisions**:
+  1. *Names without a rebuild*: `scripts/corpus_drug_names.txt` takes `Name = alias; alias`. `cds_module/label_answerer.name_aliases()` reads it at start-up for the answerer and `drug_module/label_evidence.label_names()` for the pair finder. British "sulph" is read as "sulf" in both.
+  2. *Medicines*: 22 NLEM medicines with US labels added to the build list; 17 were found on DailyMed (708 medicines, 711 labels); 5 had no usable label and are listed as missing.
+  3. *MedlinePlus synonyms*: the build adds each topic's `see-reference` names (3,186 in the XML; "Myocardial Infarction" → Heart Attack) to `also_called`. Passage text, hashes and embeddings are unchanged.
+  4. *Source files*: `scripts/add_knowledge_source.py` turns a trusted page into `data/knowledge_sources/<topic>.json`: verbatim text split at its headings into the MedlinePlus section names, with publisher, license, page dates, retrieval date and a SHA-256 of the text. `build_real_corpus.py --sources` rebuilds topics and source files only, keeps the labels, verifies every passage against its file and refuses an edited file. Five CDC clinical pages added (US Government works, public domain). cdc.gov refuses scripts, so the script also reads a saved page (`URL@file.html`); it does not imitate a browser.
+  5. *Weak aliases*: a health-topic alias that is also an ordinary English word ("Joint", "Speed", "Period") counts only when the question names nothing else. Drug aliases are curated and stay strong.
+- **Rejected**: a data rule for street names (keep an alias only if the topic's text uses it, or if most passages using it belong to the topic). Both kept "Joint" or dropped real synonyms ("AIDS", "Influenza", "Piles"). The old `data/knowledge_bases/` and `rag_module/ingestion` adapters were not reused: they feed the frozen FAISS index and hold hand-written summaries, not verbatim source text (DEC-072).
+- **Not covered, and refused as unknown**: medicines with no US label (vaccines, immunoglobulins, antisera, ORS, Indian-only medicines such as domperidone, carbimazole, teneligliptin), and salt forms the corpus lacks ("betamethasone valerate"). Covering them needs an Indian official source added as source files.
+- **Results** (scratchpad audits; same code on both corpora):
+  - NLEM 2022, a medicine counted only when every ingredient finds a label: 294 of 365 (was 273); primary care 152 of 197 (was 141); none lost.
+  - ICMR STW conditions finding a topic or medicine: 108 of 157 (was 106); many of the rest are procedures or named differently ("Epistaxis" has no MedlinePlus name).
+  - Corpus: 40,368 passages (was 39,768), 1,019 health topics. Pair quotes 12,388 pairs (was 11,996); interaction evidence rebuilt; `--check` passes.
+  - Benchmarks: v1 60/60 + 10/10; held-out 50/50 + 10/10 (was 49/50, typhoid now answered from CDC); multilingual 60/60 + 15/15; side effects 20/20; emergency triage 34/34 divert, 23/23 answer.
+  - Tests: `cds_module` 143 passed; `multilingual_module` 41 passed. Node suites not re-run: no Express or frontend code changed.

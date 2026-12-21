@@ -1,0 +1,47 @@
+{
+ "topic": "Lymphatic Filariasis",
+ "also_called": [
+  "Filariasis",
+  "Elephantiasis"
+ ],
+ "publisher": "U.S. Centers for Disease Control and Prevention",
+ "license": "Public domain (U.S. Government work)",
+ "pages": [
+  {
+   "url": "https://www.cdc.gov/filarial-worms/hcp/clinical-overview/index.html",
+   "page_title": "Clinical Overview of Lymphatic Filariasis",
+   "first_published": "May 15, 2024",
+   "last_updated": "March 23, 2026",
+   "last_reviewed": "December 1, 2026",
+   "retrieved": "2026-12-21",
+   "sections": [
+    {
+     "section": "Overview",
+     "heading": "At a glance",
+     "text": "• Clinical expression of lymphatic filariasis varies considerably.\n• Adult filarial worms commonly cause subclinical lymphatic dilatation and dysfunction.\n• Blood smears and serologic tests are typically used for diagnosis."
+    },
+    {
+     "section": "Overview",
+     "heading": "Species",
+     "text": "Lymphatic filariasis can be caused by three species of mosquito-borne filarial nematodes: Wuchereria bancrofti, Brugia malayi, and B. timori. However, about 90% of cases are caused by W. bancrofti, also known as Bancroftian filariasis ."
+    },
+    {
+     "section": "Symptoms",
+     "heading": "Clinical features",
+     "text": "The clinical expression of lymphatic filariasis varies considerably. Most infected people don't have symptoms. Even in asymptomatic people, adult filarial worms commonly cause subclinical lymphatic dilatation and dysfunction.\nFilarial lymphadenopathy is seen commonly in infected children. Before puberty, adult worms can be detected by ultrasonography of the inguinal, crural, and axillary lymph nodes and vessels. Death of the adult worm triggers an acute inflammatory response, which progresses distally (retrograde) along the affected lymphatic vessel, usually in the limbs and is termed acute filarial lymphangitis. If present, systemic symptoms, such as headache or fever, are generally mild.\nIn postpubertal males, adult W. bancrofti organisms are found most commonly in the intrascrotal lymphatic vessels and can be visualized on ultrasound examination. Inflammation resulting from adult worm death in this area may present as funiculitis, epididymitis, or orchitis. A tender granulomatous nodule may be palpable at the site of the dead adult worms."
+    },
+    {
+     "section": "Complications",
+     "heading": "Complications",
+     "text": "The chronic manifestations of lymphedema and/or hydrocele will develop in approximately 30% of people infected. Lymphedema mostly affects the legs, but can also occur in the arms, breasts, and genitalia. Most people develop these symptoms years after the initial infection has cleared.\nFilarial hydrocele, an accumulation of fluid that causes the scrotum to swell, is thought to be the consequence of lymphatic damage caused by adult worms. Chyluria, which results from rupture of dilated lymphatics into the renal pelvis, can occur as a manifestation of bancroftian filariasis. Microscopic hematuria and proteinuria are also found in lymphatic filariasis patients.\nRecurrent secondary bacterial infections of the affected extremity, characterized by severe pain, fever and chills, hasten the progression of lymphedema to its advanced stage, known as elephantiasis.\nAnother complication of lymphatic filariasis is tropical pulmonary eosinophilia (TPE) syndrome, a potentially serious, progressive lung disease characterized by fever and non-productive, nocturnal cough, wheezing, or both. Symptoms result from immune hyper-responsiveness to microfilariae in the pulmonary capillaries. Signs include marked eosinophilia, high serum immunoglobulin E concentrations, and positive antifilarial antibodies. Peripheral microfilaremia is absent in patients with TPE. Most cases of TPE have been reported in long-term residents from Asia, with men ages 20 – 40 most commonly affected."
+    },
+    {
+     "section": "Diagnosis",
+     "heading": "Diagnosis",
+     "text": "The standard method for definitive diagnosis of active infection is the identification of microfilariae in a blood smear by microscopic examination. Microfilariae can be detected microscopically on blood smears obtained at the time of peak microfilariae circulation (most often at night between 10 PM – 2 AM). A thick smear should be made and stained with Giemsa or hematoxylin and eosin. For increased sensitivity, concentration techniques can be used.\nSerologic enzyme immunoassay tests, including antifilarial IgG1 and IgG4, provide an alternative to microscopic detection of microfilariae for the diagnosis of lymphatic filariasis. Patients with active filarial infection typically have elevated levels of antifilarial IgG4 in the blood and these can be detected using routine assays.\nAssays for circulating parasite antigen of W. bancrofti are not presently approved by the U.S. Food and Drug Administration. There are no antigen tests for Brugia spp.\nOther methods of diagnosis include\n• Tissue specimens to visualize adult worms or microfilariae\n• Ultrasonography, which allows visualization of adult worms\nFor questions regarding diagnostic or treatment considerations, contact the Division of Parasitic Diseases and Malaria parasites@cdc.gov . Diagnostic assistance is also available via DPDx .\nThis page was last updated on this date. Updates may include minor edits, image changes, or other modifications to page content.\nThe information on this page was last reviewed by subject matter experts to ensure accuracy."
+    }
+   ],
+   "text_sha256": "8ca38a8f8e8163aacb78d40d5eb465bf3c56bcbe257521621aba826c3c9a3492"
+  }
+ ]
+}

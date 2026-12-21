@@ -150,6 +150,10 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
 * **Tier-Isolated Network Architecture**:
   * Browser $\to$ Express (port 5000) $\to$ FastAPI (port 8000) $\to$ Express $\to$ Browser.
   * Zero direct browser calls to port 8000.
+* **Label-Quote Knowledge Base (DEC-076, DEC-086)**:
+  * `data/corpus_real`: 40,368 verbatim passages: 711 FDA labels (708 medicines), 1,014 MedlinePlus topics, and reviewed source files in `data/knowledge_sources/` (5 CDC clinical pages: typhoid, scrub typhus, leptospirosis, Japanese encephalitis, lymphatic filariasis).
+  * Adding to it: other names in `scripts/corpus_drug_names.txt` (read at start-up, no rebuild); medicines via `scripts/build_real_corpus.py`; source pages via `scripts/add_knowledge_source.py` and `build_real_corpus.py --sources`. Procedure: `docs/CLINIC_KNOWLEDGE_GUIDE.md`.
+  * Coverage against India's NLEM 2022 (a medicine counts only when every ingredient finds a label): 294 of 365 (primary care 152 of 197); was 273 (141).
 * **Multilingual Foundation Layer (16/16 Verified)**:
   * Deterministic script & lexical marker language detection (English, Hindi, Marathi).
   * Canonical medical query normalization preserving dosages, units, numbers, and negations.
@@ -170,7 +174,7 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
 ## 7. Missing Components (Deliberate / Future Scope)
 
 * **Containerized Deployment (`docker-compose.yml`)**: Planned for Phase 9 production packaging.
-* **Expanded DailyMed Drug Corpus**: Additional therapeutic drug classes beyond the 2,204 chunks planned for future corpus releases.
+* **Medicines with no US label**: the label corpus (`data/corpus_real`, 708 medicines) cannot quote medicines that have no DailyMed label: vaccines, immunoglobulins, antisera, ORS, and Indian-only medicines such as domperidone and carbimazole. They are refused as unknown. Covering them needs an Indian official source (CDSCO labels or the National Formulary of India) added through `data/knowledge_sources/` (DEC-086). The frozen FAISS index (2,204 chunks) is unchanged.
 
 ---
 

@@ -188,7 +188,7 @@ Cyclophosphamide
 Cycloserine
 Cyclosporine = ciclosporin
 Cyproheptadine
-Cytarabine
+Cytarabine = cytosine arabinoside
 Cytisine
 Dabigatran
 Dacarbazine
@@ -224,7 +224,7 @@ Diazepam
 Diazoxide
 Diclofenac Sodium
 Dicloxacillin
-Dicyclomine
+Dicyclomine = dicycloverine
 Diethylcarbamazine
 Digoxin
 Dihydroartemisinin/Piperaquine
@@ -388,7 +388,7 @@ Insulin Degludec
 Insulin Detemir
 Insulin Glargine
 Insulin Glulisine
-Insulin Human (Regular)
+Insulin Human (Regular) = soluble insulin; insulin soluble; regular insulin
 Insulin Lispro
 Iohexol
 Ipratropium Bromide
@@ -423,9 +423,9 @@ Ledipasvir/Sofosbuvir
 Leflunomide
 Lenalidomide
 Letrozole
-Leucovorin
+Leucovorin = calcium folinate; folinic acid
 Leuprolide
-Levalbuterol
+Levalbuterol = levosalbutamol
 Levamisole
 Levetiracetam
 Levocetirizine
@@ -479,8 +479,8 @@ Methimazole
 Methocarbamol
 Methotrexate (Oral)
 Methyldopa
-Methylene Blue
-Methylergonovine
+Methylene Blue = methylthioninium chloride; methylthioninium
+Methylergonovine = methylergometrine
 Methylphenidate
 Methylprednisolone
 Meticillin
@@ -574,14 +574,14 @@ Penicillamine
 Penicillin G Benzathine = benzathine benzylpenicillin
 Penicillin G Potassium = benzylpenicillin
 Penicillin G Procaine
-Penicillin V Potassium = phenoxymethylpenicillin
+Penicillin V Potassium = phenoxymethylpenicillin; phenoxymethyl penicillin
 Pentamidine
 Pentoxifylline
 Perindopril
 Perindopril/Amlodipine/Indapamide
 Permethrin
 Phenazopyridine
-Phenobarbital
+Phenobarbital = phenobarbitone
 Phenytoin
 Phytonadione = vitamin K
 Pilocarpine
@@ -796,3 +796,26 @@ Zolmitriptan
 Zolpidem
 Zonisamide
 Zuclopenthixol Decanoate
+# Added 2026-12-21 from the gap audit against India's NLEM 2022 (medicines with a US label).
+Mefenamic Acid
+Pralidoxime
+Clobazam
+Aminosalicylic Acid = para-aminosalicylic acid
+Temozolomide
+Tenecteplase
+Proparacaine
+Gadobenate Dimeglumine
+Diatrizoate Meglumine = meglumine diatrizoate
+Mifepristone
+Nicotine
+Phenylephrine
+Chorionic Gonadotropin = human chorionic gonadotropin
+Tuberculin Purified Protein Derivative = tuberculin
+Rabies Immune Globulin = anti-rabies immunoglobulin
+Tetanus Immune Globulin = anti-tetanus immunoglobulin
+Immune Globulin = human normal immunoglobulin
+Dextrose
+Carboxymethylcellulose = carboxymethyl cellulose
+Hypromellose = hydroxypropyl methylcellulose
+Activated Charcoal
+Dextran 40

@@ -90,3 +90,29 @@ def test_when_to_take_quotes_the_administration_instructions():
     a = LabelAnswerer(chunks, FirstK())
     assert [c["chunk_id"] for c in a.answer("When should levothyroxine be taken?")["quotes"]] == ["l-c4"]
     assert "l-c4" not in [c["chunk_id"] for c in a.answer("What is the dose of levothyroxine?")["quotes"]]
+
+
+def test_local_names_from_the_names_file(tmp_path):
+    """A clinic adds the names its doctors use ("Name = alias; alias") without rebuilding the corpus."""
+    from cds_module.label_answerer import name_aliases
+    f = tmp_path / "names.txt"
+    f.write_text("# comment\nLeucovorin = calcium folinate; folinic acid\nWarfarin\n", encoding="utf-8")
+    assert name_aliases(f) == {"calcium folinate": "Leucovorin", "folinic acid": "Leucovorin"}
+    a = LabelAnswerer(CHUNKS + [chunk("f1", "Dosage & Administration", "Leucovorin rescue dose.", "Leucovorin")],
+                      FirstK(), name_aliases(f))
+    assert [c["chunk_id"] for c in a.answer("What is the dose of calcium folinate?")["quotes"]] == ["f1"]
+
+
+def test_british_sulph_spelling():
+    a = LabelAnswerer([chunk("s1", "Dosage & Administration", "Ferrous sulfate dose.", "Ferrous Sulfate")], FirstK())
+    assert [c["chunk_id"] for c in a.answer("What is the dose of ferrous sulphate?")["quotes"]] == ["s1"]
+
+
+def test_ordinary_word_alias_counts_only_when_nothing_else_is_named():
+    """MedlinePlus lists "Joint" as another name for cannabis; in "knee joint" it is the ordinary word."""
+    chunks = [chunk("k1", "Overview", "Cannabis is a plant.", topic="Cannabis", also=["Joint", "Marijuana"]),
+              chunk("o1", "Overview", "Osteoarthritis affects the knee joint.", topic="Osteoarthritis")]
+    a = LabelAnswerer(chunks, FirstK(), common_words=frozenset({"joint", "knee"}))
+    assert a.find_entities("treatment of osteoarthritis of the knee joint")[0] == [("topic", "Osteoarthritis")]
+    assert a.find_entities("what is a joint")[0] == [("topic", "Cannabis")]
+    assert ("topic", "Cannabis") in a.find_entities("is marijuana bad for osteoarthritis")[0]

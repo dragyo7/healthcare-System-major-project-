@@ -1,0 +1,72 @@
+{
+ "topic": "Leptospirosis",
+ "also_called": [
+  "Weil's disease",
+  "Weil disease"
+ ],
+ "publisher": "U.S. Centers for Disease Control and Prevention",
+ "license": "Public domain (U.S. Government work)",
+ "pages": [
+  {
+   "url": "https://www.cdc.gov/leptospirosis/hcp/clinical-overview/index.html",
+   "page_title": "Clinical Overview of Leptospirosis",
+   "first_published": "May 15, 2024",
+   "last_updated": "June 2, 2026",
+   "last_reviewed": "June 2, 2026",
+   "retrieved": "2026-12-21",
+   "sections": [
+    {
+     "section": "Overview",
+     "heading": "At a glance",
+     "text": "• Leptospirosis is a bacterial disease affecting both people and animals.\n• Advise patients to avoid contact with water that could be contaminated with animal urine, especially after hurricanes, flooding, or heavy rainfall.\n• For patients with a high clinical suspicion of leptospirosis, start antibiotics as soon as possible."
+    },
+    {
+     "section": "Overview",
+     "heading": "Overview",
+     "text": "The Leptospira bacterium that causes leptospirosis spreads through the urine of infected livestock, pets, rodents, marine mammals, and wild animals. If the urine from an infected animal has contaminated a water source or soil, the bacterial can persist for several weeks to months.\nIn people, leptospirosis can cause a wide range of non-specific symptoms and can be confused with other differential diagnoses. Some people who are infected may be asymptomatic.\nPeople can lower their risk of getting leptospirosis by not drinking, bathing, swimming in, or wading in water that might be contaminated with animal urine, especially after hurricanes or floods. They should also avoid contact with animals that may be infected."
+    },
+    {
+     "section": "Causes",
+     "heading": "Cause",
+     "text": "Leptospires are the bacteria that cause leptospirosis. They:\n• Are long, thin, motile spirochetes.\n• Spread in the urine and body fluids of infected animals.\n• Survive for weeks to months in fresh water and wet soil in warm areas.\nLeptospires are classified into more than 300 pathogenic serovars based on antigenic properties, although antigenic properties are not a predictor of species designation. The serovars and species can vary by region. Leptospirosis occurs worldwide, and it's more common in temperate or tropical climates."
+    },
+    {
+     "section": "Diagnosis",
+     "heading": "Testing and diagnosis",
+     "text": "Leptospirosis is diagnosed by detecting Leptospira DNA from blood, serum, urine, or cerebrospinal fluid (if neurologic signs present), or by detecting an antibody response to the bacteria. Choosing the right test depends on how long a person has had clinical signs or symptoms consistent with leptospirosis. CDC does not recommend testing asymptomatic people."
+    },
+    {
+     "section": "Symptoms",
+     "heading": "Signs and symptoms",
+     "text": "The incubation period of leptospirosis is 5-14 days with a range of 2-30 days. The disease presents like many other conditions and has a wide range of non-specific symptoms:\nUntreated patients could develop kidney failure, jaundice, respiratory distress or failure, liver failure, and meningitis. In 5-10% of cases, multiorgan failure and death can occur."
+    },
+    {
+     "section": "Prevention",
+     "heading": "Post-exposure prophylaxis",
+     "text": "There are limited data supporting the effectiveness of PEP in preventing leptospirosis and risks for antimicrobial drug resistance associated with widespread use of antibiotics.\nIf a person has contact with an animal known or suspected to have leptospirosis and is asymptomatic, CDC does not have standard antimicrobial post-exposure prophylaxis (PEP) recommendations. The decision to pursue PEP by patients and their healthcare providers should be done on a case-by-case basis."
+    },
+    {
+     "section": "Treatment",
+     "heading": "Treatment",
+     "text": "Early treatment may decrease the severity and duration of disease. For patients with a high clinical suspicion of leptospirosis, start antibiotic treatment as soon as possible without waiting for laboratory results."
+    },
+    {
+     "section": "Treatment",
+     "heading": "Treatment - Mild symptoms",
+     "text": "Doxycycline is the drug of choice, if not contraindicated. Adults should receive 100 mg orally twice daily for 7 days; children should receive 2 mg/kg per day in two equally divided doses (not to exceed 200 mg daily) for 7 days.\nOther options include:\n• Azithromycin (500 mg orally, once daily for 3 days)\n• Ampicillin (500-750 mg orally, every 6 hours for 7 days)\n• Amoxicillin (500 mg orally, every 6 hours for 7 days)."
+    },
+    {
+     "section": "Treatment",
+     "heading": "Treatment - Severe disease",
+     "text": "• IV penicillin is the drug of choice (1.5 million units IV, every 6 hours), OR\n• Ceftriaxone (1 g IV, every 24 hours)"
+    },
+    {
+     "section": "Overview",
+     "heading": "Disease trends",
+     "text": "• Leptospirosis is among the leading zoonotic disease causes of illness worldwide. The disease is underdiagnosed and underreported, so true numbers are likely higher.\n• An estimated 1 million cases occur globally each year, resulting in nearly 60,000 deaths.\n• It occurs most frequently in tropical and subtropical climates.\n• Leptospirosis has been reported throughout the United States from many states and jurisdictions.\n• Cases of leptospirosis can increase after hurricanes or flooding when people may have to wade through contaminated water or use it for drinking or bathing."
+    }
+   ],
+   "text_sha256": "b431fbe213d79d7e6d3a2cfc33a75419b29ab948ac4524770cc628a799ca03ee"
+  }
+ ]
+}

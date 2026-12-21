@@ -137,7 +137,7 @@ def find_medicines(text: str) -> Tuple[List[str], Dict[str, str], List[str]]:
     """
     Medicines named in free text: (recognised names, {misspelt word: probable name}, medicine-like words we have no data for).
     """
-    q = text.lower()
+    q = re.sub(r"sulph", "sulf", text.lower())  # British spelling, used in India; labels use US spelling
     found = list(dict.fromkeys(m.group(1) for m in _name_pattern().finditer(q)))
     guesses, unknown = {}, []
     for word in re.findall(r"[a-z]{6,}", _name_pattern().sub(" ", q)):

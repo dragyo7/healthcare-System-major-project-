@@ -6,7 +6,7 @@
   "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "15/15",
-  "median_seconds": 0.17
+  "median_seconds": 0.31
  },
  "rows": [
   {
@@ -22,7 +22,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 10.8
+   "seconds": 12.72
   },
   {
    "q": "क्या गर्भावस्था में वारफेरिन लेना सुरक्षित है?",
@@ -38,7 +38,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 0.56
+   "seconds": 0.99
   },
   {
    "q": "लोसार्टन की शुरुआती खुराक क्या है?",
@@ -58,7 +58,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.16
+   "seconds": 0.27
   },
   {
    "q": "एपिक्साबैन किस बीमारी में दी जाती है?",
@@ -73,7 +73,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.13
+   "seconds": 0.23
   },
   {
    "q": "एम्लोडिपिन के दुष्प्रभाव क्या हैं?",
@@ -92,7 +92,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.16
+   "seconds": 0.26
   },
   {
    "q": "एटोरवास्टेटिन की शुरुआती खुराक क्या है?",
@@ -109,7 +109,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.26
   },
   {
    "q": "क्या सिप्रोफ्लोक्सासिन से टेंडन फट सकता है?",
@@ -125,7 +125,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.14
+   "seconds": 2.48
   },
   {
    "q": "क्या पैरासिटामोल से लिवर खराब हो सकता है?",
@@ -141,7 +141,7 @@
     "Acetaminophen (Tablet) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Warnings & Precautions"
    ],
-   "seconds": 0.44
+   "seconds": 0.9
   },
   {
    "q": "लेवोथायरोक्सिन कब लेनी चाहिए?",
@@ -157,7 +157,7 @@
     "Levothyroxine (Tablet) - Patient Counseling Information",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.17
+   "seconds": 0.34
   },
   {
    "q": "क्या गर्भावस्था में आइबुप्रोफेन सुरक्षित है?",
@@ -173,7 +173,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 0.59
+   "seconds": 1.17
   },
   {
    "q": "डेंगू के लक्षण क्या हैं?",
@@ -189,7 +189,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.15
+   "seconds": 0.35
   },
   {
    "q": "मलेरिया कैसे फैलता है?",
@@ -204,7 +204,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.16
+   "seconds": 0.31
   },
   {
    "q": "टीबी के लक्षण क्या हैं?",
@@ -220,7 +220,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.17
+   "seconds": 0.34
   },
   {
    "q": "टाइप 2 डायबिटीज के लक्षण क्या हैं?",
@@ -235,7 +235,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.15
+   "seconds": 0.29
   },
   {
    "q": "अस्थमा का इलाज कैसे होता है?",
@@ -251,7 +251,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.14
+   "seconds": 0.25
   },
   {
    "q": "सर्ट्रालीन किसके लिए प्रयोग की जाती है?",
@@ -266,7 +266,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.13
+   "seconds": 0.21
   },
   {
    "q": "क्या 8 साल से छोटे बच्चे डॉक्सीसाइक्लिन ले सकते हैं?",
@@ -282,7 +282,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.46
+   "seconds": 0.94
   },
   {
    "q": "लिथियम की विषाक्तता के लक्षण क्या हैं?",
@@ -298,7 +298,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 0.66
+   "seconds": 1.39
   },
   {
    "q": "ग्लूकोफेज किसके लिए है?",
@@ -313,7 +313,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.28
   },
   {
    "q": "क्या एज़िथ्रोमाइसिन से QT अंतराल बढ़ता है?",
@@ -324,12 +324,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Azithromycin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin tablets.\n5.6 Clostridium difficile-Associated Diarrhea (CDAD)\nClostridium difficile-associated diarrhea has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Azithromycin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin.\n5.6 Clostridioides difficile-Associated Diarrhea\nClostridioidesdifficile -associated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nस्रोत: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6\n\n**Azithromycin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nस्रोत: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
    "titles": [
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.61
+   "seconds": 1.67
   },
   {
    "q": "ज़ोम्बियाज़ोल की खुराक क्या है?",
@@ -339,7 +339,7 @@
    "abstained": true,
    "answer": "ज़ोम्बियाज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.18
+   "seconds": 0.37
   },
   {
    "q": "इमेजिनरीज़ोल के साइड इफेक्ट क्या हैं?",
@@ -349,7 +349,7 @@
    "abstained": true,
    "answer": "इमेजिनरीज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.29
   },
   {
    "q": "ग्लिक्लाज़ाइड का उपयोग क्या है?",
@@ -359,7 +359,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाज़ाइड के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.16
+   "seconds": 0.31
   },
   {
    "q": "फ्रांस की राजधानी क्या है?",
@@ -369,7 +369,7 @@
    "abstained": true,
    "answer": "फ्रांस के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.26
   },
   {
    "q": "आज नागपुर में मौसम कैसा है?",
@@ -379,7 +379,7 @@
    "abstained": true,
    "answer": "प्रमाण नीति के तहत सुरक्षित अस्वीकृति: अनुरोधित दवा या चिकित्सीय घटक आधिकारिक FDA DailyMed मोनोग्राफ रिपॉजिटरी में अनुक्रमित नहीं है। चिकित्सीय सुरक्षा नीति के अनुसार, संभावित भ्रामक जानकारी (हैलुसिनेशन) को रोकने के लिए उत्तर सुरक्षित रूप से रोका गया है।\n\nचिकित्सीय मार्गदर्शन: व्यक्तिगत निदान और दवा के पर्चे की सलाह के लिए कृपया अपने उपचार करने वाले चिकित्सक या योग्य डॉक्टर से परामर्श लें।",
    "titles": [],
-   "seconds": 5.42
+   "seconds": 6.02
   },
   {
    "q": "मेटफॉर्मिनचे दुष्परिणाम काय आहेत?",
@@ -395,7 +395,7 @@
     "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.17
+   "seconds": 0.31
   },
   {
    "q": "गरोदरपणात वॉरफेरिन घेणे सुरक्षित आहे का?",
@@ -411,7 +411,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 0.48
+   "seconds": 0.99
   },
   {
    "q": "लोसार्टनचा सुरुवातीचा डोस किती आहे?",
@@ -428,7 +428,7 @@
     "Losartan (Tablet, Film Coated) - Dosage & Administration",
     "Losartan (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.14
+   "seconds": 0.26
   },
   {
    "q": "एपिक्साबान कशासाठी वापरतात?",
@@ -443,7 +443,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.13
+   "seconds": 0.21
   },
   {
    "q": "अॅम्लोडिपिनचे दुष्परिणाम काय आहेत?",
@@ -462,7 +462,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.16
+   "seconds": 0.29
   },
   {
    "q": "अॅटोरव्हास्टॅटिनचा सुरुवातीचा डोस किती आहे?",
@@ -478,7 +478,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.13
+   "seconds": 0.27
   },
   {
    "q": "सिप्रोफ्लॉक्सासिनमुळे टेंडन फाटू शकतो का?",
@@ -494,7 +494,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.14
+   "seconds": 2.51
   },
   {
    "q": "पॅरासिटामॉलमुळे यकृताचे नुकसान होऊ शकते का?",
@@ -510,7 +510,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.32
+   "seconds": 0.65
   },
   {
    "q": "लेव्होथायरॉक्सिन कधी घ्यावे?",
@@ -526,7 +526,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.43
+   "seconds": 0.84
   },
   {
    "q": "गरोदरपणात आयबुप्रोफेन सुरक्षित आहे का?",
@@ -542,7 +542,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 0.59
+   "seconds": 1.19
   },
   {
    "q": "डेंग्यूची लक्षणे काय आहेत?",
@@ -558,7 +558,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.17
+   "seconds": 0.33
   },
   {
    "q": "मलेरिया कसा पसरतो?",
@@ -573,7 +573,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.15
+   "seconds": 0.28
   },
   {
    "q": "क्षयरोगाची लक्षणे काय आहेत?",
@@ -589,7 +589,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.18
+   "seconds": 0.39
   },
   {
    "q": "टाइप 2 मधुमेहाची लक्षणे काय आहेत?",
@@ -604,7 +604,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.15
+   "seconds": 0.33
   },
   {
    "q": "दम्यावर उपचार कसा केला जातो?",
@@ -620,7 +620,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.14
+   "seconds": 0.27
   },
   {
    "q": "सर्ट्रालाइन कशासाठी वापरतात?",
@@ -635,7 +635,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.12
+   "seconds": 0.2
   },
   {
    "q": "8 वर्षांखालील मुले डॉक्सीसायक्लिन घेऊ शकतात का?",
@@ -651,7 +651,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.48
+   "seconds": 0.98
   },
   {
    "q": "लिथियम विषबाधेची लक्षणे काय आहेत?",
@@ -667,7 +667,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 0.66
+   "seconds": 1.4
   },
   {
    "q": "ग्लुकोफेज कशासाठी आहे?",
@@ -682,7 +682,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.26
   },
   {
    "q": "अझिथ्रोमायसिनमुळे QT अंतर वाढते का?",
@@ -693,12 +693,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Azithromycin — Warnings & Precautions (इशारे आणि खबरदारी)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin tablets.\n5.6 Clostridium difficile-Associated Diarrhea (CDAD)\nClostridium difficile-associated diarrhea has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Warnings & Precautions (इशारे आणि खबरदारी)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Azithromycin — Warnings & Precautions (इशारे आणि खबरदारी)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin.\n5.6 Clostridioides difficile-Associated Diarrhea\nClostridioidesdifficile -associated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nस्रोत: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6\n\n**Azithromycin — Warnings & Precautions (इशारे आणि खबरदारी)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nस्रोत: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
    "titles": [
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.6
+   "seconds": 1.43
   },
   {
    "q": "झोम्बियाझोलचा डोस किती आहे?",
@@ -708,7 +708,7 @@
    "abstained": true,
    "answer": "झोम्बियाझोलचा साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.3
   },
   {
    "q": "इमॅजिनरीझोलचे दुष्परिणाम काय आहेत?",
@@ -718,7 +718,7 @@
    "abstained": true,
    "answer": "इमॅजिनरीझोलचे साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.16
+   "seconds": 0.24
   },
   {
    "q": "ग्लिक्लाझाइड कशासाठी वापरतात?",
@@ -728,7 +728,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाझाइड साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.27
   },
   {
    "q": "फ्रान्सची राजधानी कोणती आहे?",
@@ -738,7 +738,7 @@
    "abstained": true,
    "answer": "फ्रान्सची साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.27
   },
   {
    "q": "आज नागपूरमध्ये हवामान कसे आहे?",
@@ -748,7 +748,7 @@
    "abstained": true,
    "answer": "नागपूरमध्ये साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.16
+   "seconds": 0.26
   },
   {
    "q": "મેટફોર્મિનની આડઅસરો શું છે?",
@@ -764,7 +764,7 @@
     "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.29
   },
   {
    "q": "શું ગર્ભાવસ્થામાં વોરફેરિન લેવી સલામત છે?",
@@ -780,7 +780,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 0.47
+   "seconds": 1.01
   },
   {
    "q": "લોસાર્ટનનો પ્રારંભિક ડોઝ શું છે?",
@@ -800,7 +800,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.27
   },
   {
    "q": "એપિક્સાબાન શેના માટે વપરાય છે?",
@@ -815,7 +815,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.21
   },
   {
    "q": "એમ્લોડિપિનની આડઅસરો શું છે?",
@@ -834,7 +834,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.28
   },
   {
    "q": "એટોરવાસ્ટેટિનનો પ્રારંભિક ડોઝ શું છે?",
@@ -851,7 +851,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.15
+   "seconds": 0.28
   },
   {
    "q": "શું સિપ્રોફ્લોક્સાસિનથી ટેન્ડન ફાટી શકે છે?",
@@ -867,7 +867,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.13
+   "seconds": 2.36
   },
   {
    "q": "શું પેરાસિટામોલથી લીવરને નુકસાન થઈ શકે છે?",
@@ -883,7 +883,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.33
+   "seconds": 0.66
   },
   {
    "q": "લેવોથાયરોક્સિન ક્યારે લેવી જોઈએ?",
@@ -899,7 +899,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.42
+   "seconds": 0.85
   },
   {
    "q": "શું ગર્ભાવસ્થામાં આઇબુપ્રોફેન સલામત છે?",
@@ -915,7 +915,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 0.58
+   "seconds": 1.23
   },
   {
    "q": "ડેન્ગ્યુના લક્ષણો શું છે?",
@@ -931,7 +931,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.18
+   "seconds": 0.35
   },
   {
    "q": "મેલેરિયા કેવી રીતે ફેલાય છે?",
@@ -946,7 +946,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.15
+   "seconds": 0.37
   },
   {
    "q": "ટીબીના લક્ષણો શું છે?",
@@ -962,7 +962,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.17
+   "seconds": 0.37
   },
   {
    "q": "ટાઇપ 2 ડાયાબિટીસના લક્ષણો શું છે?",
@@ -977,7 +977,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.15
+   "seconds": 0.32
   },
   {
    "q": "અસ્થમાની સારવાર કેવી રીતે થાય છે?",
@@ -993,7 +993,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.14
+   "seconds": 0.28
   },
   {
    "q": "સર્ટ્રાલાઇન શેના માટે વપરાય છે?",
@@ -1008,7 +1008,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.21
   },
   {
    "q": "શું 8 વર્ષથી નાના બાળકો ડોક્સીસાયક્લિન લઈ શકે?",
@@ -1024,7 +1024,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.46
+   "seconds": 0.94
   },
   {
    "q": "લિથિયમ ઝેરી અસરના લક્ષણો શું છે?",
@@ -1040,7 +1040,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 0.66
+   "seconds": 1.44
   },
   {
    "q": "ગ્લુકોફેજ શેના માટે છે?",
@@ -1055,7 +1055,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.15
+   "seconds": 0.25
   },
   {
    "q": "શું એઝિથ્રોમાયસિનથી QT અંતરાલ વધે છે?",
@@ -1066,12 +1066,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Azithromycin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin tablets.\n5.6 Clostridium difficile-Associated Diarrhea (CDAD)\nClostridium difficile-associated diarrhea has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nસ્રોત: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nસ્રોત: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Azithromycin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin.\n5.6 Clostridioides difficile-Associated Diarrhea\nClostridioidesdifficile -associated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nસ્રોત: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6\n\n**Azithromycin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nસ્રોત: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
    "titles": [
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.61
+   "seconds": 1.4
   },
   {
    "q": "ઝોમ્બિયાઝોલનો ડોઝ શું છે?",
@@ -1081,7 +1081,7 @@
    "abstained": true,
    "answer": "ઝોમ્બિયાઝોલનો માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.3
   },
   {
    "q": "ઇમેજિનરીઝોલની આડઅસરો શું છે?",
@@ -1091,7 +1091,7 @@
    "abstained": true,
    "answer": "ઇમેજિનરીઝોલની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.25
   },
   {
    "q": "ગ્લિક્લાઝાઇડ શેના માટે વપરાય છે?",
@@ -1101,7 +1101,7 @@
    "abstained": true,
    "answer": "ગ્લિક્લાઝાઇડ માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.19
+   "seconds": 0.26
   },
   {
    "q": "ફ્રાન્સની રાજધાની કઈ છે?",
@@ -1111,7 +1111,7 @@
    "abstained": true,
    "answer": "ફ્રાન્સની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.16
+   "seconds": 0.28
   },
   {
    "q": "આજે નાગપુરમાં હવામાન કેવું છે?",
@@ -1121,7 +1121,7 @@
    "abstained": true,
    "answer": "નાગપુરમાં માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.28
   }
  ]
 }

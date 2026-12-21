@@ -269,3 +269,10 @@ def test_pair_answer_quotes_both_labels_when_both_speak(cds):
     cited = {c.title.split(" label:")[0].lower() for c in r.citations}
     assert cited == {"simvastatin", "clarithromycin"}
     assert all(c.text in r.answer for c in r.citations)
+
+
+def test_local_and_british_names_are_found_in_pair_questions():
+    from drug_module.normalizer import find_medicines
+    assert "sulfamethoxazole/trimethoprim" in find_medicines("can i take sulphamethoxazole/trimethoprim with warfarin")[0] or \
+        "sulfamethoxazole" in " ".join(find_medicines("can i take sulphamethoxazole with warfarin")[0])
+    assert "sodium valproate" in find_medicines("sodium valproate with aspirin")[0]

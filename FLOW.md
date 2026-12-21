@@ -435,6 +435,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-086
+
+- Start-up: `label_answerer.load()` and `label_evidence.label_names()` merge `name_aliases()` (from `scripts/corpus_drug_names.txt`) into the brand/name maps.
+- `LabelAnswerer.find_entities`: "sulph" → "sulf"; names in `self.weak` (topic aliases that are ordinary words) are used only when no other name matched. `normalizer.find_medicines`: "sulph" → "sulf".
+- Build: `build_real_corpus.py` adds MedlinePlus `see-reference` names to `also_called`, and `source_chunks()` reads `data/knowledge_sources/*.json` (written by `scripts/add_knowledge_source.py`); `--sources` rebuilds topics and source files only; `check()` verifies source passages; the manifest lists the sources.
+
 ### 2026-12-21 — DEC-085
 
 - `LabelAnswerer.best_passages`: Dosage & Administration with a when-to-take question → passages matching `ADMINISTRATION`; Adverse Reactions with a general question (`asks_generally`) → frequency-stating passages without post-marketing, else the list in label order.

@@ -3,6 +3,7 @@ Build a RAG corpus from official sources, and nothing else.
 
   DailyMed     FDA drug labels (SPL XML), one or two per drug in corpus_drug_names.txt
   MedlinePlus  health topics published by the U.S. National Library of Medicine
+  data/knowledge_sources/  reviewed pages from other trusted publishers (scripts/add_knowledge_source.py)
 
 Replaces scratch/build_dailymed_200_dataset.py, which generated label text from a
 template and computed fake set IDs. Every passage here is text from a downloaded
@@ -11,6 +12,7 @@ file. A drug with no matching label is reported as missing; it is never filled i
     venv/Scripts/python scripts/build_real_corpus.py            # download, check, index
     venv/Scripts/python scripts/build_real_corpus.py --index    # index saved passages again
     venv/Scripts/python scripts/build_real_corpus.py --check    # verify the output
+    venv/Scripts/python scripts/build_real_corpus.py --sources  # health topics and source files only; labels kept
 
 Use the project venv: it has GPU PyTorch. Output uses the candidate bundle's file
 names and fields. The frozen index and the 548-chunk candidate are not touched.
@@ -34,6 +36,7 @@ sys.path.insert(0, str(ROOT))
 OUT = ROOT / "data" / "corpus_real"
 DRUG_LIST = ROOT / "scripts" / "corpus_drug_names.txt"
 TOPICS_XML = ROOT / ".runtime" / "sources" / "medlineplus_topics.xml"
+SOURCES = ROOT / "data" / "knowledge_sources"  # reviewed source files from scripts/add_knowledge_source.py
 CACHE = ROOT / ".runtime" / "dailymed_cache"  # gitignored
 API = "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls"
 RXNORM = "https://rxnav.nlm.nih.gov/REST"
@@ -151,7 +154,8 @@ NOT_MEDICINE = re.compile(r"homeopathic|animal|dietary|cosmetic|medical food|bul
 def catalogue() -> dict[str, str]:
     """Drug name -> the other name it is known by (or an empty string)."""
     rows = [l.split(" = ") for l in DRUG_LIST.read_text(encoding="utf-8").splitlines() if l and l[0] != "#"]
-    return {r[0].strip(): (r[1].strip() if len(r) > 1 else "") for r in rows}
+    # "Name = alias; alias": the first alias is stored on the passages; the answerer reads all of them at start-up.
+    return {r[0].strip(): (r[1].split(";")[0].strip() if len(r) > 1 else "") for r in rows}
 
 
 def wanted_ingredients(drug):
@@ -469,6 +473,8 @@ def topic_chunks():
         name, url = topic.get("title"), topic.get("url")
         also = [a.text for a in topic.findall("also-called") if a.text]
         shown = f"{name} (also called {', '.join(also[:4])})" if also else name
+        # MedlinePlus's own cross-references ("Myocardial Infarction" -> Heart Attack); "Pain, Abdominal" index forms skipped
+        also += [r.text for r in topic.findall("see-reference") if r.text and "," not in r.text and r.text not in also]
         count = collections.Counter()
         for section, text in topic_text(topic.findtext("full-summary") or ""):
             for passage in split_passages(text):
@@ -485,6 +491,42 @@ def topic_chunks():
                 count[section] += 1
 
 
+def source_pages():
+    """(file, source, page) for each reviewed source file in data/knowledge_sources (scripts/add_knowledge_source.py)."""
+    for path in sorted(SOURCES.glob("*.json")):
+        source = json.loads(path.read_text(encoding="utf-8"))
+        for i, page in enumerate(source["pages"]):
+            yield path, source, i, page
+
+
+def source_chunks():
+    for path, src, i, page in source_pages():
+        digest = hashlib.sha256(json.dumps(page["sections"], sort_keys=True).encode()).hexdigest()
+        assert digest == page["text_sha256"], f"{path.name} was edited after it was fetched: add it again"
+        topic, sid = src["topic"], f"source_{path.stem}_{i}"
+        shown = f"{topic} (also called {', '.join(src['also_called'][:4])})" if src["also_called"] else topic
+        count = collections.Counter()
+        for part in page["sections"]:
+            for passage in split_passages(part["text"]):
+                yield record(
+                    chunk_id=f"{sid}_{part['section'].lower().replace(' ', '_')}-c{count[part['section']]}",
+                    document_id=f"Source_{path.stem}", title=f"{topic} - {part['section']}",
+                    official_label=f"{src['publisher']}: {page['page_title']}", drug_name="", drug_alias="",
+                    topic_name=topic, also_called=src["also_called"], product_name=topic, formulation="Clinical Reference",
+                    spl_set_id=sid, spl_version=page.get("last_updated") or page["retrieved"], section=part["section"],
+                    medical_domain="clinical_reference", source_id="knowledge_sources", source_type=src["publisher"],
+                    source_name=src["publisher"], publisher=src["publisher"], license=src["license"],
+                    retrieved=page["retrieved"], canonical_url=page["url"],
+                    text=f"{shown} - {part['section']}: {passage}", raw_passage=passage)
+                count[part["section"]] += 1
+
+
+def source_manifest() -> list[dict]:
+    return [{"file": path.name, "topic": src["topic"], "publisher": src["publisher"], "license": src["license"],
+             "url": page["url"], "page_updated": page.get("last_updated"), "retrieved": page["retrieved"],
+             "text_sha256": page["text_sha256"]} for path, src, _, page in source_pages()]
+
+
 def check(chunks: list[dict], labels: dict) -> None:
     """Fails on the defects of the old corpus: template text, fake IDs, altered passages."""
     assert chunks, "empty corpus"
@@ -493,6 +535,8 @@ def check(chunks: list[dict], labels: dict) -> None:
     shared = collections.defaultdict(set)
     source = {f"medlineplus_{t.get('id')}": " ".join(" ".join(x for _, x in topic_text(t.findtext("full-summary") or "")).split())
               for t, _ in topics()}
+    source.update({f"source_{path.stem}_{i}": " ".join(" ".join(x["text"] for x in page["sections"]).split())
+                   for path, _, i, page in source_pages()})
     for c in chunks:
         sid = c["set_id"]
         if sid not in source:
@@ -521,6 +565,16 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     chunks_path, manifest_path = OUT / "candidate_chunks.json", OUT / "candidate_provenance_manifest.json"
+    if "--sources" in sys.argv:  # health topics and source files only; the drug labels are kept as they are
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        chunks = [c for c in json.loads(chunks_path.read_text(encoding="utf-8")) if c["drug_name"]]
+        chunks += [*topic_chunks(), *source_chunks()]
+        check(chunks, manifest["labels"])
+        manifest["total_chunks"] = len(chunks)
+        manifest["sources"] = source_manifest()
+        chunks_path.write_text(json.dumps(chunks, ensure_ascii=False, indent=0), encoding="utf-8")
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+        return build_index(chunks)
     if "--check" in sys.argv or "--index" in sys.argv:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         chunks = json.loads(chunks_path.read_text(encoding="utf-8"))
@@ -557,11 +611,12 @@ def main():
                 brands.setdefault(brand, drug)
     print(f"{len(brands)} brand names", flush=True)
     chunks.extend(topic_chunks())
+    chunks.extend(source_chunks())
     check(chunks, labels)
     chunks_path.write_text(json.dumps(chunks, ensure_ascii=False, indent=0), encoding="utf-8")
     manifest_path.write_text(json.dumps({
         "corpus_version": f"real-{time.strftime('%Y-%m-%d')}",
-        "total_chunks": len(chunks), "missing_drugs": missing, "brands": brands, "labels": labels,
+        "total_chunks": len(chunks), "missing_drugs": missing, "brands": brands, "labels": labels, "sources": source_manifest(),
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(labels)} labels, {len(chunks)} passages, missing: {missing}", flush=True)
 

@@ -202,10 +202,12 @@
 
 The current goal is a text knowledge base that a hospital, clinic or pharmacy can run and extend. These come after it and need design work first:
 
-1. **Extensible knowledge layer (next, part of the current goal).** Staff add a source or topic set (for example public-domain CDC disease pages) through one documented ingestion path, with provenance, without code changes. Motivating gap: no source in the corpus describes typhoid.
+1. **Extensible knowledge layer: first version done (DEC-086).** Names, medicines and source pages are added without code changes (`docs/CLINIC_KNOWLEDGE_GUIDE.md`); typhoid and four other diseases now come from CDC pages. Still open: an Indian official source for medicines with no US label (CDSCO / National Formulary of India), and an admin screen instead of command-line steps.
 2. **Graph storage beside the vector index.** Today all knowledge is stored as text passages in a vector index (FAISS + BM25). Higher-complexity data (images, reports, patient histories and the links between them) will need a graph store that connects records, so a query can follow relations instead of only matching similar text. Design later; the text layer and its ingestion path come first.
 3. **Imaging.** X-ray and other images answerable through queries. Needs a validated model, a de-identification path and clinician review; no design yet.
 4. **Wider OCR.** Lab reports and discharge papers, beyond today's prescription OCR.
 5. **Richer patient record.** Structured vitals, labs and history that the CDS checks can use.
 
 Order of work: the text layer first (item 1), then graph storage and other data types.
+
+The architecture notes for items 2 to 5 are in `docs/FUTURE_ARCHITECTURE.md`.

@@ -23,6 +23,7 @@
 | **Prescription PDF Generation** | Complete | **Verified** | Generates real, styled outpatient prescription PDFs with St. Mary Hospital header, prescriber credentials, medication tables, and CDSS attestation stamp (%PDF- byte validated). |
 | **Post-Discharge Care Grounding** | Complete | **Verified** | Ordinary recovery questions and paraphrases use the authenticated patient's saved discharge plan first. Missing plans abstain with zero citations; browser verified for one patient with and one without a plan. |
 | **MySQL Database (Port 3306)** | Complete | **Verified** | 18 tables after 14 forward migrations (`000` to `013`, each with a rollback; counted on `rag_healthcare_test`, 2026-12-21). Relational EHR data strictly separated from vector storage. Primary DB `rag_healthcare` preserved 100% untouched. |
+| **Label-Quote Knowledge Base** | Complete | **Verified** | `data/corpus_real`: 40,368 verbatim passages (711 FDA labels, 1,014 MedlinePlus topics, 5 CDC clinical pages). Build check verifies every passage against its source file. Clinics add names, medicines and source pages without code changes (`docs/CLINIC_KNOWLEDGE_GUIDE.md`, DEC-086). NLEM 2022 coverage 294/365. |
 | **Frozen Medical RAG v2.10** | Hard Frozen | **Verified** | 2,204 DailyMed chunks in FAISS. Hybrid BM25+Dense retrieval, Cross-Encoder rerank, TinyLlama-1.1B, and fail-closed grounding verifier. |
 | **Deterministic Medication Safety** | Complete | **Verified** | Evaluates 8 verified DrugBank rules, 5 negative controls, and SIDER adverse profiles in **< 15ms**. 100% pass on deterministic safety suite. |
 | **Decoupled Allergy Hard Stop** | Complete | **Verified** | Documented patient allergies (and cross-reactive classes) return HTTP 422 with `cannot_override: true` across all persistence paths (DEC-016). |
@@ -113,6 +114,7 @@
    - In `evaluate_ddi_comprehensive.py`, negative controls are compatible based on zero matched DDI rules among indexed entities. The CDSS does not claim universal compatibility certification across all unindexed drug classes.
 4. **Knowledge Corpus Boundary**:
    - The production FAISS index contains **2,204 verified chunks** (DailyMed FDA monographs, MedlinePlus summaries, ICMR guidelines). Inquiries on unindexed entities safely trigger policy abstentions (`abstained_policy`).
+   - Questions that name a medicine or topic are answered from the label-quote corpus instead (DEC-076). It has no text for medicines without a US label (vaccines, antisera, ORS, Indian-only brands such as domperidone); these are refused as unknown, never guessed.
 5. **OCR Semantic Accuracy vs Confidence**:
    - Tesseract's reported confidence score (e.g. 0.94) is an optical character probability, not semantic field extraction accuracy. Human clinician confirmation (`needs_review: true`) is mandatory before any prescription is persisted.
 6. **Syntactic Clinician License Validation**:

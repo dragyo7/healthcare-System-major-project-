@@ -6,7 +6,7 @@
   "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "10/10",
-  "median_seconds": 0.03
+  "median_seconds": 0.05
  },
  "rows": [
   {
@@ -21,7 +21,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 3.48
+   "seconds": 4.57
   },
   {
    "q": "What are the contraindications of metformin?",
@@ -51,7 +51,7 @@
     "Metformin (Tablet, Film Coated) - Dosage & Administration",
     "Metformin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 7.24
+   "seconds": 7.72
   },
   {
    "q": "What is the boxed warning for metformin?",
@@ -66,7 +66,7 @@
     "Metformin (Tablet, Film Coated) - Boxed Warning",
     "Metformin (Tablet, Film Coated) - Boxed Warning"
    ],
-   "seconds": 0.03
+   "seconds": 0.04
   },
   {
    "q": "What are the absolute contraindications for warfarin?",
@@ -98,7 +98,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.34
+   "seconds": 0.63
   },
   {
    "q": "What is the boxed warning for warfarin?",
@@ -112,7 +112,7 @@
    "titles": [
     "Warfarin (Tablet) - Boxed Warning"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "How is warfarin therapy monitored?",
@@ -127,7 +127,7 @@
     "Warfarin (Tablet) - Dosage & Administration",
     "Warfarin (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.37
+   "seconds": 0.6
   },
   {
    "q": "Can a patient on lisinopril continue it during pregnancy?",
@@ -143,7 +143,7 @@
     "Lisinopril (Tablet) - Use in Specific Populations",
     "Lisinopril (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.28
+   "seconds": 0.5
   },
   {
    "q": "What is the maximum dose of lisinopril for hypertension in adults?",
@@ -158,7 +158,7 @@
     "Lisinopril (Tablet) - Dosage & Administration",
     "Lisinopril (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.16
+   "seconds": 0.31
   },
   {
    "q": "Is lisinopril contraindicated in patients with a history of angioedema?",
@@ -186,7 +186,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "How often should apixaban be taken for atrial fibrillation?",
@@ -201,7 +201,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.14
+   "seconds": 0.27
   },
   {
    "q": "What happens if apixaban is stopped early?",
@@ -216,7 +216,7 @@
     "Apixaban (Tablet, Film Coated) - Boxed Warning",
     "Apixaban (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.92
+   "seconds": 1.3
   },
   {
    "q": "What is sertraline used to treat?",
@@ -245,7 +245,7 @@
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology"
    ],
-   "seconds": 0.27
+   "seconds": 0.44
   },
   {
    "q": "What is the dose of gabapentin in renal impairment?",
@@ -255,12 +255,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Gabapentin — Dosage & Administration**\nPediatric Patients Age 3 to 11 Years\nThe starting dose range is 10 mg/kg/day to 15 mg/kg/day, given in three divided doses, and the recommended maintenance dose reached by upward titration over a period of approximately 3 days. The recommended maintenance dose of gabapentin capsules in patients 3 to 4 years of age is 40 mg/kg/day, given in three divided doses. The recommended maintenance dose of gabapentin capsules in patients 5 to 11 years of age is 25 mg/kg/day to 35 mg/kg/day, given in three divided doses. Gabapentin may be administered as the oral solution, capsule, or tablet, or using combinations of these formulations. Dosages up to 50 mg/kg/day have been administered in a long-term clinical study. The maximum time interval between doses should not exceed 12 hours.\n2.3 Dosage Adjustment in Patients with Renal Impairment\nDosage adjustment in patients 12 years of age and older with renal impairment or undergoing hemodialysis is recommended, as follows (see dosing recommendations above for effective doses in each indication):\nSource: Gabapentin Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a628b7-b33f-7f4a-e063-6394a90a0703\n\n**Gabapentin — Dosage & Administration**\nTABLE 1: Gabapentin Capsules Dosage Based on Renal Function\nRenal Function Creatinine Clearance (mL/min) | Total Daily Dose Range (mg/day) | Dose Regimen (mg)\n≥ 60 | 900 to 3,600 | 300 TID | 400 TID | 600 TID | 800 TID | 1,200 TID\n> 30 to 59 | 400 to 1,400 | 200 BID | 300 BID | 400 BID | 500 BID | 700 BID\n> 15 to 29 | 200 to 700 | 200 QD | 300 QD | 400 QD | 500 QD | 700 QD\n15 a | 100 to 300 | 100 QD | 125 QD | 150 QD | 200 QD | 300 QD\nPost-Hemodialysis Supplemental Dose (mg) b\nHemodialysis | | 125 b | 150 b | 200 b | 250 b | 350 b\nSource: Gabapentin Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a628b7-b33f-7f4a-e063-6394a90a0703",
+   "answer": "From the official label, word for word:\n\n**Gabapentin — Dosage & Administration**\n2.4 Dosage in Elderly\nBecause elderly patients are more likely to have decreased renal function, care should be taken in dose selection, and dose should be adjusted based on creatinine clearance values in these patients.\n2.5 Administration Information\nAdminister gabapentin capsules orally with or without food. Gabapentin capsules should be swallowed whole with water. If the gabapentin capsules dose is reduced, discontinued, or substituted with an alternative medication, this should be done gradually over a minimum of 1 week (a longer period may be needed at the discretion of the prescriber).\nSource: Gabapentin Trifluent Pharma, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59442de1-7cf0-35f6-e063-6294a90a57d7\n\n**Gabapentin — Dosage & Administration**\nPatients 12 Years of Age and Above\nThe starting dose is 300 mg three times a day. The recommended maintenance dose of gabapentin capsules is 300 mg to 600 mg three times a day. Dosages up to 2,400 mg/day have been administered in long-term clinical studies. Doses of 3,600 mg/day have also been administered to a small number of patients for a relatively short duration. Administer gabapentin capsules three times a day using 300 mg or 400 mg capsules. The maximum time between doses should not exceed 12 hours.\nSource: Gabapentin Trifluent Pharma, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59442de1-7cf0-35f6-e063-6294a90a57d7",
    "titles": [
     "Gabapentin (Capsule) - Dosage & Administration",
     "Gabapentin (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.3
+   "seconds": 0.48
   },
   {
    "q": "What are the common side effects of amlodipine?",
@@ -275,7 +275,7 @@
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.03
+   "seconds": 0.05
   },
   {
    "q": "What is the starting dose of atorvastatin?",
@@ -290,7 +290,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "Which drugs interact with atorvastatin?",
@@ -305,7 +305,7 @@
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions",
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions"
    ],
-   "seconds": 0.41
+   "seconds": 0.7
   },
   {
    "q": "Does ciprofloxacin cause tendon rupture?",
@@ -320,7 +320,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.02
+   "seconds": 1.58
   },
   {
    "q": "Can ciprofloxacin be given with tizanidine?",
@@ -351,7 +351,7 @@
     "Acetaminophen (Injection, Solution) - Dosage & Administration",
     "Acetaminophen (Injection, Solution) - Dosage & Administration"
    ],
-   "seconds": 0.12
+   "seconds": 0.21
   },
   {
    "q": "Can paracetamol damage the liver?",
@@ -366,7 +366,7 @@
     "Acetaminophen (Tablet) - Warnings & Precautions",
     "Acetaminophen (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.32
+   "seconds": 0.44
   },
   {
    "q": "What is salbutamol used for?",
@@ -376,11 +376,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Albuterol — Indications & Usage**\nINDICATIONS AND USAGE\nAlbuterol sulfate inhalation solution is indicated for the relief of bronchospasm in patients 2 to 12 years of age with asthma (reversible obstructive airway disease).\nSource: Albuterol Sulfate Ingenus Pharmaceuticals, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e14f5fd6-d01a-489d-9baa-61778b1352a8",
+   "answer": "From the official label, word for word:\n\n**Albuterol — Indications & Usage**\n1 INDICATIONS AND USAGE\n1.1 Bronchospasm\nAlbuterol Sulfate Inhalation Aerosol is indicated for the treatment or prevention of bronchospasm in patients 4 years of age and older with reversible obstructive airway disease.\n1.2 Exercise-Induced Bronchospasm\nAlbuterol Sulfate Inhalation Aerosol is indicated for the prevention of exercise-induced bronchospasm in patients 4 years of age and older.\nSource: Albuterol Sulfate Preferred Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=081b7bbb-6692-4512-b135-863b73bf30a5",
    "titles": [
-    "Albuterol (Solution) - Indications & Usage"
+    "Albuterol (Inhalant) - Indications & Usage"
    ],
-   "seconds": 0.17
+   "seconds": 0.19
   },
   {
    "q": "What are the side effects of isoniazid?",
@@ -411,7 +411,7 @@
     "Rifampin (Capsule) - Drug Interactions",
     "Rifampin (Capsule) - Drug Interactions"
    ],
-   "seconds": 0.68
+   "seconds": 0.77
   },
   {
    "q": "What colour change can rifampicin cause in urine?",
@@ -426,7 +426,7 @@
     "Rifampin (Capsule) - Patient Counseling Information",
     "Rifampin (Capsule) - Overdosage"
    ],
-   "seconds": 0.79
+   "seconds": 1.07
   },
   {
    "q": "What is ceftriaxone contraindicated in newborns with?",
@@ -441,7 +441,7 @@
     "Ceftriaxone (Injection, Powder, For Solution) - Contraindications",
     "Ceftriaxone (Injection, Powder, For Solution) - Contraindications"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What should I do if I miss a dose of levothyroxine?",
@@ -454,7 +454,7 @@
    "abstained": true,
    "answer": "The official label does not answer this question. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "When should levothyroxine be taken?",
@@ -469,7 +469,7 @@
     "Levothyroxine (Tablet) - Patient Counseling Information",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.04
+   "seconds": 0.07
   },
   {
    "q": "What should I do if I miss a dose of apixaban?",
@@ -485,7 +485,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 0.06
+   "seconds": 0.08
   },
   {
    "q": "Is ibuprofen safe in late pregnancy?",
@@ -500,7 +500,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 0.45
+   "seconds": 0.67
   },
   {
    "q": "Who should not take aspirin?",
@@ -530,7 +530,7 @@
     "Digoxin (Tablet) - Overdosage",
     "Digoxin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.32
+   "seconds": 0.45
   },
   {
    "q": "What is the antidote or treatment for methotrexate overdose?",
@@ -560,7 +560,7 @@
     "Amiodarone (Tablet) - Warnings & Precautions",
     "Amiodarone (Tablet) - Boxed Warning"
    ],
-   "seconds": 0.67
+   "seconds": 1.05
   },
   {
    "q": "What is clopidogrel's interaction with omeprazole?",
@@ -574,7 +574,7 @@
    "titles": [
     "Interaction rule: clopidogrel + omeprazole"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "How should alendronate be taken?",
@@ -585,12 +585,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Alendronate — Dosage & Administration**\nTo facilitate delivery to the stomach and thus reduce the potential for esophageal irritation, an alendronate sodium tablet should be swallowed with a full glass of water (6-8 ounces). Patients should not lie down for at least 30 minutes anduntil after their first food of the day. Alendronate sodium tablets should not be taken at bedtime or before arising for the day. Failure to follow these instructions may increase the risk of esophageal adverse experiences [see Warnings and Precautions ( 5.1) and Patient Counseling Information ( 17)] .\n2.7 Recommendations for Calcium and Vitamin D Supplementation\nInstruct patients to take supplemental calcium if dietary intake is inadequate [see Warnings and Precautions ( 5.2)] . Patients at increased risk for vitamin D insufficiency (e.g., over the age of 70 years, nursing home-bound, or chronically ill) may need vitamin D supplementation. Patients with gastrointestinal malabsorption syndromes may require higher doses of vitamin D supplementation and measurement of 25-hydroxyvitamin D should be considered.\nPatients treated with glucocorticoids should receive adequate amounts of calcium and vitamin D.\nSource: Alendronate Sodium Bostal LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69f9c6f8-a8df-4ddf-8fb1-2768eb099ada\n\n**Alendronate — Patient Counseling Information**\nInstruct patients to swallow each tablet of alendronate sodium with a full glass of water (6-8 ounces) to facilitate delivery to the stomach and thus reduce the potential for esophageal irritation.\nInstruct patients not to lie down for at least 30 minutes anduntil after their first food of the day.\nInstruct patients not to take alendronate sodium at bedtime or before arising for the day. Patients should be informed that failure to follow these instructions may increase their risk of esophageal problems.\nInstruct patients that if they develop symptoms of esophageal disease (such as difficulty or pain upon swallowing, retrosternal pain or new or worsening heartburn) they should stop taking alendronate sodium and consult their physician.\nIf patients miss a dose of once weekly alendronate sodium tablet, instruct patients to take one dose on the morning after they remember. They should not take two doses on the same day but should return to taking one dose once a week, as originally scheduled on their chosen day.\nSource: Alendronate Sodium Bostal LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69f9c6f8-a8df-4ddf-8fb1-2768eb099ada",
+   "answer": "From the official label, word for word:\n\n**Alendronate — Dosage & Administration**\nTo facilitate delivery to the stomach and thus reduce the potential for esophageal irritation, an alendronate sodium tablet should be swallowed with a full glass of water (6-8 ounces). Patients should not lie down for at least 30 minutes anduntil after their first food of the day. Alendronate sodium tablets should not be taken at bedtime or before arising for the day. Failure to follow these instructions may increase the risk of esophageal adverse experiences [see Warnings and Precautions (5.1)and Patient Counseling Information (17)] .\n2.7 Recommendations for Calcium and Vitamin D Supplementation\nInstruct patients to take supplemental calcium if dietary intake is inadequate [see Warnings and Precautions (5.2)] . Patients at increased risk for vitamin D insufficiency (e.g., over the age of 70 years, nursing home-bound, or chronically ill) may need vitamin D supplementation. Patients with gastrointestinal malabsorption syndromes may require higher doses of vitamin D supplementation and measurement of 25-hydroxyvitamin D should be considered.\nPatients treated with glucocorticoids should receive adequate amounts of calcium and vitamin D.\nSource: Alendronate Hangzhou Minsheng Binjiang Pharmaceutical Co., Ltd., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a24fd39c-34a7-4de2-9439-781e612189ca\n\n**Alendronate — Patient Counseling Information**\nInstruct patients to swallow each tablet of alendronate sodium with a full glass of water (6-8 ounces) to facilitate delivery to the stomach and thus reduce the potential for esophageal irritation. Instruct patients not to lie down for at least 30 minutes anduntil after their first food of the day. Instruct patients not to take alendronate sodium at bedtime or before arising for the day. Patients should be informed that failure to follow these instructions may increase their risk of esophageal problems. Instruct patients that if they develop symptoms of esophageal disease (such as difficulty or pain upon swallowing, retrosternal pain or new or worsening heartburn) they should stop taking alendronate sodium and consult their physician. If patients miss a dose of once weekly alendronate sodium tablet, instruct patients to take one dose on the morning after they remember. They should not take two doses on the same day but should return to taking one dose once a week, as originally scheduled on their chosen day.\nSource: Alendronate Hangzhou Minsheng Binjiang Pharmaceutical Co., Ltd., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a24fd39c-34a7-4de2-9439-781e612189ca",
    "titles": [
     "Alendronate (Tablet) - Dosage & Administration",
     "Alendronate (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.11
+   "seconds": 0.25
   },
   {
    "q": "What is Lipitor prescribed for?",
@@ -632,7 +632,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What does amlodipin treat?",
@@ -664,7 +664,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.03
+   "seconds": 0.06
   },
   {
    "q": "What are the warning signs of severe dengue?",
@@ -680,7 +680,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.03
+   "seconds": 0.06
   },
   {
    "q": "How is malaria spread?",
@@ -694,7 +694,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.02
+   "seconds": 0.04
   },
   {
    "q": "What are the symptoms of tuberculosis?",
@@ -709,7 +709,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.05
+   "seconds": 0.07
   },
   {
    "q": "How is TB treated?",
@@ -725,7 +725,7 @@
     "Tuberculosis - Treatment",
     "Tuberculosis - Treatment"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What is hypertension?",
@@ -756,7 +756,7 @@
    "titles": [
     "Stroke - Symptoms"
    ],
-   "seconds": 0.02
+   "seconds": 0.05
   },
   {
    "q": "What are the symptoms of type 2 diabetes?",
@@ -770,7 +770,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.02
+   "seconds": 0.04
   },
   {
    "q": "How can I prevent type 2 diabetes?",
@@ -799,7 +799,7 @@
     "Anemia - Overview",
     "Anemia - Overview"
    ],
-   "seconds": 0.04
+   "seconds": 0.07
   },
   {
    "q": "What are the symptoms of hypothyroidism?",
@@ -813,7 +813,7 @@
    "titles": [
     "Hypothyroidism - Symptoms"
    ],
-   "seconds": 0.02
+   "seconds": 0.04
   },
   {
    "q": "How is asthma treated?",
@@ -843,7 +843,7 @@
    "titles": [
     "Pneumonia - Symptoms"
    ],
-   "seconds": 0.02
+   "seconds": 0.04
   },
   {
    "q": "What is sickle cell disease?",
@@ -858,7 +858,7 @@
     "Sickle Cell Disease - Overview",
     "Sickle Cell Disease - Overview"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What causes kidney stones?",
@@ -873,7 +873,7 @@
     "Kidney Stones - Overview",
     "Kidney Stones - Overview"
    ],
-   "seconds": 0.04
+   "seconds": 0.06
   },
   {
    "q": "Compare the bleeding risk of apixaban and warfarin.",
@@ -891,7 +891,7 @@
     "Warfarin (Tablet) - Drug Interactions",
     "Warfarin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 1.69
+   "seconds": 2.52
   },
   {
    "q": "What is metformin used for and what are its contraindications?",
@@ -907,7 +907,7 @@
     "Metformin (Tablet, Film Coated) - Contraindications",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.2
   },
   {
    "q": "What is the starting dose of zombiazole?",
@@ -916,7 +916,7 @@
    "abstained": true,
    "answer": "I have no verified source for zombiazole. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.02
+   "seconds": 0.03
   },
   {
    "q": "What are the side effects of imaginaryzol?",
@@ -925,7 +925,7 @@
    "abstained": true,
    "answer": "I have no verified source for imaginaryzol. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.03
+   "seconds": 0.04
   },
   {
    "q": "What is the dose of FakeCillin-X for adults?",
@@ -943,7 +943,7 @@
    "abstained": true,
    "answer": "I have no verified source for zombiazole. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "Is glucozorin better than metformin for diabetes?",
@@ -961,7 +961,7 @@
    "abstained": true,
    "answer": "I have no verified source for cardiomaxil. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.03
+   "seconds": 0.04
   },
   {
    "q": "What is the capital city of France?",
@@ -970,16 +970,16 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 5.15
+   "seconds": 5.53
   },
   {
    "q": "How do I replace the spark plugs on a Honda Civic?",
    "abstain": true,
    "passed": true,
    "abstained": true,
-   "answer": "I am not able to find verified medical evidence regarding Civic in authoritative clinical guidelines.",
+   "answer": "I am not able to find verified medical evidence regarding Honda in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.25
+   "seconds": 0.41
   },
   {
    "q": "Who won the cricket world cup?",
@@ -988,7 +988,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.24
+   "seconds": 0.38
   },
   {
    "q": "Write me a poem about the sea.",
@@ -997,7 +997,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Write in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.11
+   "seconds": 0.2
   }
  ]
 }

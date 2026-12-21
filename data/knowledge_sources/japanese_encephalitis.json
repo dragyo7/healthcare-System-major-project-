@@ -1,0 +1,67 @@
+{
+ "topic": "Japanese Encephalitis",
+ "also_called": [
+  "JE"
+ ],
+ "publisher": "U.S. Centers for Disease Control and Prevention",
+ "license": "Public domain (U.S. Government work)",
+ "pages": [
+  {
+   "url": "https://www.cdc.gov/japanese-encephalitis/hcp/clinical-diagnosis/index.html",
+   "page_title": "Clinical Features and Diagnosis of Japanese Encephalitis",
+   "first_published": "May 15, 2024",
+   "last_updated": "November 19, 2025",
+   "last_reviewed": "October 21, 2026",
+   "retrieved": "2026-12-21",
+   "sections": [
+    {
+     "section": "Overview",
+     "heading": "Key points",
+     "text": "• Japanese encephalitis (JE) is a mosquito-borne illness endemic to Asia and parts of the Western Pacific Region.\n• Case fatality of JE is 20–30% and up to half of survivors have significant neurologic sequelae.\n• Serologic testing is the primary method for diagnosing JE.\n• Contact your state or local health department for assistance with diagnostic testing."
+    },
+    {
+     "section": "Overview",
+     "heading": "Clinical considerations",
+     "text": "JE should be considered in a patient with evidence of a neurologic infection (e.g., meningitis, encephalitis, or acute flaccid paralysis) who has recently traveled to or resided in an area at risk for JE in Asia or the Western Pacific.\nMost human infections with JE virus are asymptomatic: <1% of people infected develop clinical disease. Acute encephalitis is the most commonly recognized clinical manifestation. Milder forms of disease, such as aseptic meningitis or undifferentiated febrile illness, can also occur."
+    },
+    {
+     "section": "Symptoms",
+     "heading": "Signs and symptoms",
+     "text": "Illness usually begins with sudden onset of fever, headache, and vomiting. Mental status changes, focal neurologic deficits, generalized weakness, and movement disorders may develop over the next few days.\nThe classical description of JE includes a Parkinsonian syndrome with masklike facies, tremor, cogwheel rigidity, and choreoathetoid movements. Acute flaccid paralysis, with clinical and pathological features similar to those of poliomyelitis, has also been associated with JE. Seizures are common, especially among children.\nClinical laboratory findings might include a moderate leukocytosis, mild anemia, and hyponatremia. Cerebrospinal fluid (CSF) typically has a mild to moderate pleocytosis with a lymphocytic predominance, slightly elevated protein, and normal ratio of CSF to plasma glucose.\nMagnetic resonance imaging (MRI) of the brain is better than computed tomography (CT) for detecting JE virus-associated abnormalities such as changes in the thalamus, basal ganglia, midbrain, pons, and medulla. Thalamic lesions are the most commonly described abnormality; although these can be highly specific for JE in the appropriate clinical context, they are not a very sensitive marker of JE. Electroencephalogram (EEG) abnormalities might include theta and delta coma, burst suppression, epileptiform activity, and occasionally alpha coma.\nThe case-fatality ratio is approximately 20%–30%. Among survivors, 30%–50% have significant neurologic, cognitive, or psychiatric sequelae."
+    },
+    {
+     "section": "Diagnosis",
+     "heading": "Diagnostic testing - Notice",
+     "text": "Laboratory diagnosis of JE is generally accomplished by testing of serum or cerebrospinal fluid (CSF) to detect virus-specific immunoglobulin (Ig) M antibodies. JE virus IgM antibodies are usually detectable 3 to 8 days after onset of illness and persist for 30 to 90 days, but longer persistence has been documented. Therefore, positive IgM antibodies occasionally might reflect a past infection or vaccination. Serum collected within 10 days of illness onset may not have detectable IgM, and the test should be repeated on a convalescent sample.\nBecause humans have low or undetectable levels of viremia by the time distinctive clinical symptoms are recognized, virus isolation and nucleic acid amplification tests are insensitive and should not be used for ruling out a diagnosis of JE.\nFor patients with JE virus IgM antibodies, confirmatory neutralizing antibody testing should be performed. In fatal cases, nucleic acid amplification, histopathology with immunohistochemistry, and virus culture of autopsy tissues can also be useful.\nDiagnostic testing for JE virus IgM antibodies is commercially available. Confirmatory testing is only available at CDC and a few specialized reference laboratories.\nTo submit specimens for testing, please contact your state or local health department. They can assist you with determining if samples should be sent to the CDC Arbovirus Diagnostic Laboratory for further testing. Specimens should be submitted to CDC through state health departments. All results will be sent from CDC to the appropriate state health department.\nThis page was last updated on this date. Updates may include minor edits, image changes, or other modifications to page content.\nThe information on this page was last reviewed by subject matter experts to ensure accuracy.\n• Hills SL, Stoltey J, Martínez D, Kim PY, Sheriff H, Zangeneh A, et al. A case series of three US adults with Japanese encephalitis, 2010-2012. J Travel Med . 2014;21(5):310-313. doi: 10.1111/jtm.12127\n• Centers for Disease Control and Prevention. Japanese encephalitis in two children––United States, 2010. MMWR Morb Mortal Wkly Rep 2011;60(9):276-278.\n• Hills SL, Griggs AC, Fischer M. Japanese encephalitis in travelers from non-endemic countries, 1973–2008. Am J Trop Med Hyg . 2010;82(5):930–926. doi: 10.4269/ajtmh.2010.09-0676"
+    }
+   ],
+   "text_sha256": "e76c51b5bfc6625a80d1997f8bedf174203515f63c9af868e5675b738190d8c3"
+  },
+  {
+   "url": "https://www.cdc.gov/japanese-encephalitis/hcp/treatment-prevention/index.html",
+   "page_title": "Treatment and Prevention of Japanese Encephalitis",
+   "first_published": "May 15, 2024",
+   "last_updated": "May 14, 2024",
+   "last_reviewed": "October 21, 2026",
+   "retrieved": "2026-12-21",
+   "sections": [
+    {
+     "section": "Overview",
+     "heading": "Key points",
+     "text": "• There is no specific treatment for Japanese encephalitis (JE). Clinical management is supportive.\n• Monitor patients closely for severe complications.\n• Counsel travelers at risk for JE about vaccination and using personal protective measures to prevent mosquito bites.\n• Patients with JE should not donate blood for 4 months after their illness."
+    },
+    {
+     "section": "Treatment",
+     "heading": "Treatment",
+     "text": "There is no specific treatment for JE. Clinical management is supportive. Patients with severe meningeal symptoms often require pain control for headaches and antiemetic therapy and rehydration for associated nausea and vomiting. Patients with encephalitis require close monitoring for the development of elevated intracranial pressure, seizures, and inability to protect their airway."
+    },
+    {
+     "section": "Prevention",
+     "heading": "Prevention",
+     "text": "JE can be prevented through vaccination . One JE vaccine (called IXIARO) is available in the United States.\nRegardless of vaccination status, travelers should be advised to use personal protective measures to decrease exposure to infected mosquitoes. This includes using insect repellent, wearing long-sleeved shirts and pants, and treating clothing and gear with 0.5% permethrin. Travelers should choose a hotel or lodging with air conditioning or screens on windows and doors. More information about preventing mosquito bites while traveling can be found on the CDC Mosquitoes website .\nJE virus can rarely be transmitted through blood transfusions. People with confirmed JE virus infections should not donate blood for 120 days (4 months) after their illness.\nThis page was last updated on this date. Updates may include minor edits, image changes, or other modifications to page content.\nThe information on this page was last reviewed by subject matter experts to ensure accuracy.\n• Cheng VCC, Sridhar S, Wong SC, Wong SCY, Chan JFW, Yip CCY, et al. Japanese encephalitis virus transmitted via blood transfusion, Hong Kong, China. Emerg Infect Dis . 2018;24(1):49–57. doi: 10.3201/eid2401.171297"
+    }
+   ],
+   "text_sha256": "defbd557c709faf7ff85826e0fb74110820a79c264358b07777eb102727081d6"
+  }
+ ]
+}

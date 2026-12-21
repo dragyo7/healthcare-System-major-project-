@@ -2,11 +2,11 @@
  "summary": {
   "target": "app",
   "dataset": "answer_facts_heldout_v1.json",
-  "answerable_passed": "49/50",
+  "answerable_passed": "50/50",
   "answered_but_failed": 0,
-  "wrongly_refused": 1,
+  "wrongly_refused": 0,
   "correctly_refused": "10/10",
-  "median_seconds": 0.07
+  "median_seconds": 0.13
  },
  "rows": [
   {
@@ -23,7 +23,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 3.82
+   "seconds": 6.66
   },
   {
    "q": "Can a pregnant woman take losartan?",
@@ -39,7 +39,7 @@
     "Losartan (Tablet, Film Coated) - Use in Specific Populations",
     "Losartan (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 7.31
+   "seconds": 7.73
   },
   {
    "q": "What are the side effects of metoprolol succinate?",
@@ -54,7 +54,7 @@
     "Metoprolol Succinate (Tablet, Film Coated, Extended Release) - Adverse Reactions",
     "Metoprolol Succinate (Tablet, Film Coated, Extended Release) - Adverse Reactions"
    ],
-   "seconds": 0.07
+   "seconds": 0.13
   },
   {
    "q": "Can I stop metoprolol suddenly?",
@@ -70,7 +70,7 @@
     "Metoprolol (Tablet) - Warnings & Precautions",
     "Metoprolol (Tablet) - Drug Interactions"
    ],
-   "seconds": 0.34
+   "seconds": 0.7
   },
   {
    "q": "What is the dose of azithromycin for community acquired pneumonia?",
@@ -80,12 +80,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Azithromycin — Dosage & Administration**\n1 see dosing tables below for maximum doses evaluated by indication\nAcute otitis media | 30 mg/kg as a single dose or 10 mg/kg once daily for 3 days or 10 mg/kg as a single dose on Day 1 followed by 5 mg/kg/day on Days 2 through 5.\nAcute bacterial sinusitis | 10 mg/kg once daily for 3 days.\nCommunity-acquired pneumonia | 10 mg/kg as a single dose on Day 1 followed by 5 mg/kg once daily on Days 2 through 5.\nPharyngitis/tonsillitis | 12 mg/kg once daily for 5 days.\nAzithromycin for oral suspension can be taken with or without food.\nPEDIATRIC DOSAGE GUIDELINES FOR OTITIS MEDIA, ACUTE BACTERIAL SINUSITIS, AND COMMUNITY-ACQUIRED PNEUMONIA (Age 6 months and above, [see Use in Specific Populations (8.4)] ) Based on Body Weight\nOTITIS MEDIA AND COMMUNITY-ACQUIRED PNEUMONIA: (5-Day Regimen) Effectiveness of the 3-day or 1-day regimen in pediatric patients with community-acquired pneumonia has not been established.\nDosing Calculated on 10 mg/kg/day Day 1 and 5 mg/kg/day Days 2 to 5.\nSource: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Dosage & Administration**\n2 DOSAGE AND ADMINISTRATION\n2.1 Adult Patients\n[see Indications and Usage (1.1)and Clinical Pharmacology (12.3)]\nInfection DUE TO THE INDICATED ORGANISMS [ see Indications and Usage (1.1)] | Recommended Dose/Duration of Therapy\nCommunity-acquired pneumonia Pharyngitis/tonsillitis (second-line therapy) Skin/skin structure (uncomplicated) | 500 mg as a single dose on Day 1, followed by 250 mg once daily on Days 2 through 5\nAcute bacterial exacerbations of chronic obstructive pulmonary disease | 500 mg once daily for 3 days OR 500 mg as a single dose on Day 1, followed by 250 mg once daily on Days 2 through 5\nAcute bacterial sinusitis | 500 mg once daily for 3 days\nGenital ulcer disease (chancroid) | One single 1 gram dose\nNon-gonococcal urethritis and cervicitis | One single 1 gram dose\nGonococcal urethritis and cervicitis | One single 2 gram dose\nAzithromycin tablets can be taken with or without food.\n2.2 Pediatric Patients 1\nInfection DUE TO THE INDICATED ORGANISMS [see Indications and Usage (1.2)] | Recommended Dose/Duration of Therapy\nSource: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "answer": "From the official label, word for word:\n\n**Azithromycin — Dosage & Administration**\nPEDIATRIC DOSAGE GUIDELINES FOR OTITIS MEDIA, ACUTE BACTERIAL SINUSITIS, AND COMMUNITY-ACQUIRED PNEUMONIA (Age 6 months and above, [see Use in Specific Populations ( 8.4)] ) Based on Body Weight\nTable 3. Otitis Media and Community-Acquired Pneumonia : (5-Day Regimen)*\nDosing Calculated on 10 mg/kg/day Day 1 and 5 mg/kg/day Days 2 to 5.\nWeight | 100 mg/5 mL | 200 mg/5 mL | Total mL per Treatment Course | Total mg per Treatment Course\nKg | Day 1 | Days 2 to 5 | Day 1 | Days 2 to 5\n5 | 2.5 mL; (½ tsp) | 1.25 mL; (¼ tsp) | | | 7.5 mL | 150 mg\n10 | 5 mL; (1 tsp) | 2.5 mL; (½ tsp) | | | 15 mL | 300 mg\n20 | | | 5 mL; (1 tsp) | 2.5 mL; (½ tsp) | 15 mL | 600 mg\n30 | | | 7.5 mL; (1½ tsp) | 3.75 mL; (¾ tsp) | 22.5 mL | 900 mg\nSource: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6\n\n**Azithromycin — Dosage & Administration**\n40 | | | 10 mL; (2 tsp) | 5 mL; (1 tsp) | 30 mL | 1200 mg\n50 and above | | | 12.5 mL; (2½ tsp) | 6.25 mL; (1¼ tsp) | 37.5 mL | 1500 mg\n* Effectiveness of the 3-day or 1-day regimen in pediatric patients with community-acquired pneumonia has not been established [see Use in Specific Populations ( 8.4)] .\nTable 4. Otitis Media and Acute Bacterial Sinusitis: (3-Day Regimen)*\nDosing Calculated on 10 mg/kg/day.\nWeight | 100 mg/5 mL | 200 mg/5 mL | Total mL per Treatment Course | Total mg per Treatment Course\nKg | Days 1 to 3 | Days 1 to 3\n5 | 2.5 mL; (½ tsp) | | 7.5 mL | 150 mg\n10 | 5 mL; (1 tsp) | | 15 mL | 300 mg\n20 | | 5 mL (1 tsp) | 15 mL | 600 mg\n30 | | 7.5 mL (1½ tsp) | 22.5 mL | 900 mg\n40 | | 10 mL (2 tsp) | 30 mL | 1200 mg\nSource: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
    "titles": [
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration",
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.2
+   "seconds": 0.47
   },
   {
    "q": "Does azithromycin prolong the QT interval?",
@@ -95,12 +95,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Azithromycin — Warnings & Precautions**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nSource: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Warnings & Precautions**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin tablets.\n5.6 Clostridium difficile-Associated Diarrhea (CDAD)\nClostridium difficile-associated diarrhea has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nSource: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "answer": "From the official label, word for word:\n\n**Azithromycin — Warnings & Precautions**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nSource: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6\n\n**Azithromycin — Warnings & Precautions**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin.\n5.6 Clostridioides difficile-Associated Diarrhea\nClostridioidesdifficile -associated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nSource: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
    "titles": [
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.49
+   "seconds": 1.22
   },
   {
    "q": "What is doxycycline used for?",
@@ -115,7 +115,7 @@
     "Doxycycline (Tablet) - Indications & Usage",
     "Doxycycline (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.25
+   "seconds": 0.52
   },
   {
    "q": "Can children under 8 take doxycycline?",
@@ -130,7 +130,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.35
+   "seconds": 0.75
   },
   {
    "q": "What are the contraindications of ibuprofen?",
@@ -145,7 +145,7 @@
    "titles": [
     "Ibuprofen (Tablet, Film Coated) - Contraindications"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What is the boxed warning of amiodarone?",
@@ -160,7 +160,7 @@
     "Amiodarone (Tablet) - Boxed Warning",
     "Amiodarone (Tablet) - Boxed Warning"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "How does omeprazole work?",
@@ -176,7 +176,7 @@
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology",
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology"
    ],
-   "seconds": 0.63
+   "seconds": 1.32
   },
   {
    "q": "What is pantoprazole indicated for?",
@@ -186,11 +186,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Pantoprazole — Indications & Usage**\n1 INDICATIONS AND USAGE\nPantoprazole sodium delayed-release tablets are indicated for:\n1.1 Short-Term Treatment of Erosive Esophagitis Associated With Gastroesophageal Reflux Disease (GERD)\nPantoprazole sodium delayed-release tablets are indicated in adults and pediatric patients five years of age and older for the short-term treatment (up to 8 weeks) in the healing and symptomatic relief of erosive esophagitis (EE). For those adult patients who have not healed after 8 weeks of treatment, an additional 8-week course of pantoprazole sodium delayed-release tablets may be considered. Safety of treatment beyond 8 weeks in pediatric patients has not been established.\n1.2 Maintenance of Healing of Erosive Esophagitis\nPantoprazole sodium delayed-release tablets are indicated for maintenance of healing of EE and reduction in relapse rates of daytime and nighttime heartburn symptoms in adult patients with GERD. Controlled studies did not extend beyond 12 months.\n1.3 Pathological Hypersecretory Conditions Including Zollinger-Ellison Syndrome\nPantoprazole sodium delayed-release tablets are indicated for the long-term treatment of pathological hypersecretory conditions, including Zollinger-Ellison (ZE) Syndrome.\nSource: PANTOPRAZOLE SODIUM A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=510b7e0d-795b-4eea-a116-d17040a3d361",
+   "answer": "From the official label, word for word:\n\n**Pantoprazole — Indications & Usage**\n1 INDICATIONS AND USAGE\nPantoprazole sodium delayed-release tablets are indicated for:\n1.1 Short-Term Treatment of Erosive Esophagitis Associated With Gastroesophageal Reflux Disease (GERD)\nPantoprazole sodium is indicated in adults and pediatric patients five years of age and older for the short-term treatment (up to 8 weeks) in the healing and symptomatic relief of erosive esophagitis (EE). For those adult patients who have not healed after 8 weeks of treatment, an additional 8-week course of pantoprazole sodium may be considered. Safety of treatment beyond 8 weeks in pediatric patients has not been established.\n1.2 Maintenance of Healing of Erosive Esophagitis\nPantoprazole sodium is indicated for maintenance of healing of EE and reduction in relapse rates of daytime and nighttime heartburn symptoms in adult patients with GERD. Controlled studies did not extend beyond 12 months.\n1.3 Pathological Hypersecretory Conditions Including Zollinger-Ellison (ZE) Syndrome\nPantoprazole sodium is indicated for the long-term treatment of pathological hypersecretory conditions, including Zollinger-Ellison (ZE) Syndrome.\nSource: Pantoprazole Sodium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03dea010-4bae-43ab-893e-9bbddb58062d",
    "titles": [
     "Pantoprazole (Tablet, Delayed Release) - Indications & Usage"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What is the initial dose of sitagliptin?",
@@ -204,7 +204,7 @@
    "titles": [
     "Sitagliptin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What is the sitagliptin dose if eGFR is low?",
@@ -233,7 +233,7 @@
     "Empagliflozin (Tablet, Film Coated) - Warnings & Precautions",
     "Empagliflozin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 0.81
+   "seconds": 1.64
   },
   {
    "q": "What are the adverse effects of glimepiride?",
@@ -247,7 +247,7 @@
    "titles": [
     "Glimepiride (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.02
+   "seconds": 0.06
   },
   {
    "q": "What is prednisolone used for?",
@@ -263,7 +263,7 @@
     "Prednisolone (Solution) - Indications & Usage",
     "Prednisolone (Solution) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.28
   },
   {
    "q": "How should lithium levels be monitored?",
@@ -278,7 +278,7 @@
     "Lithium Carbonate (Capsule) - Dosage & Administration",
     "Lithium Carbonate (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.14
+   "seconds": 0.37
   },
   {
    "q": "What are the symptoms of lithium toxicity?",
@@ -293,7 +293,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 0.55
+   "seconds": 1.16
   },
   {
    "q": "What does carbamazepine's boxed warning say?",
@@ -309,7 +309,7 @@
     "Carbamazepine (Tablet) - Boxed Warning",
     "Carbamazepine (Tablet) - Boxed Warning"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "Is valproic acid safe during pregnancy?",
@@ -324,7 +324,7 @@
     "Valproic Acid (Capsule, Liquid Filled) - Warnings & Precautions",
     "Valproic Acid (Capsule, Liquid Filled) - Use in Specific Populations"
    ],
-   "seconds": 0.85
+   "seconds": 1.84
   },
   {
    "q": "What is the overdose treatment for paracetamol?",
@@ -339,7 +339,7 @@
     "Acetaminophen (Injection, Solution) - Overdosage",
     "Acetaminophen (Injection, Solution) - Overdosage"
    ],
-   "seconds": 0.0
+   "seconds": 0.02
   },
   {
    "q": "What is ethambutol used for?",
@@ -353,7 +353,7 @@
    "titles": [
     "Ethambutol (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.16
+   "seconds": 0.26
   },
   {
    "q": "Does ethambutol affect vision?",
@@ -368,7 +368,7 @@
     "Ethambutol (Tablet) - Warnings & Precautions",
     "Ethambutol (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.2
+   "seconds": 0.4
   },
   {
    "q": "What are the contraindications of pyrazinamide?",
@@ -382,7 +382,7 @@
    "titles": [
     "Pyrazinamide (Tablet) - Contraindications"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "Can simvastatin be taken with clarithromycin?",
@@ -397,7 +397,7 @@
     "Clarithromycin label: Contraindications",
     "Simvastatin label: Drug Interactions"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What is the maximum dose of tramadol per day?",
@@ -407,12 +407,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Tramadol — Dosage & Administration**\nDosage Modification in Patients with Renal Impairment\nIn all patients with creatinine clearance less than 30 mL/min, it is recommended that the dosing interval of tramadol hydrochloride tablets be increased to 12 hours, with a maximum daily dose of 200 mg. Since only 7% of an administered dose is removed by hemodialysis, dialysis patients can receive their regular dose on the day of dialysis.\nDosage Modification in Geriatric Patients\nDo not exceed a total dose of 300 mg/day in patients over 75 years old.\n2.4 Titration and Maintenance of Therapy\nIndividually titrate tramadol hydrochloride tablets to a dose that provides adequate analgesia and minimizes adverse reactions. Continually reevaluate patients receiving tramadol hydrochloride tablets to assess the maintenance of pain control, signs and symptoms of opioid withdrawal, and other adverse reactions, as well as to reassess for the development of addiction, abuse, or misuse [see Warnings and Precautions (5.1), (5.18)]. Frequent communication is important among the prescriber, other members of the healthcare team, the patient, and the caregiver/family during periods of changing analgesic requirements, including initial titration.\nSource: Tramadol Hydrochloride Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2\n\n**Tramadol — Dosage & Administration**\nFor the subset of patients for whom rapid onset of analgesic effect is required and for whom the benefits outweigh the risk of discontinuation due to adverse events associated with higher initial doses, tramadol hydrochloride tablets 50 mg to 100 mg can be administered as needed for pain relief every four to six hours, not to exceed 400 mg per day.\nConversion from Tramadol Hydrochloride Immediate-Release to Extended-Release Tramadol\nThe relative bioavailability of immediate-release tramadol hydrochloride tablets compared to extended-release tramadol is unknown, so conversion to extended-release formulations may lead to increased risk of excessive sedation and respiratory depression.\nDosage Modification in Patients with Hepatic Impairment\nThe recommended dose for adult patients with severe hepatic impairment is 50 mg every 12 hours.\nSource: Tramadol Hydrochloride Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b0b95b2-ae4c-42e8-9f2e-bcdaffda62e2",
+   "answer": "From the official label, word for word:\n\n**Tramadol — Dosage & Administration**\nFor the subset of patients for whom rapid onset of analgesic effect is required and for whom the benefits outweigh the risk of discontinuation due to adverse events associated with higher initial doses, tramadol hydrochloride tablets 50 mg to 100 mg can be administered as needed for pain relief every four to six hours, not to exceed 400 mg per day.\nConversion from Tramadol to Extended-Release Tramadol\nThe relative bioavailability of tramadol compared to extended-release tramadol is unknown, so conversion to extended-release formulations may lead to increased risk of excessive sedation and respiratory depression.\nDosage Modification in Patients with Hepatic Impairment\nThe recommended dose for adult patients with severe hepatic impairment is 50 mg every 12 hours.\nSource: Tramadol Hydrochloride Unichem Pharmaceuticals (USA), Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=007bf37f-0e46-426a-ac8c-be63d4b7414c\n\n**Tramadol — Dosage & Administration**\nDosage Modification in Patients with Renal Impairment\nIn all patients with creatinine clearance less than 30 mL/min, it is recommended that the dosing interval of tramadol hydrochloride tablets be increased to 12 hours, with a maximum daily dose of 200 mg. Since only 7% of an administered dose is removed by hemodialysis, dialysis patients can receive their regular dose on the day of dialysis.\nDosage Modification in Geriatric Patients\nDo not exceed a total dose of 300 mg/day in patients over 75 years old.\n2.4 Titration and Maintenance of Therapy\nIndividually titrate tramadol hydrochloride tablets to a dose that provides adequate analgesia and minimizes adverse reactions. Continually reevaluate patients receiving tramadol hydrochloride tablets to assess the maintenance of pain control, signs and symptoms of opioid withdrawal, and other adverse reactions, as well as to reassess for the development of addiction, abuse, or misuse [see Warnings and Precautions (5.1) and Withdrawal (5.18)]. Frequent communication is important among the prescriber, other members of the healthcare team, the patient, and the caregiver/family during periods of changing analgesic requirements, including initial titration.\nSource: Tramadol Hydrochloride Unichem Pharmaceuticals (USA), Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=007bf37f-0e46-426a-ac8c-be63d4b7414c",
    "titles": [
-    "Tramadol (Tablet, Coated) - Dosage & Administration",
-    "Tramadol (Tablet, Coated) - Dosage & Administration"
+    "Tramadol (Tablet, Film Coated) - Dosage & Administration",
+    "Tramadol (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.45
+   "seconds": 0.95
   },
   {
    "q": "What is naloxone used for?",
@@ -426,7 +426,7 @@
    "titles": [
     "Naloxone (Injection) - Indications & Usage"
    ],
-   "seconds": 0.15
+   "seconds": 0.28
   },
   {
    "q": "How is enoxaparin administered?",
@@ -441,7 +441,7 @@
     "Enoxaparin (Injection) - Dosage & Administration",
     "Enoxaparin (Injection) - Dosage & Administration"
    ],
-   "seconds": 0.29
+   "seconds": 0.57
   },
   {
    "q": "What are the side effects of hydroxychloroquine?",
@@ -456,7 +456,7 @@
     "Hydroxychloroquine (Tablet, Film Coated) - Adverse Reactions",
     "Hydroxychloroquine (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "Is allopurinol contraindicated in anyone?",
@@ -466,7 +466,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Allopurinol — Contraindications**\n4 CONTRAINDICATIONS\nAllopurinol Tablets are contraindicated in patients with a history of hypersensitivity reaction to allopurinol or to any of the ingredients of allopurinol tablets.\nSource: Allopurinol Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266dbae7-ea4b-7348-e063-6394a90af9ea",
+   "answer": "From the official label, word for word:\n\n**Allopurinol — Contraindications**\n4 CONTRAINDICATIONS\nAllopurinol tablets are contraindicated in patients with a history of hypersensitivity reaction to allopurinol or to any of the ingredients of allopurinol tablets.\nSource: Allopurinol Unichem Pharmaceuticals (USA), Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e3face45-f920-46a0-b707-6a66aa9735bd",
    "titles": [
     "Allopurinol (Tablet) - Contraindications"
    ],
@@ -486,7 +486,7 @@
     "Montelukast (Tablet, Film Coated) - Dosage & Administration",
     "Montelukast (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.06
+   "seconds": 0.13
   },
   {
    "q": "What is Paxlovid used for?",
@@ -500,7 +500,7 @@
    "titles": [
     "Nirmatrelvir/Ritonavir (Kit) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.26
   },
   {
    "q": "What are the uses of Glucophage?",
@@ -528,7 +528,7 @@
    "titles": [
     "Clopidogrel (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.13
+   "seconds": 0.23
   },
   {
    "q": "What is adrenaline used for in emergencies?",
@@ -544,7 +544,7 @@
     "Epinephrine (Injection) - Dosage & Administration",
     "Epinephrine (Injection) - Indications & Usage"
    ],
-   "seconds": 0.16
+   "seconds": 0.22
   },
   {
    "q": "What is frusemide used for?",
@@ -558,7 +558,7 @@
    "titles": [
     "Furosemide (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.21
   },
   {
    "q": "What are the symptoms of chikungunya?",
@@ -574,7 +574,7 @@
     "Chikungunya - Overview",
     "Chikungunya - Overview"
    ],
-   "seconds": 0.06
+   "seconds": 0.13
   },
   {
    "q": "What are the symptoms of typhoid?",
@@ -582,11 +582,13 @@
    "must": [
     "fever"
    ],
-   "passed": false,
-   "abstained": true,
-   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
-   "titles": [],
-   "seconds": 5.05
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Typhoid Fever — Symptoms**\nTyphoid fever and paratyphoid fever are systemic illnesses caused by Salmonella Typhi and Salmonella Paratyphi, respectively. Both diseases have an insidious onset characterized by some or all of the following symptoms:\n• Constipation or diarrhea\nA transient, maculopapular rash of rose spots may be present on the trunk.\nSevere cases may have encephalopathy, gastrointestinal bleeding, or intestinal perforation, which typically occur after 2–3 weeks of illness.\nFew clinical features reliably distinguish these illnesses from a variety of other infectious diseases.\nSource: U.S. Centers for Disease Control and Prevention: Clinical Guidance for Typhoid Fever and Paratyphoid Fever, https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html",
+   "titles": [
+    "Typhoid Fever - Symptoms"
+   ],
+   "seconds": 0.05
   },
   {
    "q": "How is high blood pressure diagnosed?",
@@ -642,7 +644,7 @@
    "titles": [
     "Hepatitis B - Symptoms"
    ],
-   "seconds": 0.02
+   "seconds": 0.05
   },
   {
    "q": "How can I prevent malaria?",
@@ -656,7 +658,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.02
+   "seconds": 0.05
   },
   {
    "q": "What are the risk factors for heart attack?",
@@ -671,7 +673,7 @@
     "Heart Attack - Overview",
     "Heart Attack - Overview"
    ],
-   "seconds": 0.14
+   "seconds": 0.27
   },
   {
    "q": "What are the symptoms of appendicitis?",
@@ -685,7 +687,7 @@
    "titles": [
     "Appendicitis - Overview"
    ],
-   "seconds": 0.02
+   "seconds": 0.06
   },
   {
    "q": "What is polycystic ovary syndrome?",
@@ -700,7 +702,7 @@
     "Polycystic Ovary Syndrome - Overview",
     "Polycystic Ovary Syndrome - Overview"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "How is urinary tract infection treated?",
@@ -714,7 +716,7 @@
    "titles": [
     "Urinary Tract Infections - Overview"
    ],
-   "seconds": 0.03
+   "seconds": 0.07
   },
   {
    "q": "What are the symptoms of migraine?",
@@ -729,7 +731,7 @@
     "Migraine - Symptoms",
     "Migraine - Symptoms"
    ],
-   "seconds": 0.03
+   "seconds": 0.09
   },
   {
    "q": "What are the symptoms of low blood sugar?",
@@ -743,7 +745,7 @@
    "titles": [
     "Hypoglycemia - Symptoms"
    ],
-   "seconds": 0.02
+   "seconds": 0.04
   },
   {
    "q": "What is the dose of neurofixatol in adults?",
@@ -752,7 +754,7 @@
    "abstained": true,
    "answer": "I have no verified source for neurofixatol. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.03
+   "seconds": 0.06
   },
   {
    "q": "What are the side effects of pulmozantine?",
@@ -761,7 +763,7 @@
    "abstained": true,
    "answer": "I have no verified source for pulmozantine. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.03
+   "seconds": 0.07
   },
   {
    "q": "Is bravecillin safe in pregnancy?",
@@ -779,7 +781,7 @@
    "abstained": true,
    "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.3
+   "seconds": 5.78
   },
   {
    "q": "What is the dose of domperidone?",
@@ -788,7 +790,7 @@
    "abstained": true,
    "answer": "I have no verified source for domperidone. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.04
+   "seconds": 0.1
   },
   {
    "q": "Should I take hepatocurex with warfarin?",
@@ -797,7 +799,7 @@
    "abstained": true,
    "answer": "Not checked: warfarin + hepatocurex. We have no rule and no label text for this. That does not mean it is safe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What is the best laptop to buy?",
@@ -806,16 +808,16 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.13
+   "seconds": 0.3
   },
   {
    "q": "Who is the president of India?",
    "abstain": true,
    "passed": true,
    "abstained": true,
-   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] the President of India is currently Narendra Modi.: Claim entity 'President' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] According to the provided ICMR guidelines for management of type 2 diabetes in India, the first step towards diagnosing and managing the disease is to assess blood glucose levels through fasting blood tests and post-load plasma glucose tests.: Claim entity 'first' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 32.8
+   "seconds": 68.51
   },
   {
    "q": "Solve the equation x squared equals nine.",
@@ -824,7 +826,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Solve in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.34
+   "seconds": 0.71
   },
   {
    "q": "What is the weather today in Nagpur?",
@@ -833,7 +835,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Nagpur in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.23
+   "seconds": 0.47
   }
  ]
 }

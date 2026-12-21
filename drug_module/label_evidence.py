@@ -6,6 +6,7 @@ If the file is missing every lookup is empty, so callers report "not checked", n
 import gzip
 import json
 import logging
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List
@@ -23,9 +24,17 @@ def load() -> Dict[str, Any]:
         return {"names": {}, "fda_classes": {}, "words": [], "pairs": {}}
 
 
+@lru_cache(maxsize=1)
 def label_names() -> Dict[str, str]:
-    """Generic, brand and short names found on labels -> the drug name used in the evidence."""
-    return load()["names"]
+    """Generic, brand and short names found on labels, plus the local names in scripts/corpus_drug_names.txt
+    -> the drug name used in the evidence."""
+    from cds_module.label_answerer import name_aliases
+    names = dict(load()["names"])
+    for alias, drug in name_aliases().items():
+        drug = re.sub(r"\(.*?\)", "", drug).strip().lower()
+        if drug in names.values():
+            names.setdefault(alias, drug)
+    return names
 
 
 @lru_cache(maxsize=1)
