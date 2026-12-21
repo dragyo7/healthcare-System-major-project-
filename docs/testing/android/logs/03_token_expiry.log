@@ -1,0 +1,27 @@
+[16:44:46] doctor token replaced by an expired one (role doctor)
+[16:44:48] tap "Patients" -> A "patients dossier" at 540,2209
+[16:44:50] after using an expired token: /login; tokens left: []
+[16:44:50] screenshot 01-authentication\08_expired_token_returns_to_login.png
+[16:44:53] tap "Patient" -> BUTTON "♡ patient" at 337,1234
+[16:44:56] tap "" -> INPUT "you@example.com" at 540,1599
+[16:44:57] type "aarav@gmail.com"
+[16:45:00] tap "" -> INPUT "••••••••" at 540,1851
+[16:45:01] type "patient123"
+[16:45:01] key 111
+[16:45:04] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[16:45:06] after patient sign-in: /patient
+[16:45:19] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:45:22] tap "Prescriptions" -> A "my prescriptions" at 336,953
+[16:45:24] after using a tampered token: /login
+[16:45:24] screenshot 01-authentication\09_invalid_token_returns_to_login.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/prescriptions'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/medications'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)

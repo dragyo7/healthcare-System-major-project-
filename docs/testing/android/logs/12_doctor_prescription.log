@@ -1,0 +1,111 @@
+[17:39:42] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[17:39:42] after sign-out: /login
+[17:39:45] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[17:39:48] tap "" -> INPUT "you@example.com" at 540,1521
+[17:39:49] type "doctor@gmail.com"
+[17:39:52] tap "" -> INPUT "••••••••" at 540,1773
+[17:39:53] type "doctor123"
+[17:39:53] key 111
+[17:39:56] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[17:39:59] after doctor sign-in: /doctor
+[17:40:02] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[17:40:05] tap "Patients Dossier" -> A "patients dossier" at 336,528
+[17:40:06] saw "View Dossier" after 4 ms
+[17:40:08] tap "Search by name, email, or phone..." -> INPUT "search by name, email, or phone..." at 540,696
+[17:40:09] type "Aarav"
+[17:40:10] key 111
+[17:40:14] tap "View Dossier" -> BUTTON "view dossier" at 947,1067
+[17:40:15] saw "New Prescription" after 3 ms
+[17:40:16] dossier: Aarav Patil ID: #1 Male • DOB: 6/15/1985 • Blood Group: O+ Launch CDS Assistant New Prescription Discharge Summary PATIENT DEMOGRAPHICS Phone: 9876501234 Email: aarav@gmail.com Address: Flat 402, Shivajinagar, Pune Emergency Contact: 9876509999 RECORDED SYMPTOMS Headache, dizziness, fatigue Severity: Moderate • Started: 12/2/2026 ALLERGIES Penicillin MEDICAL HISTORY Essential Hypertension Managed with lifest
+[17:40:16] screenshot 03-doctor\01_patient_dossier_aarav.png
+[17:40:19] tap "New Prescription" -> A "new prescription" at 305,717
+[17:40:20] saw "Electronic Prescription Form" after 4 ms
+[17:40:21] prescribing for:  Aarav Patil Patient ID: #1 (Male, O+) Documented Allergy: Penicillin • 
+[17:40:24] tap "" -> INPUT "e.g. type 2 diabetes mellitus with essential hypertension" at 540,1234
+[17:40:25] key 67
+[17:40:26] type "Acute pharyngitis Android test"
+[17:40:29] tap "" -> INPUT "e.g. lisinopril" at 540,1266
+[17:40:29] key 67
+[17:40:30] type "Amoxicillin"
+[17:40:33] tap "" -> INPUT "e.g. 10 mg" at 540,1266
+[17:40:34] key 67
+[17:40:35] type "500 mg"
+[17:40:38] tap "" -> INPUT "once daily" at 540,1339
+[17:40:38] key 67
+[17:40:39] type "Three times daily"
+[17:40:42] tap "" -> INPUT "30 days" at 540,1512
+[17:40:43] key 67
+[17:40:44] type "5 days"
+[17:40:44] key 111
+[17:40:45] screenshot 03-doctor\02_prescription_amoxicillin_entered.png
+[17:40:48] tap "Run Safety Analysis" -> BUTTON "run safety analysis" at 334,2107
+[17:40:49] saw "Revise Prescription" after 3 ms
+[17:40:50] amoxicillin safety report: Clinical Safety Analysis & Screening Report Aarav Patil (#1) • 1 Proposed, 5 Active Critical Risk Some Pairs Not Checked Proposed Medications: Amoxicillin Current Active Medications: Amlodipine 5mg Amlodipine Atorvastatin Lisinopril Metformin Allergy Contraindication Alert ALLERGY CONTRAINDICATION: Patient has documented allergy to 'penicillin', matching proposed drug 'Amoxicillin' (active ingredient 'amoxicillin', cross-reactive with 'penicillin' class). Duplicate Active Ingredient Detected Duplicate active ingredient 'amlodipine' co-prescribed across multiple medicines: Amlodipine 5mg, Amlodipine. Synergistic risk of supratherapeutic dosing. Clinical Action: Reconcile prescription to avoid redundant administration of amlodipine. Not checked by any rule (4) No rule covers these pairs. That does not mean they are safe. Label text is quoted as found and has not been reviewed by a clinician for this system. amoxicillin + amlodipine: no label text found amoxicillin + atorvastatin: no label text found amoxicillin + lisinopril: no label text found amoxicillin + metformin: no label text found Clinical Governance Disclaimer: Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe. Clinician Override Justification & Monitoring Plan* Revise Prescription / Close An allergy contraindication cannot be overridden. Remove 
+[17:40:50] proceed disabled: true
+[17:40:50] screenshot 07-safety-alerts\13_prescription_allergy_blocked.png
+[17:40:52] tap "Revise Prescription / Close" -> BUTTON "revise prescription / close" at 241,1973
+[17:40:56] tap "" -> INPUT "e.g. lisinopril amoxicillin" at 540,1234
+[17:40:57] key 67
+[17:40:58] type "Warfarin"
+[17:41:01] tap "" -> INPUT "e.g. 10 mg 500 mg" at 540,1266
+[17:41:02] key 67
+[17:41:03] type "5 mg"
+[17:41:06] tap "" -> INPUT "once daily three times daily" at 540,1339
+[17:41:06] key 67
+[17:41:07] type "Once daily"
+[17:41:10] tap "" -> INPUT "30 days 5 days" at 540,1512
+[17:41:11] key 67
+[17:41:12] type "30 days"
+[17:41:13] key 111
+[17:41:16] tap "Add Medication" -> BUTTON "add medication" at 820,1266
+[17:41:20] tap "" -> INPUT "e.g. lisinopril" at 540,1235
+[17:41:21] key 67
+[17:41:21] type "Aspirin"
+[17:41:24] tap "" -> INPUT "e.g. 10 mg" at 540,1266
+[17:41:25] key 67
+[17:41:26] type "75 mg"
+[17:41:29] tap "" -> INPUT "once daily" at 540,1339
+[17:41:30] key 67
+[17:41:31] type "Once daily"
+[17:41:34] tap "" -> INPUT "30 days" at 488,1513
+[17:41:34] key 67
+[17:41:35] type "30 days"
+[17:41:36] key 111
+[17:41:39] tap "Run Safety Analysis" -> BUTTON "run safety analysis" at 334,2107
+[17:41:40] saw "Revise Prescription" after 3 ms
+[17:41:41] warfarin+aspirin safety report: Clinical Safety Analysis & Screening Report Aarav Patil (#1) • 2 Proposed, 5 Active Critical Risk Some Pairs Not Checked Proposed Medications: Warfarin Aspirin Current Active Medications: Amlodipine 5mg Amlodipine Atorvastatin Lisinopril Metformin Duplicate Active Ingredient Detected Duplicate active ingredient 'amlodipine' co-prescribed across multiple medicines: Amlodipine 5mg, Amlodipine. Synergistic risk of supratherapeutic dosing. Clinical Action: Reconcile prescription to avoid redundant administration of amlodipine. Detected Drug-Drug Interactions (1) MAJOR warfarin ⇄ aspirin RUL-INT-001 DailyMed Severe, synergistic risk of major gastrointestinal and intracranial bleeding due to combined antiplatelet inhibition and vitamin K anticoagulant activity. Clinical Action / Guidance: Avoid concomitant use unless strictly indicated under specialist cardiovascular care; monitor serial INR and hemoglobin closely. Severity and advice were set by this project and have not been reviewed by a clinician. Evidence-Backed Candidate Alternatives Clinician Discretion Required Aspirin Paracetamol (Crocin, Dolo 650, Tylenol) Therapeutic Goal: Analgesia and Antipyresis (Mild-to-moderate pain or fever) Intent Limitation: Paracetamol lacks clinically meaningful anti-inflammatory activity. It is NOT an appropriate substitute if aspirin was prescribed for antiplatelet cardiovascular secondary prevention or for inflammatory arthropathies. DailyMed guidance: Anticoagulant and antiplatelets: Increa
+[17:41:41] screenshot 07-safety-alerts\14_prescription_warfarin_aspirin_major.png
+[17:41:44] tap "Acknowledge" -> BUTTON "acknowledge alerts & proceed" at 728,2115
+[17:41:45] proceed without reason:  Clinician Override Justification & Monitoring Plan* Please provide a clinical override justification and monitoring plan before proceeding (minimum 5 characters).
+[17:41:45] screenshot 07-safety-alerts\15_override_reason_required.png
+[17:41:48] tap "" -> TEXTAREA "e.g. co-administration strictly indicated by cardiology; ser" at 540,1660
+[17:41:49] type "Android test only: specialist cardiology plan, INR weekly"
+[17:41:52] tap "Acknowledge" -> BUTTON "acknowledge alerts & proceed" at 728,2174
+[17:41:54] after override:  [Clinician Override Applied: Android test only: specialist cardiology plan, INR weekly]
+[17:41:57] tap "Issue Prescription" -> BUTTON "issue prescription" at 340,2183
+[17:42:01] issue result:  Aarav Patil Patient ID: #1 (Male, O+) Documented Allergy: Penicillin • Contact: 9876501234 Clear Documented Allergies: Penicillin Recorded medications: Amlodipine 5mg Amlodipine Atorvastatin Lisinopril Metformin Direct Form Entry Natural Text Drafter Prescription OCR Saved History Prescription #95 successfully created and committed to clinical record! Download PDF → Electronic Prescription Form Author and confirm structured regimens with automated drug interaction screening.
+[17:42:02] screenshot 03-doctor\03_prescription_issued_with_override.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/prescriptions/screen'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/prescriptions/screen'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/prescriptions/screen'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/prescriptions/screen'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/prescriptions'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/prescriptions?patient_id=1' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1/prescriptions'. This content should also be served over HTTPS.

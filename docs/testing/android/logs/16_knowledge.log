@@ -1,0 +1,282 @@
+[18:10:24] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[18:10:28] tap "" -> INPUT "you@example.com" at 540,1521
+[18:10:29] type "doctor@gmail.com"
+[18:10:33] tap "" -> INPUT "••••••••" at 540,1773
+[18:10:35] type "doctor123"
+[18:10:35] key 4
+[18:10:39] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:10:41] after doctor sign-in: /doctor
+[18:10:44] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:10:48] tap "Clinical CDS Assistant" -> A "clinical cds assistant" at 336,669
+[18:10:48] saw "Clinical Inquiry" after 6 ms
+[18:10:51] tap "" -> SELECT "<img src=x onerror=alert(1)> (#88) aarav patil (#1) ananya d" at 433,909
+[18:10:54] native tap "Ananya Deshmukh (#2)" at 540,600
+[18:10:57] patient context: Ananya Deshmukh (#2)
+[18:11:00] tap "" -> TEXTAREA "enter medical question, dosing inquiry, or symptoms..." at 540,1234
+[18:11:01] key 67
+[18:11:02] type "What are the side effects of Stamlo?"
+[18:11:06] tap "" -> INPUT "e.g. lisinopril, potassium chloride, metformin" at 540,1266
+[18:11:07] key 67
+[18:11:08] key 4
+[18:11:12] tap "" -> BUTTON "run clinical decision support evaluation" at 540,1235
+[18:11:14] [01_stamlo_before_publish] typed=["What are the side effects of Stamlo?",""] (17464 ms)
+VERIFICATION STATUS:
+ABSTAINED_POLICY
+Execution Mode: doctor
+ANSWER (NOT VERIFIED AS GROUNDED)
+
+I have no verified source for Stamlo. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.
+
+Ready to draft a prescription based on these findings?
+Draft Prescription in Authoring Studio
+[18:11:16] screenshot 08-knowledge-management\01_stamlo_before_publish_a.png
+[18:11:16] BEFORE: VERIFICATION STATUS: ABSTAINED_POLICY Execution Mode: doctor ANSWER (NOT VERIFIED AS GROUNDED) I have no verified source for Stamlo. That does not mean it is safe or unsafe. Ask a doctor or pharmacist. Ready to draft a prescription based on these findings? Draft Prescription in Authoring Studio
+[18:11:18] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:11:22] tap "Knowledge Base" -> A "knowledge base" at 336,1378
+[18:11:23] saw "Your permissions" after 522 ms
+[18:11:26] tap "Proposals" -> BUTTON "proposals" at 453,591
+[18:11:28] doctor permissions: Your permissions: contribute Overview Proposals Versions Audit Trusted publishers New proposal So
+[18:11:31] tap "" -> SELECT "proposal type source page (disease, symptoms, guideline) - r" at 540,989
+[18:11:34] native tap "Other names of a medicine - reviewed by a pharmacist" at 540,1343
+[18:11:38] tap "Medicine in the corpus, e.g. Acetaminophen" -> INPUT "medicine medicine in the corpus, e.g. acetaminophen" at 540,1118
+[18:11:39] type "Amlodipine"
+[18:11:42] tap "Other names, separated by ; e.g. Crocin; Dolo" -> INPUT "medicine other names other names, separated by ; e.g. crocin" at 540,1248
+[18:11:43] type "Stamlo; Amlong"
+[18:11:44] key 4
+[18:11:48] tap "Create draft" -> BUTTON "create draft" at 268,1376
+[18:11:51] after create:  New proposal Source page (disease, symptoms, guideline) - reviewed by a doctor Other names of a medicine - reviewed by a pharmacist Create draft # Proposal Review Author Status No proposals yet.
+[18:11:55] tap "Amlodipine" -> TR "22 other names for amlodipine: stamlo, amlong pharmaceutical" at 547,1429
+[18:11:58] screenshot 08-knowledge-management\02_doctor_draft.png
+[18:12:01] tap "Submit for review" -> BUTTON "submit for review" at 315,2160
+[18:12:04] after submit: undefined
+[18:12:05] screenshot 08-knowledge-management\03_doctor_submitted.png
+[18:12:08] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:12:08] after sign-out: /login
+[18:12:11] tap "Pharmacist" -> BUTTON "℞ pharmacist" at 743,1234
+[18:12:14] tap "" -> INPUT "you@example.com" at 540,1521
+[18:12:16] type "android.pharm.mxxijduj@example.test"
+[18:12:20] tap "" -> INPUT "••••••••" at 540,1773
+[18:12:22] type "AndroidPharm#2026"
+[18:12:22] key 4
+[18:12:26] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:12:29] after pharmacist sign-in: /knowledge
+[18:12:29] saw "Your permissions" after 13 ms
+[18:12:32] tap "Proposals" -> BUTTON "proposals" at 453,591
+[18:12:34] pharmacist permissions: Your permissions: review, publish (review: pharmaceutical) Overview Proposals Versions Audit Trusted publishers # Pro
+[18:12:37] tap "Amlodipine" -> TR "22 other names for amlodipine: stamlo, amlong pharmaceutical" at 589,1041
+[18:12:41] tap "What you checked: accuracy, evidence, dates, licence" -> TEXTAREA "review note what you checked: accuracy, evidence, dates, lic" at 589,1811
+[18:12:44] type "Android test: both names are amlodipine brands in India"
+[18:12:44] key 4
+[18:12:46] screenshot 08-knowledge-management\04_pharmacist_review.png
+[18:12:49] tap "Approve" -> BUTTON "approve" at 234,1975
+[18:12:52] after approve: Approved. A knowledge administrator can now publish it.
+[18:12:55] tap "Amlodipine" -> TR "22 other names for amlodipine: stamlo, amlong pharmaceutical" at 582,1234
+[18:12:57] reviewer-publisher sees: You approved this proposal, so an independent publisher must publish it. | publish button: false
+[18:12:57] screenshot 08-knowledge-management\05_reviewer_cannot_publish.png
+[18:13:00] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:13:01] after sign-out: /login
+[18:13:04] tap "Reception" -> BUTTON "▦ reception" at 743,1234
+[18:13:07] tap "" -> INPUT "you@example.com" at 540,1521
+[18:13:09] type "receptionist@gmail.com"
+[18:13:12] tap "" -> INPUT "••••••••" at 540,1773
+[18:13:14] type "receptionist123"
+[18:13:14] key 4
+[18:13:18] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:13:21] after receptionist sign-in: /receptionist
+[18:13:24] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:13:27] tap "Knowledge Base" -> A "knowledge base" at 336,953
+[18:13:28] saw "Your permissions" after 6 ms
+[18:13:31] tap "Proposals" -> BUTTON "proposals" at 453,591
+[18:13:33] receptionist permissions: Your permissions: publish, rollback, manage_sources Overview Proposals Versions Audit Trusted publishers # Proposal R
+[18:13:36] tap "Amlodipine" -> TR "22 other names for amlodipine: stamlo, amlong pharmaceutical" at 582,1041
+[18:13:41] tap "Publish" -> BUTTON "publish" at 224,2033
+[18:13:51] after publish: Published as version 1: 40368 passages served.
+[18:13:51] screenshot 08-knowledge-management\06_published.png
+[18:13:54] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:13:55] after sign-out: /login
+[18:13:57] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[18:14:01] tap "" -> INPUT "you@example.com" at 540,1521
+[18:14:03] type "doctor@gmail.com"
+[18:14:06] tap "" -> INPUT "••••••••" at 540,1773
+[18:14:08] type "doctor123"
+[18:14:08] key 4
+[18:14:12] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:14:15] after doctor sign-in: /doctor
+[18:14:18] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:14:21] tap "Clinical CDS Assistant" -> A "clinical cds assistant" at 336,669
+[18:14:22] saw "Clinical Inquiry" after 7 ms
+[18:14:25] tap "" -> SELECT "<img src=x onerror=alert(1)> (#88) aarav patil (#1) ananya d" at 433,909
+[18:14:28] native tap "Ananya Deshmukh (#2)" at 540,600
+[18:14:31] patient context: Ananya Deshmukh (#2)
+[18:14:34] tap "" -> TEXTAREA "enter medical question, dosing inquiry, or symptoms..." at 540,1234
+[18:14:35] key 67
+[18:14:36] type "What are the side effects of Stamlo?"
+[18:14:39] tap "" -> INPUT "e.g. lisinopril, potassium chloride, metformin" at 540,1266
+[18:14:40] key 67
+[18:14:41] key 4
+[18:14:45] tap "" -> BUTTON "run clinical decision support evaluation" at 540,1235
+[18:14:56] [07_stamlo_after_publish] typed=["What are the side effects of Stamlo?",""] (25512 ms)
+VERIFICATION STATUS:
+GROUNDED
+Execution Mode: doctor
+GROUNDED CLINICAL ASSESSMENT
+
+From the official label, word for word:
+
+Amlodipine — Adverse Reactions 6 ADVERSE REACTIONS 6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice. Amlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows: Source: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884
+
+Amlodipine — Adverse Reactions Amlodipine | Placebo 2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520 Edema | 1.8 | 3.0 | 10.8 | 0.6 Dizziness | 1.1 | 3.4 | 3.4 | 1.5 Flushing | 0.7 | 1.4 | 2.6 | 0.0 Palpitation | 0.7 | 1.4 | 4.5 | 0.6 Other adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following: Amlodipine (%) (N=1730) | Placebo (%) (N=1250) Fatigue | 4.5 | 2.8 Nausea | 2.9 | 1.9 Abdominal Pain | 1.6 | 0.3 Somnolence | 1.4 | 0.6 For several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table: Amlodipine | Placebo Male = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336) Edema | 5.6 | 14.6 | 1.4 | 5.1 Flushing | 1.5 | 4.5 | 0.3 | 0.9 Source: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884
+
+EVIDENCE CITATIONS (2)
+Amlodipine (Tablet) - Adverse Reactions
+Score: -5.057
+Publisher: U.S. National Library of Medicine / FDA
+
+"6 ADVERSE REACTIONS 6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice. Amlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well
+[18:14:57] screenshot 08-knowledge-management\07_stamlo_after_publish_a.png
+[18:15:00] screenshot 08-knowledge-management\07_stamlo_after_publish_b.png
+[18:15:00] AFTER: VERIFICATION STATUS: GROUNDED Execution Mode: doctor GROUNDED CLINICAL ASSESSMENT From the official label, word for word: Amlodipine — Adverse Reactions 6 ADVERSE REACTIONS 6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates ob
+[18:15:02] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:15:03] after sign-out: /login
+[18:15:06] tap "Reception" -> BUTTON "▦ reception" at 743,1234
+[18:15:09] tap "" -> INPUT "you@example.com" at 540,1521
+[18:15:11] type "receptionist@gmail.com"
+[18:15:14] tap "" -> INPUT "••••••••" at 540,1773
+[18:15:17] type "receptionist123"
+[18:15:17] key 4
+[18:15:21] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:15:24] after receptionist sign-in: /receptionist
+[18:15:26] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:15:30] tap "Knowledge Base" -> A "knowledge base" at 336,953
+[18:15:31] saw "Your permissions" after 7 ms
+[18:15:34] tap "Versions" -> BUTTON "versions" at 704,591
+[18:15:36] versions: 1 (current) publish Pooja Verma 12/21/2026, 11:43:49 PM 40368 proposals 22  || 0 baseline Pooja Verma 12/21/2026, 11:43:48 PM 40368 published before the knowledge module Restore
+[18:15:37] screenshot 08-knowledge-management\08_versions.png
+[18:15:40] tap "Restore" -> BUTTON "restore" at 892,1123
+[18:15:45] tap "Reason (recorded in the audit log)" -> TEXTAREA "rollback reason reason (recorded in the audit log)" at 540,1727
+[18:15:47] type "Android test emergency: remove the brand aliases pending recheck"
+[18:15:48] key 4
+[18:15:52] tap "Emergency correction" -> LABEL "emergency correction (reason of at least 20 characters)" at 540,1894
+[18:15:53] screenshot 08-knowledge-management\09_emergency_rollback_form.png
+[18:15:56] tap "Restore" -> BUTTON "restore" at 227,2017
+[18:16:02] after emergency rollback: CDSS EN (English) हिन्दी (Hindi) मराठी (Marathi) ગુજરાતી (Gujarati) Knowledge Base Your permissions: publish, rollback, manage_sources Overview Proposals Versions Audit Trusted publishers Version 2 restores version 0.
+[18:16:02] versions now: 2 (current) emergency rollback Pooja Verma 12/21/2026, 11:46:00 PM 40368 to version 0: Android test emergency: remove the brand aliases pending recheck  || 1 publish Pooja Verma 12/21/2026, 11:43:49 PM 40368 proposals 22 Restore || 0 baseline Pooja Verma 12/21/2026, 11:43:48 PM 40368 published before the knowledge module Restore
+[18:16:03] screenshot 08-knowledge-management\10_after_emergency_rollback.png
+[18:16:06] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:16:06] after sign-out: /login
+[18:16:09] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[18:16:12] tap "" -> INPUT "you@example.com" at 540,1521
+[18:16:14] type "doctor@gmail.com"
+[18:16:17] tap "" -> INPUT "••••••••" at 540,1773
+[18:16:19] type "doctor123"
+[18:16:20] key 4
+[18:16:24] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:16:27] after doctor sign-in: /doctor
+[18:16:29] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:16:33] tap "Clinical CDS Assistant" -> A "clinical cds assistant" at 336,669
+[18:16:34] saw "Clinical Inquiry" after 7 ms
+[18:16:36] tap "" -> SELECT "<img src=x onerror=alert(1)> (#88) aarav patil (#1) ananya d" at 433,909
+[18:16:39] native tap "Ananya Deshmukh (#2)" at 540,600
+[18:16:42] patient context: Ananya Deshmukh (#2)
+[18:16:45] tap "" -> TEXTAREA "enter medical question, dosing inquiry, or symptoms..." at 540,1234
+[18:16:46] key 67
+[18:16:48] type "What are the side effects of Stamlo?"
+[18:16:51] tap "" -> INPUT "e.g. lisinopril, potassium chloride, metformin" at 540,1266
+[18:16:52] key 67
+[18:16:53] key 4
+[18:16:57] tap "" -> BUTTON "run clinical decision support evaluation" at 540,1235
+[18:17:03] [11_stamlo_after_rollback] typed=["What are the side effects of Stamlo?",""] (21275 ms)
+VERIFICATION STATUS:
+ABSTAINED_POLICY
+Execution Mode: doctor
+ANSWER (NOT VERIFIED AS GROUNDED)
+
+I have no verified source for Stamlo. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.
+
+Ready to draft a prescription based on these findings?
+Draft Prescription in Authoring Studio
+[18:17:05] screenshot 08-knowledge-management\11_stamlo_after_rollback_a.png
+[18:17:05] AFTER ROLLBACK: VERIFICATION STATUS: ABSTAINED_POLICY Execution Mode: doctor ANSWER (NOT VERIFIED AS GROUNDED) I have no verified source for Stamlo. That does not mean it is safe or unsafe. Ask a doctor or pharmacist. Ready to draft a prescription based on these findings? Draft Prescription in Authoring Studio
+[18:17:07] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:17:08] after sign-out: /login
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 409 (Conflict)
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/119/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/2'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/cds'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/stats'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22/submit'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/pharmacist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/stats'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22/approve'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/stats'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/publish'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals/22'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/proposals'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/2'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/cds'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/stats'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/versions'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/versions/0/rollback'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/versions'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/2'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/cds'. This content should also be served over HTTPS.

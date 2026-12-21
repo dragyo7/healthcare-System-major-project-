@@ -1,0 +1,49 @@
+[18:30:33] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[18:30:37] tap "" -> INPUT "you@example.com" at 540,1521
+[18:30:38] type "doctor@gmail.com"
+[18:30:41] tap "" -> INPUT "••••••••" at 540,890
+[18:30:42] type "doctor123"
+[18:30:43] key 4
+[18:30:47] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:30:49] after doctor sign-in: /doctor
+[18:30:56] fresh launch: /doctor, history length 1
+[18:30:56] dashboard text: CDSS EN (English) हिन्दी (Hindi) मराठी (Marathi) ગુજરાતી (Gujarati) Evidence-Grounded Clinical Guidance • Safety Intelligence Welcome, Dr. Rahul Sharma Automated patient EHR dossiers, multi-drug safet
+[18:30:56] screenshot 03-doctor\06_dashboard.png
+[18:30:59] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:31:03] tap "Patients Dossier" -> A "patients dossier" at 336,528
+[18:31:06] screenshot 03-doctor\07_patient_list.png
+[18:31:06] key 4
+[18:31:08] back: /doctor/patients -> /doctor
+[18:31:08] key 4
+[18:31:10] back from dashboard: top activity com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+[18:31:15] relaunch: /doctor
+[18:31:17] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:31:24] tap "Clinical CDS Assistant" -> A "clinical cds assistant" at 336,669
+[18:31:32] offline: url=/doctor/cds message= Check the connection and reopen this screen.
+[18:31:35] tap "Could not load your patient list" -> SPAN "could not load your patient list, so answers will not be che" at 452,1313
+[18:31:36] screenshot 09-errors-and-regressions\17_network_off.png
+[18:31:47] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:31:50] tap "Dashboard" -> A "dashboard" at 336,386
+[18:31:55] network restored: url=/doctor text=CDSS EN (English) हिन्दी (Hindi) मराठी (Marathi) ગુજરાતી (Gujarati) Evidence-Grounded Clinical Guidance • Safety Intelligence Welcome, Dr. Rahul Sharm
+[18:31:55] screenshot 09-errors-and-regressions\18_network_restored.png
+[18:31:58] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:31:59] after sign-out: /login
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+error: Failed to load resource: net::ERR_ADDRESS_UNREACHABLE
+error: Failed to load patients for CDS: Error: EHR API Gateway unavailable: Connection to clinical backend failed at http://10.0.2.2:5001/api. Please ensure the configured backend server is running.
+    at r (https://localhost/assets/client-CH5sDjS0.js:1:1543)
+    at async Object.getPatients (https://local
+error: Failed to load resource: net::ERR_ADDRESS_UNREACHABLE
+warning: Could not fetch dossier for CDS context: Error: EHR API Gateway unavailable: Connection to clinical backend failed at http://10.0.2.2:5001/api. Please ensure the configured backend server is running.
+    at r (https://localhost/assets/client-CH5sDjS0.js:1:1543)
+    at async Object.getPatientDetails 
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.

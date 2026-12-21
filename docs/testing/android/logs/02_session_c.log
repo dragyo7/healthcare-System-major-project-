@@ -1,0 +1,15 @@
+[16:43:56] tap "" -> BUTTON "toggle theme" at 994,218
+[16:43:59] tap "Doctor" -> BUTTON "✚ doctor" at 337,1245
+[16:44:02] tap "" -> INPUT "you@example.com" at 540,1600
+[16:44:03] type "doctor@gmail.com"
+[16:44:06] tap "" -> INPUT "••••••••" at 540,1852
+[16:44:07] type "doctor123"
+[16:44:07] key 111
+[16:44:11] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[16:44:13] after doctor sign-in: /doctor
+[16:44:14] force-stopped immediately after sign-in
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.

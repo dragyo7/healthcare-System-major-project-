@@ -1,0 +1,58 @@
+[
+ {
+  "label": "My Dashboard",
+  "loadWaitMs": 2,
+  "url": "/patient",
+  "chars": 1155,
+  "errors": [],
+  "heading": "Welcome, Aarav Patil"
+ },
+ {
+  "label": "Appointments & Doctors",
+  "loadWaitMs": 3,
+  "url": "/patient/appointments",
+  "chars": 2824,
+  "errors": [],
+  "heading": "Appointments & Doctor Directory"
+ },
+ {
+  "label": "Post-Discharge Care",
+  "loadWaitMs": 4,
+  "url": "/patient/discharge",
+  "chars": 772,
+  "errors": [],
+  "heading": "Post-Discharge Care & Recovery"
+ },
+ {
+  "label": "Post-Discharge Assistant",
+  "loadWaitMs": 3,
+  "url": "/patient/assistant",
+  "chars": 766,
+  "errors": [],
+  "heading": "Post-Discharge Care Assistant"
+ },
+ {
+  "label": "My Prescriptions",
+  "loadWaitMs": 4,
+  "url": "/patient/prescriptions",
+  "chars": 3828,
+  "errors": [],
+  "heading": "My Prescriptions & Regimens"
+ },
+ {
+  "label": "Medical History",
+  "loadWaitMs": 3,
+  "url": "/patient/history",
+  "chars": 459,
+  "errors": [],
+  "heading": "Medical History & Clinical Profile"
+ },
+ {
+  "label": "My Profile",
+  "loadWaitMs": 4,
+  "url": "/patient/profile",
+  "chars": 588,
+  "errors": [],
+  "heading": "Patient Health Profile & Demographics"
+ }
+]

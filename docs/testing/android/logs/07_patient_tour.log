@@ -1,0 +1,55 @@
+[16:56:29] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[16:56:30] after sign-out: /login
+[16:56:32] tap "Patient" -> BUTTON "♡ patient" at 337,1234
+[16:56:35] tap "" -> INPUT "you@example.com" at 540,1520
+[16:56:36] type "aarav@gmail.com"
+[16:56:39] tap "" -> INPUT "••••••••" at 540,1772
+[16:56:40] type "patient123"
+[16:56:40] key 111
+[16:56:44] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[16:56:46] after patient sign-in: /patient
+[16:56:49] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:56:52] tap "My Dashboard" -> A "my dashboard" at 336,386
+[16:56:55] My Dashboard: {"url":"/patient","chars":1155,"errors":[],"heading":"Welcome, Aarav Patil"}
+[16:56:55] screenshot 02-patient\01_my_dashboard.png
+[16:56:58] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:57:01] tap "Appointments & Doctors" -> A "appointments & doctors" at 336,528
+[16:57:04] Appointments & Doctors: {"url":"/patient/appointments","chars":2824,"errors":[],"heading":"Appointments & Doctor Directory"}
+[16:57:05] screenshot 02-patient\02_appointments_doctors.png
+[16:57:07] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:57:10] tap "Post-Discharge Care" -> A "post-discharge care" at 336,669
+[16:57:14] Post-Discharge Care: {"url":"/patient/discharge","chars":772,"errors":[],"heading":"Post-Discharge Care & Recovery"}
+[16:57:14] screenshot 02-patient\03_post_discharge_care.png
+[16:57:16] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:57:19] tap "Post-Discharge Assistant" -> A "post-discharge assistant" at 336,811
+[16:57:23] Post-Discharge Assistant: {"url":"/patient/assistant","chars":766,"errors":[],"heading":"Post-Discharge Care Assistant"}
+[16:57:23] screenshot 02-patient\04_post_discharge_assistant.png
+[16:57:25] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:57:28] tap "My Prescriptions" -> A "my prescriptions" at 336,953
+[16:57:32] My Prescriptions: {"url":"/patient/prescriptions","chars":3828,"errors":[],"heading":"My Prescriptions & Regimens"}
+[16:57:32] screenshot 02-patient\05_my_prescriptions.png
+[16:57:35] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:57:39] tap "Medical History" -> A "medical history" at 336,1095
+[16:57:42] Medical History: {"url":"/patient/history","chars":459,"errors":[],"heading":"Medical History & Clinical Profile"}
+[16:57:42] screenshot 02-patient\06_medical_history.png
+[16:57:45] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:57:48] tap "My Profile" -> A "my profile" at 336,1236
+[16:57:51] My Profile: {"url":"/patient/profile","chars":588,"errors":[],"heading":"Patient Health Profile & Demographics"}
+[16:57:52] screenshot 02-patient\07_my_profile.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/pharmacist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/assistant' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/assistant' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/medications'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/prescriptions'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/medications'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/history' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/medical-history'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/profile' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/profile'. This content should also be served over HTTPS.

@@ -1,0 +1,11 @@
+[16:43:23] before: {"url":"/patient","dark":true,"y":227.04762268066406,"theme":"dark"}
+[16:43:23] find: {"x":375.6666603088379,"y":31.61904811859131,"dpr":2.625,"tag":"BUTTON","text":"sign out of current session"}
+[16:43:23] after find (scrolled?): {"url":"/patient","dark":true,"y":0,"theme":"dark"}
+[16:43:23] screenshot 09-errors-and-regressions\logout_repro_1_before_tap.png
+[16:43:26] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[16:43:27] after tap: {"url":"/login","dark":true,"y":0,"theme":"dark"}
+[16:43:30] after 3s: {"url":"/login","dark":true,"y":0,"theme":"dark"}
+[16:43:30] screenshot 09-errors-and-regressions\logout_repro_2_after_tap.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.

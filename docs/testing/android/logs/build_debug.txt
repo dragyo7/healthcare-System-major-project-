@@ -1,0 +1,22 @@
+# Android build info (2026-12-22)
+Gradle wrapper: 8.14.3
+Android Gradle Plugin: com.android.tools.build:gradle:8.13.0
+JDK: openjdk version "21.0.10" 2026-01-20
+minSdkVersion = 24
+compileSdkVersion = 36
+targetSdkVersion = 36
+Capacitor: 8.5.3 core, 8.5.3 android
+
+Web bundle for the emulator: VITE_API_BASE_URL=http://10.0.2.2:5001 (tests/android/rebuild_install.sh)
+
+## gradlew assembleDebug assembleRelease
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:packageDebug UP-TO-DATE
+> Task :app:assembleDebug UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:packageRelease
+> Task :app:assembleRelease
+BUILD SUCCESSFUL in 34s
+5039635 frontend/android/app/build/outputs/apk/debug/app-debug.apk
+3701233 frontend/android/app/build/outputs/apk/release/app-release-unsigned.apk
+Release APK is unsigned (no signing config in the repo).

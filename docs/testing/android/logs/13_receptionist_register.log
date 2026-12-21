@@ -1,0 +1,92 @@
+[17:45:55] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[17:45:55] after sign-out: /login
+[17:45:58] tap "Reception" -> BUTTON "▦ reception" at 743,1234
+[17:46:01] tap "" -> INPUT "you@example.com" at 540,1521
+[17:46:02] type "receptionist@gmail.com"
+[17:46:05] tap "" -> INPUT "••••••••" at 540,1773
+[17:46:06] type "receptionist123"
+[17:46:07] key 4
+[17:46:11] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[17:46:13] after receptionist sign-in: /receptionist
+[17:46:16] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[17:46:19] tap "Patient Directory & Reg" -> A "patient directory & reg" at 336,528
+[17:46:20] saw "Intake New Patient" after 4 ms
+[17:46:23] tap "Search by patient name, phone, or email..." -> INPUT "search by patient name, phone, or email..." at 570,913
+[17:46:24] type "Ananya"
+[17:46:24] key 4
+[17:46:29] lookup 'Ananya': #2 Ananya Deshmukh 9876505678 ananya@gmail.com 11/20/1992 Female / B+ Sulfa
+[17:46:30] screenshot 04-receptionist\01_patient_lookup.png
+[17:46:41] tap "Intake New Patient" -> BUTTON "intake new patient" at 278,704
+[17:46:42] saw "Patient Intake" after 3 ms
+[17:46:45] tap "e.g. Rahul Sharma" -> INPUT "e.g. rahul sharma" at 540,637
+[17:46:46] type "Android Registered Patient"
+[17:46:52] tap "e.g. rahul@example.com" -> INPUT "e.g. rahul@example.com" at 540,822
+[17:46:54] type "android.reg.mxxkg0ye@example.test"
+[17:47:05] tap "+91 98765 43210" -> INPUT "+91 98765 43210" at 540,1187
+[17:47:06] type "9000000001"
+[17:47:07] key 4
+[17:47:11] tap "" -> INPUT "" at 540,1235
+[17:47:14] native tap "Set" at 802,1800
+[17:47:14] date of birth set to: 2026-12-21
+[17:47:27] tap "" -> INPUT "ask the patient. e.g. penicillin, sulfa. write 'no known dru" at 540,1944
+[17:47:28] type "Sulfa"
+[17:47:29] key 4
+[17:47:30] screenshot 04-receptionist\02_registration_form_filled.png
+[17:47:33] tap "Register Patient Account" -> BUTTON "register patient account" at 732,2118
+[17:47:38] registration result: Patient Registered — Activation Required Patient: Android Registered Patient (EHR ID: #119) Registered Email: android.reg. | activation link issued: true
+[17:47:40] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[17:47:41] after sign-out: /login
+[17:47:44] activation page: /activate, token prefilled: true
+[17:47:46] tap "" -> INPUT "••••••••" at 540,1672
+[17:47:48] type "AndroidActivate#2026"
+[17:47:51] tap "" -> INPUT "••••••••" at 540,952
+[17:47:52] type "AndroidActivate#2026"
+[17:47:52] key 4
+[17:47:56] tap "" -> BUTTON "activate account ↗" at 540,2012
+[17:48:00] activation result: undefined
+[17:48:01] screenshot 04-receptionist\03_patient_activation_done.png
+[17:48:06] tap "" -> INPUT "••••••••" at 540,1672
+[17:48:07] type "AndroidActivate#2026"
+[17:48:10] tap "" -> INPUT "••••••••" at 540,952
+[17:48:11] type "AndroidActivate#2026"
+[17:48:12] key 4
+[17:48:16] tap "" -> BUTTON "activate account ↗" at 540,2012
+[17:48:19] reused link:  Activation token has already been used.
+[17:48:20] screenshot 04-receptionist\04_activation_link_reuse_refused.png
+[17:48:24] tap "Patient" -> BUTTON "♡ patient" at 337,1234
+[17:48:28] tap "" -> INPUT "you@example.com" at 540,1520
+[17:48:29] type "android.reg.mxxkg0ye@example.test"
+[17:48:32] tap "" -> INPUT "••••••••" at 540,1772
+[17:48:34] type "AndroidActivate#2026"
+[17:48:34] key 4
+[17:48:38] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[17:48:40] after patient sign-in: /patient
+[17:48:40] activated patient signs in: /patient :: Welcome, Android Registered Patient Personal He
+[17:48:41] screenshot 04-receptionist\05_activated_patient_dashboard.png
+[17:48:43] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[17:48:44] after sign-out: /login
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/activate?token=[REDACTED-used-single-use-token]' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/activate'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/activate?token=[REDACTED-used-single-use-token]' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/activate'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 400 (Bad Request)
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.

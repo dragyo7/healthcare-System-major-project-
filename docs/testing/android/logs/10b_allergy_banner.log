@@ -1,0 +1,71 @@
+[17:09:47] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[17:09:47] after sign-out: /login
+[17:09:50] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[17:09:53] tap "" -> INPUT "you@example.com" at 540,1521
+[17:09:54] type "doctor@gmail.com"
+[17:09:57] tap "" -> INPUT "••••••••" at 540,1773
+[17:09:58] type "doctor123"
+[17:09:58] key 111
+[17:10:02] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[17:10:04] after doctor sign-in: /doctor
+[17:10:07] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[17:10:10] tap "Clinical CDS Assistant" -> A "clinical cds assistant" at 336,669
+[17:10:11] saw "Clinical Inquiry" after 3 ms
+[17:10:13] tap "" -> SELECT "<img src=x onerror=alert(1)> (#88) aarav patil (#1) ananya d" at 433,909
+[17:10:16] native tap "Aarav Patil (#1)" at 540,429
+[17:10:19] patient context: Aarav Patil (#1)
+[17:10:21] tap "" -> TEXTAREA "enter medical question, dosing inquiry, or symptoms..." at 540,1234
+[17:10:22] key 67
+[17:10:24] type "Can I prescribe amoxicillin for this patient's throat infection?"
+[17:10:26] tap "" -> INPUT "e.g. lisinopril, potassium chloride, metformin" at 540,1266
+[17:10:27] key 67
+[17:10:28] type "Amoxicillin"
+[17:10:29] key 111
+[17:10:32] tap "" -> BUTTON "run clinical decision support evaluation" at 540,1266
+[17:10:35] [03_amoxicillin_penicillin_allergy_fixed] typed=["Can I prescribe amoxicillin for this patient's throat infection?","Amoxicillin"] (15718 ms)
+VERIFICATION STATUS:
+GROUNDED
+Execution Mode: doctor
+Allergy Contraindication
+
+Patient has documented allergy to 'penicillin', matching proposed drug 'Amoxicillin' (active ingredient 'amoxicillin', cross-reactive with 'penicillin' class).
+
+GROUNDED CLINICAL ASSESSMENT
+
+From the official label, word for word:
+
+Amoxicillin — Patient Counseling Information Antibacterial Resistance Patients should be counseled that antibacterial drugs, including amoxicillin, should only be used to treat or prevent bacterial infections. Antibacterial drugs do not treat viral infections (e.g., the common cold). When amoxicillin tablets, amoxicillin for oral suspension, amoxicillin tablets (chewable), and amoxicillin capsules are prescribed to treat a bacterial infection, patients should be told that although it is common to feel better early in the course of therapy, the medication should be taken exactly as directed. Skipping doses or not completing the full course of therapy may: (1) decrease the effectiveness of the immediate treatment, and (2) increase the likelihood that bacteria will develop resistance and will not be treatable by amoxicillin or other antibacterial drugs in the future. Source: Amoxicillin A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c7bccff-00bf-46b0-a9ee-eb27d38d7377
+
+Amoxicillin — Patient Counseling Information 17.1 Information for Patients • Patients should be advised that amoxicillin capsules may be taken every 8 hours or every 12 hours, depending on the dose prescribed. • Patients should be counseled that antibacterial drugs, including amoxicillin capsules, should only be used to treat bacterial infections. They do not treat viral infections (e.g., the common cold). When amoxicillin capsules is prescribed to treat a bacterial infection, patients should be told that although it is common to feel better early in the course of therapy, the medication should be taken exactly as directed. Skipping doses or not completing the full course of therapy may: (1) decrease the effectiveness of the immediate treatment, and (2) increase the likelihood that bacteria will develop resistance and will not be treatable by amoxicillin capsules or other antibacterial drugs in the future. Source: Amoxicillin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519
+
+SAVED MEDICATION RECORD & SAFETY ALERTS (1)
+
+Notice: These deterministic alerts reflect interactions or contraindications across the patient's saved EHR medications and candidate list, evaluated separately from the grounded monograph answer above.
+
+ALLERGY CONTRAINDICATION: Patient has documented allergy to 'penicillin', matching proposed drug 'Amoxicillin' (active ingredient 'amoxicillin', cross-reactive with 'penicillin' class).
+EVIDENCE CITATIONS (2)
+Amoxicillin (Powder, For Suspension) - Patient Counseling Information
+Score: 2.361
+Publisher: U.S. National Library of Medicine / FDA
+
+"Antibacterial
+[17:10:35] screenshot 07-safety-alerts\03_amoxicillin_penicillin_allergy_fixed_a.png
+[17:10:37] screenshot 07-safety-alerts\03_amoxicillin_penicillin_allergy_fixed_b.png
+[17:10:37] allergy banner: {"text":"Allergy Contraindication\n\nPatient has documented allergy to 'penicillin', matching proposed drug 'Amoxicillin' (active ingredient 'amoxicillin', cross-reactive with 'penicillin' class).","top":-508,"bottom":-386,"viewport":840,"beforeAnswer":true}
+
+WEBVIEW CONSOLE:
+error: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+error: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+error: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/1'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/cds' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/cds'. This content should also be served over HTTPS.

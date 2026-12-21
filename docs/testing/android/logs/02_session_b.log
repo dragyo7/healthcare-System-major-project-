@@ -1,0 +1,6 @@
+[16:42:20] after force-stop + relaunch: /patient
+[16:42:20] storage: {"ls":["theme","token","patient_token","cdss_token","cdss_role","cdss_user","cdss_theme"],"idb":[]}
+[16:42:20] screenshot 01-authentication\06_session_after_force_stop_relaunch.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
