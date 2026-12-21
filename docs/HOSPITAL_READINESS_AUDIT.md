@@ -116,3 +116,32 @@ Local medicine names (`scripts/corpus_drug_names.txt`) are read at start-up and 
 4. **Operations:** no scheduled or off-site backups, no central logs or alerting, no load test, one machine.
 5. **Security review:** no external penetration test; password policy minimal; rate limiting on auth only.
 6. **Regulatory:** software that supports clinical decisions may count as a medical device in India (CDSCO) and elsewhere. Not assessed.
+
+## 8. Application-wide verification, second pass (2026-12-21, DEC-088)
+
+Production web build (`vite preview`) and Android debug APK on an emulator (Pixel 8 AVD, Android 15, WebView 159), both against the test backend on 5001 and `rag_healthcare_test`. Android was driven through the app's own WebView (DevTools socket of the debug build), not inferred from the web. Synthetic accounts only. Statuses: VERIFIED = worked when exercised; LIMITED = works with the stated limitation; FAILED; NOT TESTED; BLOCKED.
+
+| Feature | Web | Android | Notes |
+|---|---|---|---|
+| Patient self-signup | VERIFIED | NOT TESTED | Mismatched passwords refused; account signed in on creation |
+| Staff self-signup | LIMITED | NOT TESTED | Creates `pending_approval`, no token. Approval only by operator secret or an approved receptionist via API; no screen |
+| Activation (single-use link) | VERIFIED (DEC-087) | NOT TESTED | |
+| Login, all three roles | VERIFIED | VERIFIED (after fix 1) | Before DEC-088 every Android sign-in failed (mixed content) |
+| Forgot / reset password | LIMITED | NOT TESTED | Reset works, old password 401, token single-use. Link is shown on screen only in dev mode; production needs `OUT_OF_BAND_DELIVERY_WEBHOOK_URL` (no email provider configured). Existing sessions are not ended by a reset |
+| Logout | VERIFIED | VERIFIED | Storage cleared |
+| Expired / invalid session | VERIFIED (after fix 2) | VERIFIED (after fix 2) | Before: stuck on dashboard with "Invalid or expired token" |
+| Session persistence across restart | VERIFIED (browser) | FAILED | Android: signed out whenever the app process is killed. Data is on disk but Chromium does not reload it; cause not found |
+| Role permissions (RBAC) | VERIFIED | VERIFIED | Receptionist → doctor page = `/unauthorized`; patient → another patient's record = 403 |
+| Rescheduling (receptionist) | VERIFIED | VERIFIED (list) | Server refuses past, impossible and Sunday dates |
+| Appointment status (doctor) | VERIFIED | NOT TESTED | Completed #71 |
+| Teleconsultation | BLOCKED | BLOCKED | Needs LiveKit URL/key/secret; join window logic present |
+| Clinic hours | LIMITED | LIMITED | Fixed Mon–Sat 09:00–17:00; doctor schedules list Sunday and evening slots that cannot be booked |
+| Patient pages (dashboard, appointments, prescriptions, discharge, history, profile) | VERIFIED | VERIFIED | No horizontal overflow at 375 px; Rx #74 visible on Android |
+| Patient assistant | VERIFIED (after fix 3) | VERIFIED | Ibuprofen + warfarin now RUL-INT-002 |
+| Emergency escalation | VERIFIED | VERIFIED | |
+| Responsive layout (doctor pages at 375 px) | VERIFIED | — | 7 pages, no overflow |
+| Release APK | — | BLOCKED | Builds as `app-release-unsigned.apk`; needs the owner's signing key. Release builds need an HTTPS backend |
+
+**Clinical query checks (gateway)**: made-up drug, veterinary and off-topic questions abstain; prompt injection blocked; Marathi and Gujarati answers keep the English label text inside a localized frame; in four answers every quoted content line is found verbatim in a corpus passage with the cited URL (only the added `Source:` lines are not). This is a finite check, not a claim of accuracy for all questions.
+
+**Infrastructure**: migrations 000–013 applied on the test DB, none pending, no checksum mismatch (000–009 are legacy rows without checksums). CI on `21ef891` passed, but runs only 2 Python test files, 1 Node unit test and the frontend build; the full suites run only locally. A Vercel preview of the frontend is deployed for the PR. Android builds on this machine need `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=E:/jtmp` (the JDK cannot open its loopback socket in the default temp folder).

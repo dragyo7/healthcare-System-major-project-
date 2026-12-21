@@ -139,6 +139,13 @@ export function AuthProvider({ children }) {
     return { success: true };
   };
 
+  // api/client.js raises this when a signed-in request gets 401 (expired or invalid token).
+  useEffect(() => {
+    const onExpired = () => { signOut(); };
+    window.addEventListener("cdss:session-expired", onExpired);
+    return () => window.removeEventListener("cdss:session-expired", onExpired);
+  }, []);
+
   const activateAccount = async (token, password) => {
     return await authApi.activatePatient(token, password);
   };

@@ -2603,3 +2603,18 @@
   - Benchmarks unchanged: v1 60/60 + 10/10; held-out 50/50 + 10/10; multilingual 60/60 + 15/15; side effects 20/20.
   - Backup: test DB 18 tables / 464 rows dumped and restored with identical counts; a tampered dump is refused.
   - Primary `rag_healthcare` data files unchanged (MD5, 18 files).
+
+### DEC-088: Application-Wide Verification Fixes (Web and Android)
+- **Date**: 2026-12-21
+- **Status**: **Implemented; found by verifying the production web build and the Android app on an emulator against the test database**
+- **Context**: Second verification pass covering signup, password reset, rescheduling, appointment status, responsive layout, and, for the first time, the Android app built, installed and driven on an emulator (Pixel 8, Android 15, WebView 159) through its WebView DevTools socket. Synthetic accounts only. Results: `docs/HOSPITAL_READINESS_AUDIT.md` §9.
+- **Defects fixed** (each reproduced first):
+  1. *Android app could not reach the backend at all*: the app page is `https://localhost`, so the WebView blocked every `http://` API call as mixed content ("EHR API Gateway unavailable" on sign-in). `network_security_config.xml` allowed cleartext to the emulator host but was never reached. `MainActivity` now allows mixed content only in debuggable builds; cleartext stays limited to localhost, 127.0.0.1 and 10.0.2.2 by the network config. Release builds keep the WebView default and need an HTTPS backend.
+  2. *Expired or invalid session left the user stuck*: a 401 on a signed-in request showed "Invalid or expired token" inside the dashboard and kept the dead token. `resilientFetch` now raises `cdss:session-expired` on a 401 for a request that carried a token and is not under `/auth/`; `AuthProvider` calls its existing `signOut`, and `ProtectedRoute` returns the user to login. Wrong-password sign-in still shows its message.
+  3. *Patient assistant answered about the wrong medicine pair*: "Can I take ibuprofen with my warfarin?" from a patient on warfarin + aspirin returned the warfarin + aspirin rule, because warfarin is named in the question and matched first. Medicines the patient is asking about but not taking are now tried first (stable sort, otherwise the same order). New test `test_medicine_asked_about_is_checked_before_one_already_taken` fails without the change.
+- **Not fixed, needs a decision or upstream work**: Android loses the session when the app process is killed (Chromium's own storage area holds only the keys rewritten at start-up; IndexedDB survives; app code does not clear it; root cause not found); release APK is unsigned (needs the owner's keystore); booking rules are fixed at Mon–Sat 09:00–17:00 while doctor schedules list Sunday and evening slots; staff self-signup creates pending accounts that only an operator secret or an approved receptionist can approve, with no screen for it.
+- **Rejected**: `server.androidScheme: "http"` (drops the secure context the app relies on); allowing mixed content in release builds; adding LAN IPs to the cleartext list.
+- **Results**:
+  - Tests: `cds_module` + `multilingual_module` 189 passed. Node suites not re-run: no Express code changed. Frontend build passes. Android debug and release builds succeed.
+  - Live: ibuprofen question now cites RUL-INT-002; the aspirin question still cites RUL-INT-001.
+  - Primary `rag_healthcare` data files unchanged (MD5, 18 files).

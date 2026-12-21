@@ -89,6 +89,12 @@ export async function resilientFetch(endpoint, options = {}) {
     }
 
     if (!res.ok) {
+      // A signed-in request refused with 401 means the session token expired or is invalid.
+      // AuthProvider listens and signs out, so protected routes send the user back to login.
+      // Sign-in calls under /auth/ return 401 for a wrong password and are left alone (DEC-088).
+      if (res.status === 401 && fetchOptions.headers.Authorization && !path.startsWith("/auth/")) {
+        window.dispatchEvent(new Event("cdss:session-expired"));
+      }
       const err = new Error(data?.message || `Request failed with HTTP status ${res.status}`);
       err.status = res.status;
       err.data = data;

@@ -435,6 +435,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-088
+
+- Android: `MainActivity.onCreate` sets `MIXED_CONTENT_ALWAYS_ALLOW` on the Capacitor WebView only when the app is debuggable, so `https://localhost` can call the local HTTP backend; `network_security_config.xml` still limits cleartext hosts.
+- Frontend: `resilientFetch` dispatches `cdss:session-expired` on a 401 for a signed-in, non-`/auth/` request; `AuthProvider` listens and calls `signOut`; `ProtectedRoute` redirects to login.
+- Gateway: `_resolve_discharge_care_query` step 3 sorts `candidate_queried_drugs` so medicines not in `candidate_active_drugs` are matched first.
+
 ### 2026-12-21 — DEC-087
 
 - Express: `db.js` pool returns DATE columns as strings; `validateClinicHours` rejects past and impossible dates; discharge create/update checks date order; `/api` requests are logged on finish; unknown `/api` routes → JSON 404; the error handler hides 5xx messages.

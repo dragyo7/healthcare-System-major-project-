@@ -1591,7 +1591,10 @@ class CDSOrchestrator:
                     elif "amlodipine" in m_low and "amlodipine" not in candidate_active_drugs:
                         candidate_active_drugs.insert(0, "amlodipine")
 
-            # 3. Match against verified interaction rules
+            # 3. Match against verified interaction rules. A medicine the patient is asking
+            # about but not yet taking ("ibuprofen with my warfarin") is tried before one
+            # already on their list, so the answer is about the pair they asked about (DEC-088).
+            candidate_queried_drugs.sort(key=lambda d: d in candidate_active_drugs)
             matched_rule = None
             matched_pair = None
             for q_d in candidate_queried_drugs:
