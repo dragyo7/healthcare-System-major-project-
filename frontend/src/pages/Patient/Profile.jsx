@@ -5,6 +5,7 @@ import { authApi } from "../../api/authApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { isSupabaseConfigured, startGoogleOAuth } from "../../lib/supabase";
 import { APP_CONFIG } from "../../config/appConfig";
+import { formatDate } from "../../utils/formatters";
 import {
   User,
   Mail,
@@ -166,7 +167,7 @@ export default function PatientProfile() {
               <span className="text-muted-foreground font-semibold uppercase text-[11px]">{t("Date of Birth / Age") || "Date of Birth / Age"}</span>
               <p className="text-foreground font-bold mt-0.5 flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-primary" />
-                {profile.date_of_birth ? new Date(profile.date_of_birth).toLocaleDateString() : `${profile.age || "N/A"} years`}
+                {profile.date_of_birth ? formatDate(profile.date_of_birth) : `${profile.age || "N/A"} years`}
               </p>
             </div>
 

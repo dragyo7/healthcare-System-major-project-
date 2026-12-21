@@ -53,6 +53,9 @@ export default function DoctorPrescriptions() {
   const [successMessage, setSuccessMessage] = useState("");
   const [createdRxId, setCreatedRxId] = useState(null);
   const [error, setError] = useState("");
+  const errorRef = useRef(null);
+  // A refusal from the server (e.g. an allergy block) must be seen, not left above the fold.
+  useEffect(() => { if (error) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, [error]);
   const [downloadingId, setDownloadingId] = useState(null);
 
   // History state
@@ -709,7 +712,7 @@ export default function DoctorPrescriptions() {
       )}
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs sm:text-sm">
+        <div ref={errorRef} role="alert" className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs sm:text-sm">
           {error}
         </div>
       )}

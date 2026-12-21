@@ -517,6 +517,20 @@ export default function DoctorCDS() {
                   </div>
                 </div>
 
+                {/* Allergies first: they decide what can be prescribed (DEC-087) */}
+                <div>
+                  <span className="font-bold text-slate-500 uppercase text-[10px] block mb-1">
+                    Allergies
+                  </span>
+                  {patientDossier.patient.allergies ? (
+                    <span className="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900">
+                      {patientDossier.patient.allergies}
+                    </span>
+                  ) : (
+                    <span className="text-slate-400">Not recorded</span>
+                  )}
+                </div>
+
                 {/* Known Conditions */}
                 <div>
                   <span className="font-bold text-slate-500 uppercase text-[10px] block mb-1">

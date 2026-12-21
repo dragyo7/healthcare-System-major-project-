@@ -3053,6 +3053,14 @@ class CDSOrchestrator:
                 logger.error(f"Drug safety screening error: {e}", exc_info=True)
                 safety_alerts.append("Notice: Deterministic drug interaction engine encountered a lookup error.")
 
+        # Step 4.0b: Every medicine in play (named, proposed or already taken) against the patient's recorded allergies.
+        # A doctor asking about amoxicillin for a penicillin-allergic patient must see the alert (DEC-087).
+        patient_allergies = list(getattr(request.patient_context, "allergies", None) or [])
+        if drug_list and patient_allergies:
+            from drug_module.allergy import check_allergies
+            allergy_result = check_allergies(drug_list, patient_allergies)
+            safety_alerts[:0] = allergy_result["contraindications"] + allergy_result["reviews"]
+
         # Step 4.1: A question about taking medicines together is settled here, before any retrieval or generated text:
         # our rule, else the label's own words, else "not checked"
         pair_res = self._answer_medicine_pair_question(

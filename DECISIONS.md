@@ -2581,3 +2581,25 @@
   - Corpus: 40,368 passages (was 39,768), 1,019 health topics. Pair quotes 12,388 pairs (was 11,996); interaction evidence rebuilt; `--check` passes.
   - Benchmarks: v1 60/60 + 10/10; held-out 50/50 + 10/10 (was 49/50, typhoid now answered from CDC); multilingual 60/60 + 15/15; side effects 20/20; emergency triage 34/34 divert, 23/23 answer.
   - Tests: `cds_module` 143 passed; `multilingual_module` 41 passed. Node suites not re-run: no Express or frontend code changed.
+
+### DEC-087: Browser Workflow Test and Readiness Audit Fixes
+- **Date**: 2026-12-21
+- **Status**: **Implemented; found by driving the production build in a browser against the test database**
+- **Context**: All three roles were tested end to end on the production build (`vite preview`, backend on 5001 against `rag_healthcare_test`, synthetic patients only), then an operational readiness audit was run. Findings and evidence: `docs/HOSPITAL_READINESS_AUDIT.md`.
+- **Defects fixed** (each reproduced first, in the browser or a failing test):
+  1. *Dates one day early*: `mysql2` turned DATE columns into local-midnight `Date` objects, sent as the previous day in UTC ("2026-12-22" → "2026-12-21T18:30:00Z" in India). The pool now returns DATE as `YYYY-MM-DD` (`dateStrings: ["DATE"]`), and the frontend formats such strings as calendar dates (`formatDate`).
+  2. *Bookings in the past and on impossible dates*: `validateClinicHours` accepted 2020-01-01 (201) and passed "2026-02-30" to MySQL (500). Both are now 400. Same-day walk-ins stay allowed.
+  3. *Discharge before admission*: saved as an episode. Now 400, as are follow-up before discharge and impossible dates.
+  4. *Chest pain with words in between missed* ("my chest has been hurting for half an hour", "मेरे सीने में आधे घंटे से बहुत दर्द है"): not diverted. Gapped patterns added to `guardrails.EMERGENCY_PATTERNS` and `INDIC_EMERGENCY_PATTERNS`; burning/heartburn is left out. New set `emergency_triage_v2.json`, written before the change: divert 0/9 → 9/9, answer 7/7 → 7/7; v1 unchanged 34/34, 23/23.
+  5. *Allergy not checked in the doctor assistant*: "Can I start amoxicillin…" for a penicillin-allergic patient gave a label quote and no alert. `evaluate` now runs `check_allergies` on every medicine in play (named, proposed, taken) against the patient's recorded allergies. The CDS page also shows the patient's allergies.
+  6. *Blocked allergy override with no visible reason*: the server correctly refuses an allergy contraindication even with an override (422), but the page let the doctor "acknowledge and proceed", then showed the refusal above the fold. The modal now disables proceeding when there is an allergy contraindication and says why; the error banner scrolls into view.
+  7. *Typhoid answered from the wrong source*: MedlinePlus lists "Typhoid fever" as another name of Salmonella Infections, and that claim was registered first. A source's own name and curated drug names now take precedence over other topics' `also_called`. On the real corpus this moves exactly 1 of 6,451 names.
+  8. *Disease pages called "the official label"*: the quote frame now says "official source" unless every quote is a drug label (all four languages).
+  9. *"Dr. Dr. Rahul Sharma"* on the patient discharge page: uses the existing `formatDoctorName`.
+- **Readiness changes**: JSON 404 for unknown `/api` routes; 5xx responses no longer return `err.message` (one controller fixed too); one JSON log line per API request (method, path without query, status, ms, role; silent under `NODE_ENV=test` unless `LOG_REQUESTS=true`); `scripts/db_backup.py` backs up a database with a hash and row counts and proves the dump restores on a throwaway server; `backups/` is git-ignored; CI builds the frontend; `.env.example` no longer claims a port fallback.
+- **Rejected**: running `scratch/test_backup_and_recovery.js` (it dumps the primary database and puts the password on the command line); `npm audit fix --force` for the dev-only glob/minimatch advisory under `@capacitor/cli` (needs an upstream release); installing `pip-audit` into the global Python without asking.
+- **Results**:
+  - Tests: `cds_module` + `multilingual_module` 188 passed; `rag_module` 193 passed, 2 skipped; Node 16/16 suites against the test DB; frontend build passes.
+  - Benchmarks unchanged: v1 60/60 + 10/10; held-out 50/50 + 10/10; multilingual 60/60 + 15/15; side effects 20/20.
+  - Backup: test DB 18 tables / 464 rows dumped and restored with identical counts; a tampered dump is refused.
+  - Primary `rag_healthcare` data files unchanged (MD5, 18 files).

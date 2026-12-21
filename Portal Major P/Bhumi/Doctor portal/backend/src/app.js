@@ -73,6 +73,23 @@ app.use(cors({
     credentials: true
 }));
 
+// One line per API request for operations: method, path without query string, status, time, role. No patient data.
+app.use("/api", (req, res, next) => {
+    const started = process.hrtime.bigint();
+    res.on("finish", () => {
+        if (process.env.NODE_ENV === "test" && process.env.LOG_REQUESTS !== "true") return;
+        console.log(JSON.stringify({
+            at: new Date().toISOString(),
+            method: req.method,
+            path: req.baseUrl + req.path,
+            status: res.statusCode,
+            ms: Number((process.hrtime.bigint() - started) / 1000000n),
+            role: req.user?.role || null
+        }));
+    });
+    next();
+});
+
 app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true, limit: "2mb" }));
 
@@ -137,6 +154,9 @@ app.use("/api/doctor", doctorRoutes);
 app.use("/api/patient", patientRoutes);
 app.use("/api/receptionist", receptionistRoutes);
 
+// Unknown API routes answer in JSON like every other API error, not with an HTML page.
+app.use("/api", (req, res) => res.status(404).json({ message: "Not found" }));
+
 // Production Frontend Static Serving (when behind TLS reverse proxy or SERVE_FRONTEND_DIST=true)
 const frontendDistDir = path.resolve(__dirname, "../../../../../../frontend/dist");
 if (process.env.SERVE_FRONTEND_DIST === "true" && fs.existsSync(frontendDistDir)) {
@@ -163,9 +183,11 @@ app.use((err, req, res, next) => {
     }
     if (err) {
         console.error("Unhandled Application Error:", err);
-        return res.status(err.status || 500).json({
-            message: err.message || "Internal server error",
-            error: err.name || "SERVER_ERROR"
+        const status = err.status || err.statusCode || 500;
+        // A server fault's own message can name tables or columns; clients get a generic one.
+        return res.status(status).json({
+            message: status >= 500 ? "Internal server error" : (err.message || "Request error"),
+            error: status >= 500 ? "SERVER_ERROR" : (err.name || "REQUEST_ERROR")
         });
     }
     next();

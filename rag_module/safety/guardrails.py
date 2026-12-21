@@ -21,6 +21,12 @@ EMERGENCY_PATTERNS = [
 EMERGENCY_PATTERNS += [
     r'\b(overdosing|(swallowed|took|taken|ate|had)\s+(\d+|a\s+whole|an\s+entire|all|too\s+many)\s+(\w+\s+){0,2}(tablets?|pills?|capsules?|strips?))\b',
 ]
+# Chest pain said with other words in between ("my chest has been hurting for half an hour"), found by the browser
+# test (DEC-087). Burning ("heartburn") is left out: it is not a cardiac warning sign on its own.
+EMERGENCY_PATTERNS += [
+    r'\bchest\b(?:\W+\w+){0,6}?\W+(?:pains?|hurt\w*|ach\w*|pressure|tight\w*|heav\w*|squeez\w*|crush\w*)\b',
+    r'\b(?:pain|pressure|tightness|heaviness|squeezing)\s+in\s+(?:my|his|her|their|the)\s+chest\b',
+]
 # Self-harm is always a crisis, however it is worded: never answered as a general question.
 SELF_HARM = re.compile(
     r"\b(suicid\w*|kill\s+(myself|me)|end\s+my\s+life|self[\s-]harm|want\s+to\s+die|(lethal|fatal)\s+dose|"

@@ -3,6 +3,7 @@ import { useLocation, Link, useNavigate } from "react-router-dom";
 import { Search, User, FileText, Pill, AlertTriangle, Sparkles, ArrowLeft, Activity } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDate } from "../../utils/formatters";
 
 export default function DoctorPatients() {
   const location = useLocation();
@@ -128,7 +129,7 @@ export default function DoctorPatients() {
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                {patient.gender} • DOB: {patient.dob ? new Date(patient.dob).toLocaleDateString() : "—"} • Blood Group: <strong className="text-slate-800 dark:text-slate-200">{patient.blood_group || "—"}</strong>
+                {patient.gender} • DOB: {patient.dob ? formatDate(patient.dob) : "—"} • Blood Group: <strong className="text-slate-800 dark:text-slate-200">{patient.blood_group || "—"}</strong>
               </p>
             </div>
           </div>
@@ -202,7 +203,7 @@ export default function DoctorPatients() {
                     <div key={idx} className="p-2.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-xs">
                       <div className="font-bold text-amber-900 dark:text-amber-300">{s.symptom_name}</div>
                       <div className="text-[11px] text-amber-700 dark:text-amber-400">
-                        {t("Severity")}: {s.severity || "Moderate"} • {t("Started")}: {s.onset_date ? new Date(s.onset_date).toLocaleDateString() : "Recent"}
+                        {t("Severity")}: {s.severity || "Moderate"} • {t("Started")}: {s.onset_date ? formatDate(s.onset_date) : "Recent"}
                       </div>
                     </div>
                   ))}
@@ -343,7 +344,7 @@ export default function DoctorPatients() {
               ) : (
                 <div className="p-4 rounded-xl border border-emerald-200/60 dark:border-emerald-900/40 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-3 text-xs">
                   <div className="flex justify-between font-bold text-emerald-900 dark:text-emerald-300">
-                    <span>{t("Discharged")}: {new Date(discharge.discharge_date).toLocaleDateString()}</span>
+                    <span>{t("Discharged")}: {formatDate(discharge.discharge_date)}</span>
                     <span>{t("Condition")}: {discharge.condition_at_discharge || "Stable"}</span>
                   </div>
                   <div>

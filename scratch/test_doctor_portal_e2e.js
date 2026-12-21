@@ -27,6 +27,14 @@ const jwt = require(path.join(__dirname, "../Portal Major P/Bhumi/Doctor portal/
 
 const { verifyDestructiveTestSafety, probeGatewaySafety } = require("../tests/safety/databaseSafetyGuard");
 
+// A clinic day (Mon-Sat) 30+ days ahead: fixed dates in the past are now rejected by the booking rules.
+const futureClinicDate = () => {
+    const d = new Date(Date.now() + 30 * 86400000);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+
 const JWT_SECRET = process.env.JWT_SECRET || "rag_healthcare_secret";
 const GATEWAY_PORT = parseInt(process.env.TEST_EXPRESS_PORT || process.env.EXPRESS_PORT || "5001");
 
@@ -429,7 +437,7 @@ async function runE2E() {
             }
         }, {
             patient_id: 1,
-            appointment_date: "2026-12-15",
+            appointment_date: futureClinicDate(),
             start_time: "10:00:00",
             end_time: "10:30:00",
             reason: "Routine cardiovascular checkup"

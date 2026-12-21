@@ -2039,6 +2039,18 @@ const createOrUpdateDischarge = async (req, res) => {
             });
         }
 
+        // "YYYY-MM-DD" strings compare in date order. Browser test (DEC-087): a discharge before its admission was saved.
+        const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(new Date(d + "T00:00:00Z")) && new Date(d + "T00:00:00Z").toISOString().startsWith(d);
+        if ([admission_date, discharge_date, follow_up_date].some((d) => d && !isDay(d))) {
+            return res.status(400).json({ message: "Dates must be real calendar dates (YYYY-MM-DD)." });
+        }
+        if (admission_date && discharge_date < admission_date) {
+            return res.status(400).json({ message: "Discharge date cannot be before the admission date." });
+        }
+        if (follow_up_date && follow_up_date < discharge_date) {
+            return res.status(400).json({ message: "Follow-up date cannot be before the discharge date." });
+        }
+
         // Verify doctor authorization for this patient
         const authorized = await isDoctorAuthorizedForPatient(doctorId, patient_id);
         if (!authorized) {
@@ -2374,7 +2386,7 @@ const confirmPrescriptionOcrJob = async (req, res) => {
 
     } catch (err) {
         console.error("Confirm OCR prescription error:", err);
-        return res.status(500).json({ message: "Server error confirming prescription: " + err.message });
+        return res.status(500).json({ message: "Server error confirming prescription." });
     }
 };
 

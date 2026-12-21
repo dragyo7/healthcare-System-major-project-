@@ -73,7 +73,11 @@ export default function SafetyAnalysisModal({
 
   const requiresOverride = isCritical || needsAllergyReview || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
 
+  // The server refuses any prescription with an allergy contraindication, override or not.
+  const blockedByAllergy = contraindications.length > 0;
+
   const handleProceed = () => {
+    if (blockedByAllergy) return;
     if (requiresOverride && (!overrideReason || overrideReason.trim().length < 5)) {
       setOverrideError(
         language === "hi"
@@ -564,10 +568,16 @@ export default function SafetyAnalysisModal({
             {t("Revise Prescription / Close") || "Revise Prescription / Close"}
           </button>
 
+          {blockedByAllergy && (
+            <p className="text-xs text-rose-600 dark:text-rose-400 font-medium max-w-xs">
+              {t("An allergy contraindication cannot be overridden. Remove or replace the matched medicine, then re-run the analysis.")}
+            </p>
+          )}
           <button
             type="button"
             onClick={handleProceed}
-            className={`px-5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 shadow-md transition-all ${
+            disabled={blockedByAllergy}
+            className={`px-5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
               requiresOverride
                 ? "bg-rose-600 hover:bg-rose-700 text-white"
                 : "bg-emerald-600 hover:bg-emerald-700 text-white"

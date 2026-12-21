@@ -16,3 +16,8 @@ jobs:
       - run: pip install pytest==8.* pydantic==2.*
       - run: python -m pytest cds_module/test_label_answerer.py multilingual_module/tests/test_phonetic_names.py -q
       - run: node tests/unit/test_rate_limiter.js
+      # The web app must build: a broken import or JSX error fails here, not in a hospital (DEC-087)
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend

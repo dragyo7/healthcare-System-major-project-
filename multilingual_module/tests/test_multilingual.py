@@ -623,3 +623,17 @@ class TestDeterministicVerifierSafety:
         )
         assert r_empty.status == ClaimStatus.INVALID_CITATION
         assert "lacks citation attribution" in r_empty.discrepancy_reason
+
+
+def test_disease_page_quote_is_not_called_a_label():
+    """Browser test (DEC-087): a CDC typhoid page was introduced as "From the official label"."""
+    from multilingual_module.localizer import render_label_answer
+    topic = {"topic_name": "Typhoid Fever", "title": "Typhoid Fever", "section": "Causes", "raw_passage": "x",
+             "official_label": "CDC", "url": "https://www.cdc.gov/"}
+    drug = {"drug_name": "Metformin", "title": "Metformin", "section": "Overview", "raw_passage": "y",
+            "official_label": "DailyMed", "url": "https://dailymed.nlm.nih.gov/"}
+    assert "official source" in render_label_answer([topic], "en", "doctor")
+    assert "label" not in render_label_answer([topic], "en", "doctor").split("\n")[0]
+    assert render_label_answer([drug], "en", "doctor").startswith("From the official label")
+    for lang in ("hi", "mr", "gu"):
+        assert render_label_answer([topic], lang, "doctor").split("\n")[0] != render_label_answer([drug], lang, "doctor").split("\n")[0]

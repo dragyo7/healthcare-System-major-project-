@@ -276,3 +276,14 @@ def test_local_and_british_names_are_found_in_pair_questions():
     assert "sulfamethoxazole/trimethoprim" in find_medicines("can i take sulphamethoxazole/trimethoprim with warfarin")[0] or \
         "sulfamethoxazole" in " ".join(find_medicines("can i take sulphamethoxazole with warfarin")[0])
     assert "sodium valproate" in find_medicines("sodium valproate with aspirin")[0]
+
+
+def test_medicine_named_in_a_question_is_checked_against_the_patients_allergies(cds):
+    """Browser test (DEC-087): a doctor asking about amoxicillin for a penicillin-allergic patient got no allergy alert."""
+    allergic = PatientContext(allergies=["Penicillin"])
+    r = ask(cds, "Can I start amoxicillin 500 mg three times daily for this patient?", mode="doctor",
+            patient_context=allergic)
+    assert any("ALLERGY CONTRAINDICATION" in a and "Amoxicillin" in a for a in r.safety_alerts)
+    r = ask(cds, "Can I start amoxicillin 500 mg three times daily for this patient?", mode="doctor",
+            patient_context=PatientContext(allergies=["Sulfa"]))
+    assert not any("ALLERGY CONTRAINDICATION" in a for a in r.safety_alerts)

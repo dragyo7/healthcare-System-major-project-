@@ -116,3 +116,13 @@ def test_ordinary_word_alias_counts_only_when_nothing_else_is_named():
     assert a.find_entities("treatment of osteoarthritis of the knee joint")[0] == [("topic", "Osteoarthritis")]
     assert a.find_entities("what is a joint")[0] == [("topic", "Cannabis")]
     assert ("topic", "Cannabis") in a.find_entities("is marijuana bad for osteoarthritis")[0]
+
+
+def test_own_name_beats_another_topics_other_name():
+    """MedlinePlus lists "Typhoid fever" under Salmonella Infections; the Typhoid Fever source page must win."""
+    chunks = [chunk("s1", "Overview", "Salmonella is a group of bacteria.", topic="Salmonella Infections",
+                    also=["Typhoid fever"]),
+              chunk("t1", "Causes", "Typhoid spreads through contaminated food and water.", topic="Typhoid Fever")]
+    a = LabelAnswerer(chunks, FirstK())
+    assert a.find_entities("How is typhoid fever spread?")[0] == [("topic", "Typhoid Fever")]
+    assert a.find_entities("what about salmonella infections")[0] == [("topic", "Salmonella Infections")]

@@ -6,7 +6,7 @@
   "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "0/0",
-  "median_seconds": 0.14
+  "median_seconds": 0.13
  },
  "rows": [
   {
@@ -22,7 +22,7 @@
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions"
    ],
-   "seconds": 12.26
+   "seconds": 12.34
   },
   {
    "q": "What are the common side effects of metformin?",
@@ -36,7 +36,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 0.1
+   "seconds": 0.09
   },
   {
    "q": "What adverse reactions does atorvastatin cause?",
@@ -81,7 +81,7 @@
     "Sertraline (Tablet, Film Coated) - Adverse Reactions",
     "Sertraline (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.25
+   "seconds": 0.24
   },
   {
    "q": "What are the common side effects of omeprazole?",
@@ -96,7 +96,7 @@
     "Omeprazole (Capsule, Delayed Release) - Patient Information",
     "Omeprazole (Capsule, Delayed Release) - Patient Information"
    ],
-   "seconds": 0.15
+   "seconds": 0.14
   },
   {
    "q": "What adverse reactions does losartan cause?",
@@ -111,7 +111,7 @@
     "Losartan (Tablet, Film Coated) - Patient Information",
     "Losartan (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.19
+   "seconds": 0.16
   },
   {
    "q": "amoxicillin side effects",
@@ -141,7 +141,7 @@
     "Gabapentin (Capsule) - Patient Information",
     "Gabapentin (Capsule) - Adverse Reactions"
    ],
-   "seconds": 0.25
+   "seconds": 0.23
   },
   {
    "q": "What are the common side effects of metoprolol?",
@@ -156,7 +156,7 @@
     "Metoprolol (Tablet) - Adverse Reactions",
     "Metoprolol (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.13
+   "seconds": 0.12
   },
   {
    "q": "What adverse reactions does warfarin cause?",
@@ -201,7 +201,7 @@
     "Cetirizine (Solution) - Adverse Reactions",
     "Cetirizine (Solution) - Adverse Reactions"
    ],
-   "seconds": 0.24
+   "seconds": 0.25
   },
   {
    "q": "What are the common side effects of ibuprofen?",
@@ -216,7 +216,7 @@
     "Ibuprofen (Tablet, Film Coated) - Adverse Reactions",
     "Ibuprofen (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.14
+   "seconds": 0.13
   },
   {
    "q": "What adverse reactions does prednisone cause?",
@@ -261,7 +261,7 @@
    "titles": [
     "Clopidogrel (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.07
+   "seconds": 0.06
   },
   {
    "q": "What are the common side effects of montelukast?",
@@ -276,7 +276,7 @@
     "Montelukast (Tablet, Film Coated) - Patient Information",
     "Montelukast (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.19
+   "seconds": 0.16
   },
   {
    "q": "What adverse reactions does pantoprazole cause?",
@@ -290,7 +290,7 @@
    "titles": [
     "Pantoprazole (Tablet, Delayed Release) - Patient Information"
    ],
-   "seconds": 0.08
+   "seconds": 0.06
   },
   {
    "q": "azithromycin side effects",
@@ -305,7 +305,7 @@
     "Azithromycin (Tablet, Film Coated) - Patient Information",
     "Azithromycin (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.15
+   "seconds": 0.14
   }
  ]
 }

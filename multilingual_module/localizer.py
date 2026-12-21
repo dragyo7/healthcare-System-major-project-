@@ -213,7 +213,8 @@ LABEL_SECTIONS = {
 def render_label_answer(quotes: List[Dict[str, Any]], lang: str, mode: str) -> str:
     """Label passages, unchanged, inside a frame in the reader's language."""
     lang = normalize_language_code(lang)
-    parts = [get_localized_safety_alert("label_quote_intro", lang)]
+    all_labels = all(c.get("drug_name") for c in quotes)
+    parts = [get_localized_safety_alert("label_quote_intro" if all_labels else "source_quote_intro", lang)]
     for c in quotes:
         name = c.get("drug_name") or c.get("topic_name") or c["title"]
         section = LABEL_SECTIONS.get(c["section"], {}).get(lang, "")

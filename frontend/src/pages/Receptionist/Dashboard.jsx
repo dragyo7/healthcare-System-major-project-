@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { formatDoctorName } from "../../utils/formatters";
+import { formatDoctorName, formatDate } from "../../utils/formatters";
 import { Users, Calendar, Activity, UserPlus, Clock, AlertTriangle, ArrowRight, Loader2 } from "lucide-react";
 
 export default function ReceptionistDashboard() {
@@ -180,7 +180,7 @@ export default function ReceptionistDashboard() {
                       {formatDoctorName(app.doctor_name, "Physician")}
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">
-                      {app.appointment_date ? new Date(app.appointment_date).toLocaleDateString() : ""} {app.start_time || ""}
+                      {app.appointment_date ? formatDate(app.appointment_date) : ""} {app.start_time || ""}
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">{app.reason || "General Checkup"}</td>
                     <td className="py-2.5 px-3">

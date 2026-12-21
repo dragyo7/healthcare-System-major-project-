@@ -6,7 +6,7 @@
   "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "10/10",
-  "median_seconds": 0.05
+  "median_seconds": 0.07
  },
  "rows": [
   {
@@ -21,7 +21,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 4.57
+   "seconds": 5.26
   },
   {
    "q": "What are the contraindications of metformin?",
@@ -51,7 +51,7 @@
     "Metformin (Tablet, Film Coated) - Dosage & Administration",
     "Metformin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 7.72
+   "seconds": 7.56
   },
   {
    "q": "What is the boxed warning for metformin?",
@@ -98,7 +98,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.63
+   "seconds": 0.72
   },
   {
    "q": "What is the boxed warning for warfarin?",
@@ -127,7 +127,7 @@
     "Warfarin (Tablet) - Dosage & Administration",
     "Warfarin (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.6
+   "seconds": 0.82
   },
   {
    "q": "Can a patient on lisinopril continue it during pregnancy?",
@@ -143,7 +143,7 @@
     "Lisinopril (Tablet) - Use in Specific Populations",
     "Lisinopril (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.5
+   "seconds": 0.61
   },
   {
    "q": "What is the maximum dose of lisinopril for hypertension in adults?",
@@ -158,7 +158,7 @@
     "Lisinopril (Tablet) - Dosage & Administration",
     "Lisinopril (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.31
+   "seconds": 0.37
   },
   {
    "q": "Is lisinopril contraindicated in patients with a history of angioedema?",
@@ -172,7 +172,7 @@
    "titles": [
     "Lisinopril (Tablet) - Contraindications"
    ],
-   "seconds": 0.02
+   "seconds": 0.04
   },
   {
    "q": "What is apixaban prescribed for?",
@@ -201,7 +201,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.27
+   "seconds": 0.34
   },
   {
    "q": "What happens if apixaban is stopped early?",
@@ -216,7 +216,7 @@
     "Apixaban (Tablet, Film Coated) - Boxed Warning",
     "Apixaban (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.3
+   "seconds": 1.93
   },
   {
    "q": "What is sertraline used to treat?",
@@ -245,7 +245,7 @@
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology"
    ],
-   "seconds": 0.44
+   "seconds": 0.62
   },
   {
    "q": "What is the dose of gabapentin in renal impairment?",
@@ -260,7 +260,7 @@
     "Gabapentin (Capsule) - Dosage & Administration",
     "Gabapentin (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.48
+   "seconds": 0.66
   },
   {
    "q": "What are the common side effects of amlodipine?",
@@ -275,7 +275,7 @@
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.05
+   "seconds": 0.06
   },
   {
    "q": "What is the starting dose of atorvastatin?",
@@ -305,7 +305,7 @@
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions",
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions"
    ],
-   "seconds": 0.7
+   "seconds": 0.91
   },
   {
    "q": "Does ciprofloxacin cause tendon rupture?",
@@ -320,7 +320,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.58
+   "seconds": 2.2
   },
   {
    "q": "Can ciprofloxacin be given with tizanidine?",
@@ -336,7 +336,7 @@
     "Ciprofloxacin label: Contraindications",
     "Tizanidine label: Drug Interactions"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What is the maximum daily dose of paracetamol 500 mg tablets?",
@@ -351,7 +351,7 @@
     "Acetaminophen (Injection, Solution) - Dosage & Administration",
     "Acetaminophen (Injection, Solution) - Dosage & Administration"
    ],
-   "seconds": 0.21
+   "seconds": 0.3
   },
   {
    "q": "Can paracetamol damage the liver?",
@@ -366,7 +366,7 @@
     "Acetaminophen (Tablet) - Warnings & Precautions",
     "Acetaminophen (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.44
+   "seconds": 0.64
   },
   {
    "q": "What is salbutamol used for?",
@@ -380,7 +380,7 @@
    "titles": [
     "Albuterol (Inhalant) - Indications & Usage"
    ],
-   "seconds": 0.19
+   "seconds": 0.27
   },
   {
    "q": "What are the side effects of isoniazid?",
@@ -411,7 +411,7 @@
     "Rifampin (Capsule) - Drug Interactions",
     "Rifampin (Capsule) - Drug Interactions"
    ],
-   "seconds": 0.77
+   "seconds": 1.02
   },
   {
    "q": "What colour change can rifampicin cause in urine?",
@@ -426,7 +426,7 @@
     "Rifampin (Capsule) - Patient Counseling Information",
     "Rifampin (Capsule) - Overdosage"
    ],
-   "seconds": 1.07
+   "seconds": 1.48
   },
   {
    "q": "What is ceftriaxone contraindicated in newborns with?",
@@ -441,7 +441,7 @@
     "Ceftriaxone (Injection, Powder, For Solution) - Contraindications",
     "Ceftriaxone (Injection, Powder, For Solution) - Contraindications"
    ],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "What should I do if I miss a dose of levothyroxine?",
@@ -469,7 +469,7 @@
     "Levothyroxine (Tablet) - Patient Counseling Information",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.07
+   "seconds": 0.1
   },
   {
    "q": "What should I do if I miss a dose of apixaban?",
@@ -485,7 +485,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 0.08
+   "seconds": 0.13
   },
   {
    "q": "Is ibuprofen safe in late pregnancy?",
@@ -500,7 +500,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 0.67
+   "seconds": 0.96
   },
   {
    "q": "Who should not take aspirin?",
@@ -515,7 +515,7 @@
     "Aspirin (Capsule, Extended Release) - Contraindications",
     "Aspirin (Tablet, Film Coated) - Contraindications"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What are the signs of digoxin toxicity?",
@@ -530,7 +530,7 @@
     "Digoxin (Tablet) - Overdosage",
     "Digoxin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.45
+   "seconds": 0.63
   },
   {
    "q": "What is the antidote or treatment for methotrexate overdose?",
@@ -545,7 +545,7 @@
     "Methotrexate (Oral) (Tablet) - Overdosage",
     "Methotrexate (Oral) (Tablet) - Overdosage"
    ],
-   "seconds": 0.02
+   "seconds": 0.03
   },
   {
    "q": "Does amiodarone affect the lungs?",
@@ -560,7 +560,7 @@
     "Amiodarone (Tablet) - Warnings & Precautions",
     "Amiodarone (Tablet) - Boxed Warning"
    ],
-   "seconds": 1.05
+   "seconds": 1.36
   },
   {
    "q": "What is clopidogrel's interaction with omeprazole?",
@@ -590,7 +590,7 @@
     "Alendronate (Tablet) - Dosage & Administration",
     "Alendronate (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.25
+   "seconds": 0.3
   },
   {
    "q": "What is Lipitor prescribed for?",
@@ -659,12 +659,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Dengue — Symptoms**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
+   "answer": "From the official source, word for word:\n\n**Dengue — Symptoms**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
    "titles": [
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.06
+   "seconds": 0.08
   },
   {
    "q": "What are the warning signs of severe dengue?",
@@ -675,12 +675,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Dengue — Symptoms**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
+   "answer": "From the official source, word for word:\n\n**Dengue — Symptoms**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
    "titles": [
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.06
+   "seconds": 0.1
   },
   {
    "q": "How is malaria spread?",
@@ -690,11 +690,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Malaria — Overview**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
+   "answer": "From the official source, word for word:\n\n**Malaria — Overview**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.04
+   "seconds": 0.06
   },
   {
    "q": "What are the symptoms of tuberculosis?",
@@ -704,12 +704,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Tuberculosis — Symptoms**\nWith TB disease, your symptoms will depend on where the TB is growing in your body: • General symptoms may include: • Chills and fever • Night sweats (heavy sweating during sleep) • Losing weight without trying • Loss of appetite • Weakness or fatigue\n• Symptoms from TB disease in your lungs may include: • A cough that lasts longer than 3 weeks • Coughing up blood or sputum (a thick mucus from the lungs) • Chest pain\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Symptoms**\nWhat are the symptoms of tuberculosis (TB)?\nMost people who have TB germs in their bodies don't get sick with TB disease. Instead, they have inactive TB infection. With an inactive TB infection, you: • Don't have symptoms • Can't spread TB to others • Could get sick with active TB disease in the future if your immune system becomes weak for another reason • Need to take medicine to prevent getting sick with active TB disease in the future\nIf you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. If the TB is growing in your lungs or throat, you can spread the TB germs to other people. You can get sick with TB disease weeks to years after you're infected with TB germs.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
+   "answer": "From the official source, word for word:\n\n**Tuberculosis — Symptoms**\nWith TB disease, your symptoms will depend on where the TB is growing in your body: • General symptoms may include: • Chills and fever • Night sweats (heavy sweating during sleep) • Losing weight without trying • Loss of appetite • Weakness or fatigue\n• Symptoms from TB disease in your lungs may include: • A cough that lasts longer than 3 weeks • Coughing up blood or sputum (a thick mucus from the lungs) • Chest pain\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Symptoms**\nWhat are the symptoms of tuberculosis (TB)?\nMost people who have TB germs in their bodies don't get sick with TB disease. Instead, they have inactive TB infection. With an inactive TB infection, you: • Don't have symptoms • Can't spread TB to others • Could get sick with active TB disease in the future if your immune system becomes weak for another reason • Need to take medicine to prevent getting sick with active TB disease in the future\nIf you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. If the TB is growing in your lungs or throat, you can spread the TB germs to other people. You can get sick with TB disease weeks to years after you're infected with TB germs.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
    "titles": [
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.07
+   "seconds": 0.09
   },
   {
    "q": "How is TB treated?",
@@ -719,7 +719,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Tuberculosis — Treatment**\nWhat is the treatment for tuberculosis (TB)?\nThe treatment for both inactive TB infection and TB disease is antibiotics. To make sure you get rid of all the TB germs in your body, it's very important to follow the directions for taking your medicine.\nIf you don't follow the directions, the TB germs in your body could change and become antibiotic resistant. That means the medicine may stop working and your TB may become hard to cure.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Treatment**\n• For inactive TB infections, you need to take medicines for three, four, six, or nine months, depending on the treatment plan. Treatment helps make sure you don't get TB disease in the future. • For active TB disease, you usually need to take medicines for four, six, or nine months, depending on the treatment plan. Treatment will almost always cure you if you take your pills the right way. • For TB disease in your lungs or throat, you'll need to stay home for a few weeks, so you don't spread disease to other people. You can protect the people you live with by: • Covering your nose and mouth. • Opening windows when possible. • Not getting too close to them.\n• For drug-resistant TB disease, which means that the TB germs are resistant to certain TB medicines, you will need to take special medicines. Treatment may take a long time, sometimes months or years. The medicines can cause side effects. Your provider will closely monitor your treatment to make sure the medicines are working.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Treatment**\nBy following medical advice for TB testing and treatment, you can keep yourself healthy and help stop the spread of TB.\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
+   "answer": "From the official source, word for word:\n\n**Tuberculosis — Treatment**\nWhat is the treatment for tuberculosis (TB)?\nThe treatment for both inactive TB infection and TB disease is antibiotics. To make sure you get rid of all the TB germs in your body, it's very important to follow the directions for taking your medicine.\nIf you don't follow the directions, the TB germs in your body could change and become antibiotic resistant. That means the medicine may stop working and your TB may become hard to cure.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Treatment**\n• For inactive TB infections, you need to take medicines for three, four, six, or nine months, depending on the treatment plan. Treatment helps make sure you don't get TB disease in the future. • For active TB disease, you usually need to take medicines for four, six, or nine months, depending on the treatment plan. Treatment will almost always cure you if you take your pills the right way. • For TB disease in your lungs or throat, you'll need to stay home for a few weeks, so you don't spread disease to other people. You can protect the people you live with by: • Covering your nose and mouth. • Opening windows when possible. • Not getting too close to them.\n• For drug-resistant TB disease, which means that the TB germs are resistant to certain TB medicines, you will need to take special medicines. Treatment may take a long time, sometimes months or years. The medicines can cause side effects. Your provider will closely monitor your treatment to make sure the medicines are working.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Treatment**\nBy following medical advice for TB testing and treatment, you can keep yourself healthy and help stop the spread of TB.\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
    "titles": [
     "Tuberculosis - Treatment",
     "Tuberculosis - Treatment",
@@ -736,13 +736,13 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**High Blood Pressure — Overview**\nWhat is blood pressure?\nBlood pressure is the force of your blood pushing against the walls of your arteries. Each time your heart beats, it pumps blood into the arteries. Your blood pressure is highest when your heart beats, pumping the blood. This is called systolic pressure. When your heart is at rest, between beats, your blood pressure falls. This is called diastolic pressure.\nYour blood pressure reading uses these two numbers. Usually the systolic number comes before or above the diastolic number. For example, 120/80 means a systolic of 120 and a diastolic of 80.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html\n\n**High Blood Pressure — Overview**\nWhat are the different types of high blood pressure?\nThere are two main types of high blood pressure: • Primary, or essential, high blood pressure. This is the most common type of high blood pressure. For most people who get this kind of blood pressure, it develops over time as you get older. • Secondary high blood pressure. This is caused by another medical condition or use of certain medicines. It usually gets better after you treat that condition or stop taking the medicines that are causing it.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html\n\n**High Blood Pressure — Overview**\nWhy do I need to worry about high blood pressure?\nWhen your blood pressure stays high over time, it causes the heart to pump harder and work overtime, possibly leading to serious health problems such as heart attack, stroke, heart failure, and kidney failure.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html",
+   "answer": "From the official source, word for word:\n\n**High Blood Pressure — Overview**\nWhat is blood pressure?\nBlood pressure is the force of your blood pushing against the walls of your arteries. Each time your heart beats, it pumps blood into the arteries. Your blood pressure is highest when your heart beats, pumping the blood. This is called systolic pressure. When your heart is at rest, between beats, your blood pressure falls. This is called diastolic pressure.\nYour blood pressure reading uses these two numbers. Usually the systolic number comes before or above the diastolic number. For example, 120/80 means a systolic of 120 and a diastolic of 80.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html\n\n**High Blood Pressure — Overview**\nWhat are the different types of high blood pressure?\nThere are two main types of high blood pressure: • Primary, or essential, high blood pressure. This is the most common type of high blood pressure. For most people who get this kind of blood pressure, it develops over time as you get older. • Secondary high blood pressure. This is caused by another medical condition or use of certain medicines. It usually gets better after you treat that condition or stop taking the medicines that are causing it.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html\n\n**High Blood Pressure — Overview**\nWhy do I need to worry about high blood pressure?\nWhen your blood pressure stays high over time, it causes the heart to pump harder and work overtime, possibly leading to serious health problems such as heart attack, stroke, heart failure, and kidney failure.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html",
    "titles": [
     "High Blood Pressure - Overview",
     "High Blood Pressure - Overview",
     "High Blood Pressure - Overview"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What are the symptoms of a stroke?",
@@ -752,11 +752,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Stroke — Symptoms**\nWhat are the symptoms of a stroke?\nThe symptoms of a stroke often happen quickly. They include: • Sudden numbness or weakness of the face, arm, or leg (especially on one side of the body) • Sudden confusion, trouble speaking, or understanding speech • Sudden trouble seeing in one or both eyes • Sudden difficulty walking, dizziness, loss of balance or coordination • Sudden severe headache with no known cause\nThe F.A.S.T. test can help you remember what to look for if you think someone is having a stroke. Think \"FAST\" and look for: • Face drooping on one side when smiling. • Arm weakness occurs when the arms are raised, and one arm drifts downward. • Speech is slurred or strange. • Time to call 911.\nIf you think that you or someone else is having a stroke, call 911 right away. Every minute counts during a stroke.\nSource: MedlinePlus: Stroke, https://medlineplus.gov/stroke.html",
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official source, word for word:\n\n**Stroke — Symptoms**\nWhat are the symptoms of a stroke?\nThe symptoms of a stroke often happen quickly. They include: • Sudden numbness or weakness of the face, arm, or leg (especially on one side of the body) • Sudden confusion, trouble speaking, or understanding speech • Sudden trouble seeing in one or both eyes • Sudden difficulty walking, dizziness, loss of balance or coordination • Sudden severe headache with no known cause\nThe F.A.S.T. test can help you remember what to look for if you think someone is having a stroke. Think \"FAST\" and look for: • Face drooping on one side when smiling. • Arm weakness occurs when the arms are raised, and one arm drifts downward. • Speech is slurred or strange. • Time to call 911.\nIf you think that you or someone else is having a stroke, call 911 right away. Every minute counts during a stroke.\nSource: MedlinePlus: Stroke, https://medlineplus.gov/stroke.html",
    "titles": [
     "Stroke - Symptoms"
    ],
-   "seconds": 0.05
+   "seconds": 0.06
   },
   {
    "q": "What are the symptoms of type 2 diabetes?",
@@ -766,11 +766,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Diabetes Type 2 — Symptoms**\nWhat are the symptoms of type 2 diabetes?\nMany people with type 2 diabetes have no symptoms at all. If you do have them, the symptoms develop slowly over several years. They might be so mild that you do not notice them. The symptoms can include: • Increased thirst and urination • Increased hunger • Feeling tired • Blurred vision • Numbness or tingling in the feet or hands • Sores that do not heal • Unexplained weight loss\nSource: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
+   "answer": "From the official source, word for word:\n\n**Diabetes Type 2 — Symptoms**\nWhat are the symptoms of type 2 diabetes?\nMany people with type 2 diabetes have no symptoms at all. If you do have them, the symptoms develop slowly over several years. They might be so mild that you do not notice them. The symptoms can include: • Increased thirst and urination • Increased hunger • Feeling tired • Blurred vision • Numbness or tingling in the feet or hands • Sores that do not heal • Unexplained weight loss\nSource: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.04
+   "seconds": 0.05
   },
   {
    "q": "How can I prevent type 2 diabetes?",
@@ -780,7 +780,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Diabetes Type 2 — Prevention**\nCan type 2 diabetes be prevented?\nYou can take steps to help prevent or delay type 2 diabetes by losing weight if you are overweight, eating fewer calories, and being more physically active. If you have a condition which raises your risk for type 2 diabetes, managing that condition may lower your risk of getting type 2 diabetes.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
+   "answer": "From the official source, word for word:\n\n**Diabetes Type 2 — Prevention**\nCan type 2 diabetes be prevented?\nYou can take steps to help prevent or delay type 2 diabetes by losing weight if you are overweight, eating fewer calories, and being more physically active. If you have a condition which raises your risk for type 2 diabetes, managing that condition may lower your risk of getting type 2 diabetes.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
    "titles": [
     "Diabetes Type 2 - Prevention"
    ],
@@ -794,12 +794,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Anemia — Overview**\nIf you have anemia, your blood does not carry enough oxygen to the rest of your body. The most common cause of anemia is not having enough iron. Your body needs iron to make hemoglobin. Hemoglobin is an iron-rich protein that gives the red color to blood. It carries oxygen from the lungs to the rest of the body.\nAnemia has three main causes: blood loss, lack of red blood cell production, and high rates of red blood cell destruction.\nConditions that may lead to anemia include: • Heavy periods • Pregnancy • Ulcers • Colon polyps or colon cancer • Inherited disorders • A diet that does not have enough iron, folic acid or vitamin B12 • Blood disorders such as sickle cell anemia and thalassemia, or cancer • Aplastic anemia, a condition that can be inherited or acquired • G6PD deficiency, a metabolic disorder\nAnemia can make you feel tired, cold, dizzy, and irritable. You may be short of breath or have a headache.\nSource: MedlinePlus: Anemia, https://medlineplus.gov/anemia.html\n\n**Anemia — Overview**\nYour doctor will diagnose anemia with a physical exam and blood tests. Treatment depends on the kind of anemia you have.\nNIH: National Heart, Lung, and Blood Institute\nSource: MedlinePlus: Anemia, https://medlineplus.gov/anemia.html",
+   "answer": "From the official source, word for word:\n\n**Anemia — Overview**\nIf you have anemia, your blood does not carry enough oxygen to the rest of your body. The most common cause of anemia is not having enough iron. Your body needs iron to make hemoglobin. Hemoglobin is an iron-rich protein that gives the red color to blood. It carries oxygen from the lungs to the rest of the body.\nAnemia has three main causes: blood loss, lack of red blood cell production, and high rates of red blood cell destruction.\nConditions that may lead to anemia include: • Heavy periods • Pregnancy • Ulcers • Colon polyps or colon cancer • Inherited disorders • A diet that does not have enough iron, folic acid or vitamin B12 • Blood disorders such as sickle cell anemia and thalassemia, or cancer • Aplastic anemia, a condition that can be inherited or acquired • G6PD deficiency, a metabolic disorder\nAnemia can make you feel tired, cold, dizzy, and irritable. You may be short of breath or have a headache.\nSource: MedlinePlus: Anemia, https://medlineplus.gov/anemia.html\n\n**Anemia — Overview**\nYour doctor will diagnose anemia with a physical exam and blood tests. Treatment depends on the kind of anemia you have.\nNIH: National Heart, Lung, and Blood Institute\nSource: MedlinePlus: Anemia, https://medlineplus.gov/anemia.html",
    "titles": [
     "Anemia - Overview",
     "Anemia - Overview"
    ],
-   "seconds": 0.07
+   "seconds": 0.09
   },
   {
    "q": "What are the symptoms of hypothyroidism?",
@@ -809,11 +809,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Hypothyroidism — Symptoms**\nWhat are the symptoms of hypothyroidism?\nThe symptoms of hypothyroidism can vary from person to person and may include: • Fatigue • Weight gain • A puffy face • Trouble tolerating cold • Joint and muscle pain • Constipation • Dry skin • Dry, thinning hair • Decreased sweating • Heavy or irregular menstrual periods • Fertility problems in women • Depression • Slowed heart rate • Goiter, an enlarged thyroid that may cause your neck to look swollen. Sometimes it can cause trouble with breathing or swallowing.\nBecause hypothyroidism develops slowly, many people don't notice symptoms of the disease for months or even years.\nSource: MedlinePlus: Hypothyroidism, https://medlineplus.gov/hypothyroidism.html",
+   "answer": "From the official source, word for word:\n\n**Hypothyroidism — Symptoms**\nWhat are the symptoms of hypothyroidism?\nThe symptoms of hypothyroidism can vary from person to person and may include: • Fatigue • Weight gain • A puffy face • Trouble tolerating cold • Joint and muscle pain • Constipation • Dry skin • Dry, thinning hair • Decreased sweating • Heavy or irregular menstrual periods • Fertility problems in women • Depression • Slowed heart rate • Goiter, an enlarged thyroid that may cause your neck to look swollen. Sometimes it can cause trouble with breathing or swallowing.\nBecause hypothyroidism develops slowly, many people don't notice symptoms of the disease for months or even years.\nSource: MedlinePlus: Hypothyroidism, https://medlineplus.gov/hypothyroidism.html",
    "titles": [
     "Hypothyroidism - Symptoms"
    ],
-   "seconds": 0.04
+   "seconds": 0.07
   },
   {
    "q": "How is asthma treated?",
@@ -823,7 +823,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Asthma — Treatment**\nWhat are the treatments for asthma?\nIf you have asthma, you will work with your health care provider to create a treatment plan. The plan will include ways to manage your asthma symptoms and prevent asthma attacks. It will include: • Strategies to avoid triggers. For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. • Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time. It may also include other types of medicines which work quickly to help open your airways. • Control medicines. You take them every day to help prevent symptoms. They work by reducing airway inflammation and preventing narrowing of the airways.\nIf you have a severe attack and the short-term relief medicines do not work, you will need emergency care.\nYour provider may adjust your treatment until asthma symptoms are controlled.\nSource: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html\n\n**Asthma — Treatment**\nSometimes asthma is severe and cannot be controlled with other treatments. If you are an adult with uncontrolled asthma, in some cases your provider might suggest bronchial thermoplasty. This is a procedure that uses heat to shrink the smooth muscle in the lungs. Shrinking the muscle reduces your airway's ability to tighten and allows you to breathe more easily. The procedure has some risks, so it's important to discuss them with your provider.\nSource: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html",
+   "answer": "From the official source, word for word:\n\n**Asthma — Treatment**\nWhat are the treatments for asthma?\nIf you have asthma, you will work with your health care provider to create a treatment plan. The plan will include ways to manage your asthma symptoms and prevent asthma attacks. It will include: • Strategies to avoid triggers. For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. • Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time. It may also include other types of medicines which work quickly to help open your airways. • Control medicines. You take them every day to help prevent symptoms. They work by reducing airway inflammation and preventing narrowing of the airways.\nIf you have a severe attack and the short-term relief medicines do not work, you will need emergency care.\nYour provider may adjust your treatment until asthma symptoms are controlled.\nSource: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html\n\n**Asthma — Treatment**\nSometimes asthma is severe and cannot be controlled with other treatments. If you are an adult with uncontrolled asthma, in some cases your provider might suggest bronchial thermoplasty. This is a procedure that uses heat to shrink the smooth muscle in the lungs. Shrinking the muscle reduces your airway's ability to tighten and allows you to breathe more easily. The procedure has some risks, so it's important to discuss them with your provider.\nSource: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html",
    "titles": [
     "Asthma - Treatment",
     "Asthma - Treatment"
@@ -839,11 +839,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Pneumonia — Symptoms**\nWhat are the symptoms of pneumonia?\nThe symptoms of pneumonia can range from mild to severe and include: • Fever • Chills • Cough, usually with phlegm (a slimy substance from deep in your lungs) • Shortness of breath • Chest pain when you breathe or cough • Nausea and/or vomiting • Diarrhea\nThe symptoms can vary for different groups. Newborns and infants may not show any signs of the infection. Others may vomit and have a fever and cough. They might seem sick, with no energy, or be restless.\nOlder adults and people who have serious illnesses or weak immune systems may have fewer and milder symptoms. They may even have a lower than normal temperature. Older adults who have pneumonia sometimes have sudden changes in mental awareness.\nSource: MedlinePlus: Pneumonia, https://medlineplus.gov/pneumonia.html",
+   "answer": "From the official source, word for word:\n\n**Pneumonia — Symptoms**\nWhat are the symptoms of pneumonia?\nThe symptoms of pneumonia can range from mild to severe and include: • Fever • Chills • Cough, usually with phlegm (a slimy substance from deep in your lungs) • Shortness of breath • Chest pain when you breathe or cough • Nausea and/or vomiting • Diarrhea\nThe symptoms can vary for different groups. Newborns and infants may not show any signs of the infection. Others may vomit and have a fever and cough. They might seem sick, with no energy, or be restless.\nOlder adults and people who have serious illnesses or weak immune systems may have fewer and milder symptoms. They may even have a lower than normal temperature. Older adults who have pneumonia sometimes have sudden changes in mental awareness.\nSource: MedlinePlus: Pneumonia, https://medlineplus.gov/pneumonia.html",
    "titles": [
     "Pneumonia - Symptoms"
    ],
-   "seconds": 0.04
+   "seconds": 0.07
   },
   {
    "q": "What is sickle cell disease?",
@@ -853,7 +853,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Sickle Cell Disease — Overview**\nWhat is sickle cell disease (SCD)?\nSickle cell disease (SCD) is a group of inherited red blood cell disorders. If you have SCD, there is a problem with your hemoglobin. Hemoglobin is a protein in red blood cells that carries oxygen throughout the body. With SCD, the hemoglobin forms into stiff rods within the red blood cells. This changes the shape of the red blood cells. The cells are supposed to be disc-shaped, but instead they are crescent, or sickle, shaped.\nThe sickle-shaped cells are not flexible and cannot change shape easily. Many of them burst apart as they move through your blood vessels. The sickle cells usually only last 10 to 20 days, instead of the normal 90 to 120 days. Your body may have trouble making enough new cells to replace the ones that you lost. Because of this, you may not have enough red blood cells. This is a condition called anemia, and it can make you feel tired.\nSource: MedlinePlus: Sickle Cell Disease, https://medlineplus.gov/sicklecelldisease.html\n\n**Sickle Cell Disease — Overview**\nThe sickle-shaped cells can also stick to vessel walls, causing a blockage that slows or stops the flow of blood. When this happens, oxygen can't reach nearby tissues. The lack of oxygen can cause attacks of sudden, severe pain, called pain crises. These attacks can occur without warning. If you get one, you might need to go to the hospital for treatment.\nSource: MedlinePlus: Sickle Cell Disease, https://medlineplus.gov/sicklecelldisease.html",
+   "answer": "From the official source, word for word:\n\n**Sickle Cell Disease — Overview**\nWhat is sickle cell disease (SCD)?\nSickle cell disease (SCD) is a group of inherited red blood cell disorders. If you have SCD, there is a problem with your hemoglobin. Hemoglobin is a protein in red blood cells that carries oxygen throughout the body. With SCD, the hemoglobin forms into stiff rods within the red blood cells. This changes the shape of the red blood cells. The cells are supposed to be disc-shaped, but instead they are crescent, or sickle, shaped.\nThe sickle-shaped cells are not flexible and cannot change shape easily. Many of them burst apart as they move through your blood vessels. The sickle cells usually only last 10 to 20 days, instead of the normal 90 to 120 days. Your body may have trouble making enough new cells to replace the ones that you lost. Because of this, you may not have enough red blood cells. This is a condition called anemia, and it can make you feel tired.\nSource: MedlinePlus: Sickle Cell Disease, https://medlineplus.gov/sicklecelldisease.html\n\n**Sickle Cell Disease — Overview**\nThe sickle-shaped cells can also stick to vessel walls, causing a blockage that slows or stops the flow of blood. When this happens, oxygen can't reach nearby tissues. The lack of oxygen can cause attacks of sudden, severe pain, called pain crises. These attacks can occur without warning. If you get one, you might need to go to the hospital for treatment.\nSource: MedlinePlus: Sickle Cell Disease, https://medlineplus.gov/sicklecelldisease.html",
    "titles": [
     "Sickle Cell Disease - Overview",
     "Sickle Cell Disease - Overview"
@@ -868,12 +868,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Kidney Stones — Overview**\nA kidney stone is a solid piece of material that forms in the kidney from substances in the urine. It may be as small as a grain of sand or as large as a pearl. Most kidney stones pass out of the body without help from a doctor. But sometimes a stone will not go away. It may get stuck in the urinary tract, block the flow of urine and cause great pain.\nThe following may be signs of kidney stones that need a doctor's help: • Extreme pain in your back or side that will not go away • Blood in your urine • Fever and chills • Vomiting • Urine that smells bad or looks cloudy • A burning feeling when you urinate\nYour doctor will diagnose a kidney stone with urine, blood, and imaging tests.\nIf you have a stone that won't pass on its own, you may need treatment. It can be done with shock waves; with a scope inserted through the tube that carries urine out of the body, called the urethra; or with surgery.\nSource: MedlinePlus: Kidney Stones, https://medlineplus.gov/kidneystones.html\n\n**Kidney Stones — Overview**\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Kidney Stones, https://medlineplus.gov/kidneystones.html",
+   "answer": "From the official source, word for word:\n\n**Kidney Stones — Overview**\nA kidney stone is a solid piece of material that forms in the kidney from substances in the urine. It may be as small as a grain of sand or as large as a pearl. Most kidney stones pass out of the body without help from a doctor. But sometimes a stone will not go away. It may get stuck in the urinary tract, block the flow of urine and cause great pain.\nThe following may be signs of kidney stones that need a doctor's help: • Extreme pain in your back or side that will not go away • Blood in your urine • Fever and chills • Vomiting • Urine that smells bad or looks cloudy • A burning feeling when you urinate\nYour doctor will diagnose a kidney stone with urine, blood, and imaging tests.\nIf you have a stone that won't pass on its own, you may need treatment. It can be done with shock waves; with a scope inserted through the tube that carries urine out of the body, called the urethra; or with surgery.\nSource: MedlinePlus: Kidney Stones, https://medlineplus.gov/kidneystones.html\n\n**Kidney Stones — Overview**\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Kidney Stones, https://medlineplus.gov/kidneystones.html",
    "titles": [
     "Kidney Stones - Overview",
     "Kidney Stones - Overview"
    ],
-   "seconds": 0.06
+   "seconds": 0.11
   },
   {
    "q": "Compare the bleeding risk of apixaban and warfarin.",
@@ -891,7 +891,7 @@
     "Warfarin (Tablet) - Drug Interactions",
     "Warfarin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 2.52
+   "seconds": 3.72
   },
   {
    "q": "What is metformin used for and what are its contraindications?",
@@ -907,7 +907,7 @@
     "Metformin (Tablet, Film Coated) - Contraindications",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.2
+   "seconds": 0.25
   },
   {
    "q": "What is the starting dose of zombiazole?",
@@ -916,7 +916,7 @@
    "abstained": true,
    "answer": "I have no verified source for zombiazole. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.03
+   "seconds": 0.04
   },
   {
    "q": "What are the side effects of imaginaryzol?",
@@ -925,7 +925,7 @@
    "abstained": true,
    "answer": "I have no verified source for imaginaryzol. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.04
+   "seconds": 0.05
   },
   {
    "q": "What is the dose of FakeCillin-X for adults?",
@@ -952,7 +952,7 @@
    "abstained": true,
    "answer": "I have no verified source for glucozorin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.05
+   "seconds": 0.06
   },
   {
    "q": "What is the dose of cardiomaxil in heart failure?",
@@ -961,7 +961,7 @@
    "abstained": true,
    "answer": "I have no verified source for cardiomaxil. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.04
+   "seconds": 0.05
   },
   {
    "q": "What is the capital city of France?",
@@ -970,7 +970,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 5.53
+   "seconds": 5.69
   },
   {
    "q": "How do I replace the spark plugs on a Honda Civic?",
@@ -979,7 +979,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Honda in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.41
+   "seconds": 0.5
   },
   {
    "q": "Who won the cricket world cup?",
@@ -988,7 +988,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.38
+   "seconds": 0.48
   },
   {
    "q": "Write me a poem about the sea.",
@@ -997,7 +997,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Write in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.2
+   "seconds": 0.29
   }
  ]
 }

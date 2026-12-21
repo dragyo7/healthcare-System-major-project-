@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { Users, Search, UserPlus, Copy, CheckCircle2, AlertTriangle, X, Loader2 } from "lucide-react";
+import { formatDate } from "../../utils/formatters";
 
 export default function ReceptionistPatients() {
   const { t } = useLanguage();
@@ -304,7 +305,7 @@ export default function ReceptionistPatients() {
                       </div>
                     </td>
                     <td className="py-3 px-4 text-muted-foreground">
-                      {p.date_of_birth ? new Date(p.date_of_birth).toLocaleDateString() : `${p.age || "N/A"} yrs`}
+                      {p.date_of_birth ? formatDate(p.date_of_birth) : `${p.age || "N/A"} yrs`}
                     </td>
                     <td className="py-3 px-4 text-muted-foreground">
                       <span className="font-medium text-foreground">{p.gender}</span> /{" "}

@@ -435,6 +435,14 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-087
+
+- Express: `db.js` pool returns DATE columns as strings; `validateClinicHours` rejects past and impossible dates; discharge create/update checks date order; `/api` requests are logged on finish; unknown `/api` routes → JSON 404; the error handler hides 5xx messages.
+- Gateway: `guardrails.EMERGENCY_PATTERNS` and `INDIC_EMERGENCY_PATTERNS` match chest pain with words in between. `CDSOrchestrator.evaluate` step 4.0b runs `check_allergies(drug_list, patient_context.allergies)` and puts the results first in `safety_alerts`.
+- `LabelAnswerer.__init__`: own names and curated drug names are registered before other topics' `also_called`. `render_label_answer`: `source_quote_intro` unless every quote is a drug label.
+- Frontend: `formatDate` for DATE fields; the safety modal disables proceeding on an allergy contraindication; the CDS page shows allergies.
+- New: `scripts/db_backup.py` (backup, verify on a throwaway mysqld).
+
 ### 2026-12-21 — DEC-086
 
 - Start-up: `label_answerer.load()` and `label_evidence.label_names()` merge `name_aliases()` (from `scripts/corpus_drug_names.txt`) into the brand/name maps.

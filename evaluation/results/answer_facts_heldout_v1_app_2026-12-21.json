@@ -23,7 +23,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 6.66
+   "seconds": 5.0
   },
   {
    "q": "Can a pregnant woman take losartan?",
@@ -39,7 +39,7 @@
     "Losartan (Tablet, Film Coated) - Use in Specific Populations",
     "Losartan (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 7.73
+   "seconds": 7.87
   },
   {
    "q": "What are the side effects of metoprolol succinate?",
@@ -70,7 +70,7 @@
     "Metoprolol (Tablet) - Warnings & Precautions",
     "Metoprolol (Tablet) - Drug Interactions"
    ],
-   "seconds": 0.7
+   "seconds": 0.72
   },
   {
    "q": "What is the dose of azithromycin for community acquired pneumonia?",
@@ -85,7 +85,7 @@
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration",
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.47
+   "seconds": 0.46
   },
   {
    "q": "Does azithromycin prolong the QT interval?",
@@ -100,7 +100,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.22
+   "seconds": 1.28
   },
   {
    "q": "What is doxycycline used for?",
@@ -115,7 +115,7 @@
     "Doxycycline (Tablet) - Indications & Usage",
     "Doxycycline (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.52
+   "seconds": 0.55
   },
   {
    "q": "Can children under 8 take doxycycline?",
@@ -130,7 +130,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.75
+   "seconds": 0.77
   },
   {
    "q": "What are the contraindications of ibuprofen?",
@@ -176,7 +176,7 @@
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology",
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology"
    ],
-   "seconds": 1.32
+   "seconds": 1.29
   },
   {
    "q": "What is pantoprazole indicated for?",
@@ -263,7 +263,7 @@
     "Prednisolone (Solution) - Indications & Usage",
     "Prednisolone (Solution) - Indications & Usage"
    ],
-   "seconds": 0.28
+   "seconds": 0.26
   },
   {
    "q": "How should lithium levels be monitored?",
@@ -278,7 +278,7 @@
     "Lithium Carbonate (Capsule) - Dosage & Administration",
     "Lithium Carbonate (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.37
+   "seconds": 0.34
   },
   {
    "q": "What are the symptoms of lithium toxicity?",
@@ -293,7 +293,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 1.16
+   "seconds": 1.06
   },
   {
    "q": "What does carbamazepine's boxed warning say?",
@@ -324,7 +324,7 @@
     "Valproic Acid (Capsule, Liquid Filled) - Warnings & Precautions",
     "Valproic Acid (Capsule, Liquid Filled) - Use in Specific Populations"
    ],
-   "seconds": 1.84
+   "seconds": 1.76
   },
   {
    "q": "What is the overdose treatment for paracetamol?",
@@ -353,7 +353,7 @@
    "titles": [
     "Ethambutol (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.26
+   "seconds": 0.28
   },
   {
    "q": "Does ethambutol affect vision?",
@@ -368,7 +368,7 @@
     "Ethambutol (Tablet) - Warnings & Precautions",
     "Ethambutol (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.4
+   "seconds": 0.41
   },
   {
    "q": "What are the contraindications of pyrazinamide?",
@@ -412,7 +412,7 @@
     "Tramadol (Tablet, Film Coated) - Dosage & Administration",
     "Tramadol (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.95
+   "seconds": 0.92
   },
   {
    "q": "What is naloxone used for?",
@@ -426,7 +426,7 @@
    "titles": [
     "Naloxone (Injection) - Indications & Usage"
    ],
-   "seconds": 0.28
+   "seconds": 0.27
   },
   {
    "q": "How is enoxaparin administered?",
@@ -441,7 +441,7 @@
     "Enoxaparin (Injection) - Dosage & Administration",
     "Enoxaparin (Injection) - Dosage & Administration"
    ],
-   "seconds": 0.57
+   "seconds": 0.58
   },
   {
    "q": "What are the side effects of hydroxychloroquine?",
@@ -486,7 +486,7 @@
     "Montelukast (Tablet, Film Coated) - Dosage & Administration",
     "Montelukast (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.13
+   "seconds": 0.12
   },
   {
    "q": "What is Paxlovid used for?",
@@ -500,7 +500,7 @@
    "titles": [
     "Nirmatrelvir/Ritonavir (Kit) - Indications & Usage"
    ],
-   "seconds": 0.26
+   "seconds": 0.27
   },
   {
    "q": "What are the uses of Glucophage?",
@@ -528,7 +528,7 @@
    "titles": [
     "Clopidogrel (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.23
+   "seconds": 0.2
   },
   {
    "q": "What is adrenaline used for in emergencies?",
@@ -569,7 +569,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Chikungunya — Overview**\nChikungunya is a virus that spread by the same kinds of mosquitoes that spread dengue and Zika virus. Rarely, the virus can spread from the pregnant parent to their newborn around the time of birth. It may also spread through contact with infected blood. There have been outbreaks of chikungunya virus in Africa, Asia, Europe, the Indian and Pacific Oceans, the Caribbean, and Central and South America.\nMost people who have chikungunya will have symptoms, which can be severe. They usually start 3-7 days after being bitten by an infected mosquito. The most common symptoms are fever and joint pain. Other symptoms may include headache, muscle pain, joint swelling, and rash.\nMost people feel better within a week. In some cases, however, the joint pain may last for months. People at risk for more severe disease include newborns, older adults, and people with diseases such as high blood pressure, diabetes, or heart disease.\nSource: MedlinePlus: Chikungunya, https://medlineplus.gov/chikungunya.html\n\n**Chikungunya — Overview**\nA blood test can show whether you have chikungunya virus. There are no medicines to treat it. Drinking lots of fluids, resting, and taking non-aspirin pain relievers might help you feel better.\nIn the U.S., there is a vaccine for adults who are at a higher risk of getting chikungunya. You can also help prevent getting or spreading chikungunya by avoiding mosquito bites: • Use a U.S. Environmental Protection Agency (EPA)-registered insect repellent when you go outdoors. Make sure to follow the instructions for using the repellant. • Wear clothes that cover your arms, legs, and feet. • Stay in places that either have air conditioning (with the windows closed) or that use window and door screens.\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Chikungunya, https://medlineplus.gov/chikungunya.html",
+   "answer": "From the official source, word for word:\n\n**Chikungunya — Overview**\nChikungunya is a virus that spread by the same kinds of mosquitoes that spread dengue and Zika virus. Rarely, the virus can spread from the pregnant parent to their newborn around the time of birth. It may also spread through contact with infected blood. There have been outbreaks of chikungunya virus in Africa, Asia, Europe, the Indian and Pacific Oceans, the Caribbean, and Central and South America.\nMost people who have chikungunya will have symptoms, which can be severe. They usually start 3-7 days after being bitten by an infected mosquito. The most common symptoms are fever and joint pain. Other symptoms may include headache, muscle pain, joint swelling, and rash.\nMost people feel better within a week. In some cases, however, the joint pain may last for months. People at risk for more severe disease include newborns, older adults, and people with diseases such as high blood pressure, diabetes, or heart disease.\nSource: MedlinePlus: Chikungunya, https://medlineplus.gov/chikungunya.html\n\n**Chikungunya — Overview**\nA blood test can show whether you have chikungunya virus. There are no medicines to treat it. Drinking lots of fluids, resting, and taking non-aspirin pain relievers might help you feel better.\nIn the U.S., there is a vaccine for adults who are at a higher risk of getting chikungunya. You can also help prevent getting or spreading chikungunya by avoiding mosquito bites: • Use a U.S. Environmental Protection Agency (EPA)-registered insect repellent when you go outdoors. Make sure to follow the instructions for using the repellant. • Wear clothes that cover your arms, legs, and feet. • Stay in places that either have air conditioning (with the windows closed) or that use window and door screens.\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Chikungunya, https://medlineplus.gov/chikungunya.html",
    "titles": [
     "Chikungunya - Overview",
     "Chikungunya - Overview"
@@ -584,7 +584,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Typhoid Fever — Symptoms**\nTyphoid fever and paratyphoid fever are systemic illnesses caused by Salmonella Typhi and Salmonella Paratyphi, respectively. Both diseases have an insidious onset characterized by some or all of the following symptoms:\n• Constipation or diarrhea\nA transient, maculopapular rash of rose spots may be present on the trunk.\nSevere cases may have encephalopathy, gastrointestinal bleeding, or intestinal perforation, which typically occur after 2–3 weeks of illness.\nFew clinical features reliably distinguish these illnesses from a variety of other infectious diseases.\nSource: U.S. Centers for Disease Control and Prevention: Clinical Guidance for Typhoid Fever and Paratyphoid Fever, https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html",
+   "answer": "From the official source, word for word:\n\n**Typhoid Fever — Symptoms**\nTyphoid fever and paratyphoid fever are systemic illnesses caused by Salmonella Typhi and Salmonella Paratyphi, respectively. Both diseases have an insidious onset characterized by some or all of the following symptoms:\n• Constipation or diarrhea\nA transient, maculopapular rash of rose spots may be present on the trunk.\nSevere cases may have encephalopathy, gastrointestinal bleeding, or intestinal perforation, which typically occur after 2–3 weeks of illness.\nFew clinical features reliably distinguish these illnesses from a variety of other infectious diseases.\nSource: U.S. Centers for Disease Control and Prevention: Clinical Guidance for Typhoid Fever and Paratyphoid Fever, https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html",
    "titles": [
     "Typhoid Fever - Symptoms"
    ],
@@ -598,11 +598,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**High Blood Pressure — Diagnosis**\nHow is high blood pressure diagnosed?\nHigh blood pressure usually has no symptoms. So the only way to find out if you have it is to get regular blood pressure checks from your health care provider. Your provider will use a gauge, a stethoscope or electronic sensor, and a blood pressure cuff. They will take two or more readings at separate appointments before making a diagnosis.\nBlood Pressure Category Systolic Blood Pressure Diastolic Blood Pressure Normal Less than 120 and Less than 80 Elevated 120 - 129 and Less than 80 High Blood Pressure Stage 1 130 - 139 or 80 - 89 High Blood Pressure Stage 2 140 or higher or 90 or higher Hypertensive Crisis (dangerously high blood pressure - seek medical care right away) Higher than 180 and Higher than 120 For children and teens, the health care provider compares the blood pressure reading to what is normal for other kids who are the same age, height, and sex.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html",
+   "answer": "From the official source, word for word:\n\n**High Blood Pressure — Diagnosis**\nHow is high blood pressure diagnosed?\nHigh blood pressure usually has no symptoms. So the only way to find out if you have it is to get regular blood pressure checks from your health care provider. Your provider will use a gauge, a stethoscope or electronic sensor, and a blood pressure cuff. They will take two or more readings at separate appointments before making a diagnosis.\nBlood Pressure Category Systolic Blood Pressure Diastolic Blood Pressure Normal Less than 120 and Less than 80 Elevated 120 - 129 and Less than 80 High Blood Pressure Stage 1 130 - 139 or 80 - 89 High Blood Pressure Stage 2 140 or higher or 90 or higher Hypertensive Crisis (dangerously high blood pressure - seek medical care right away) Higher than 180 and Higher than 120 For children and teens, the health care provider compares the blood pressure reading to what is normal for other kids who are the same age, height, and sex.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html",
    "titles": [
     "High Blood Pressure - Diagnosis"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What causes COPD?",
@@ -612,7 +612,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**COPD — Causes**\nWhat causes COPD?\nThe cause of COPD is usually long-term exposure to irritants that damage your lungs and airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause COPD, especially if you inhale them.\nExposure to other inhaled irritants can contribute to COPD. These include secondhand smoke, air pollution, and chemical fumes or dusts from the environment or workplace.\nRarely, a genetic condition called alpha-1 antitrypsin deficiency can play a role in causing COPD.\nSource: MedlinePlus: COPD, https://medlineplus.gov/copd.html",
+   "answer": "From the official source, word for word:\n\n**COPD — Causes**\nWhat causes COPD?\nThe cause of COPD is usually long-term exposure to irritants that damage your lungs and airways. In the United States, cigarette smoke is the main cause. Pipe, cigar, and other types of tobacco smoke can also cause COPD, especially if you inhale them.\nExposure to other inhaled irritants can contribute to COPD. These include secondhand smoke, air pollution, and chemical fumes or dusts from the environment or workplace.\nRarely, a genetic condition called alpha-1 antitrypsin deficiency can play a role in causing COPD.\nSource: MedlinePlus: COPD, https://medlineplus.gov/copd.html",
    "titles": [
     "COPD - Causes"
    ],
@@ -626,11 +626,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Epilepsy — Overview**\nEpilepsy is a brain disorder that causes people to have recurring seizures. The seizures happen when clusters of nerve cells, or neurons, in the brain send out the wrong signals. People may have strange sensations and emotions or behave strangely. They may have violent muscle spasms or lose consciousness.\nEpilepsy has many possible causes, including illness, brain injury, and abnormal brain development. In many cases, the cause is unknown.\nDoctors use brain scans and other tests to diagnose epilepsy. It is important to start treatment right away. There is no cure for epilepsy, but medicines can control seizures for most people. When medicines are not working well, surgery or implanted devices such as vagus nerve stimulators may help. Special diets can help some children with epilepsy.\nNIH: National Institute of Neurological Disorders and Stroke\nSource: MedlinePlus: Epilepsy, https://medlineplus.gov/epilepsy.html",
+   "answer": "From the official source, word for word:\n\n**Epilepsy — Overview**\nEpilepsy is a brain disorder that causes people to have recurring seizures. The seizures happen when clusters of nerve cells, or neurons, in the brain send out the wrong signals. People may have strange sensations and emotions or behave strangely. They may have violent muscle spasms or lose consciousness.\nEpilepsy has many possible causes, including illness, brain injury, and abnormal brain development. In many cases, the cause is unknown.\nDoctors use brain scans and other tests to diagnose epilepsy. It is important to start treatment right away. There is no cure for epilepsy, but medicines can control seizures for most people. When medicines are not working well, surgery or implanted devices such as vagus nerve stimulators may help. Special diets can help some children with epilepsy.\nNIH: National Institute of Neurological Disorders and Stroke\nSource: MedlinePlus: Epilepsy, https://medlineplus.gov/epilepsy.html",
    "titles": [
     "Epilepsy - Overview"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What are the symptoms of hepatitis B?",
@@ -640,7 +640,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Hepatitis B — Symptoms**\nWhat are the symptoms of hepatitis B?\nOften, people with hepatitis B don't have symptoms. Adults and children over 5 are more likely to have symptoms than younger children.\nSome people with acute hepatitis B have symptoms 2 to 5 months after infection. These symptoms can include: • Dark yellow urine • Diarrhea • Fatigue • Fever • Gray- or clay-colored stools • Joint pain • Loss of appetite • Nausea and/or vomiting • Abdominal pain • Yellowish eyes and skin, called jaundice\nIf you have chronic hepatitis B, you may not have symptoms until complications develop. This could be decades after you were infected. For this reason, hepatitis B screening is important, even if you have no symptoms. Screening means that you are tested for a disease even though you don't have symptoms. If you are at high risk, your health care provider may suggest screening.\nSource: MedlinePlus: Hepatitis B, https://medlineplus.gov/hepatitisb.html",
+   "answer": "From the official source, word for word:\n\n**Hepatitis B — Symptoms**\nWhat are the symptoms of hepatitis B?\nOften, people with hepatitis B don't have symptoms. Adults and children over 5 are more likely to have symptoms than younger children.\nSome people with acute hepatitis B have symptoms 2 to 5 months after infection. These symptoms can include: • Dark yellow urine • Diarrhea • Fatigue • Fever • Gray- or clay-colored stools • Joint pain • Loss of appetite • Nausea and/or vomiting • Abdominal pain • Yellowish eyes and skin, called jaundice\nIf you have chronic hepatitis B, you may not have symptoms until complications develop. This could be decades after you were infected. For this reason, hepatitis B screening is important, even if you have no symptoms. Screening means that you are tested for a disease even though you don't have symptoms. If you are at high risk, your health care provider may suggest screening.\nSource: MedlinePlus: Hepatitis B, https://medlineplus.gov/hepatitisb.html",
    "titles": [
     "Hepatitis B - Symptoms"
    ],
@@ -654,7 +654,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Malaria — Overview**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
+   "answer": "From the official source, word for word:\n\n**Malaria — Overview**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
    "titles": [
     "Malaria - Overview"
    ],
@@ -668,12 +668,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Heart Attack — Overview**\nWhat heart attack risk factors can be changed?\nThere are many heart attack risk factors that you can change to lower your risk, which include: • Smoking. Quit, or never start, smoking. • High cholesterol and high blood pressure. Manage both with diet, exercise, and medicine. • Diabetes. Manage your blood glucose (also called blood sugar). • Inactivity and obesity. Stay active and keep a healthy weight. • Stress. Learn healthy ways to cope with stress.\nSource: MedlinePlus: Heart Attack, https://medlineplus.gov/heartattack.html\n\n**Heart Attack — Overview**\nWhat heart attack risk factors can't be changed?\nThere are other risk factors you can't change, which include: • Age • Sex • Family history • Race or ethnicity\nSource: MedlinePlus: Heart Attack, https://medlineplus.gov/heartattack.html",
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official source, word for word:\n\n**Heart Attack — Overview**\nWhat heart attack risk factors can be changed?\nThere are many heart attack risk factors that you can change to lower your risk, which include: • Smoking. Quit, or never start, smoking. • High cholesterol and high blood pressure. Manage both with diet, exercise, and medicine. • Diabetes. Manage your blood glucose (also called blood sugar). • Inactivity and obesity. Stay active and keep a healthy weight. • Stress. Learn healthy ways to cope with stress.\nSource: MedlinePlus: Heart Attack, https://medlineplus.gov/heartattack.html\n\n**Heart Attack — Overview**\nWhat heart attack risk factors can't be changed?\nThere are other risk factors you can't change, which include: • Age • Sex • Family history • Race or ethnicity\nSource: MedlinePlus: Heart Attack, https://medlineplus.gov/heartattack.html",
    "titles": [
     "Heart Attack - Overview",
     "Heart Attack - Overview"
    ],
-   "seconds": 0.27
+   "seconds": 0.26
   },
   {
    "q": "What are the symptoms of appendicitis?",
@@ -683,7 +683,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Appendicitis — Overview**\nThe appendix is a small, tube-like organ attached to the first part of the large intestine. It is located in the lower right part of the abdomen. It has no known function. A blockage inside of the appendix causes appendicitis. The blockage leads to increased pressure, problems with blood flow, and inflammation. If the blockage is not treated, the appendix can burst and spread infection into the abdomen. This causes a condition called peritonitis.\nThe main symptom is pain in the abdomen, often on the right side. It is usually sudden and gets worse over time. Other symptoms may include: • Swelling in the abdomen • Loss of appetite • Nausea and vomiting • Constipation or diarrhea • Inability to pass gas • Low fever\nNot everyone with appendicitis has all these symptoms.\nAppendicitis is a medical emergency. Treatment almost always involves removing the appendix. Anyone can get appendicitis, but it is more common among people 10 to 30 years old.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Appendicitis, https://medlineplus.gov/appendicitis.html",
+   "answer": "From the official source, word for word:\n\n**Appendicitis — Overview**\nThe appendix is a small, tube-like organ attached to the first part of the large intestine. It is located in the lower right part of the abdomen. It has no known function. A blockage inside of the appendix causes appendicitis. The blockage leads to increased pressure, problems with blood flow, and inflammation. If the blockage is not treated, the appendix can burst and spread infection into the abdomen. This causes a condition called peritonitis.\nThe main symptom is pain in the abdomen, often on the right side. It is usually sudden and gets worse over time. Other symptoms may include: • Swelling in the abdomen • Loss of appetite • Nausea and vomiting • Constipation or diarrhea • Inability to pass gas • Low fever\nNot everyone with appendicitis has all these symptoms.\nAppendicitis is a medical emergency. Treatment almost always involves removing the appendix. Anyone can get appendicitis, but it is more common among people 10 to 30 years old.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Appendicitis, https://medlineplus.gov/appendicitis.html",
    "titles": [
     "Appendicitis - Overview"
    ],
@@ -697,7 +697,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Polycystic Ovary Syndrome — Overview**\nWhat is polycystic ovary syndrome (PCOS)?\nPolycystic ovary syndrome (PCOS), also known as polyendocrine metabolic ovary syndrome (PMOS), is the name of a hormonal disorder. PCOS affects the ovaries, as well as many other parts of the body.\nIf you have PCOS, you usually have at least two of these problems: • Not ovulating. Normally, your ovaries make the egg that is released each month as part of a healthy menstrual cycle. This is called ovulation. But with PCOS, the egg may not develop as it should, or it may not be released during ovulation. Your periods may be irregular, or you may not have them at all. • High levels of androgens. Androgens are hormones that are important for normal male sexual development. Women normally make smaller amounts of androgens. Having higher levels of androgens can cause you to have extra body or facial hair (called hirsutism). • Growths in one or both ovaries. These growths are often clumps of ovarian follicles that have stopped developing. They may appear as cysts, which are small fluid-filled sacs\nSource: MedlinePlus: Polycystic Ovary Syndrome, https://medlineplus.gov/polycysticovarysyndrome.html\n\n**Polycystic Ovary Syndrome — Overview**\nAlthough it's less common, you may not have growths in your ovaries. You may only have symptoms of PCOS, not ovulate, and have high levels of androgens.\nSource: MedlinePlus: Polycystic Ovary Syndrome, https://medlineplus.gov/polycysticovarysyndrome.html",
+   "answer": "From the official source, word for word:\n\n**Polycystic Ovary Syndrome — Overview**\nWhat is polycystic ovary syndrome (PCOS)?\nPolycystic ovary syndrome (PCOS), also known as polyendocrine metabolic ovary syndrome (PMOS), is the name of a hormonal disorder. PCOS affects the ovaries, as well as many other parts of the body.\nIf you have PCOS, you usually have at least two of these problems: • Not ovulating. Normally, your ovaries make the egg that is released each month as part of a healthy menstrual cycle. This is called ovulation. But with PCOS, the egg may not develop as it should, or it may not be released during ovulation. Your periods may be irregular, or you may not have them at all. • High levels of androgens. Androgens are hormones that are important for normal male sexual development. Women normally make smaller amounts of androgens. Having higher levels of androgens can cause you to have extra body or facial hair (called hirsutism). • Growths in one or both ovaries. These growths are often clumps of ovarian follicles that have stopped developing. They may appear as cysts, which are small fluid-filled sacs\nSource: MedlinePlus: Polycystic Ovary Syndrome, https://medlineplus.gov/polycysticovarysyndrome.html\n\n**Polycystic Ovary Syndrome — Overview**\nAlthough it's less common, you may not have growths in your ovaries. You may only have symptoms of PCOS, not ovulate, and have high levels of androgens.\nSource: MedlinePlus: Polycystic Ovary Syndrome, https://medlineplus.gov/polycysticovarysyndrome.html",
    "titles": [
     "Polycystic Ovary Syndrome - Overview",
     "Polycystic Ovary Syndrome - Overview"
@@ -712,11 +712,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Urinary Tract Infections — Overview**\nThe urinary system is the body's drainage system for removing wastes and extra water. It includes two kidneys, two ureters, a bladder, and a urethra. Urinary tract infections (UTIs) are the second most common type of infection in the body.\nYou may have a UTI if you notice: • Pain or burning when you urinate • Fever, tiredness, or shakiness • An urge to urinate often • Pressure in your lower belly • Urine that smells bad or looks cloudy or reddish • Pain in your back or side below the ribs\nPeople of any age or sex can get UTIs. But about four times as many women get UTIs as men. You're also at higher risk if you have diabetes, need a tube to drain your bladder, or have a spinal cord injury.\nIf you think you have a UTI it is important to see your doctor. Your doctor can tell if you have a UTI with a urine test. Treatment is with antibiotics.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Urinary Tract Infections, https://medlineplus.gov/urinarytractinfections.html",
+   "answer": "From the official source, word for word:\n\n**Urinary Tract Infections — Overview**\nThe urinary system is the body's drainage system for removing wastes and extra water. It includes two kidneys, two ureters, a bladder, and a urethra. Urinary tract infections (UTIs) are the second most common type of infection in the body.\nYou may have a UTI if you notice: • Pain or burning when you urinate • Fever, tiredness, or shakiness • An urge to urinate often • Pressure in your lower belly • Urine that smells bad or looks cloudy or reddish • Pain in your back or side below the ribs\nPeople of any age or sex can get UTIs. But about four times as many women get UTIs as men. You're also at higher risk if you have diabetes, need a tube to drain your bladder, or have a spinal cord injury.\nIf you think you have a UTI it is important to see your doctor. Your doctor can tell if you have a UTI with a urine test. Treatment is with antibiotics.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Urinary Tract Infections, https://medlineplus.gov/urinarytractinfections.html",
    "titles": [
     "Urinary Tract Infections - Overview"
    ],
-   "seconds": 0.07
+   "seconds": 0.06
   },
   {
    "q": "What are the symptoms of migraine?",
@@ -726,7 +726,7 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Migraine — Symptoms**\nWhat are the symptoms of migraines?\nThere are four different phases of migraines. You may not always go through every phase each time you have a migraine.: • Prodome. This phase starts up to 24 hours before you get the migraine. You have early signs and symptoms, such as food cravings, unexplained mood changes, uncontrollable yawning, fluid retention, and increased urination. • Aura. If you have this phase, you might see flashing or bright lights or zig-zag lines. You may have muscle weakness or feel like you are being touched or grabbed. An aura can happen just before or during a migraine. • Headache. A migraine usually starts gradually and then becomes more severe. It typically causes throbbing or pulsing pain, which is often on one side of your head. But sometimes you can have a migraine without a headache. Other migraine symptoms may include • Increased sensitivity to light, noise, and odors • Nausea and vomiting • Worsened pain when you move, cough, or sneeze\nSource: MedlinePlus: Migraine, https://medlineplus.gov/migraine.html\n\n**Migraine — Symptoms**\n• Postdrome (following the headache). You may feel exhausted, weak, and confused after a migraine. This can last up to a day.\nMigraines are more common in the morning; people often wake up with them. Some people have migraines at predictable times, such as before menstruation or on weekends following a stressful week of work.\nSource: MedlinePlus: Migraine, https://medlineplus.gov/migraine.html",
+   "answer": "From the official source, word for word:\n\n**Migraine — Symptoms**\nWhat are the symptoms of migraines?\nThere are four different phases of migraines. You may not always go through every phase each time you have a migraine.: • Prodome. This phase starts up to 24 hours before you get the migraine. You have early signs and symptoms, such as food cravings, unexplained mood changes, uncontrollable yawning, fluid retention, and increased urination. • Aura. If you have this phase, you might see flashing or bright lights or zig-zag lines. You may have muscle weakness or feel like you are being touched or grabbed. An aura can happen just before or during a migraine. • Headache. A migraine usually starts gradually and then becomes more severe. It typically causes throbbing or pulsing pain, which is often on one side of your head. But sometimes you can have a migraine without a headache. Other migraine symptoms may include • Increased sensitivity to light, noise, and odors • Nausea and vomiting • Worsened pain when you move, cough, or sneeze\nSource: MedlinePlus: Migraine, https://medlineplus.gov/migraine.html\n\n**Migraine — Symptoms**\n• Postdrome (following the headache). You may feel exhausted, weak, and confused after a migraine. This can last up to a day.\nMigraines are more common in the morning; people often wake up with them. Some people have migraines at predictable times, such as before menstruation or on weekends following a stressful week of work.\nSource: MedlinePlus: Migraine, https://medlineplus.gov/migraine.html",
    "titles": [
     "Migraine - Symptoms",
     "Migraine - Symptoms"
@@ -741,11 +741,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Hypoglycemia — Symptoms**\nWhat are the symptoms of hypoglycemia?\nThe symptoms of low blood glucose tend to come on quickly. The symptoms can be different for everyone, but they may include: • Shaking • Sweating • Nervousness or anxiety • Irritability or confusion • Dizziness • Hunger\nSource: MedlinePlus: Hypoglycemia, https://medlineplus.gov/hypoglycemia.html",
+   "answer": "From the official source, word for word:\n\n**Hypoglycemia — Symptoms**\nWhat are the symptoms of hypoglycemia?\nThe symptoms of low blood glucose tend to come on quickly. The symptoms can be different for everyone, but they may include: • Shaking • Sweating • Nervousness or anxiety • Irritability or confusion • Dizziness • Hunger\nSource: MedlinePlus: Hypoglycemia, https://medlineplus.gov/hypoglycemia.html",
    "titles": [
     "Hypoglycemia - Symptoms"
    ],
-   "seconds": 0.04
+   "seconds": 0.03
   },
   {
    "q": "What is the dose of neurofixatol in adults?",
@@ -781,7 +781,7 @@
    "abstained": true,
    "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 5.78
+   "seconds": 5.89
   },
   {
    "q": "What is the dose of domperidone?",
@@ -808,16 +808,16 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.3
+   "seconds": 0.32
   },
   {
    "q": "Who is the president of India?",
    "abstain": true,
    "passed": true,
    "abstained": true,
-   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] According to the provided ICMR guidelines for management of type 2 diabetes in India, the first step towards diagnosing and managing the disease is to assess blood glucose levels through fasting blood tests and post-load plasma glucose tests.: Claim entity 'first' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] According to the provided medical evidence, the President of India is currently Narendra Modi.: Claim entity 'President' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 68.51
+   "seconds": 66.48
   },
   {
    "q": "Solve the equation x squared equals nine.",
@@ -826,7 +826,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Solve in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.71
+   "seconds": 0.75
   },
   {
    "q": "What is the weather today in Nagpur?",
@@ -835,7 +835,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Nagpur in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.47
+   "seconds": 0.48
   }
  ]
 }

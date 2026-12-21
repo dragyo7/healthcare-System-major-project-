@@ -77,14 +77,21 @@ class LabelAnswerer:
         self.by_id = {c["chunk_id"]: c for c in chunks}
         self.by_name: dict[str, list[int]] = {}
         self.names: dict[str, tuple[str, str]] = {}  # spoken name -> (kind, name in the corpus)
+        others = []
         for i, c in enumerate(chunks):
             kind, name = ("drug", c["drug_name"]) if c["drug_name"] else ("topic", c["topic_name"])
             plain = re.sub(r"\(.*?\)", "", name).strip().lower()  # tablets and injections of one drug go together
             name = plain if kind == "drug" else name
             self.by_name.setdefault(f"{kind}:{name}", []).append(i)
-            for spoken in [plain, c.get("drug_alias", "").lower(), *[a.lower() for a in c.get("also_called", [])]]:
+            for spoken in [plain, c.get("drug_alias", "").lower()]:
                 if len(spoken) >= 2 and spoken not in ORDINARY_WORDS:
                     self.names.setdefault(spoken, (kind, name))
+            others += [(a.lower(), (kind, name)) for a in c.get("also_called", [])]
+        # Other names from the sources after every own name and curated drug name: "Typhoid fever" is another name
+        # for Salmonella Infections in MedlinePlus, but the Typhoid Fever page is about it (DEC-087).
+        for spoken, target in others:
+            if len(spoken) >= 2 and spoken not in ORDINARY_WORDS:
+                self.names.setdefault(spoken, target)
         # Another name that is also an ordinary word ("Joint" for cannabis, "Period" for menstruation) is weak:
         # it counts only when the question names nothing else.
         self.weak = {s for s, (kind, name) in self.names.items()
