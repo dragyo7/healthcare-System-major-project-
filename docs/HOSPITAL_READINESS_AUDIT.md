@@ -124,13 +124,13 @@ Production web build (`vite preview`) and Android debug APK on an emulator (Pixe
 | Feature | Web | Android | Notes |
 |---|---|---|---|
 | Patient self-signup | VERIFIED | NOT TESTED | Mismatched passwords refused; account signed in on creation |
-| Staff self-signup | LIMITED | NOT TESTED | Creates `pending_approval`, no token. Approval only by operator secret or an approved receptionist via API; no screen |
+| Staff self-signup | VERIFIED (DEC-095) | NOT TESTED | Creates `pending_approval`, no token. Receptionists approve or reject on the Staff Approvals screen (`/receptionist/staff`); browser-tested on the test database |
 | Activation (single-use link) | VERIFIED (DEC-087) | NOT TESTED | |
 | Login, all three roles | VERIFIED | VERIFIED (after fix 1) | Before DEC-088 every Android sign-in failed (mixed content) |
 | Forgot / reset password | LIMITED | NOT TESTED | Reset works, old password 401, token single-use. Link is shown on screen only in dev mode; production needs `OUT_OF_BAND_DELIVERY_WEBHOOK_URL` (no email provider configured). Existing sessions are not ended by a reset |
 | Logout | VERIFIED | VERIFIED | Storage cleared |
 | Expired / invalid session | VERIFIED (after fix 2) | VERIFIED (after fix 2) | Before: stuck on dashboard with "Invalid or expired token" |
-| Session persistence across restart | VERIFIED (browser) | FAILED | Android: signed out whenever the app process is killed. Data is on disk but Chromium does not reload it; cause not found |
+| Session persistence across restart | VERIFIED (browser) | VERIFIED (DEC-094) | The session is also kept in native Preferences and copied back at start. Emulator: WebView Local Storage wiped on disk → still signed in; control with the native copy also wiped → sign-in page |
 | Role permissions (RBAC) | VERIFIED | VERIFIED | Receptionist → doctor page = `/unauthorized`; patient → another patient's record = 403 |
 | Rescheduling (receptionist) | VERIFIED | VERIFIED (list) | Server refuses past, impossible and Sunday dates |
 | Appointment status (doctor) | VERIFIED | NOT TESTED | Completed #71 |

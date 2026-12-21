@@ -8,7 +8,7 @@
 > **Frozen RAG Implementation Baseline**: Commit `497a547` (V2.10 Hard-Frozen, 2,204 chunks, 193 pass, 2 skip, 0 fail). Default system routing is 100% hard-frozen baseline.
 > **Candidate Bundle Target**: Opt-in candidate bundle `candidate-v2.12.4-batch2-amox-suspension-548` (548 chunks) activated strictly via `x-cds-corpus-target: candidate`.
 > **Architecture Note**: Single-port unified entry on port 5173 (`/doctor`, `/patient`, `/receptionist`, `/activate`, `/reset-password`) per DEC-013, DEC-034, DEC-046.
-> **Engineering Governance**: Governed by DEC-001 through DEC-066 and `FINAL-CDSS-VERIFICATION-008`.
+> **Engineering Governance**: Governed by DEC-001 through DEC-095 and `FINAL-CDSS-VERIFICATION-008`.
 > **Release Gate Verdict**: **STAGING-READY (SYNTHETIC ENVIRONMENT)**: 12/12 fresh holdout pass (100% phrase/citation assertions), 24/24 regression pass (100%), 8/8 cross-product and DDI isolation pass (100%), 20/20 multi-role E2E pass (100%), 20/20 activation/RBAC pass (100%), 27/27 route auth matrix pass (100%), 4/4 frontend production builds 0 errors. Latencies clearly disambiguated: in-process component and concurrent benchmarks (Reranker p50: 189.28ms, p95: 368.34ms; Concurrent 3-Worker Warm p95: 1.391s in-process) vs authenticated HTTP round-trip times through Express (Single-User Warm p95: 1.402s; Fresh Holdout Warm p95: 2.225s, all well under 5.0s SLA). Networked staging stays blocked pending HTTPS, out-of-band activation delivery, and a least-privilege staging database account.
 
 > **Latest audit (2026-12-21, DEC-087)**: browser test of all three roles on the production build against the test DB, and an operational readiness audit: `docs/HOSPITAL_READINESS_AUDIT.md`. Nine defects fixed. Not clinical validation; the blockers to hospital use are listed there.
@@ -138,7 +138,7 @@
 - [x] `AGENTS.md`: Authoritative developer operations manual aligned to `main`.
 - [x] `FINAL_GOAL.md`: Product completion contract authored.
 - [x] `PROJECT_STATUS.md`: Authoritative living status updated with latest verified reality.
-- [x] `DECISIONS.md`: Engineering decisions log (DEC-001 through DEC-043) established and updated.
+- [x] `DECISIONS.md`: Engineering decisions log (DEC-001 through DEC-095) established and updated.
 - [x] `FLOW.md`: Function-by-function execution and data-flow map established (including LIVE-ACCEPTANCE-REPAIR-AND-VERIFICATION-002).
 - [x] `audit_evidence/live_acceptance_repair_20261025/FINAL_ACCEPTANCE_REPORT.md`: Comprehensive live CDSS acceptance report authored.
 

@@ -1,6 +1,19 @@
 import { resilientFetch } from "./client";
 
 export const receptionistApi = {
+  getPendingStaff: async () => {
+    const data = await resilientFetch("/receptionist/staff/pending");
+    return data.staff || [];
+  },
+
+  // status: "approved" or "revoked" (reject); the backend re-checks the caller is an approved receptionist
+  setStaffStatus: async (userId, status) => {
+    return await resilientFetch(`/auth/staff/${userId}/approval`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    });
+  },
+
   getDoctors: async () => {
     const data = await resilientFetch("/receptionist/doctors");
     return data.doctors || [];

@@ -30,6 +30,9 @@
   --color-muted-foreground: #64748b;
   --color-destructive: #ef4444;
   --color-destructive-foreground: #ffffff;
+  /* 174 class uses (bg-primary, text-primary, ...) had no base token and rendered transparent (DEC-095) */
+  --color-primary: #047857;
+  --color-primary-foreground: #ffffff;
 
   --radius-xl: 12px;
   --radius-2xl: 16px;
@@ -61,6 +64,7 @@ body {
   --color-card-foreground: #f8fafc;
   --color-muted: #1e293b;
   --color-muted-foreground: #94a3b8;
+  --color-primary: #059669;
 }
 
 /* =========================================================================

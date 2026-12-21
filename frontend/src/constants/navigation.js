@@ -9,6 +9,7 @@ import {
   Bot,
   User,
   Library,
+  UserCheck,
 } from "lucide-react";
 
 export const DOCTOR_NAV = [
@@ -37,6 +38,7 @@ export const RECEPTIONIST_NAV = [
   { label: "Patient Directory & Reg", path: "/receptionist/patients", icon: Users },
   { label: "Appointment Queue", path: "/receptionist/appointments", icon: Calendar },
   { label: "Doctor Roster", path: "/receptionist/doctors", icon: Activity },
+  { label: "Staff Approvals", path: "/receptionist/staff", icon: UserCheck },
   { label: "Knowledge Base", path: "/knowledge", icon: Library },
 ];
 

@@ -19,7 +19,7 @@
     "jsonwebtoken": "^9.0.3",
     "livekit-server-sdk": "^2.20.1",
     "multer": "^2.4.0",
-    "mysql2": "^3.24.4",
+    "mysql2": "^3.27.0",
     "pdfkit": "^0.20.2",
     "tesseract.js": "^7.0.0"
   },

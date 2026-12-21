@@ -2701,3 +2701,25 @@
   3. `docs/translation_review/ui_translation_review.xlsx` lists all 400 interface strings per language for a native-speaker review.
 - **Not done here**: migration 014 on `rag_healthcare` (needs the owner's approval and database credentials; the runner refuses that database by design); clinical validation (the pharmacist sheet in `docs/clinical_review/` has no decisions yet); an HTTPS backend.
 - **Results**: timeout check 2/2 waits pass after the fix (failed before on the message). Browser, with a proxy that never answers: doctor CDS gave up at 93 s with "timed out after 90 seconds" and Retry, Run button enabled again; patient assistant at 92 s with Retry, input enabled again. `assembleRelease` gives `app-release-unsigned.apk` without the file and a v2-signed `app-release.apk` with it.
+
+### DEC-094: Gap Analysis Fixes — mysql2 Advisory, Android Session Storage, Unsupported Metrics
+- **Date**: 2026-12-22
+- **Status**: **Implemented and verified** (backend suites, Python suites, emulator).
+- **Context**: End-to-end gap analysis (`docs/GAP_ANALYSIS_2026-12-22.md`).
+- **Decision**:
+  1. Backend `mysql2` ^3.24.4 → ^3.27.0 for GHSA-f763-mv98-7rv9 (SQL injection under `NO_BACKSLASH_ESCAPES`; not set here) and the 3.26.x packet-handling fixes. Since 3.26.0 mysql2 fetches MySQL's RSA key without TLS only on opt-in; the app pool and the migration/seed scripts opt in for loopback hosts only, where there is no network path. A remote database now needs TLS (mysql2 says so in its error).
+  2. Android keeps the session keys in native Preferences (`@capacitor/preferences`, SharedPreferences) as well as localStorage: `lib/nativeSession.js` copies them back before the app renders and mirrors them on every `user` change, including sign-out. Capacitor's storage guide says WebView localStorage must be treated as transient; DEC-088 saw sign-outs after a kill (not reproduced in DEC-091 testing). `@capacitor/core` is now a direct dependency (it was only transitive).
+  3. FINAL_GOAL.md: the "98.4% Hit@5, MRR 0.94" retrieval figure is marked not measured (it first appeared in a documentation table in `b805e7f`; the cited script runs one query and computes neither); the 12.59 ms latency script no longer exists; suite count and the AGENTS.md decision range updated.
+- **Alternatives rejected**: staying on mysql2 3.25.0 (skips five 3.26.x security fixes); `allowPublicKeyRetrieval` for every host (weakens remote connections); rewriting the 39 localStorage call sites in AuthContext.
+- **Results**: `node tests/run_all_tests.js` 17/17 suites passed; `npm audit --omit=dev` backend 0 vulnerabilities; Python `cds_module/ multilingual_module/tests/ rag_module/tests/` 386 passed, 2 skipped; emulator flow 18: control (both copies wiped) → `/login`, WebView copy wiped → `/doctor`, sign-out → no native keys.
+
+### DEC-095: Staff Approval Screen and Missing Primary Theme Token
+- **Date**: 2026-12-22
+- **Status**: **Implemented and verified** (integration test, browser).
+- **Context**: Gap analysis item 9: doctors and pharmacists who sign up wait in `pending_approval`, and the only way to approve them was the operator secret or a raw API call. The approval endpoint (`PATCH /api/auth/staff/:userId/approval`) already accepted an approved receptionist's session and blocks self-approval.
+- **Decision**:
+  1. `GET /api/receptionist/staff/pending` (receptionist only) lists non-patient accounts in `pending_approval` with the doctor's licence, specialisation and qualification. No password fields are selected.
+  2. Receptionist page `/receptionist/staff` ("Staff Approvals") shows each applicant with Approve and Reject. Reject sets `revoked` and asks for confirmation. Decisions go through the existing endpoint, so its checks are unchanged.
+  3. `index.css` defines `--color-primary` (#047857 light, #059669 dark) and `--color-primary-foreground`. The theme had only numbered shades, so 174 uses of `bg-primary`, `text-primary` and similar in 16 files rendered transparent. In light mode, buttons such as "Add New Physician" showed white text on no background. White on #047857 is 5.5:1.
+- **Alternatives rejected**: a second approval endpoint (duplicates the authorisation checks); replacing `primary` with `primary-600` in 174 places (larger diff, same result).
+- **Results**: `tests/integration/test_staff_approval_queue.js` failed before the endpoint (404) and passes after (10 checks), now in `tests/run_all_tests.js`. The route authorization matrix (27/27) and receptionist suite (9/9) pass. In the browser, a test pharmacist was approved from the screen, left the list, and could then sign in (HTTP 200). The account was deleted afterwards. Only the receptionist pages were checked visually after the theme change.

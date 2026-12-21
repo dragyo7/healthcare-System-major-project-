@@ -8,7 +8,8 @@ const {
     getAppointments,
     createAppointment,
     rescheduleAppointment,
-    updateAppointmentStatus
+    updateAppointmentStatus,
+    getPendingStaff
 } = require("../controllers/receptionistController");
 
 const router = express.Router();
@@ -16,6 +17,7 @@ const router = express.Router();
 // Enforce receptionist authentication across all administrative endpoints
 router.use(authenticateReceptionist);
 
+router.get("/staff/pending", getPendingStaff);
 router.get("/doctors", getDoctors);
 router.post("/doctors", registerDoctor);
 router.get("/patients", getPatients);
