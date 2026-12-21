@@ -26,7 +26,7 @@ export default function Home() {
             <Activity className="h-5 w-5" />
           </div>
           <span className="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
-            MedAI <span className="text-xs font-normal text-primary-600 font-mono">CDS-RAG</span>
+            CDSS Healthcare
           </span>
         </div>
         <div className="flex items-center gap-3">

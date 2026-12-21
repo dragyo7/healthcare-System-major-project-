@@ -435,6 +435,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-082
+
+- Display text only: the product name is "CDSS Healthcare" on every page and in the Android app. No call path changed.
+
 ### 2026-12-21 — DEC-081
 
 - Every role uses the web app on 5173; the 5174 and 5175 portals and their CORS origins are gone. `start_demo.ps1` runs `scripts/start_platform.ps1`.

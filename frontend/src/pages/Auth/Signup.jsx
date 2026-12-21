@@ -198,7 +198,7 @@ export default function Signup() {
 
       {/* Main 2-Column Auth Layout */}
       <div className="max-w-[1380px] w-full mx-auto my-auto auth-layout-grid">
-        {/* Left Welcome Panel (CareUnity Emerald Aesthetic) */}
+        {/* Left Welcome Panel (brand panel) */}
         <section className="welcome-panel-emerald">
           <header className="flex items-center justify-between gap-4 relative z-10">
             <div className="flex items-center gap-2.5">
@@ -206,7 +206,7 @@ export default function Signup() {
                 +
               </span>
               <span className="font-extrabold text-lg tracking-tight text-white font-['Manrope']">
-                {t("CareUnity")}
+                CDSS Healthcare
               </span>
             </div>
             <span className="text-xs text-emerald-100/80 font-medium">

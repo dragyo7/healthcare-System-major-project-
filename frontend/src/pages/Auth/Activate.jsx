@@ -156,7 +156,7 @@ export default function Activate() {
                 +
               </span>
               <span className="font-extrabold text-lg tracking-tight text-white font-['Manrope']">
-                {t("CareUnity")}
+                CDSS Healthcare
               </span>
             </div>
             <span className="text-xs text-emerald-100/80 font-medium">

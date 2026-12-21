@@ -1,7 +1,7 @@
 /**
  * frontend/src/api/client.js
  *
- * Explicit, secure HTTP client for CareUnity CDSS.
+ * Explicit, secure HTTP client for CDSS Healthcare.
  *
  * Strictly adheres to DEC-002, DEC-003, and Environment Isolation Invariants:
  * - Uses ONLY the explicitly configured API base URL for the active environment.

@@ -11,7 +11,7 @@ export const APP_CONFIG = {
   supabaseUrl: import.meta.env.VITE_SUPABASE_URL || "",
   supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY || "",
   environment: import.meta.env.MODE || "development",
-  appName: "MedAI Platform",
+  appName: "CDSS Healthcare",
   defaultSessionDuration: 3600, // seconds
   isDemoMode,
   enablePrescriptionOcr: isFlagEnabled(import.meta.env.VITE_ENABLE_PRESCRIPTION_OCR, true),

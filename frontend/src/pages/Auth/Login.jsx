@@ -184,7 +184,7 @@ export default function Login() {
 
       {/* Main 2-Column Auth Layout */}
       <div className="max-w-[1380px] w-full mx-auto my-auto auth-layout-grid">
-        {/* Left Welcome Panel (Fork CareUnity Design) */}
+        {/* Left Welcome Panel (brand panel) */}
         <section className="welcome-panel-emerald">
           <header className="flex items-center justify-between gap-4 relative z-10">
             <div className="flex items-center gap-2.5">
@@ -192,7 +192,7 @@ export default function Login() {
                 +
               </span>
               <span className="font-extrabold text-lg tracking-tight text-white font-['Manrope']">
-                {t("CareUnity")}
+                CDSS Healthcare
               </span>
             </div>
             <span className="text-xs text-emerald-100/80 font-medium">
@@ -247,7 +247,7 @@ export default function Login() {
           </div>
         </section>
 
-        {/* Right Form Panel (Fork CareUnity Card) */}
+        {/* Right Form Panel (sign-in card) */}
         <section className="flex flex-col items-center justify-center p-2 sm:p-4">
           <div className="form-card-glass">
             <div className="mb-5 text-left">
