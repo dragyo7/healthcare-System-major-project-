@@ -2680,3 +2680,13 @@
 - **Alternatives rejected**: `@capacitor/app` for Back (a new dependency for ten lines of platform API); scrolling to the bottom of the chat (puts the end of a long label quote in view and hides the allergy warning above it); translating the clinician alert text for patients (alert text comes from the gateway; changing it there affects the doctor view and tests — left as a limitation).
 - **Trade-offs**: WebView history from before a sign-out is kept, so Back after signing in as another user can reach an older screen; route guards still refuse it. The CDS Retry button re-runs the query, not the patient load; the message says to reopen the screen.
 - **Not changed**: frozen RAG, index, thresholds, release network security (cleartext only for loopback hosts; mixed content allowed only in debuggable builds).
+
+### DEC-092: Session-Expired Notice and Patient Allergy Wording
+- **Date**: 2026-12-22
+- **Status**: **Implemented; verified in the browser against the test backend. Not yet re-run on the Android emulator.**
+- **Context**: Two limitations left by DEC-091: an expired session returned to sign-in with no explanation, and patients saw the clinician wording of allergy alerts ("Patient has documented allergy to …, matching proposed drug …").
+- **Decision**:
+  1. `AuthContext` sets `sessionStorage.cdss_session_expired` when a signed-in request gets 401, before signing out; the sign-in page shows "Your session has expired. Please sign in again." once and clears the flag. Manual sign-out never sets it.
+  2. The patient assistant rewrites allergy contraindications as "Your medical record lists an allergy to {allergy}, and {medicine} matches it.", parsed from the prefix both `drug_module/allergy.py` formats share; any other text is shown as before. The gateway text and the doctor view are unchanged.
+- **Alternatives rejected**: rewording in `drug_module` (changes the doctor view and the gateway contract tests); a query parameter on the login URL (stays in history and reappears on reload).
+- **Results**: parser check 3/3 (both formats, fallback); browser: tampered token → `/login` with the notice, not shown again after reload; amoxicillin for a patient with a penicillin allergy shows the plain sentence. Hindi, Marathi and Gujarati strings not reviewed by a native speaker.

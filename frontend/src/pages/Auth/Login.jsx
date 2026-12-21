@@ -23,6 +23,11 @@ export default function Login() {
   const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
+    // Set by AuthContext when a request is refused because the session expired
+    if (sessionStorage.getItem("cdss_session_expired")) {
+      sessionStorage.removeItem("cdss_session_expired");
+      setError(t("Your session has expired. Please sign in again."));
+    }
     const params = new URLSearchParams(location.search);
     if (params.get("registered") === "true") {
       setSuccessMessage("Account registered successfully! Please sign in with your credentials.");

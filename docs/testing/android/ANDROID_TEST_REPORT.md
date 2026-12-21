@@ -145,12 +145,11 @@ Password-reset and activation tokens in the logs were replaced with `[REDACTED-u
 
 ## 5. Remaining limitations
 
-- No "session expired" message when a token expires (the app returns to sign-in).
-- The patient assistant shows the clinician wording of the allergy alert ("Patient has documented allergy…").
+- Session-expired notice and plain patient allergy wording were added afterwards (DEC-092); they were checked in the browser (`web_03`, `web_04`) but not re-run on the emulator.
 - An old seed appointment in the past still shows a Cancel button.
 - Back after signing out and in as another user can reach an older screen of the earlier session; route guards still refuse it.
 - The CDS Retry button re-runs the query, not the patient load.
 - API timeouts were not simulated.
-- The new Hindi, Marathi and Gujarati interface strings (four per language) have not been reviewed by a native speaker.
+- The new Hindi, Marathi and Gujarati interface strings (six per language) have not been reviewed by a native speaker.
 - The release APK is unsigned (no signing config in the repo), and a release build needs an HTTPS backend.
 - The emulator window closed once during testing after a Windows display error ("A device attached to the system is not functioning"); it was restarted and the run repeated. It shut down cleanly a second time after device testing had finished, with no error logged before it; it was not restarted.

@@ -4,6 +4,14 @@ import { patientApi } from "../../api/patientApi";
 import { Bot, User, Send, Loader2, AlertTriangle, ShieldAlert, BookOpen, Globe, Sparkles, CheckCircle2, AlertOctagon, Database } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 
+// The gateway words allergy alerts for clinicians; say the same thing plainly to the patient.
+// Both formats from drug_module/allergy.py start "documented allergy to '<allergy>', matching proposed drug '<medicine>'".
+function patientAllergyText(alert, t) {
+  const m = alert.match(/allergy to '([^']+)', matching proposed drug '([^']+)'/);
+  if (!m) return alert.replace(/^ALLERGY CONTRAINDICATION:\s*/, "");
+  return t("Your medical record lists an allergy to {allergy}, and {medicine} matches it.").replace("{allergy}", m[1]).replace("{medicine}", m[2]);
+}
+
 export default function PatientAssistant() {
   const { language: globalLanguage, t } = useLanguage();
   const [language, setLanguage] = useState(globalLanguage && globalLanguage !== "en" ? globalLanguage : "auto");
@@ -304,7 +312,7 @@ export default function PatientAssistant() {
                         <AlertOctagon className="w-4 h-4 text-rose-600" />
                         {t("Allergy warning from your medical record")}
                       </p>
-                      <p>{a.replace(/^ALLERGY CONTRAINDICATION:\s*/, "")}</p>
+                      <p>{patientAllergyText(a, t)}</p>
                       <p className="font-semibold">{t("Talk to your doctor or pharmacist before taking this medicine.")}</p>
                     </div>
                   ))}

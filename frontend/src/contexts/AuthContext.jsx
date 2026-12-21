@@ -143,7 +143,7 @@ export function AuthProvider({ children }) {
 
   // api/client.js raises this when a signed-in request gets 401 (expired or invalid token).
   useEffect(() => {
-    const onExpired = () => { signOut(); };
+    const onExpired = () => { sessionStorage.setItem("cdss_session_expired", "1"); signOut(); };
     window.addEventListener("cdss:session-expired", onExpired);
     return () => window.removeEventListener("cdss:session-expired", onExpired);
   }, []);

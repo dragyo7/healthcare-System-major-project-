@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-092
+
+- `api/client.js` 401 → `cdss:session-expired` → `AuthContext.onExpired`: `sessionStorage.cdss_session_expired = "1"` → `signOut()` → `/login`; `Login` effect shows `t("Your session has expired…")` and removes the flag.
+- Patient `Assistant.jsx` allergy box → `patientAllergyText(alert, t)` (regex on `allergy to '<a>', matching proposed drug '<m>'`, else the original text).
+
 ### 2026-12-22 — DEC-091
 
 - Android `MainActivity.onCreate` → `OnBackPressedDispatcher` callback: `WebView.canGoBack()` → `goBack()`, else the default (leave the app). `Login.handleSubmit` and `DashboardLayout.handleLogout` navigate with `{ replace: true }`.
