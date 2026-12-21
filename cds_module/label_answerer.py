@@ -40,6 +40,15 @@ INTENTS: list[tuple[str, list[str]]] = [
     (r"used (for|to)|\buses?\b|indicat|prescribed|\btreats?\b|approved|^what (is|are) [\w/ -]+\??$", ["Indications & Usage"]),
 ]
 COMMON_REACTIONS = re.compile(r"(most )?common(ly reported)? (adverse reactions|side effects)", re.IGNORECASE)
+PERCENT = re.compile(r"\d+(\.\d+)?\s?%")
+POSTMARKETING = re.compile(r"post-?\s?marketing", re.IGNORECASE)
+GENERAL_SIDE_EFFECT_WORDS = set("what which are is the a an of does do can could will have has cause causes side effect effects "
+                                "adverse reaction reactions common commonly most main usual any list known possible its it "
+                                "from with taking take i my me be there".split())
+# "When should X be taken?" asks how to take it, not how much: the label's administration instructions answer it.
+WHEN_TO_TAKE = re.compile(r"when (should|to|do|is)\b|what time|best time|how (should|do|to) (i |you |we )?(take|use|give)", re.IGNORECASE)
+ADMINISTRATION = re.compile(r"administration instructions|\b(take|taken|administer\w*|swallow\w*)\b[^.]{0,80}\b(empty stomach|before|"
+                            r"after|with (food|a meal|meals|water)|at bedtime|in the morning|same time)", re.IGNORECASE)
 SAFETY = ["Boxed Warning", "Contraindications", "Warnings & Precautions", "Adverse Reactions", "Overdosage",
           "Patient Counseling Information", "Drug Interactions"]
 TOPIC_INTENTS = [(r"symptom|\bsigns?\b", "Symptoms"), (r"treat|cure|manage|therapy", "Treatment"), (r"diagnos|test", "Diagnosis"),
@@ -155,6 +164,10 @@ class LabelAnswerer:
         # Nor for "symptoms of lithium toxicity": the signs are listed under Warnings, not in Overdosage.
         if 0 < len(main) <= 3 and sections not in (SAFETY, FOOD_SECTIONS) and not re.search(r"symptom|\bsigns?\b", question.lower()):
             return main
+        if sections[0] == "Dosage & Administration" and WHEN_TO_TAKE.search(question):
+            how = [c for c in pool if ADMINISTRATION.search(c["raw_passage"])]
+            if how:
+                return self.reranker.rerank(question, how, top_k=2)
         # "Side effects?" means the common ones. Rerankers favour any passage saying "side effects",
         # often a list of rare post-marketing reports, so prefer the passages naming the common reactions.
         if sections[0] == "Adverse Reactions":
@@ -165,7 +178,24 @@ class LabelAnswerer:
                 if following and best[0]["raw_passage"].rstrip().endswith(":"):
                     return [best[0], following]
                 return best
+            # Without that sentence, a general question still means the usual effects, not the rare
+            # post-marketing reports. A question naming an effect ("liver damage?") is left to the ranking.
+            if main and self.asks_generally(question, key):
+                usual = [c for c in main if not POSTMARKETING.search(c["raw_passage"])] or main
+                # The usual effects are the ones the label gives a frequency for.
+                stated = [c for c in usual if PERCENT.search(c["raw_passage"])]
+                if stated:
+                    return self.reranker.rerank(question, stated, top_k=2)
+                # No frequencies at all: an unranked list. Ranking its fragments picks arbitrary ones,
+                # so quote it in the label's own order.
+                return usual[:3]
         return self.reranker.rerank(question, pool, top_k=2)
+
+    def asks_generally(self, question: str, key: str) -> bool:
+        """'What are the side effects of X?' rather than 'Can X cause liver damage?'"""
+        name = set(re.findall(r"[a-z]+", key.split(":", 1)[1].lower()))
+        words = set(re.findall(r"[a-z]+", question.lower())) - name - GENERAL_SIDE_EFFECT_WORDS
+        return not words
 
     def next_passage(self, chunk: dict[str, Any]) -> Optional[dict[str, Any]]:
         m = re.match(r"(.*-c)(\d+)$", chunk["chunk_id"])

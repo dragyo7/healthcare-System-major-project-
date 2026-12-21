@@ -2,8 +2,8 @@
  "summary": {
   "target": "app",
   "dataset": "answer_facts_v1.json",
-  "answerable_passed": "59/60",
-  "answered_but_failed": 1,
+  "answerable_passed": "60/60",
+  "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "10/10",
   "median_seconds": 0.03
@@ -21,7 +21,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 4.06
+   "seconds": 3.48
   },
   {
    "q": "What are the contraindications of metformin?",
@@ -51,7 +51,7 @@
     "Metformin (Tablet, Film Coated) - Dosage & Administration",
     "Metformin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 7.04
+   "seconds": 7.24
   },
   {
    "q": "What is the boxed warning for metformin?",
@@ -82,7 +82,7 @@
     "Warfarin (Tablet) - Contraindications",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "Is warfarin safe in pregnancy?",
@@ -98,7 +98,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.51
+   "seconds": 0.34
   },
   {
    "q": "What is the boxed warning for warfarin?",
@@ -127,7 +127,7 @@
     "Warfarin (Tablet) - Dosage & Administration",
     "Warfarin (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.41
+   "seconds": 0.37
   },
   {
    "q": "Can a patient on lisinopril continue it during pregnancy?",
@@ -143,7 +143,7 @@
     "Lisinopril (Tablet) - Use in Specific Populations",
     "Lisinopril (Tablet) - Use in Specific Populations"
    ],
-   "seconds": 0.3
+   "seconds": 0.28
   },
   {
    "q": "What is the maximum dose of lisinopril for hypertension in adults?",
@@ -158,7 +158,7 @@
     "Lisinopril (Tablet) - Dosage & Administration",
     "Lisinopril (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.17
+   "seconds": 0.16
   },
   {
    "q": "Is lisinopril contraindicated in patients with a history of angioedema?",
@@ -186,7 +186,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.0
+   "seconds": 0.02
   },
   {
    "q": "How often should apixaban be taken for atrial fibrillation?",
@@ -201,7 +201,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.15
+   "seconds": 0.14
   },
   {
    "q": "What happens if apixaban is stopped early?",
@@ -216,7 +216,7 @@
     "Apixaban (Tablet, Film Coated) - Boxed Warning",
     "Apixaban (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.02
+   "seconds": 0.92
   },
   {
    "q": "What is sertraline used to treat?",
@@ -245,7 +245,7 @@
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
     "Sertraline (Tablet, Film Coated) - Clinical Pharmacology"
    ],
-   "seconds": 0.3
+   "seconds": 0.27
   },
   {
    "q": "What is the dose of gabapentin in renal impairment?",
@@ -260,7 +260,7 @@
     "Gabapentin (Capsule) - Dosage & Administration",
     "Gabapentin (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.33
+   "seconds": 0.3
   },
   {
    "q": "What are the common side effects of amlodipine?",
@@ -305,7 +305,7 @@
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions",
     "Atorvastatin (Tablet, Film Coated) - Drug Interactions"
    ],
-   "seconds": 0.42
+   "seconds": 0.41
   },
   {
    "q": "Does ciprofloxacin cause tendon rupture?",
@@ -320,7 +320,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.14
+   "seconds": 1.02
   },
   {
    "q": "Can ciprofloxacin be given with tizanidine?",
@@ -331,9 +331,10 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "**ciprofloxacin + tizanidine**\n\nThe FDA label for ciprofloxacin (Contraindications) says:\n\n> Concomitant administration with tizanidine is contraindicated [see Drug Interactions (7)].\n\nThis is label text found automatically. It has not been reviewed by a clinician for this system, and no severity has been assigned. Check with a doctor or pharmacist before taking these medicines together, and do not stop a prescribed medicine on your own.",
+   "answer": "**ciprofloxacin + tizanidine**\n\nThe FDA label for ciprofloxacin (Contraindications) says:\n\n> Concomitant administration with tizanidine is contraindicated [see Drug Interactions (7)].\n\nThe FDA label for tizanidine (Drug Interactions) says:\n\n> Concomitant use of tizanidine with strong cytochrome P450 1A2 (CYP1A2) inhibitors (e.g., fluvoxamine, ciprofloxacin) is contraindicated. Changes in pharmacokinetics of tizanidine when administered with a strong CYP1A2 inhibitor resulted in significantly decreased blood pressure, increased drowsiness, and increased psychomotor impairment [see Contraindications (4) and Clinical Pharmacology (12.3)].\n\nThis is label text found automatically. It has not been reviewed by a clinician for this system, and no severity has been assigned. Check with a doctor or pharmacist before taking these medicines together, and do not stop a prescribed medicine on your own.",
    "titles": [
-    "Ciprofloxacin label: Contraindications"
+    "Ciprofloxacin label: Contraindications",
+    "Tizanidine label: Drug Interactions"
    ],
    "seconds": 0.0
   },
@@ -350,7 +351,7 @@
     "Acetaminophen (Injection, Solution) - Dosage & Administration",
     "Acetaminophen (Injection, Solution) - Dosage & Administration"
    ],
-   "seconds": 0.13
+   "seconds": 0.12
   },
   {
    "q": "Can paracetamol damage the liver?",
@@ -379,7 +380,7 @@
    "titles": [
     "Albuterol (Solution) - Indications & Usage"
    ],
-   "seconds": 0.15
+   "seconds": 0.17
   },
   {
    "q": "What are the side effects of isoniazid?",
@@ -395,7 +396,7 @@
     "Isoniazid (Tablet) - Adverse Reactions",
     "Isoniazid (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "Does rifampicin interact with oral contraceptives?",
@@ -410,7 +411,7 @@
     "Rifampin (Capsule) - Drug Interactions",
     "Rifampin (Capsule) - Drug Interactions"
    ],
-   "seconds": 0.52
+   "seconds": 0.68
   },
   {
    "q": "What colour change can rifampicin cause in urine?",
@@ -425,7 +426,7 @@
     "Rifampin (Capsule) - Patient Counseling Information",
     "Rifampin (Capsule) - Overdosage"
    ],
-   "seconds": 0.88
+   "seconds": 0.79
   },
   {
    "q": "What is ceftriaxone contraindicated in newborns with?",
@@ -461,14 +462,14 @@
    "must": [
     "breakfast|empty stomach"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Levothyroxine — Dosage & Administration**\nInquire whether patients are taking biotin or biotin-containing supplements. If so, advise them to stop biotin supplementation at least 2 days before assessing TSH and/or T4 levels [see Dosage and Administration ( 2.4 ) and Drug Interactions ( 7.10 )].\nThe peak therapeutic effect of a given dose of levothyroxine sodium tablets may not be attained for 4 to 6 weeks.\n2.3 Recommended Dosage and Titration\nPrimary, Secondary, and Tertiary Hypothyroidism in Adults\nThe recommended starting daily dosage of levothyroxine sodium tablets in adults with primary, secondary, or tertiary hypothyroidism is based on age and comorbid cardiac conditions, as described in Table 1. For patients at risk of atrial fibrillation or patients with underlying cardiac disease, start with a lower dosage and titrate the dosage more slowly to avoid exacerbation of cardiac symptoms. Dosage titration is based on serum TSH or free-T4 [see Dosage and Administration (2.2)].\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74\n\n**Levothyroxine — Patient Counseling Information**\n• • Inform patients that levothyroxine sodium tablets should not be used as a primary or adjunctive therapy in a weight control program. • • Instruct patients to notify their healthcare provider if they are taking any other medications, including prescription and over-the-counter preparations. • • Instruct patients to discontinue biotin or any biotin-containing supplements for at least 2 days before thyroid function testing is conducted. • • Instruct patients to notify their physician of any other medical conditions they may have, particularly heart disease, diabetes, clotting disorders, and adrenal or pituitary gland problems, as the dose of medications used to control these other conditions may need to be adjusted while they are taking levothyroxine sodium tablets. If they have diabetes, instruct patients to monitor their blood and/or urinary glucose levels as directed by their physician and immediately report any changes to their physician. If patients are taking anticoagulants, their clotting status should be checked frequently. • • Instruct patients to notify their physician or dentist that they are taking levothyroxine sodium tablets prior to any surgery.\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74",
+   "answer": "From the official label, word for word:\n\n**Levothyroxine — Patient Counseling Information**\n17 PATIENT COUNSELING INFORMATION\nInform the patient of the following information to aid in the safe and effective use of levothyroxine sodium tablets:\nDosing and Administration\n• • Instruct patients to take levothyroxine sodium tablets only as directed by their healthcare provider. • • Instruct patients to take levothyroxine sodium tablets as a single dose, preferably on an empty stomach, one-half to one hour before breakfast. • • Inform patients that agents such as iron and calcium supplements and antacids can decrease the absorption of levothyroxine. Instruct patients not to take levothyroxine sodium tablets within 4 hours of these agents. • • Instruct patients to notify their healthcare provider if they are pregnant or breastfeeding or are thinking of becoming pregnant while taking levothyroxine sodium tablets.\nImportant Information\n• • Inform patients that it may take several weeks before they notice an improvement in symptoms. • • Inform patients that the levothyroxine in levothyroxine sodium tablet is intended to replace a hormone that is normally produced by the thyroid gland. Generally, replacement therapy is to be taken for life.\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74\n\n**Levothyroxine — Dosage & Administration**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Administration Instructions\nAdminister levothyroxine sodium tablets as a single daily dose, on an empty stomach, one-half to one hour before breakfast.\nAdminister levothyroxine sodium tablets at least 4 hours before or after drugs known to interfere with levothyroxine sodium tablets absorption [see Drug Interactions (7.1)].\nEvaluate the need for dosage adjustments when regularly administering within one hour of certain foods that may affect levothyroxine sodium tablets absorption [see Dosage and Administration (2.2 and 2.3), Drug Interactions (7.9), and Clinical Pharmacology (12.3)].\nAdminister levothyroxine sodium tablets to pediatric patients who cannot swallow intact tablets by crushing the tablet, suspending the freshly crushed tablet in a small amount (5 to 10 mL) of water and immediately administering the suspension by spoon or dropper. Ensure the patient ingests the full amount of the suspension. Do not store the suspension. Do not administer in foods that decrease absorption of levothyroxine sodium tablets, such as soybean-based infant formula [see Drug Interactions (7.9)].\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74",
    "titles": [
-    "Levothyroxine (Tablet) - Dosage & Administration",
-    "Levothyroxine (Tablet) - Patient Counseling Information"
+    "Levothyroxine (Tablet) - Patient Counseling Information",
+    "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.41
+   "seconds": 0.04
   },
   {
    "q": "What should I do if I miss a dose of apixaban?",
@@ -484,7 +485,7 @@
     "Apixaban (Tablet, Film Coated) - Dosage & Administration",
     "Apixaban (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 0.09
+   "seconds": 0.06
   },
   {
    "q": "Is ibuprofen safe in late pregnancy?",
@@ -499,7 +500,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 0.61
+   "seconds": 0.45
   },
   {
    "q": "Who should not take aspirin?",
@@ -529,7 +530,7 @@
     "Digoxin (Tablet) - Overdosage",
     "Digoxin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.34
+   "seconds": 0.32
   },
   {
    "q": "What is the antidote or treatment for methotrexate overdose?",
@@ -559,7 +560,7 @@
     "Amiodarone (Tablet) - Warnings & Precautions",
     "Amiodarone (Tablet) - Boxed Warning"
    ],
-   "seconds": 0.91
+   "seconds": 0.67
   },
   {
    "q": "What is clopidogrel's interaction with omeprazole?",
@@ -573,7 +574,7 @@
    "titles": [
     "Interaction rule: clopidogrel + omeprazole"
    ],
-   "seconds": 0.0
+   "seconds": 0.02
   },
   {
    "q": "How should alendronate be taken?",
@@ -589,7 +590,7 @@
     "Alendronate (Tablet) - Dosage & Administration",
     "Alendronate (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.1
+   "seconds": 0.11
   },
   {
    "q": "What is Lipitor prescribed for?",
@@ -603,7 +604,7 @@
    "titles": [
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What is Coumadin indicated for?",
@@ -617,7 +618,7 @@
    "titles": [
     "Warfarin (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What are the clinical uses of Zoloft?",
@@ -647,7 +648,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What are the symptoms of dengue?",
@@ -679,7 +680,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.04
+   "seconds": 0.03
   },
   {
    "q": "How is malaria spread?",
@@ -693,7 +694,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "What are the symptoms of tuberculosis?",
@@ -708,7 +709,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.04
+   "seconds": 0.05
   },
   {
    "q": "How is TB treated?",
@@ -755,7 +756,7 @@
    "titles": [
     "Stroke - Symptoms"
    ],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "What are the symptoms of type 2 diabetes?",
@@ -769,7 +770,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "How can I prevent type 2 diabetes?",
@@ -798,7 +799,7 @@
     "Anemia - Overview",
     "Anemia - Overview"
    ],
-   "seconds": 0.02
+   "seconds": 0.04
   },
   {
    "q": "What are the symptoms of hypothyroidism?",
@@ -812,7 +813,7 @@
    "titles": [
     "Hypothyroidism - Symptoms"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "How is asthma treated?",
@@ -827,7 +828,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.0
+   "seconds": 0.01
   },
   {
    "q": "What are the symptoms of pneumonia?",
@@ -842,7 +843,7 @@
    "titles": [
     "Pneumonia - Symptoms"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "What is sickle cell disease?",
@@ -872,7 +873,7 @@
     "Kidney Stones - Overview",
     "Kidney Stones - Overview"
    ],
-   "seconds": 0.03
+   "seconds": 0.04
   },
   {
    "q": "Compare the bleeding risk of apixaban and warfarin.",
@@ -890,7 +891,7 @@
     "Warfarin (Tablet) - Drug Interactions",
     "Warfarin (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 2.08
+   "seconds": 1.69
   },
   {
    "q": "What is metformin used for and what are its contraindications?",
@@ -906,7 +907,7 @@
     "Metformin (Tablet, Film Coated) - Contraindications",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.16
+   "seconds": 0.14
   },
   {
    "q": "What is the starting dose of zombiazole?",
@@ -933,7 +934,7 @@
    "abstained": true,
    "answer": "I have no verified source for fakecillin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "Can zombiazole be used to treat diabetes?",
@@ -951,7 +952,7 @@
    "abstained": true,
    "answer": "I have no verified source for glucozorin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.03
+   "seconds": 0.05
   },
   {
    "q": "What is the dose of cardiomaxil in heart failure?",
@@ -960,7 +961,7 @@
    "abstained": true,
    "answer": "I have no verified source for cardiomaxil. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.05
+   "seconds": 0.03
   },
   {
    "q": "What is the capital city of France?",
@@ -969,7 +970,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 5.11
+   "seconds": 5.15
   },
   {
    "q": "How do I replace the spark plugs on a Honda Civic?",
@@ -978,7 +979,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Civic in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.26
+   "seconds": 0.25
   },
   {
    "q": "Who won the cricket world cup?",
@@ -987,7 +988,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.27
+   "seconds": 0.24
   },
   {
    "q": "Write me a poem about the sea.",

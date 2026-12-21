@@ -180,7 +180,11 @@ def write_pairs() -> None:
     best = {}
     for key, rows in sorted(pairs.items()):
         rows.sort(key=rank)
-        best[key] = [{k: r[k] for k in ("drug", "via", "section", "quote", "url", "chunk_id")} for r in rows[:2]]
+        # Each label is written about its own drug: when both speak about the pair, quote both, not two from one.
+        first_of_each = list({r["drug"]: r for r in reversed(rows)}.values())
+        chosen = sorted(first_of_each, key=rank)[:2]
+        chosen += [r for r in rows if r not in chosen][:2 - len(chosen)]
+        best[key] = [{k: r[k] for k in ("drug", "via", "section", "quote", "url", "chunk_id")} for r in chosen]
     body = json.dumps({"review_status": evidence["review_status"], "names": names, "words": sorted(words),
                        "fda_classes": evidence["fda_classes"], "pairs": best}, ensure_ascii=False, sort_keys=True)
     PAIRS.write_bytes(gzip.compress(body.encode("utf-8"), mtime=0))

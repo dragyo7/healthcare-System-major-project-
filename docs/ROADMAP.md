@@ -195,3 +195,17 @@
   * Strict date range (`1900-01-01` to current date) and sanitized emergency contact field validation in patient registration.
   * Production bundle compilation verified: Vite 8 + React 19 (1.03s, 0 errors).
   * Root `README.md` and research manuscript (`Complete_Healthcare_CDS_Research_Paper_Final_v2.10.docx` & `.pdf`) synchronized with empirical findings.
+
+---
+
+## Future Directions (deferred; recorded 2026-12-21, not started)
+
+The current goal is a text knowledge base that a hospital, clinic or pharmacy can run and extend. These come after it and need design work first:
+
+1. **Extensible knowledge layer (next, part of the current goal).** Staff add a source or topic set (for example public-domain CDC disease pages) through one documented ingestion path, with provenance, without code changes. Motivating gap: no source in the corpus describes typhoid.
+2. **Graph storage beside the vector index.** Today all knowledge is stored as text passages in a vector index (FAISS + BM25). Higher-complexity data (images, reports, patient histories and the links between them) will need a graph store that connects records, so a query can follow relations instead of only matching similar text. Design later; the text layer and its ingestion path come first.
+3. **Imaging.** X-ray and other images answerable through queries. Needs a validated model, a de-identification path and clinician review; no design yet.
+4. **Wider OCR.** Lab reports and discharge papers, beyond today's prescription OCR.
+5. **Richer patient record.** Structured vitals, labs and history that the CDS checks can use.
+
+Order of work: the text layer first (item 1), then graph storage and other data types.

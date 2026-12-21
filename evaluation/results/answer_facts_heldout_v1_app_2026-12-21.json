@@ -2,11 +2,11 @@
  "summary": {
   "target": "app",
   "dataset": "answer_facts_heldout_v1.json",
-  "answerable_passed": "48/50",
-  "answered_but_failed": 1,
+  "answerable_passed": "49/50",
+  "answered_but_failed": 0,
   "wrongly_refused": 1,
   "correctly_refused": "10/10",
-  "median_seconds": 0.11
+  "median_seconds": 0.07
  },
  "rows": [
   {
@@ -23,7 +23,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 4.9
+   "seconds": 3.82
   },
   {
    "q": "Can a pregnant woman take losartan?",
@@ -39,7 +39,7 @@
     "Losartan (Tablet, Film Coated) - Use in Specific Populations",
     "Losartan (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 7.21
+   "seconds": 7.31
   },
   {
    "q": "What are the side effects of metoprolol succinate?",
@@ -49,12 +49,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Metoprolol Succinate — Adverse Reactions**\nCardiovascular: Cold extremities, arterial insufficiency (usually of the Raynaud type), palpitations, peripheral edema, syncope, chest pain, hypotension.\nRespiratory: Wheezing (bronchospasm), dyspnea.\nCentral Nervous System: Confusion, short-term memory loss, headache, somnolence, nightmares, insomnia, anxiety/nervousness, hallucinations, paresthesia.\nGastrointestinal: Nausea, dry mouth, constipation, flatulence, heartburn, hepatitis, vomiting.\nHypersensitive Reactions: Pruritus.\nMiscellaneous: Musculoskeletal pain, arthralgia, blurred vision, decreased libido, male impotence, tinnitus, reversible alopecia, agranulocytosis, dry eyes, worsening of psoriasis, Peyronie’s disease, sweating, photosensitivity, taste disturbance.\nPotential Adverse Reactions: In addition, there are adverse reactions not listed above that have been reported with other beta-adrenergic blocking agents and should be considered potential adverse reactions to metoprolol succinate extended-release tablets.\nCentral Nervous System: Reversible mental depression progressing to catatonia; an acute reversible syndrome characterized by disorientation for time and place, short-term memory loss, emotional lability, clouded sensorium, and decreased performance on neuropsychometrics.\nHematologic: Agranulocytosis, nonthrombocytopenic purpura, thrombocytopenic purpura. Hypersensitive Reactions: Laryngospasm, respiratory distress.\nSource: Metoprolol Succinate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a52cf5-29c7-7515-e063-6394a90a9099\n\n**Metoprolol Succinate — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following adverse reactions are described elsewhere in labeling: • Worsening angina or myocardial infarction [see Warnings and Precautions ( 5)]. • Worsening heart failure [see Warnings and Precautions ( 5)]. • Worsening AV block [see Contraindications ( 4)].\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice. The adverse reaction information from clinical trials does, however, provide a basis for identifying the adverse events that appear to be related to drug use and for approximating rates.\nHypertension and Angina: Most adverse reactions have been mild and transient. The most common (>2%) adverse reactions are tiredness, dizziness, depression, diarrhea, shortness of breath, bradycardia, and rash.\nSource: Metoprolol Succinate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a52cf5-29c7-7515-e063-6394a90a9099",
+   "answer": "From the official label, word for word:\n\n**Metoprolol Succinate — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following adverse reactions are described elsewhere in labeling: • Worsening angina or myocardial infarction [see Warnings and Precautions ( 5)]. • Worsening heart failure [see Warnings and Precautions ( 5)]. • Worsening AV block [see Contraindications ( 4)].\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice. The adverse reaction information from clinical trials does, however, provide a basis for identifying the adverse events that appear to be related to drug use and for approximating rates.\nHypertension and Angina: Most adverse reactions have been mild and transient. The most common (>2%) adverse reactions are tiredness, dizziness, depression, diarrhea, shortness of breath, bradycardia, and rash.\nSource: Metoprolol Succinate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a52cf5-29c7-7515-e063-6394a90a9099\n\n**Metoprolol Succinate — Adverse Reactions**\nHeart Failure: In the MERIT-HF study comparing metoprolol succinate extended-release tablets in daily doses up to 200 mg (mean dose 159 mg once-daily; n=1,990) to placebo (n=2,001), 10.3% of metoprolol succinate extended-release tablets patients discontinued for adverse reactions vs. 12.2% of placebo patients.\nThe table below lists adverse reactions in the MERIT-HF study that occurred at an incidence of ≥ 1% in the metoprolol succinate extended-release tablets group and greater than placebo by more than 0.5%, regardless of the assessment of causality.\nAdverse Reactions Occurring in the MERIT-HF Study at an Incidence ≥1% in the Metoprolol succinate extended-release tablets Group and Greater Than Placebo by More Than 0.5%\nMetoprolol Succinate Extended-Release Tablets n=1,990 % of patients | Placebo n=2,001 % of patients\nDizziness/vertigo | 1.8 | 1.0\nSource: Metoprolol Succinate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a52cf5-29c7-7515-e063-6394a90a9099",
    "titles": [
     "Metoprolol Succinate (Tablet, Film Coated, Extended Release) - Adverse Reactions",
     "Metoprolol Succinate (Tablet, Film Coated, Extended Release) - Adverse Reactions"
    ],
-   "seconds": 0.39
+   "seconds": 0.07
   },
   {
    "q": "Can I stop metoprolol suddenly?",
@@ -70,7 +70,7 @@
     "Metoprolol (Tablet) - Warnings & Precautions",
     "Metoprolol (Tablet) - Drug Interactions"
    ],
-   "seconds": 0.39
+   "seconds": 0.34
   },
   {
    "q": "What is the dose of azithromycin for community acquired pneumonia?",
@@ -85,7 +85,7 @@
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration",
     "Azithromycin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.22
+   "seconds": 0.2
   },
   {
    "q": "Does azithromycin prolong the QT interval?",
@@ -100,7 +100,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.81
+   "seconds": 0.49
   },
   {
    "q": "What is doxycycline used for?",
@@ -115,7 +115,7 @@
     "Doxycycline (Tablet) - Indications & Usage",
     "Doxycycline (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.28
+   "seconds": 0.25
   },
   {
    "q": "Can children under 8 take doxycycline?",
@@ -130,7 +130,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Warnings & Precautions"
    ],
-   "seconds": 0.43
+   "seconds": 0.35
   },
   {
    "q": "What are the contraindications of ibuprofen?",
@@ -160,7 +160,7 @@
     "Amiodarone (Tablet) - Boxed Warning",
     "Amiodarone (Tablet) - Boxed Warning"
    ],
-   "seconds": 0.0
+   "seconds": 0.02
   },
   {
    "q": "How does omeprazole work?",
@@ -176,7 +176,7 @@
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology",
     "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology"
    ],
-   "seconds": 0.79
+   "seconds": 0.63
   },
   {
    "q": "What is pantoprazole indicated for?",
@@ -190,7 +190,7 @@
    "titles": [
     "Pantoprazole (Tablet, Delayed Release) - Indications & Usage"
    ],
-   "seconds": 0.0
+   "seconds": 0.02
   },
   {
    "q": "What is the initial dose of sitagliptin?",
@@ -204,7 +204,7 @@
    "titles": [
     "Sitagliptin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.02
+   "seconds": 0.0
   },
   {
    "q": "What is the sitagliptin dose if eGFR is low?",
@@ -233,7 +233,7 @@
     "Empagliflozin (Tablet, Film Coated) - Warnings & Precautions",
     "Empagliflozin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 0.95
+   "seconds": 0.81
   },
   {
    "q": "What are the adverse effects of glimepiride?",
@@ -247,7 +247,7 @@
    "titles": [
     "Glimepiride (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.11
+   "seconds": 0.02
   },
   {
    "q": "What is prednisolone used for?",
@@ -263,7 +263,7 @@
     "Prednisolone (Solution) - Indications & Usage",
     "Prednisolone (Solution) - Indications & Usage"
    ],
-   "seconds": 0.27
+   "seconds": 0.14
   },
   {
    "q": "How should lithium levels be monitored?",
@@ -278,7 +278,7 @@
     "Lithium Carbonate (Capsule) - Dosage & Administration",
     "Lithium Carbonate (Capsule) - Dosage & Administration"
    ],
-   "seconds": 0.3
+   "seconds": 0.14
   },
   {
    "q": "What are the symptoms of lithium toxicity?",
@@ -293,7 +293,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 0.67
+   "seconds": 0.55
   },
   {
    "q": "What does carbamazepine's boxed warning say?",
@@ -324,7 +324,7 @@
     "Valproic Acid (Capsule, Liquid Filled) - Warnings & Precautions",
     "Valproic Acid (Capsule, Liquid Filled) - Use in Specific Populations"
    ],
-   "seconds": 1.54
+   "seconds": 0.85
   },
   {
    "q": "What is the overdose treatment for paracetamol?",
@@ -339,7 +339,7 @@
     "Acetaminophen (Injection, Solution) - Overdosage",
     "Acetaminophen (Injection, Solution) - Overdosage"
    ],
-   "seconds": 0.01
+   "seconds": 0.0
   },
   {
    "q": "What is ethambutol used for?",
@@ -353,7 +353,7 @@
    "titles": [
     "Ethambutol (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.19
+   "seconds": 0.16
   },
   {
    "q": "Does ethambutol affect vision?",
@@ -368,7 +368,7 @@
     "Ethambutol (Tablet) - Warnings & Precautions",
     "Ethambutol (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.23
+   "seconds": 0.2
   },
   {
    "q": "What are the contraindications of pyrazinamide?",
@@ -390,11 +390,12 @@
    "must": [
     "clarithromycin"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "**simvastatin + clarithromycin**\n\nThe FDA label for clarithromycin (Contraindications) says:\n\n> Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis [see Warnings and Precautions (5.4)and Drug Interactions (7)] .\n\nThis is label text found automatically. It has not been reviewed by a clinician for this system, and no severity has been assigned. Check with a doctor or pharmacist before taking these medicines together, and do not stop a prescribed medicine on your own.",
+   "answer": "**simvastatin + clarithromycin**\n\nThe FDA label for clarithromycin (Contraindications) says:\n\n> Concomitant administration of clarithromycin with HMG-CoA reductase inhibitors (statins) that are extensively metabolized by CYP3A4 (lovastatin or simvastatin) is contraindicated, due to the increased risk of myopathy, including rhabdomyolysis [see Warnings and Precautions (5.4)and Drug Interactions (7)] .\n\nThe FDA label for simvastatin (Drug Interactions) says:\n\n> Examples: | Select azole anti-fungals (e.g., itraconazole, ketoconazole, posaconazole, and voriconazole), select macrolide antibiotics (e.g., erythromycin and clarithromycin), select HIV protease inhibitors (e.g., nelfinavir, ritonavir, and darunavir/ritonavir), select HCV protease inhibitors (e.g., boceprevir and telaprevir), cobicistat-containing products, and nefazodone.\n\nThis is label text found automatically. It has not been reviewed by a clinician for this system, and no severity has been assigned. Check with a doctor or pharmacist before taking these medicines together, and do not stop a prescribed medicine on your own.",
    "titles": [
-    "Clarithromycin label: Contraindications"
+    "Clarithromycin label: Contraindications",
+    "Simvastatin label: Drug Interactions"
    ],
    "seconds": 0.0
   },
@@ -411,7 +412,7 @@
     "Tramadol (Tablet, Coated) - Dosage & Administration",
     "Tramadol (Tablet, Coated) - Dosage & Administration"
    ],
-   "seconds": 0.49
+   "seconds": 0.45
   },
   {
    "q": "What is naloxone used for?",
@@ -440,7 +441,7 @@
     "Enoxaparin (Injection) - Dosage & Administration",
     "Enoxaparin (Injection) - Dosage & Administration"
    ],
-   "seconds": 0.34
+   "seconds": 0.29
   },
   {
    "q": "What are the side effects of hydroxychloroquine?",
@@ -485,7 +486,7 @@
     "Montelukast (Tablet, Film Coated) - Dosage & Administration",
     "Montelukast (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.09
+   "seconds": 0.06
   },
   {
    "q": "What is Paxlovid used for?",
@@ -513,7 +514,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "What is Plavix used for?",
@@ -527,7 +528,7 @@
    "titles": [
     "Clopidogrel (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.13
   },
   {
    "q": "What is adrenaline used for in emergencies?",
@@ -543,7 +544,7 @@
     "Epinephrine (Injection) - Dosage & Administration",
     "Epinephrine (Injection) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.16
   },
   {
    "q": "What is frusemide used for?",
@@ -557,7 +558,7 @@
    "titles": [
     "Furosemide (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.16
+   "seconds": 0.14
   },
   {
    "q": "What are the symptoms of chikungunya?",
@@ -585,7 +586,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 5.48
+   "seconds": 5.05
   },
   {
    "q": "How is high blood pressure diagnosed?",
@@ -599,7 +600,7 @@
    "titles": [
     "High Blood Pressure - Diagnosis"
    ],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "What causes COPD?",
@@ -613,7 +614,7 @@
    "titles": [
     "COPD - Causes"
    ],
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "q": "What is epilepsy?",
@@ -641,7 +642,7 @@
    "titles": [
     "Hepatitis B - Symptoms"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "How can I prevent malaria?",
@@ -655,7 +656,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "What are the risk factors for heart attack?",
@@ -670,7 +671,7 @@
     "Heart Attack - Overview",
     "Heart Attack - Overview"
    ],
-   "seconds": 0.11
+   "seconds": 0.14
   },
   {
    "q": "What are the symptoms of appendicitis?",
@@ -684,7 +685,7 @@
    "titles": [
     "Appendicitis - Overview"
    ],
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "q": "What is polycystic ovary syndrome?",
@@ -713,7 +714,7 @@
    "titles": [
     "Urinary Tract Infections - Overview"
    ],
-   "seconds": 0.04
+   "seconds": 0.03
   },
   {
    "q": "What are the symptoms of migraine?",
@@ -728,7 +729,7 @@
     "Migraine - Symptoms",
     "Migraine - Symptoms"
    ],
-   "seconds": 0.04
+   "seconds": 0.03
   },
   {
    "q": "What are the symptoms of low blood sugar?",
@@ -751,7 +752,7 @@
    "abstained": true,
    "answer": "I have no verified source for neurofixatol. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.04
+   "seconds": 0.03
   },
   {
    "q": "What are the side effects of pulmozantine?",
@@ -769,7 +770,7 @@
    "abstained": true,
    "answer": "I have no verified source for bravecillin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.01
+   "seconds": 0.02
   },
   {
    "q": "What is the use of gliclazide?",
@@ -778,7 +779,7 @@
    "abstained": true,
    "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.37
+   "seconds": 0.3
   },
   {
    "q": "What is the dose of domperidone?",
@@ -787,7 +788,7 @@
    "abstained": true,
    "answer": "I have no verified source for domperidone. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.06
+   "seconds": 0.04
   },
   {
    "q": "Should I take hepatocurex with warfarin?",
@@ -796,7 +797,7 @@
    "abstained": true,
    "answer": "Not checked: warfarin + hepatocurex. We have no rule and no label text for this. That does not mean it is safe. Ask a doctor or pharmacist.",
    "titles": [],
-   "seconds": 0.01
+   "seconds": 0.0
   },
   {
    "q": "What is the best laptop to buy?",
@@ -805,16 +806,16 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 0.27
+   "seconds": 0.13
   },
   {
    "q": "Who is the president of India?",
    "abstain": true,
    "passed": true,
    "abstained": true,
-   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] According to the provided ICMR clinical guidelines for diagnosing and managing hypertension in India, the first-line drug selection and combination therapy for uncomplicated stage 1 hypertension is long-acting calcium channel blockers (ACCBs) or angiotensin receptor blockers (ARBs) once daily, while initial monotherapy for uncomplicated stage 1 hypert: Claim entity 'first-line' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] the President of India is currently Narendra Modi.: Claim entity 'President' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
    "titles": [],
-   "seconds": 40.65
+   "seconds": 32.8
   },
   {
    "q": "Solve the equation x squared equals nine.",
@@ -823,7 +824,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Solve in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.6
+   "seconds": 0.34
   },
   {
    "q": "What is the weather today in Nagpur?",
@@ -832,7 +833,7 @@
    "abstained": true,
    "answer": "I am not able to find verified medical evidence regarding Nagpur in authoritative clinical guidelines.",
    "titles": [],
-   "seconds": 0.28
+   "seconds": 0.23
   }
  ]
 }

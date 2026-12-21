@@ -2,11 +2,11 @@
  "summary": {
   "target": "app",
   "dataset": "answer_facts_side_effects_v1.json",
-  "answerable_passed": "18/20",
-  "answered_but_failed": 2,
+  "answerable_passed": "20/20",
+  "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "0/0",
-  "median_seconds": 0.09
+  "median_seconds": 0.06
  },
  "rows": [
   {
@@ -22,7 +22,7 @@
     "Amlodipine (Tablet) - Adverse Reactions",
     "Amlodipine (Tablet) - Adverse Reactions"
    ],
-   "seconds": 10.74
+   "seconds": 10.36
   },
   {
    "q": "What are the common side effects of metformin?",
@@ -36,7 +36,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 0.07
+   "seconds": 0.04
   },
   {
    "q": "What adverse reactions does atorvastatin cause?",
@@ -51,7 +51,7 @@
     "Atorvastatin (Tablet, Film Coated) - Adverse Reactions",
     "Atorvastatin (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 0.09
+   "seconds": 0.05
   },
   {
    "q": "lisinopril side effects",
@@ -66,7 +66,7 @@
     "Lisinopril (Tablet) - Adverse Reactions",
     "Lisinopril (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.32
+   "seconds": 0.09
   },
   {
    "q": "What are the side effects of sertraline?",
@@ -111,7 +111,7 @@
     "Losartan (Tablet, Film Coated) - Patient Information",
     "Losartan (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.08
+   "seconds": 0.09
   },
   {
    "q": "amoxicillin side effects",
@@ -141,7 +141,7 @@
     "Gabapentin (Capsule) - Patient Information",
     "Gabapentin (Capsule) - Adverse Reactions"
    ],
-   "seconds": 0.16
+   "seconds": 0.11
   },
   {
    "q": "What are the common side effects of metoprolol?",
@@ -156,7 +156,7 @@
     "Metoprolol (Tablet) - Adverse Reactions",
     "Metoprolol (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.37
+   "seconds": 0.06
   },
   {
    "q": "What adverse reactions does warfarin cause?",
@@ -194,14 +194,14 @@
    "must": [
     "somnolence|drows"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Cetirizine — Adverse Reactions**\nPost-Marketing Experience\nIn the post-marketing period, the following additional rare, but potentially severe adverse events have been reported: aggressive reaction, anaphylaxis, cholestasis, convulsions, glomerulonephritis, hallucinations, hemolytic anemia, hepatitis, orofacial dyskinesia, severe hypotension, stillbirth, suicidal ideation, suicide, thrombocytopenia, acute generalized exanthematous pustulosis (AGEP) and new onset pruritis-pruritis within a few days after discontinuation of cetirizine, usually after long-term use (e.g., months to years) of cetirizine.\nSource: Cetirizine Hydrochloride Padagis Israel Pharmaceuticals Ltd, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f47dbc5-dfb4-425c-9fe4-777fa3c4e72e\n\n**Cetirizine — Adverse Reactions**\nPsychiatric: abnormal thinking, agitation, amnesia, anxiety, decreased libido, depersonalization, depression, emotional lability, euphoria, impaired concentration, insomnia, nervousness, paroniria, sleep disorder.\nRespiratory System: bronchitis, dyspnea, hyperventilation, increased sputum, pneumonia, respiratory disorder, rhinitis, sinusitis, upper respiratory tract infection.\nReproductive: dysmenorrhea, female breast pain, intermenstrual bleeding, leukorrhea, menorrhagia, vaginitis.\nReticuloendothelial: lymphadenopathy.\nSkin: acne, alopecia, angioedema, bullous eruption, dermatitis, dry skin, eczema, erythematous rash, furunculosis, hyperkeratosis, hypertrichosis, increased sweating, maculopapular rash, photosensitivity reaction, photosensitivity toxic reaction, pruritus, purpura, rash, seborrhea, skin disorder, skin nodule, urticaria.\nSpecial Senses: parosmia, taste loss, taste perversion.\nVision: blindness, conjunctivitis, eye pain, glaucoma, loss of accommodation, ocular hemorrhage, xerophthalmia.\nBody as a Whole: accidental injury, asthenia, back pain, chest pain, enlarged abdomen, face edema, fever, generalized edema, hot flashes, increased weight, leg edema, malaise, nasal polyp, pain, pallor, periorbital edema, peripheral edema, rigors.\nOccasional instances of transient, reversible hepatic transaminase elevations have occurred during cetirizine therapy. Hepatitis with significant transaminase elevation and elevated bilirubin in association with the use of cetirizine hydrochloride has been reported.\nSource: Cetirizine Hydrochloride Padagis Israel Pharmaceuticals Ltd, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f47dbc5-dfb4-425c-9fe4-777fa3c4e72e",
+   "answer": "From the official label, word for word:\n\n**Cetirizine — Adverse Reactions**\nVomiting | 1.0% | 2.5% | 2.3%\nThe following events were observed infrequently (less than 2%), in either 3982 adults and children 12 years and older or in 659 pediatric patients aged 6 to 11 years who received cetirizine hydrochloride in U.S. trials, including an open adult study of six months duration. A causal relationship of these infrequent events with cetirizine hydrochloride administration has not been established.\nAutonomic Nervous System: anorexia, flushing, increased salivation, urinary retention.\nCardiovascular: cardiac failure, hypertension, palpitation, tachycardia.\nCentral and Peripheral Nervous Systems: abnormal coordination, ataxia, confusion, dysphonia, hyperesthesia, hyperkinesia, hypertonia, hypoesthesia, leg cramps, migraine, myelitis, paralysis, paresthesia, ptosis, syncope, tremor, twitching, vertigo, visual field defect.\nGastrointestinal: abnormal hepatic function, aggravated tooth caries, constipation, dyspepsia, eructation, flatulence, gastritis, hemorrhoids, increased appetite, melena, rectal hemorrhage, stomatitis including ulcerative stomatitis, tongue discoloration, tongue edema.\nGenitourinary: cystitis, dysuria, hematuria, micturition frequency, polyuria, urinary incontinence, urinary tract infection.\nHearing and Vestibular: deafness, earache, ototoxicity, tinnitus.\nMetabolic/Nutritional: dehydration, diabetes mellitus, thirst.\nMusculoskeletal: arthralgia, arthritis, arthrosis, muscle weakness, myalgia.\nSource: Cetirizine Hydrochloride Padagis Israel Pharmaceuticals Ltd, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f47dbc5-dfb4-425c-9fe4-777fa3c4e72e\n\n**Cetirizine — Adverse Reactions**\nThe majority of adverse reactions reported in pediatric patients aged 2 to 11 years with cetirizine hydrochloride were mild or moderate. In placebo-controlled trials, the incidence of discontinuations due to adverse reactions in pediatric patients receiving up to 10 mg of cetirizine hydrochloride was uncommon (0.4% on cetirizine hydrochloride vs. 1.0% on placebo).\nTable 1 lists adverse experiences which were reported for cetirizine hydrochloride 5 and 10 mg in pediatric patients aged 6 to 11 years in placebo-controlled clinical trials in the United States and were more common with cetirizine hydrochloride than placebo. Of these, abdominal pain was considered treatment-related and somnolence appeared to be dose-related, 1.3% in placebo, 1.9% at 5 mg and 4.2% at 10 mg. The adverse experiences reported in pediatric patients aged 2 to 5 years in placebo-controlled trials were qualitatively similar in nature and generally similar in frequency to those reported in trials with children aged 6 to 11 years.\nSource: Cetirizine Hydrochloride Padagis Israel Pharmaceuticals Ltd, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f47dbc5-dfb4-425c-9fe4-777fa3c4e72e",
    "titles": [
     "Cetirizine (Solution) - Adverse Reactions",
     "Cetirizine (Solution) - Adverse Reactions"
    ],
-   "seconds": 0.47
+   "seconds": 0.11
   },
   {
    "q": "What are the common side effects of ibuprofen?",
@@ -211,12 +211,12 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Ibuprofen — Patient Information**\nNSAIDs can cause serious side effects, including:\nSee “What is the most important information I should know about medicines called Nonsteroidal Anti-Inflammatory Drugs (NSAIDs)?\"\n• • new or worse high blood pressure • • heart failure • • liver problems including liver failure • • kidney problems including kidney failure • • low red blood cells (anemia) • • life-threatening skin reactions • • life-threatening allergic reactions • • Other side effects of NSAIDs include:stomach pain, constipation, diarrhea, gas, heartburn, nausea, vomiting, and dizziness.\nGet emergency help right away if you get any of the following symptoms: • • shortness of breath or trouble breathing • • chest pain • • weakness in one part or side of your body • • slurred speech • • swelling of the face or throat\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Patient Information**\nStop taking your NSAID and call your healthcare provider right away if you get any of the following symptoms: • • nausea • • more tired or weaker than usual • • diarrhea • • itching • • your skin or eyes look yellow • • indigestion or stomach pain • • flu-like symptoms • • vomit blood • • there is blood in your bowel movement or it is black and sticky like tar • • unusual weight gain • • skin rash or blisters with fever • • swelling of the arms, legs, hands and feet\nIf you take too much of your NSAID, call your healthcare provider or get medical help right away.\nThese are not all the possible side effects of NSAIDs. For more information, ask your healthcare provider or pharmacist about NSAIDs.\nCall your doctor for medical advice about side effects. You may report side effects to Time-Cap Labs, Inc. at 1-877-376-4271 and/or to FDA at 1-800-FDA-1088.\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+   "answer": "From the official label, word for word:\n\n**Ibuprofen — Adverse Reactions**\nReported side effects were higher at doses of 3200 mg/day than at doses of 2400 mg or less per day in clinical trials of patients with rheumatoid arthritis . The increases in incidence were slight and still within the ranges reported in the table.\nIncidence Greater than 1%(but less than 3%) probable casual Relationship | Precise Incidence Unknown (but less than 1%) probable Casual Relationship* | Precise Incidence Unknown (but less than 1%) Casual Relationship Unknown*\nGASTROINTESTINAL Nausea†, epigastric paint†, heartburn, diarrhea, abdominal distress, nausea and vomiting, indigestion, constipation, abdominal cramps or Pain, fullness of GI tract (bloating and flatulence) | Gastric or duodenal ulcer with bleeding and/or perforation, gastrointestinal hemorrhage, melena, gastritis, hepatitis, jaundice, abnormal liver function tests; pancreatitis\nCENTRAL NERVOUS SYSTEM Dizziness†, headache, nervousness | Depression, insomnia, confusion, emotional liability, somnolence, aseptic meningitis with fever and coma (see PRECAUTIONS ) | Paresthesias, hallucinations, dream abnormalities, pseudo-tumor cerebri\nDERMATOLOGIC Rash† (including maculopapular type), pruritis | Vesiculobullous eruptions, urticaria, erythema multiforme, Stevens-Johnson syndrome, alopecia | Toxic epidermal necrolysis, photoallergic skin reactions\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Adverse Reactions**\nADVERSE REACTIONS\nThe most frequent type of adverse reaction occurring with ibuprofen tablets is gastrointestinal . In controlled clinical trials the percentage of patients reporting one or more gastrointestinal complaints ranged from 4% to 16%.\nIn controlled studies when ibuprofen tablets were compared to aspirin and indomethacin in equally effective doses, the overall incidence of gastrointestinal complaints was about half that seen in either the aspirin- or indomethacin-treated patients.\nAdverse reactions observed during controlled clinical trials at an incidence greater than 1% are listed in the table. Those reactions listed in Column one encompass observations in approximately 3,000 patients. More than 500 of these patients were treated for periods of at least 54 weeks.\nStill other reactions occurring less frequently than 1 in 100 were reported in controlled clinical trials and from marketing experience. These reactions have been divided into two categories: Column two of the table lists reactions with therapy with ibuprofen tablets where the probability of a causal relationship exists: for the reactions in Column three, a causal relationship with ibuprofen tablets has not been established.\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
    "titles": [
-    "Ibuprofen (Tablet, Film Coated) - Patient Information",
-    "Ibuprofen (Tablet, Film Coated) - Patient Information"
+    "Ibuprofen (Tablet, Film Coated) - Adverse Reactions",
+    "Ibuprofen (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.95
+   "seconds": 0.05
   },
   {
    "q": "What adverse reactions does prednisone cause?",
@@ -224,14 +224,15 @@
    "must": [
     "fluid retention"
    ],
-   "passed": false,
+   "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Prednisone — Adverse Reactions**\nADVERSE REACTIONS\n(listed alphabetically, under each subsection)\nThe following adverse reactions have been reported with prednisone or other corticosteroids:\nAllergic Reactions\nanaphylactoid or hypersensitivity reactions, anaphylaxis, angioedema.\nCardiovascular System\nbradycardia, cardiac arrest, cardiac arrhythmias, cardiac enlargement, circulatory collapse, congestive heart failure, ECG changes caused by potassium deficiency, edema, fat embolism, hypertension or aggravation of hypertension, hypertrophic cardiomyopathy in premature infants, myocardial rupture following recent myocardial infarction (see WARNINGS : Cardio-Renal ), necrotizing angiitis, pulmonary edema, syncope, tachycardia, thromboembolism, thrombophlebitis, vasculitis.\nDermatologic\nacne, acneiform eruptions, allergic dermatitis, alopecia, angioedema, angioneurotic edema, atrophy and thinning of skin, dry scaly skin, ecchymoses and petechiae (bruising), erythema, facial edema, hirsutism, impaired wound healing, increased sweating, Karposi’s sarcoma (see PRECAUTIONS: General Precautions), lupus erythematosus-like lesions, perineal irritation, purpura, rash, striae, subcutaneous fat atrophy, suppression of reactions to skin tests, striae, telangiectasis, thin fragile skin, thinning scalp hair, urticaria.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5\n\n**Prednisone — Adverse Reactions**\nGastrointestinal\nabdominal distention, abdominal pain, anorexia which may result in weight loss, constipation, diarrhea, elevation in serum liver enzyme levels (usually reversible upon discontinuation), gastric irritation, hepatomegaly, increased appetite and weight gain, nausea, oropharyngeal candidiasis, pancreatitis, peptic ulcer with possible perforation and hemorrhage, perforation of the small and large intestine (particularly in patients with inflammatory bowel disease), ulcerative esophagitis, vomiting.\nHematologic\nanemia, neutropenia (including febrile neutropenia).\nMetabolic\nnegative nitrogen balance due to protein catabolism.\nMusculoskeletal\narthralgias, aseptic necrosis of femoral and humeral heads, increase risk of fracture, loss of muscle mass, muscle weakness, myalgias, osteopenia, osteoporosis (see PRECAUTIONS : Musculoskeletal ), pathologic fracture of long bones, steroid myopathy, tendon rupture (particularly of the Achilles tendon), vertebral compression fractures.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5",
+   "answer": "From the official label, word for word:\n\n**Prednisone — Adverse Reactions**\nADVERSE REACTIONS\n(listed alphabetically, under each subsection)\nThe following adverse reactions have been reported with prednisone or other corticosteroids:\nAllergic Reactions\nanaphylactoid or hypersensitivity reactions, anaphylaxis, angioedema.\nCardiovascular System\nbradycardia, cardiac arrest, cardiac arrhythmias, cardiac enlargement, circulatory collapse, congestive heart failure, ECG changes caused by potassium deficiency, edema, fat embolism, hypertension or aggravation of hypertension, hypertrophic cardiomyopathy in premature infants, myocardial rupture following recent myocardial infarction (see WARNINGS : Cardio-Renal ), necrotizing angiitis, pulmonary edema, syncope, tachycardia, thromboembolism, thrombophlebitis, vasculitis.\nDermatologic\nacne, acneiform eruptions, allergic dermatitis, alopecia, angioedema, angioneurotic edema, atrophy and thinning of skin, dry scaly skin, ecchymoses and petechiae (bruising), erythema, facial edema, hirsutism, impaired wound healing, increased sweating, Karposi’s sarcoma (see PRECAUTIONS: General Precautions), lupus erythematosus-like lesions, perineal irritation, purpura, rash, striae, subcutaneous fat atrophy, suppression of reactions to skin tests, striae, telangiectasis, thin fragile skin, thinning scalp hair, urticaria.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5\n\n**Prednisone — Adverse Reactions**\nEndocrine\nAdrenal insufficiency-greatest potential caused by high potency glucocorticoids with long duration of action (associated symptoms include; arthralgias, buffalo hump, dizziness, life-threatening hypotension, nausea, severe tiredness or weakness), amenorrhea, postmenopausal bleeding or other menstrual irregularities, decreased carbohydrate and glucose tolerance, development of cushingoid state, diabetes mellitus (new onset or manifestations of latent), glycosuria, hyperglycemia, hypertrichosis, hyperthyroidism (see WARNINGS : Endocrine ), hypothyroidism, increased requirements for insulin or oral hypoglycemic agents in diabetics, lipids abnormal, moon face, negative nitrogen balance caused by protein catabolism, secondary adrenocortical and pituitary unresponsiveness (particularly in times of stress, as in trauma, surgery or illness) (see WARNINGS : Endocrine ), suppression of growth in pediatric patients.\nFluid and Electrolyte Disturbances\ncongestive heart failure in susceptible patients, fluid retention, hypokalemia, hypokalemic alkalosis, metabolic alkalosis, hypotension or shock-like reaction, potassium loss, sodium retention with resulting edema.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5\n\n**Prednisone — Adverse Reactions**\nGastrointestinal\nabdominal distention, abdominal pain, anorexia which may result in weight loss, constipation, diarrhea, elevation in serum liver enzyme levels (usually reversible upon discontinuation), gastric irritation, hepatomegaly, increased appetite and weight gain, nausea, oropharyngeal candidiasis, pancreatitis, peptic ulcer with possible perforation and hemorrhage, perforation of the small and large intestine (particularly in patients with inflammatory bowel disease), ulcerative esophagitis, vomiting.\nHematologic\nanemia, neutropenia (including febrile neutropenia).\nMetabolic\nnegative nitrogen balance due to protein catabolism.\nMusculoskeletal\narthralgias, aseptic necrosis of femoral and humeral heads, increase risk of fracture, loss of muscle mass, muscle weakness, myalgias, osteopenia, osteoporosis (see PRECAUTIONS : Musculoskeletal ), pathologic fracture of long bones, steroid myopathy, tendon rupture (particularly of the Achilles tendon), vertebral compression fractures.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5",
    "titles": [
+    "Prednisone (Tablet) - Adverse Reactions",
     "Prednisone (Tablet) - Adverse Reactions",
     "Prednisone (Tablet) - Adverse Reactions"
    ],
-   "seconds": 0.46
+   "seconds": 0.02
   },
   {
    "q": "furosemide side effects",
@@ -256,12 +257,11 @@
    ],
    "passed": true,
    "abstained": false,
-   "answer": "From the official label, word for word:\n\n**Clopidogrel — Patient Information**\nWhat are the possible side effects of clopidogrel tablets?\nClopidogrel tablets can cause serious side effects including: • • See \"What is the most important information I should know about clopidogrel tablets?\" • • A blood clotting problem called Thrombotic Thrombocytopenic Purpura (TTP). TTP can happen with clopidogrel, sometimes after a short time (less than 2 weeks). TTP is a blood clotting problem where blood clots form in blood vessels; and can happen anywhere in the body. TTP needs to be treated in a hospital right away because it may cause death. Get medical help right away if you have any of these symptoms and they cannot be explained by another medical condition: • o purplish spots (called purpura) on the skin or in the mouth (mucous membranes) due to bleeding under the skin • o your skin or the whites of your eyes are yellow (jaundice) • o you feel tired or weak • o your skin looks very pale • o fever • o fast heart rate or feeling short of breath\nSource: Clopidogrel Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cd07a3c-9673-4aa0-b76a-d79df2399ee1\n\n**Clopidogrel — Patient Information**\n• o headache • o speech changes • o confusion • o coma • o stroke • o seizure • o low amount of urine, or urine that is pink or has blood in it • o stomach area (abdominal) pain • o nausea, vomiting, or diarrhea • o vision changes • o persistent low blood sugar symptoms\nTell your doctor if you have any side effect that bothers you or that does not go away.\nTell your doctor if you develop an allergic reaction including skin reactions while taking clopidogrel tablets.\nThese are not all the possible side effects of clopidogrel tablets. For more information, ask your doctor or pharmacist.\nCall your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.\nHow should I store clopidogrel tablets?\n• • Store clopidogrel tablets at 59°F to 86°F (15°C to 30°C). Protect from moisture.\nKeep clopidogrel tablets and all medicines out of the reach of children.\nSource: Clopidogrel Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cd07a3c-9673-4aa0-b76a-d79df2399ee1",
+   "answer": "From the official label, word for word:\n\n**Clopidogrel — Adverse Reactions**\nCURE\nIn CURE, clopidogrel use with aspirin was associated with an increase in major bleeding (primarily gastrointestinal and at puncture sites) compared to placebo with aspirin (see Table 1). The incidence of intracranial hemorrhage (0.1%) and fatal bleeding (0.2%) were the same in both groups. Other bleeding events that were reported more frequently in the clopidogrel group were epistaxis, hematuria, and bruise.\nThe overall incidence of bleeding is described in Table 1.\nTable 1: CURE Incidence of Bleeding Complications (% patients)\nEvent | Clopidogrel (+aspirin) (n=6,259) | Placebo (+ aspirin) (n=6,303)\nMajor bleeding* | 3.7 | 2.7\nLife-threatening bleeding | 2.2 | 1.8\nFatal | 0.2 | 0.2\n5 g/dL hemoglobin drop | 0.9 | 0.9\nRequiring surgical intervention | 0.7 | 0.7\nHemorrhagic strokes | 0.1 | 0.1\nRequiring inotropes | 0.5 | 0.5\nRequiring transfusion (≥4 units) | 1.2 | 1\nOther major bleeding | 1.6 | 1\nSignificantly disabling | 0.4 | 0.3\nIntraocular bleeding with significant loss of vision | 0.05 | 0.03\nSource: Clopidogrel Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cd07a3c-9673-4aa0-b76a-d79df2399ee1",
    "titles": [
-    "Clopidogrel (Tablet, Film Coated) - Patient Information",
-    "Clopidogrel (Tablet, Film Coated) - Patient Information"
+    "Clopidogrel (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.65
+   "seconds": 0.03
   },
   {
    "q": "What are the common side effects of montelukast?",
@@ -276,7 +276,7 @@
     "Montelukast (Tablet, Film Coated) - Patient Information",
     "Montelukast (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.09
+   "seconds": 0.06
   },
   {
    "q": "What adverse reactions does pantoprazole cause?",
@@ -305,7 +305,7 @@
     "Azithromycin (Tablet, Film Coated) - Patient Information",
     "Azithromycin (Tablet, Film Coated) - Adverse Reactions"
    ],
-   "seconds": 0.06
+   "seconds": 0.07
   }
  ]
 }

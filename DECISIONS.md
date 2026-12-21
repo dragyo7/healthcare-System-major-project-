@@ -2545,3 +2545,20 @@
 - **Decision**: run `npm audit fix` without `--force` in all three, which only moves packages within their declared version ranges. Only the three lockfiles change.
 - **Result**: `frontend` 0 advisories. Root: 3 left (`tar` high, `glob` and `minimatch` moderate), all pulled in by `@capacitor/cli` 8, which pins `tar` 7; the fix is `@capacitor/cli` 9 (needs `tar` 8), a major upgrade of the Android tooling, not applied. Backend: 2 moderate left, fixed only by a major `nodemon` upgrade (development tool only), not applied.
 - **Verification**: `vite build` succeeds; `tests/run_all_tests.js` 16/16 suites, `test_prescription_save_safety.js` 11/0, rate limiter pass.
+
+### DEC-085: General Answer Rules for Side Effects, Timing and Medicine Pairs
+- **Date**: 2026-12-21
+- **Status**: **Implemented; measured over the whole corpus, not only the benchmark**
+- **Context**: The 2026-12-21 browser run missed 5 of 225 benchmark questions. Each miss came from a rule that applies to every medicine, so each was fixed in that rule, and each fix was measured over every label in `data/corpus_real`.
+- **Decisions**:
+  1. *General side-effect questions* ("What are the side effects of X?") quote the passages that give frequencies, never the post-marketing reports. A label with no frequencies at all (an unranked list) is quoted in its own order. A question naming an effect ("Can paracetamol damage the liver?") is still answered by the best-matching passage. `cds_module/label_answerer.py`.
+  2. *"When should X be taken?"* quotes the label's administration instructions (empty stomach, before breakfast, with food), not the dose titration text.
+  3. *Medicine pairs*: when both labels speak about the pair, the stored quotes take the best quote from each label (`scripts/build_interaction_evidence.py`, `pair_quotes.json.gz` rebuilt), and the answer shows every stored quote (`cds_module/orchestrator.py`; the `UncheckedPair.label_quote` field still holds the first).
+- **Rejected on the way**: choosing side-effect passages by counting percentages or table separators. It reached more labels on the count, but broke the paracetamol liver question (Marathi, Gujarati) and metoprolol's dizziness; surface patterns are not a sound signal.
+- **Not fixed here**: "What are the symptoms of typhoid?" is refused because no source in the corpus describes typhoid. That is a coverage gap; filling it needs a new source (roadmap, Future Directions item 1).
+- **Results**:
+  - Whole corpus, side effects: frequency data quoted for 427 of 447 labels that have it (old code 374); answers opening with a post-marketing list 27 of 677 (was 50, counted on the Adverse Reactions quotes).
+  - Whole corpus, "when should X be taken": 282 of 282 labels with administration instructions (was 208).
+  - Whole corpus, pairs both labels discuss: both quoted in 2,166 of 2,186 (was 1,248).
+  - Benchmarks (`evaluation/run_answer_facts.py app`): v1 60/60 + 10/10 refusals (was 59/60); held-out 49/50 + 10/10 (was 48/50; typhoid left); multilingual 60/60 + 15/15; side effects 20/20 (was 18/20).
+  - Tests: Python 387 passed + 2 skipped before the last rule step, then `cds_module` + `multilingual_module` 180 passed after it; Node 16/16 suites; save safety 11/0.

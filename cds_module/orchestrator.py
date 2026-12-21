@@ -4076,12 +4076,14 @@ class CDSOrchestrator:
             publisher="U.S. National Library of Medicine / FDA", url=r.source_url, chunk_id=r.rule_id,
             text=r.explanation, section="Drug Interactions", provenance_status=r.provenance_status
         ) for n, r in enumerate(rules, 1)]
+        # Every stored quote for the pair: when both labels speak about it, both are shown (DEC-085).
+        pair_quotes = [(p, q) for p in quoted for q in label_quotes(*p.drug_pair)]
         citations += [CDSCitation(
-            source_index=n, title=f"{p.label_drug.title()} label: {p.label_section}", source_name="DailyMed",
-            publisher="U.S. National Library of Medicine / FDA", url=p.label_url,
-            chunk_id=label_quotes(*p.drug_pair)[0]["chunk_id"], text=p.label_quote, section=p.label_section,
+            source_index=n, title=f"{q['drug'].title()} label: {q['section']}", source_name="DailyMed",
+            publisher="U.S. National Library of Medicine / FDA", url=q["url"],
+            chunk_id=q["chunk_id"], text=q["quote"], section=q["section"],
             provenance_status="unreviewed_label_text"
-        ) for n, p in enumerate(quoted, len(rules) + 1)]
+        ) for n, (p, q) in enumerate(pair_quotes, len(rules) + 1)]
 
         parts = [get_localized_safety_alert("pair_spelling_guess", lang, typed=w, meant=g) for w, g in guesses.items()]
         for r in rules:
@@ -4090,8 +4092,9 @@ class CDSOrchestrator:
         if any(r.review_status != "CLINICIAN_REVIEWED" for r in rules):
             parts.append(get_localized_safety_alert("rule_not_reviewed", lang))
         for p in quoted:
-            parts.append(f"**{' + '.join(p.drug_pair)}**\n\n" + get_localized_safety_alert(
-                "pair_label_says", lang, drug=p.label_drug, section=p.label_section) + f"\n\n> {p.label_quote}")
+            parts.append(f"**{' + '.join(p.drug_pair)}**\n\n" + "\n\n".join(get_localized_safety_alert(
+                "pair_label_says", lang, drug=q["drug"], section=q["section"]) + f"\n\n> {q['quote']}"
+                for pp, q in pair_quotes if pp is p))
         if quoted:
             parts.append(get_localized_safety_alert("pair_not_reviewed", lang))
         if silent:

@@ -261,3 +261,11 @@ def test_allergy_status_tells_never_asked_from_none(cds, allergies, status):
 def test_one_allergy_string_is_split_by_python_not_by_callers(cds):
     r = screen(cds, ["Amoxicillin", "Bactrim"], allergies=["Penicillin allergy, sulfa drugs (rash)"])
     assert len(r.contraindications) == 2
+
+
+def test_pair_answer_quotes_both_labels_when_both_speak(cds):
+    """Each label is written about its own drug; the doctor sees what both say."""
+    r = ask(cds, "Can simvastatin be taken with clarithromycin?")
+    cited = {c.title.split(" label:")[0].lower() for c in r.citations}
+    assert cited == {"simvastatin", "clarithromycin"}
+    assert all(c.text in r.answer for c in r.citations)

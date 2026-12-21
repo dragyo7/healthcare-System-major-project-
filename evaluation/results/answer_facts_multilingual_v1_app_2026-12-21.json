@@ -6,7 +6,7 @@
   "answered_but_failed": 0,
   "wrongly_refused": 0,
   "correctly_refused": "15/15",
-  "median_seconds": 0.26
+  "median_seconds": 0.17
  },
  "rows": [
   {
@@ -22,7 +22,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Patient Information"
    ],
-   "seconds": 11.0
+   "seconds": 10.8
   },
   {
    "q": "क्या गर्भावस्था में वारफेरिन लेना सुरक्षित है?",
@@ -38,7 +38,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 0.59
+   "seconds": 0.56
   },
   {
    "q": "लोसार्टन की शुरुआती खुराक क्या है?",
@@ -58,7 +58,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.15
+   "seconds": 0.16
   },
   {
    "q": "एपिक्साबैन किस बीमारी में दी जाती है?",
@@ -125,7 +125,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.24
+   "seconds": 1.14
   },
   {
    "q": "क्या पैरासिटामोल से लिवर खराब हो सकता है?",
@@ -141,7 +141,7 @@
     "Acetaminophen (Tablet) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Warnings & Precautions"
    ],
-   "seconds": 0.48
+   "seconds": 0.44
   },
   {
    "q": "लेवोथायरोक्सिन कब लेनी चाहिए?",
@@ -157,7 +157,7 @@
     "Levothyroxine (Tablet) - Patient Counseling Information",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.42
+   "seconds": 0.17
   },
   {
    "q": "क्या गर्भावस्था में आइबुप्रोफेन सुरक्षित है?",
@@ -173,7 +173,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 0.6
+   "seconds": 0.59
   },
   {
    "q": "डेंगू के लक्षण क्या हैं?",
@@ -189,7 +189,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.18
+   "seconds": 0.15
   },
   {
    "q": "मलेरिया कैसे फैलता है?",
@@ -204,7 +204,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.14
+   "seconds": 0.16
   },
   {
    "q": "टीबी के लक्षण क्या हैं?",
@@ -220,7 +220,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.19
+   "seconds": 0.17
   },
   {
    "q": "टाइप 2 डायबिटीज के लक्षण क्या हैं?",
@@ -235,7 +235,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.17
+   "seconds": 0.15
   },
   {
    "q": "अस्थमा का इलाज कैसे होता है?",
@@ -251,7 +251,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.24
+   "seconds": 0.14
   },
   {
    "q": "सर्ट्रालीन किसके लिए प्रयोग की जाती है?",
@@ -266,7 +266,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.18
+   "seconds": 0.13
   },
   {
    "q": "क्या 8 साल से छोटे बच्चे डॉक्सीसाइक्लिन ले सकते हैं?",
@@ -282,7 +282,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.5
+   "seconds": 0.46
   },
   {
    "q": "लिथियम की विषाक्तता के लक्षण क्या हैं?",
@@ -298,7 +298,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 0.69
+   "seconds": 0.66
   },
   {
    "q": "ग्लूकोफेज किसके लिए है?",
@@ -329,7 +329,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.64
+   "seconds": 0.61
   },
   {
    "q": "ज़ोम्बियाज़ोल की खुराक क्या है?",
@@ -339,7 +339,7 @@
    "abstained": true,
    "answer": "ज़ोम्बियाज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.17
+   "seconds": 0.18
   },
   {
    "q": "इमेजिनरीज़ोल के साइड इफेक्ट क्या हैं?",
@@ -359,7 +359,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाज़ाइड के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.29
+   "seconds": 0.16
   },
   {
    "q": "फ्रांस की राजधानी क्या है?",
@@ -369,7 +369,7 @@
    "abstained": true,
    "answer": "फ्रांस के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
    "titles": [],
-   "seconds": 0.15
+   "seconds": 0.17
   },
   {
    "q": "आज नागपुर में मौसम कैसा है?",
@@ -379,7 +379,7 @@
    "abstained": true,
    "answer": "प्रमाण नीति के तहत सुरक्षित अस्वीकृति: अनुरोधित दवा या चिकित्सीय घटक आधिकारिक FDA DailyMed मोनोग्राफ रिपॉजिटरी में अनुक्रमित नहीं है। चिकित्सीय सुरक्षा नीति के अनुसार, संभावित भ्रामक जानकारी (हैलुसिनेशन) को रोकने के लिए उत्तर सुरक्षित रूप से रोका गया है।\n\nचिकित्सीय मार्गदर्शन: व्यक्तिगत निदान और दवा के पर्चे की सलाह के लिए कृपया अपने उपचार करने वाले चिकित्सक या योग्य डॉक्टर से परामर्श लें।",
    "titles": [],
-   "seconds": 5.65
+   "seconds": 5.42
   },
   {
    "q": "मेटफॉर्मिनचे दुष्परिणाम काय आहेत?",
@@ -395,7 +395,7 @@
     "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.27
+   "seconds": 0.17
   },
   {
    "q": "गरोदरपणात वॉरफेरिन घेणे सुरक्षित आहे का?",
@@ -411,7 +411,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 0.81
+   "seconds": 0.48
   },
   {
    "q": "लोसार्टनचा सुरुवातीचा डोस किती आहे?",
@@ -428,7 +428,7 @@
     "Losartan (Tablet, Film Coated) - Dosage & Administration",
     "Losartan (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.22
+   "seconds": 0.14
   },
   {
    "q": "एपिक्साबान कशासाठी वापरतात?",
@@ -443,7 +443,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.14
+   "seconds": 0.13
   },
   {
    "q": "अॅम्लोडिपिनचे दुष्परिणाम काय आहेत?",
@@ -462,7 +462,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.16
   },
   {
    "q": "अॅटोरव्हास्टॅटिनचा सुरुवातीचा डोस किती आहे?",
@@ -478,7 +478,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration"
    ],
-   "seconds": 0.23
+   "seconds": 0.13
   },
   {
    "q": "सिप्रोफ्लॉक्सासिनमुळे टेंडन फाटू शकतो का?",
@@ -494,7 +494,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.96
+   "seconds": 1.14
   },
   {
    "q": "पॅरासिटामॉलमुळे यकृताचे नुकसान होऊ शकते का?",
@@ -510,7 +510,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.54
+   "seconds": 0.32
   },
   {
    "q": "लेव्होथायरॉक्सिन कधी घ्यावे?",
@@ -526,7 +526,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.7
+   "seconds": 0.43
   },
   {
    "q": "गरोदरपणात आयबुप्रोफेन सुरक्षित आहे का?",
@@ -542,7 +542,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.0
+   "seconds": 0.59
   },
   {
    "q": "डेंग्यूची लक्षणे काय आहेत?",
@@ -558,7 +558,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.31
+   "seconds": 0.17
   },
   {
    "q": "मलेरिया कसा पसरतो?",
@@ -573,7 +573,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.3
+   "seconds": 0.15
   },
   {
    "q": "क्षयरोगाची लक्षणे काय आहेत?",
@@ -589,7 +589,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.33
+   "seconds": 0.18
   },
   {
    "q": "टाइप 2 मधुमेहाची लक्षणे काय आहेत?",
@@ -604,7 +604,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.3
+   "seconds": 0.15
   },
   {
    "q": "दम्यावर उपचार कसा केला जातो?",
@@ -620,7 +620,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.25
+   "seconds": 0.14
   },
   {
    "q": "सर्ट्रालाइन कशासाठी वापरतात?",
@@ -635,7 +635,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.12
   },
   {
    "q": "8 वर्षांखालील मुले डॉक्सीसायक्लिन घेऊ शकतात का?",
@@ -651,7 +651,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.79
+   "seconds": 0.48
   },
   {
    "q": "लिथियम विषबाधेची लक्षणे काय आहेत?",
@@ -667,7 +667,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 1.12
+   "seconds": 0.66
   },
   {
    "q": "ग्लुकोफेज कशासाठी आहे?",
@@ -682,7 +682,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.23
+   "seconds": 0.14
   },
   {
    "q": "अझिथ्रोमायसिनमुळे QT अंतर वाढते का?",
@@ -698,7 +698,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 1.19
+   "seconds": 0.6
   },
   {
    "q": "झोम्बियाझोलचा डोस किती आहे?",
@@ -708,7 +708,7 @@
    "abstained": true,
    "answer": "झोम्बियाझोलचा साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.26
+   "seconds": 0.17
   },
   {
    "q": "इमॅजिनरीझोलचे दुष्परिणाम काय आहेत?",
@@ -718,7 +718,7 @@
    "abstained": true,
    "answer": "इमॅजिनरीझोलचे साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.21
+   "seconds": 0.16
   },
   {
    "q": "ग्लिक्लाझाइड कशासाठी वापरतात?",
@@ -728,7 +728,7 @@
    "abstained": true,
    "answer": "ग्लिक्लाझाइड साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.22
+   "seconds": 0.17
   },
   {
    "q": "फ्रान्सची राजधानी कोणती आहे?",
@@ -738,7 +738,7 @@
    "abstained": true,
    "answer": "फ्रान्सची साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.22
+   "seconds": 0.17
   },
   {
    "q": "आज नागपूरमध्ये हवामान कसे आहे?",
@@ -748,7 +748,7 @@
    "abstained": true,
    "answer": "नागपूरमध्ये साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
    "titles": [],
-   "seconds": 0.22
+   "seconds": 0.16
   },
   {
    "q": "મેટફોર્મિનની આડઅસરો શું છે?",
@@ -764,7 +764,7 @@
     "Metformin (Tablet, Film Coated) - Patient Information",
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.25
+   "seconds": 0.14
   },
   {
    "q": "શું ગર્ભાવસ્થામાં વોરફેરિન લેવી સલામત છે?",
@@ -780,7 +780,7 @@
     "Warfarin (Tablet) - Warnings & Precautions",
     "Warfarin (Tablet) - Contraindications"
    ],
-   "seconds": 0.8
+   "seconds": 0.47
   },
   {
    "q": "લોસાર્ટનનો પ્રારંભિક ડોઝ શું છે?",
@@ -800,7 +800,7 @@
     "Losartan (Tablet, Film Coated) - Indications & Usage",
     "Losartan (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.25
+   "seconds": 0.14
   },
   {
    "q": "એપિક્સાબાન શેના માટે વપરાય છે?",
@@ -815,7 +815,7 @@
    "titles": [
     "Apixaban (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.22
+   "seconds": 0.14
   },
   {
    "q": "એમ્લોડિપિનની આડઅસરો શું છે?",
@@ -834,7 +834,7 @@
     "Amlodipine (Tablet) - Indications & Usage",
     "Amlodipine (Tablet) - Indications & Usage"
    ],
-   "seconds": 0.2
+   "seconds": 0.14
   },
   {
    "q": "એટોરવાસ્ટેટિનનો પ્રારંભિક ડોઝ શું છે?",
@@ -851,7 +851,7 @@
     "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
     "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.24
+   "seconds": 0.15
   },
   {
    "q": "શું સિપ્રોફ્લોક્સાસિનથી ટેન્ડન ફાટી શકે છે?",
@@ -867,7 +867,7 @@
     "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
     "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
    ],
-   "seconds": 1.96
+   "seconds": 1.13
   },
   {
    "q": "શું પેરાસિટામોલથી લીવરને નુકસાન થઈ શકે છે?",
@@ -883,7 +883,7 @@
     "Acetaminophen (Injection, Solution) - Warnings & Precautions",
     "Acetaminophen (Injection, Solution) - Adverse Reactions"
    ],
-   "seconds": 0.54
+   "seconds": 0.33
   },
   {
    "q": "લેવોથાયરોક્સિન ક્યારે લેવી જોઈએ?",
@@ -899,7 +899,7 @@
     "Levothyroxine (Tablet) - Dosage & Administration",
     "Levothyroxine (Tablet) - Dosage & Administration"
    ],
-   "seconds": 0.7
+   "seconds": 0.42
   },
   {
    "q": "શું ગર્ભાવસ્થામાં આઇબુપ્રોફેન સલામત છે?",
@@ -915,7 +915,7 @@
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
     "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
    ],
-   "seconds": 1.04
+   "seconds": 0.58
   },
   {
    "q": "ડેન્ગ્યુના લક્ષણો શું છે?",
@@ -931,7 +931,7 @@
     "Dengue - Symptoms",
     "Dengue - Symptoms"
    ],
-   "seconds": 0.28
+   "seconds": 0.18
   },
   {
    "q": "મેલેરિયા કેવી રીતે ફેલાય છે?",
@@ -946,7 +946,7 @@
    "titles": [
     "Malaria - Overview"
    ],
-   "seconds": 0.25
+   "seconds": 0.15
   },
   {
    "q": "ટીબીના લક્ષણો શું છે?",
@@ -962,7 +962,7 @@
     "Tuberculosis - Symptoms",
     "Tuberculosis - Symptoms"
    ],
-   "seconds": 0.3
+   "seconds": 0.17
   },
   {
    "q": "ટાઇપ 2 ડાયાબિટીસના લક્ષણો શું છે?",
@@ -977,7 +977,7 @@
    "titles": [
     "Diabetes Type 2 - Symptoms"
    ],
-   "seconds": 0.27
+   "seconds": 0.15
   },
   {
    "q": "અસ્થમાની સારવાર કેવી રીતે થાય છે?",
@@ -993,7 +993,7 @@
     "Asthma - Treatment",
     "Asthma - Treatment"
    ],
-   "seconds": 0.26
+   "seconds": 0.14
   },
   {
    "q": "સર્ટ્રાલાઇન શેના માટે વપરાય છે?",
@@ -1008,7 +1008,7 @@
    "titles": [
     "Sertraline (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.17
+   "seconds": 0.14
   },
   {
    "q": "શું 8 વર્ષથી નાના બાળકો ડોક્સીસાયક્લિન લઈ શકે?",
@@ -1024,7 +1024,7 @@
     "Doxycycline (Tablet) - Warnings & Precautions",
     "Doxycycline (Tablet) - Patient Counseling Information"
    ],
-   "seconds": 0.82
+   "seconds": 0.46
   },
   {
    "q": "લિથિયમ ઝેરી અસરના લક્ષણો શું છે?",
@@ -1040,7 +1040,7 @@
     "Lithium Carbonate (Capsule) - Warnings & Precautions",
     "Lithium Carbonate (Capsule) - Overdosage"
    ],
-   "seconds": 1.1
+   "seconds": 0.66
   },
   {
    "q": "ગ્લુકોફેજ શેના માટે છે?",
@@ -1055,7 +1055,7 @@
    "titles": [
     "Metformin (Tablet, Film Coated) - Indications & Usage"
    ],
-   "seconds": 0.24
+   "seconds": 0.15
   },
   {
    "q": "શું એઝિથ્રોમાયસિનથી QT અંતરાલ વધે છે?",
@@ -1071,7 +1071,7 @@
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
     "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
    ],
-   "seconds": 0.99
+   "seconds": 0.61
   },
   {
    "q": "ઝોમ્બિયાઝોલનો ડોઝ શું છે?",
@@ -1081,7 +1081,7 @@
    "abstained": true,
    "answer": "ઝોમ્બિયાઝોલનો માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.26
+   "seconds": 0.17
   },
   {
    "q": "ઇમેજિનરીઝોલની આડઅસરો શું છે?",
@@ -1091,7 +1091,7 @@
    "abstained": true,
    "answer": "ઇમેજિનરીઝોલની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.23
+   "seconds": 0.17
   },
   {
    "q": "ગ્લિક્લાઝાઇડ શેના માટે વપરાય છે?",
@@ -1101,7 +1101,7 @@
    "abstained": true,
    "answer": "ગ્લિક્લાઝાઇડ માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.24
+   "seconds": 0.19
   },
   {
    "q": "ફ્રાન્સની રાજધાની કઈ છે?",
@@ -1111,7 +1111,7 @@
    "abstained": true,
    "answer": "ફ્રાન્સની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.19
+   "seconds": 0.16
   },
   {
    "q": "આજે નાગપુરમાં હવામાન કેવું છે?",
@@ -1121,7 +1121,7 @@
    "abstained": true,
    "answer": "નાગપુરમાં માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
    "titles": [],
-   "seconds": 0.21
+   "seconds": 0.17
   }
  ]
 }

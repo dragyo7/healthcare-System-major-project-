@@ -435,6 +435,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-085
+
+- `LabelAnswerer.best_passages`: Dosage & Administration with a when-to-take question → passages matching `ADMINISTRATION`; Adverse Reactions with a general question (`asks_generally`) → frequency-stating passages without post-marketing, else the list in label order.
+- `CDSOrchestrator` pair answer: one citation and one quote block per stored label quote (`label_quotes`), so both labels appear.
+- `scripts/build_interaction_evidence.py --pairs`: best quote from each label first.
+
 ### 2026-12-21 — DEC-084
 
 - No code path changes: `npm audit fix` (no `--force`) updated the root, `frontend` and Express backend lockfiles within their declared ranges.

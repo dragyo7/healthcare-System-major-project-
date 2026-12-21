@@ -59,3 +59,34 @@ def test_side_effects_quote_the_common_ones_and_their_table():
     assert [c["chunk_id"] for c in a.answer("What are the side effects of amlodipine?")["quotes"]] == ["a-c1", "a-c2"]
     # No passage names the common reactions: rank the section as before.
     assert [c["chunk_id"] for c in a.answer("metformin side effects")["quotes"]] == ["m-c0"]
+
+
+def test_side_effects_prefer_incidence_data_then_label_order():
+    chunks = [
+        chunk("c-c0", "Adverse Reactions", "Post-marketing reports: hepatitis, seizures.", "Cetirizine"),
+        chunk("c-c1", "Adverse Reactions", "Table 1 lists adverse experiences in trials.", "Cetirizine"),
+        chunk("c-c2", "Adverse Reactions", "Somnolence 13.7% 6.3% Fatigue 5.9% 2.6%", "Cetirizine"),
+        chunk("c-c3", "Adverse Reactions", "Other rare events.", "Cetirizine"),
+        # no frequencies anywhere: an unranked list, quoted in the label's own order, post-marketing last
+        chunk("p-c0", "Adverse Reactions", "Postmarketing: anaphylaxis.", "Prednisone"),
+        chunk("p-c1", "Adverse Reactions", "Allergic reactions; cardiovascular: edema.", "Prednisone"),
+        chunk("p-c2", "Adverse Reactions", "Fluid and electrolyte: fluid retention.", "Prednisone"),
+        chunk("p-c3", "Adverse Reactions", "Skin: acne.", "Prednisone"),
+        chunk("v1", "Overview", "side effects hepatitis", topic="Vocabulary"),
+    ]
+    a = LabelAnswerer(chunks, FirstK())
+    # general question: the passages that give frequencies, never the post-marketing reports
+    assert [c["chunk_id"] for c in a.answer("cetirizine side effects")["quotes"]] == ["c-c2"]
+    # a named effect is a specific question: the ranking decides, post-marketing included
+    assert "c-c0" in [c["chunk_id"] for c in a.answer("Is hepatitis a side effect of cetirizine?")["quotes"]]
+    assert [c["chunk_id"] for c in a.answer("prednisone side effects")["quotes"]] == ["p-c1", "p-c2", "p-c3"]
+
+
+def test_when_to_take_quotes_the_administration_instructions():
+    chunks = [chunk(f"l-c{i}", "Dosage & Administration", f"Titrate by 12.5 mcg step {i}.", "Levothyroxine") for i in range(4)]
+    chunks.append(chunk("l-c4", "Dosage & Administration",
+                        "Administer as a single daily dose, on an empty stomach, one hour before breakfast.", "Levothyroxine"))
+    chunks.append(chunk("v1", "Overview", "should taken", topic="Vocabulary"))
+    a = LabelAnswerer(chunks, FirstK())
+    assert [c["chunk_id"] for c in a.answer("When should levothyroxine be taken?")["quotes"]] == ["l-c4"]
+    assert "l-c4" not in [c["chunk_id"] for c in a.answer("What is the dose of levothyroxine?")["quotes"]]
