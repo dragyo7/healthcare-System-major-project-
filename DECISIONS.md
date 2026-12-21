@@ -2683,10 +2683,10 @@
 
 ### DEC-092: Session-Expired Notice and Patient Allergy Wording
 - **Date**: 2026-12-22
-- **Status**: **Implemented; verified in the browser against the test backend. Not yet re-run on the Android emulator.**
+- **Status**: **Implemented; verified in the browser and on the Pixel 8 emulator (Android 15) against the test backend.**
 - **Context**: Two limitations left by DEC-091: an expired session returned to sign-in with no explanation, and patients saw the clinician wording of allergy alerts ("Patient has documented allergy to …, matching proposed drug …").
 - **Decision**:
   1. `AuthContext` sets `sessionStorage.cdss_session_expired` when a signed-in request gets 401, before signing out; the sign-in page shows "Your session has expired. Please sign in again." once and clears the flag. Manual sign-out never sets it.
   2. The patient assistant rewrites allergy contraindications as "Your medical record lists an allergy to {allergy}, and {medicine} matches it.", parsed from the prefix both `drug_module/allergy.py` formats share; any other text is shown as before. The gateway text and the doctor view are unchanged.
 - **Alternatives rejected**: rewording in `drug_module` (changes the doctor view and the gateway contract tests); a query parameter on the login URL (stays in history and reappears on reload).
-- **Results**: parser check 3/3 (both formats, fallback); browser: tampered token → `/login` with the notice, not shown again after reload; amoxicillin for a patient with a penicillin allergy shows the plain sentence. Hindi, Marathi and Gujarati strings not reviewed by a native speaker.
+- **Results**: parser check 3/3 (both formats, fallback); browser: tampered token → `/login` with the notice, not shown again after reload; amoxicillin for a patient with a penicillin allergy shows the plain sentence. Emulator: flow 03 (correctly signed expired token and tampered token → notice; not repeated after reload) and flow 11 `p02` (plain wording) pass with assertions. Hindi, Marathi and Gujarati strings not reviewed by a native speaker.

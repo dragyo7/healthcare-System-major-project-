@@ -32,6 +32,9 @@ module.exports = async (a) => {
         // Regression (DEC-091): the start of the newest reply must be on screen without manual scrolling
         const onScreen = await a.js("const b=[...document.querySelectorAll('div.flex.gap-3.justify-start')].pop(); const r=b.getBoundingClientRect(); return JSON.stringify({top:Math.round(r.top), viewport:innerHeight, visible: r.top >= 0 && r.top < innerHeight, alert: (b.querySelector('[role=alert]')||{}).innerText || null})");
         a.note(`[${q.id}] newest reply position: ${onScreen}`);
+        // DEC-092: the patient sees plain wording, not the clinician alert text
+        if (q.id === "p02_amoxicillin_allergy" && !/Your medical record lists an allergy to penicillin, and \w+ matches it\./.test(JSON.parse(onScreen).alert || ""))
+            throw new Error(`amoxicillin reply lacks the plain allergy wording: ${onScreen}`);
         await a.shot(`02-patient/assistant_${q.id}`);
     }
 };

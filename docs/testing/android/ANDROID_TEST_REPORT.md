@@ -145,7 +145,7 @@ Password-reset and activation tokens in the logs were replaced with `[REDACTED-u
 
 ## 5. Remaining limitations
 
-- Session-expired notice and plain patient allergy wording were added afterwards (DEC-092); they were checked in the browser (`web_03`, `web_04`) but not re-run on the emulator.
+- Session-expired notice and plain patient allergy wording (DEC-092) were added afterwards and verified on the emulator: `01-authentication/08`, `09` and `02-patient/assistant_p02` were re-captured from those runs (`logs/03_token_expiry.log`, `logs/11d_patient_allergy_wording.log`); the earlier captures are in git history. On a phone the notice sits above the sign-in fields, below the welcome panel, so it is seen on scrolling to the form.
 - An old seed appointment in the past still shows a Cancel button.
 - Back after signing out and in as another user can reach an older screen of the earlier session; route guards still refuse it.
 - The CDS Retry button re-runs the query, not the patient load.
