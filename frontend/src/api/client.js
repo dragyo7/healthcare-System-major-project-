@@ -110,7 +110,7 @@ export async function resilientFetch(endpoint, options = {}) {
 
     // Classify error precisely without any silent port-switching
     if (error.name === "AbortError") {
-      const timeoutErr = new Error("Gateway request timed out after 60 seconds. The clinical inference engine is taking longer than usual.");
+      const timeoutErr = new Error(`Gateway request timed out after ${Math.round(timeoutMs / 1000)} seconds. The clinical inference engine is taking longer than usual.`);
       timeoutErr.status = 504;
       timeoutErr.isTimeout = true;
       throw timeoutErr;

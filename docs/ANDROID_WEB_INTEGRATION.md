@@ -122,6 +122,20 @@ The repository contains two distinct web application surfaces:
 3. **Sensitive Artifacts**:
    * No `local.properties`, keystores, passwords, or machine-specific SDK paths are committed to Git.
    * `build/` and asset outputs remain strictly gitignored.
+4. **Release Signing (DEC-093)**:
+   * Create the release key once, outside the repo, and keep a backup: losing it means the app can never be updated.
+     ```powershell
+     keytool -genkeypair -v -keystore cdss-release.jks -alias cdss -keyalg RSA -keysize 2048 -validity 10000
+     ```
+   * Put `frontend/android/keystore.properties` (git-ignored) next to `settings.gradle`:
+     ```
+     storeFile=C:/path/outside/repo/cdss-release.jks
+     storePassword=...
+     keyAlias=cdss
+     keyPassword=...
+     ```
+   * `gradlew assembleRelease` then writes a signed `app-release.apk`; without the file it writes `app-release-unsigned.apk`.
+   * Build the web app with `VITE_API_BASE_URL=https://<your backend>` first: release builds refuse cleartext HTTP except to localhost.
 
 ---
 

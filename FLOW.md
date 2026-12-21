@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-093
+
+- `api/client.js` `resilientFetch`: AbortController fires after `options.timeoutMs` (default 60 s; CDS 90 s; knowledge 10 min) → error "timed out after <timeoutMs/1000> seconds", `status 504`, `isTimeout` → CDS page error + Retry; patient assistant message + Retry.
+- `android/app/build.gradle`: `keystore.properties` present → `signingConfigs.release` → signed `app-release.apk`; absent → unsigned.
+
 ### 2026-12-22 — DEC-092
 
 - `api/client.js` 401 → `cdss:session-expired` → `AuthContext.onExpired`: `sessionStorage.cdss_session_expired = "1"` → `signOut()` → `/login`; `Login` effect shows `t("Your session has expired…")` and removes the flag.

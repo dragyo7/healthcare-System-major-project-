@@ -2690,3 +2690,14 @@
   2. The patient assistant rewrites allergy contraindications as "Your medical record lists an allergy to {allergy}, and {medicine} matches it.", parsed from the prefix both `drug_module/allergy.py` formats share; any other text is shown as before. The gateway text and the doctor view are unchanged.
 - **Alternatives rejected**: rewording in `drug_module` (changes the doctor view and the gateway contract tests); a query parameter on the login URL (stays in history and reappears on reload).
 - **Results**: parser check 3/3 (both formats, fallback); browser: tampered token → `/login` with the notice, not shown again after reload; amoxicillin for a patient with a penicillin allergy shows the plain sentence. Emulator: flow 03 (correctly signed expired token and tampered token → notice; not repeated after reload) and flow 11 `p02` (plain wording) pass with assertions. Hindi, Marathi and Gujarati strings not reviewed by a native speaker.
+
+### DEC-093: Timeout Messages, Release Signing Hook and Translation Review Sheet
+- **Date**: 2026-12-22
+- **Status**: **Implemented; timeouts verified in the browser, signing verified with the Android debug key.**
+- **Context**: Open items after DEC-092: API timeouts never simulated, release APK unsigned, translations never reviewed by a native speaker, migration 014 on the test database only, no clinical validation.
+- **Decision**:
+  1. `resilientFetch` names the real wait (`timeoutMs`) in its timeout message; it always said 60 seconds although CDS calls wait 90. The patient assistant's own message drops its wrong "(>60s)". Check: `node tests/unit/test_api_timeout.mjs`.
+  2. `app/build.gradle` signs release builds when the git-ignored `android/keystore.properties` exists; otherwise the APK stays unsigned. `*.jks`, `*.keystore` and `keystore.properties` are git-ignored. No key is created or committed: the owner creates it (docs/ANDROID_WEB_INTEGRATION.md).
+  3. `docs/translation_review/ui_translation_review.xlsx` lists all 400 interface strings per language for a native-speaker review.
+- **Not done here**: migration 014 on `rag_healthcare` (needs the owner's approval and database credentials; the runner refuses that database by design); clinical validation (the pharmacist sheet in `docs/clinical_review/` has no decisions yet); an HTTPS backend.
+- **Results**: timeout check 2/2 waits pass after the fix (failed before on the message). Browser, with a proxy that never answers: doctor CDS gave up at 93 s with "timed out after 90 seconds" and Retry, Run button enabled again; patient assistant at 92 s with Retry, input enabled again. `assembleRelease` gives `app-release-unsigned.apk` without the file and a v2-signed `app-release.apk` with it.

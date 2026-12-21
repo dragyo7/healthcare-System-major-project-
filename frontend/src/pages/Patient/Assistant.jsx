@@ -179,7 +179,7 @@ export default function PatientAssistant() {
         userMsg = "Connection to the hospital EHR gateway failed (service offline or ports unreachable). Please verify the backend service is running.";
         errStatus = "transport_offline";
       } else if (isTimeout) {
-        userMsg = "The clinical reasoning engine request timed out (>60s). Please retry your question.";
+        userMsg = "The clinical reasoning engine request timed out. Please retry your question.";
         errStatus = "gateway_timeout";
       } else if (isAuth) {
         userMsg = "Your clinical session has expired. Please sign in again to review post-discharge care instructions.";

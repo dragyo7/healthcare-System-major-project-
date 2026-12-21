@@ -113,7 +113,7 @@ Full answers: `logs/clinical_queries.jsonl`. Expected answers were not invented;
 | Phone-width layout, scrolling, modals | VERIFIED on 1080×2400 | Assistant reply scroll fixed (fix 5) |
 | Loading indicators | VERIFIED | "Synthesizing Evidence", "Evaluating query against …", "Publishing: checking every passage" |
 | Network interruption | VERIFIED after fix 10 | Wi-Fi and data off → CDS says the patient list did not load; back on → dashboard loads (`09/17`, `09/18`) |
-| API timeout | NOT TESTED | No slow backend was simulated |
+| API timeout | PASS (browser, DEC-093) | Proxy that never answers `/doctor/cds` and `/patient/cds`: both pages give up after 90 s with a Retry button and work again (`web_05`, `web_06`) |
 | Permissions | VERIFIED | Only `INTERNET` (and the app's own receiver permission) |
 | Memory | Recorded | TOTAL PSS 121 MB after the session (`logs/meminfo.txt`) |
 | Crashes | None in the app | Crash buffer: Google Play services after emulator boot, and UiAutomation (the test tool) |
@@ -149,7 +149,7 @@ Password-reset and activation tokens in the logs were replaced with `[REDACTED-u
 - An old seed appointment in the past still shows a Cancel button.
 - Back after signing out and in as another user can reach an older screen of the earlier session; route guards still refuse it.
 - The CDS Retry button re-runs the query, not the patient load.
-- API timeouts were not simulated.
-- The new Hindi, Marathi and Gujarati interface strings (six per language) have not been reviewed by a native speaker.
-- The release APK is unsigned (no signing config in the repo), and a release build needs an HTTPS backend.
+- API timeouts were simulated in the browser only, not on the emulator (same web code). The doctor message said "60 seconds" for a 90-second wait and the patient one ">60s"; both fixed (DEC-093). `web_06` was taken before the patient wording fix.
+- The Hindi, Marathi and Gujarati interface strings have not been reviewed by a native speaker. All 400 are in `docs/translation_review/ui_translation_review.xlsx` for that review.
+- Release signing is wired to a git-ignored `android/keystore.properties` (DEC-093; checked by signing with the Android debug key, then removed). No release key exists yet, and a release build still needs an HTTPS backend.
 - The emulator window closed once during testing after a Windows display error ("A device attached to the system is not functioning"); it was restarted and the run repeated. It shut down cleanly a second time after device testing had finished, with no error logged before it; it was not restarted.
