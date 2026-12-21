@@ -37,6 +37,7 @@ const suites = [
   { name: "Supabase Auth & Deployment Security", script: "scratch/test_supabase_security_and_deployment.js" },
   { name: "Authentication & Role Tampering Security", script: "scratch/test_auth_and_tampering_security.js" },
   { name: "Concurrent Prescription Idempotency & Locking", script: "tests/integration/test_concurrent_prescription_idempotency.js" },
+  { name: "Staff Approval Queue", script: "tests/integration/test_staff_approval_queue.js" },
   { name: "Prescription PDF Ownership & Lock Failure", script: "tests/integration/test_pdf_ownership_and_lock_failure.js" },
   { name: "JWT Security & Fail-Closed Configuration", script: "tests/test_jwt_security_configuration.js" },
   { name: "Destructive Test Guard Rejection & Safety Invariants", script: "tests/test_destructive_guard_rejection.js" },

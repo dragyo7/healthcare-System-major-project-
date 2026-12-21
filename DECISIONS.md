@@ -2712,3 +2712,14 @@
   3. FINAL_GOAL.md: the "98.4% Hit@5, MRR 0.94" retrieval figure is marked not measured (it first appeared in a documentation table in `b805e7f`; the cited script runs one query and computes neither); the 12.59 ms latency script no longer exists; suite count and the AGENTS.md decision range updated.
 - **Alternatives rejected**: staying on mysql2 3.25.0 (skips five 3.26.x security fixes); `allowPublicKeyRetrieval` for every host (weakens remote connections); rewriting the 39 localStorage call sites in AuthContext.
 - **Results**: `node tests/run_all_tests.js` 17/17 suites passed; `npm audit --omit=dev` backend 0 vulnerabilities; Python `cds_module/ multilingual_module/tests/ rag_module/tests/` 386 passed, 2 skipped; emulator flow 18: control (both copies wiped) → `/login`, WebView copy wiped → `/doctor`, sign-out → no native keys.
+
+### DEC-095: Staff Approval Screen and Missing Primary Theme Token
+- **Date**: 2026-12-22
+- **Status**: **Implemented and verified** (integration test, browser).
+- **Context**: Gap analysis item 9: doctors and pharmacists who sign up wait in `pending_approval`, and the only way to approve them was the operator secret or a raw API call. The approval endpoint (`PATCH /api/auth/staff/:userId/approval`) already accepted an approved receptionist's session and blocks self-approval.
+- **Decision**:
+  1. `GET /api/receptionist/staff/pending` (receptionist only) lists non-patient accounts in `pending_approval` with the doctor's licence, specialisation and qualification. No password fields are selected.
+  2. Receptionist page `/receptionist/staff` ("Staff Approvals") shows each applicant with Approve and Reject. Reject sets `revoked` and asks for confirmation. Decisions go through the existing endpoint, so its checks are unchanged.
+  3. `index.css` defines `--color-primary` (#047857 light, #059669 dark) and `--color-primary-foreground`. The theme had only numbered shades, so 174 uses of `bg-primary`, `text-primary` and similar in 16 files rendered transparent. In light mode, buttons such as "Add New Physician" showed white text on no background. White on #047857 is 5.5:1.
+- **Alternatives rejected**: a second approval endpoint (duplicates the authorisation checks); replacing `primary` with `primary-600` in 174 places (larger diff, same result).
+- **Results**: `tests/integration/test_staff_approval_queue.js` failed before the endpoint (404) and passes after (10 checks), now in `tests/run_all_tests.js`. The route authorization matrix (27/27) and receptionist suite (9/9) pass. In the browser, a test pharmacist was approved from the screen, left the list, and could then sign in (HTTP 200). The account was deleted afterwards. Only the receptionist pages were checked visually after the theme change.

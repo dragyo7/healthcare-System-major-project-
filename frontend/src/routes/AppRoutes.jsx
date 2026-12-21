@@ -40,6 +40,7 @@ const ReceptionistDashboard = lazy(() => import("../pages/Receptionist/Dashboard
 const ReceptionistPatients = lazy(() => import("../pages/Receptionist/Patients"));
 const ReceptionistAppointments = lazy(() => import("../pages/Receptionist/Appointments"));
 const ReceptionistDoctors = lazy(() => import("../pages/Receptionist/Doctors"));
+const ReceptionistStaffApprovals = lazy(() => import("../pages/Receptionist/StaffApprovals"));
 
 // Knowledge Management (staff with explicit knowledge permissions; checked again by the server)
 const KnowledgeWorkspace = lazy(() => import("../pages/Knowledge/Workspace"));
@@ -384,6 +385,18 @@ export default function AppRoutes() {
               <RoleGuard allowedRoles={["receptionist"]}>
                 <DashboardLayout role="receptionist">
                   <ReceptionistDoctors />
+                </DashboardLayout>
+              </RoleGuard>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/receptionist/staff"
+          element={
+            <ProtectedRoute>
+              <RoleGuard allowedRoles={["receptionist"]}>
+                <DashboardLayout role="receptionist">
+                  <ReceptionistStaffApprovals />
                 </DashboardLayout>
               </RoleGuard>
             </ProtectedRoute>

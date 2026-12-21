@@ -849,7 +849,30 @@ const registerDoctor = async (req, res) => {
     }
 };
 
+/**
+ * GET /api/receptionist/staff/pending
+ * Staff sign-ups waiting for approval, with the details needed to verify them (DEC-095).
+ * Decisions go through PATCH /api/auth/staff/:userId/approval, which re-checks the caller.
+ */
+const getPendingStaff = async (req, res) => {
+    try {
+        const [staff] = await db.execute(
+            `SELECT u.user_id, u.full_name, u.email, u.phone, u.role, u.created_at,
+                    d.specialization, d.qualification, d.license_number, d.experience_years
+             FROM users u
+             LEFT JOIN doctors d ON d.user_id = u.user_id
+             WHERE u.staff_status = 'pending_approval' AND u.role <> 'patient'
+             ORDER BY u.created_at ASC`
+        );
+        return res.status(200).json({ count: staff.length, staff });
+    } catch (error) {
+        console.error("Receptionist getPendingStaff error:", error);
+        return res.status(500).json({ message: "Failed to retrieve pending staff" });
+    }
+};
+
 module.exports = {
+    getPendingStaff,
     getDoctors,
     registerDoctor,
     getPatients,

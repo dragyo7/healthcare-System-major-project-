@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-095
+
+- Receptionist → `/receptionist/staff` (`pages/Receptionist/StaffApprovals.jsx`) → `receptionistApi.getPendingStaff()` → `GET /api/receptionist/staff/pending` (`authenticateReceptionist` → `getPendingStaff`).
+- Approve / Reject → `receptionistApi.setStaffStatus(id, "approved" | "revoked")` → `PATCH /api/auth/staff/:userId/approval` (`updateStaffApprovalStatus`: approved receptionist session, no self-approval) → `users.staff_status`.
+
 ### 2026-12-22 — DEC-094
 
 - `main.jsx` → `restoreSession()` (native only: Preferences → localStorage for missing session keys) → render → `AuthContext` reads localStorage as before; effect on `user` → `saveSession()` (localStorage → Preferences, removes cleared keys).
