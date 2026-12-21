@@ -1,6 +1,7 @@
 // Knowledge Management (DEC-089): draft -> submit -> review -> publish, versions, rollback, audit.
-// Separation of duties: the author never approves or publishes their own proposal; a reviewer approves only
-// proposals in the scope they were granted; nothing is published without an approval.
+// Separation of duties: three different people. The author never approves or publishes their own proposal; a reviewer
+// approves only in the scope they were granted and never publishes what they approved; nothing is published without
+// an approval. Releases run one at a time under a database lock (DEC-090).
 const fs = require("fs");
 const path = require("path");
 const db = require("../config/db");
@@ -156,7 +157,7 @@ const redraft = async (req, res) => {
         return res.status(422).json({ message: built.error });
     }
     const ok = await transition(p.proposal_id, ["draft", "rejected"],
-        "status = 'draft', title = ?, payload = ?, draft_summary = ?, validation = ?, reviewed_by = NULL, review_note = NULL, reviewed_at = NULL",
+        "status = 'draft', title = ?, payload = ?, draft_summary = ?, validation = ?, submitted_at = NULL, reviewed_by = NULL, review_note = NULL, reviewed_at = NULL",
         [built.title.slice(0, 255), JSON.stringify(built.payload), built.summary ? JSON.stringify(built.summary) : null, JSON.stringify(built.validation)]);
     if (!ok) return fail(req, res, 409, "The proposal changed meanwhile", "redraft", p.proposal_id);
     await audit(req.knowledgeUser, "redraft", "success", { proposalId: p.proposal_id, details: { valid: built.validation.valid } });
@@ -175,7 +176,7 @@ const submit = async (req, res) => {
         await db.execute("UPDATE knowledge_proposals SET validation = ? WHERE proposal_id = ?", [JSON.stringify(validation), p.proposal_id]);
         return fail(req, res, 422, `Validation failed: ${(validation.errors || [validation.error]).join("; ")}`, "submit", p.proposal_id);
     }
-    if (!await transition(p.proposal_id, ["draft"], "status = 'submitted', validation = ?", [JSON.stringify(validation)])) {
+    if (!await transition(p.proposal_id, ["draft"], "status = 'submitted', submitted_at = CURRENT_TIMESTAMP, validation = ?", [JSON.stringify(validation)])) {
         return fail(req, res, 409, `A ${p.status} proposal cannot be submitted`, "submit", p.proposal_id);
     }
     await audit(req.knowledgeUser, "submit", "success", { proposalId: p.proposal_id });
@@ -252,6 +253,57 @@ const syncStatuses = async (live) => {
     }
 };
 
+// One release at a time across every backend process: a MySQL named lock, released when the connection ends, so a
+// crashed server never leaves it held. Inside it the Python lock file can only be stale, so it is recovered.
+const RELEASE_LOCK = "cdss_knowledge_release";
+const withReleaseLock = async (req, res, action, fn) => {
+    const conn = await db.getConnection();
+    try {
+        const [[row]] = await conn.query("SELECT GET_LOCK(?, 0) AS got", [RELEASE_LOCK]);
+        if (row.got !== 1) return fail(req, res, 409, "Another publication or rollback is running; try again when it finishes", action);
+        try {
+            const problem = await reconcile(req.knowledgeUser);
+            if (problem) return fail(req, res, 409, problem, action);
+            return await fn();
+        } finally {
+            await conn.query("SELECT RELEASE_LOCK(?)", [RELEASE_LOCK]);
+        }
+    } finally {
+        conn.release();
+    }
+};
+
+// A release can finish on disk and the server stop before it is recorded. Each release leaves release.json in its
+// saved version, so such a release is recorded here before anything else happens. Then the published files must
+// match the latest recorded version; if they were changed outside the module, nothing is published or rolled back.
+const reconcile = async (actor) => {
+    const s = await runAdmin(["stats"], 60 * 1000);
+    if (!s.ok) return `Cannot read the published knowledge: ${s.error}`;
+    const [rows] = await db.execute("SELECT * FROM knowledge_versions ORDER BY version ASC");
+    const known = new Set(rows.map((r) => r.version));
+    const missing = Object.values(s.releases || {}).filter((m) => !known.has(m.version)).sort((a, b) => a.version - b.version);
+    for (const m of missing) {
+        await db.execute(`INSERT INTO knowledge_versions (version, action, performed_by, reason, proposal_ids, rolled_back_to, inputs_sha256, total_chunks)
+                          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, [m.version, m.action, m.performed_by ?? null, m.reason || null,
+            JSON.stringify(m.proposal_ids || []), m.rolled_back_to ?? null, m.inputs_sha256, m.total_chunks]);
+        rows.push({ ...m, proposal_ids: m.proposal_ids || [] });
+        if (m.action === "publish" && m.proposal_ids.length) {
+            await db.execute(`UPDATE knowledge_proposals SET status = 'published', published_by = ?, published_at = CURRENT_TIMESTAMP, published_version = ?
+                              WHERE status = 'approved' AND proposal_id IN (${m.proposal_ids.map(() => "?").join(",")})`,
+            [m.performed_by ?? null, m.version, ...m.proposal_ids]);
+        } else if (m.action !== "publish" && m.action !== "baseline") {
+            await syncStatuses(liveProposals(rows.sort((a, b) => a.version - b.version), m.version));
+        }
+        await audit(actor, "reconcile", "success", { version: m.version, details: { recorded_from_disk: m.action } });
+    }
+    const latest = rows.sort((a, b) => a.version - b.version)[rows.length - 1];
+    if (latest && latest.inputs_sha256 !== s.inputs_sha256) {
+        return `The published knowledge files differ from version ${latest.version} (changed outside the Knowledge module). `
+            + "Nothing will be published or rolled back until an administrator resolves it (docs/KNOWLEDGE_MANAGEMENT_DESIGN.md §6).";
+    }
+    return null;
+};
+
 const publish = async (req, res) => {
     const ids = [...new Set((req.body.proposal_ids || []).map(Number).filter(Boolean))];
     if (!ids.length) return fail(req, res, 400, "Choose approved proposals to publish", "publish");
@@ -262,24 +314,31 @@ const publish = async (req, res) => {
         if (!p) return fail(req, res, 404, `Proposal ${id} not found`, "publish", id);
         if (p.status !== "approved" || !p.reviewed_by) return fail(req, res, 409, `Proposal ${id} is ${p.status}: only approved proposals are published`, "publish", id);
         if (p.created_by === u.user_id) return fail(req, res, 403, `You wrote proposal ${id}: someone else must publish it`, "publish", id);
-        const validation = await revalidate(p);
-        if (!validation.ok || !validation.valid) return fail(req, res, 422, `Proposal ${id} no longer validates: ${(validation.errors || [validation.error]).join("; ")}`, "publish", id);
+        if (p.reviewed_by === u.user_id) return fail(req, res, 403, `You reviewed proposal ${id}: an independent publisher must publish it`, "publish", id);
         proposals.push(p);
     }
-    const version = await nextVersion(u);
-    const changes = writeTemp("changes.json", JSON.stringify(proposals.map((p) => ({ proposal_id: String(p.proposal_id), kind: p.kind, ...p.payload }))));
-    const out = await runAdmin(["publish", "--version", String(version), "--changes", changes]);
-    fs.rmSync(path.dirname(changes), { recursive: true, force: true });
-    if (!out.ok) {
-        await audit(u, "publish", "failed", { version, details: { proposal_ids: ids, error: out.error } });
-        return res.status(422).json({ message: `Nothing was published: ${out.error}` });
-    }
-    await db.execute(`INSERT INTO knowledge_versions (version, action, performed_by, proposal_ids, inputs_sha256, total_chunks)
-                      VALUES (?, 'publish', ?, ?, ?, ?)`, [version, u.user_id, JSON.stringify(ids), out.inputs_sha256, out.total_chunks]);
-    await db.execute(`UPDATE knowledge_proposals SET status = 'published', published_by = ?, published_version = ?
-                      WHERE proposal_id IN (${ids.map(() => "?").join(",")}) AND status = 'approved'`, [u.user_id, version, ...ids]);
-    await audit(u, "publish", "success", { version, details: { proposal_ids: ids, total_chunks: out.total_chunks, rebuilt_passages: out.rebuilt_passages } });
-    res.json({ version, ...out });
+    return withReleaseLock(req, res, "publish", async () => {
+        for (const p of proposals) {  // checked again inside the lock: another publisher may have just published it
+            const now = await getProposal(p.proposal_id);
+            if (now.status !== "approved") return fail(req, res, 409, `Proposal ${p.proposal_id} is ${now.status}: only approved proposals are published`, "publish", p.proposal_id);
+            const validation = await revalidate(now);
+            if (!validation.ok || !validation.valid) return fail(req, res, 422, `Proposal ${p.proposal_id} no longer validates: ${(validation.errors || [validation.error]).join("; ")}`, "publish", p.proposal_id);
+        }
+        const version = await nextVersion(u);
+        const changes = writeTemp("changes.json", JSON.stringify(proposals.map((p) => ({ proposal_id: String(p.proposal_id), kind: p.kind, ...p.payload }))));
+        const out = await runAdmin(["publish", "--version", String(version), "--changes", changes, "--performed-by", String(u.user_id), "--recover-stale"]);
+        fs.rmSync(path.dirname(changes), { recursive: true, force: true });
+        if (!out.ok) {
+            await audit(u, "publish", "failed", { version, details: { proposal_ids: ids, error: out.error } });
+            return res.status(422).json({ message: `Nothing was published: ${out.error}` });
+        }
+        await db.execute(`INSERT INTO knowledge_versions (version, action, performed_by, proposal_ids, inputs_sha256, total_chunks)
+                          VALUES (?, 'publish', ?, ?, ?, ?)`, [version, u.user_id, JSON.stringify(ids), out.inputs_sha256, out.total_chunks]);
+        await db.execute(`UPDATE knowledge_proposals SET status = 'published', published_by = ?, published_at = CURRENT_TIMESTAMP, published_version = ?
+                          WHERE proposal_id IN (${ids.map(() => "?").join(",")}) AND status = 'approved'`, [u.user_id, version, ...ids]);
+        await audit(u, "publish", "success", { version, details: { proposal_ids: ids, total_chunks: out.total_chunks, rebuilt_passages: out.rebuilt_passages } });
+        return res.json({ version, ...out });
+    });
 };
 
 const listVersions = async (req, res) => {
@@ -298,22 +357,33 @@ const rollback = async (req, res) => {
     const reason = String(req.body.reason || "").trim();
     const action = emergency ? "emergency_rollback" : "rollback";
     if (reason.length < (emergency ? 20 : 10)) return fail(req, res, 400, `Give the reason (at least ${emergency ? 20 : 10} characters)`, action);
-    const [versions] = await db.execute("SELECT * FROM knowledge_versions ORDER BY version ASC");
-    const current = versions.length ? versions[versions.length - 1].version : null;
-    if (!versions.some((v) => v.version === target) || target === current) {
-        return fail(req, res, 400, "Choose an earlier version", action);
-    }
-    const version = current + 1;
-    const out = await runAdmin(["rollback", "--to", String(target), "--version", String(version)]);
-    if (!out.ok) {
-        await audit(u, action, "failed", { version, details: { to: target, reason, error: out.error } });
-        return res.status(422).json({ message: `Nothing changed: ${out.error}` });
-    }
-    await db.execute(`INSERT INTO knowledge_versions (version, action, performed_by, reason, rolled_back_to, proposal_ids, inputs_sha256, total_chunks)
-                      VALUES (?, ?, ?, ?, ?, '[]', ?, ?)`, [version, action, u.user_id, reason, target, out.inputs_sha256, out.total_chunks]);
-    await syncStatuses(liveProposals(versions.concat([{ version, action, rolled_back_to: target }]), version));
-    await audit(u, action, "success", { version, details: { to: target, reason } });
-    res.json({ version, ...out });
+    return withReleaseLock(req, res, action, async () => {
+        const [versions] = await db.execute("SELECT * FROM knowledge_versions ORDER BY version ASC");
+        const current = versions.length ? versions[versions.length - 1].version : null;
+        if (!versions.some((v) => v.version === target) || target === current) {
+            return fail(req, res, 400, "Choose an earlier version", action);
+        }
+        // A rollback only removes. Restoring a version that holds proposals no longer published (removed by a later
+        // rollback or emergency correction) would bring them back without a review, so it is refused.
+        const live = new Set(liveProposals(versions, current));
+        const returning = liveProposals(versions, target).filter((id) => !live.has(id));
+        if (returning.length) {
+            return fail(req, res, 409, `Version ${target} contains proposals ${returning.join(", ")}, which were removed since. `
+                + "Removed content returns only as a new proposal with a new review.", action);
+        }
+        const version = current + 1;
+        const args = ["rollback", "--to", String(target), "--version", String(version), "--reason", reason, "--performed-by", String(u.user_id), "--recover-stale"];
+        const out = await runAdmin(emergency ? [...args, "--emergency"] : args);
+        if (!out.ok) {
+            await audit(u, action, "failed", { version, details: { to: target, reason, error: out.error } });
+            return res.status(422).json({ message: `Nothing changed: ${out.error}` });
+        }
+        await db.execute(`INSERT INTO knowledge_versions (version, action, performed_by, reason, rolled_back_to, proposal_ids, inputs_sha256, total_chunks)
+                          VALUES (?, ?, ?, ?, ?, '[]', ?, ?)`, [version, action, u.user_id, reason, target, out.inputs_sha256, out.total_chunks]);
+        await syncStatuses(liveProposals(versions.concat([{ version, action, rolled_back_to: target }]), version));
+        await audit(u, action, "success", { version, details: { to: target, reason } });
+        return res.json({ version, ...out });
+    });
 };
 
 const listAudit = async (req, res) => {

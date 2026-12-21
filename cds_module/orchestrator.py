@@ -68,7 +68,15 @@ class CDSOrchestrator:
         stamp = tuple(p.stat().st_mtime_ns if p.exists() else None for p in (
             CORPUS / "candidate_chunks.json", CORPUS / "candidate_provenance_manifest.json", DRUG_LIST))
         if not hasattr(self, "_label_answerer") or getattr(self, "_label_stamp", stamp) != stamp:
-            answerer = load(getattr(self.rag_pipeline, "reranker", None))  # built first; questions meanwhile use the old one
+            try:
+                answerer = load(getattr(self.rag_pipeline, "reranker", None))  # built first; questions meanwhile use the old one
+            except Exception:  # noqa: BLE001
+                if not hasattr(self, "_label_answerer"):
+                    raise
+                # Half-written or broken files: keep answering from what was loaded before, try again on the next change
+                logger.exception("Reloading the published knowledge failed; still serving the previous version")
+                self._label_stamp = stamp
+                return self._label_answerer
             self.__dict__.pop("_label_names", None)
             self._label_answerer, self._label_stamp = answerer, stamp
         return self._label_answerer

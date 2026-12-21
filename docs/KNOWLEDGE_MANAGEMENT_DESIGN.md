@@ -33,6 +33,31 @@ deletion: `build_real_corpus.py --sources --no-index` rebuilds the passages with
 Nothing was deleted. The duplicate copies (`data/faiss_index/`, `data/indices/production/`) can be removed
 by the owner after checking no external script uses them.
 
+### 2a. Which retrieval actually answers in production (measured 2026-12-21)
+
+`evaluation/route_census.py` ran all 325 questions of the five benchmark sets through `CDSOrchestrator.evaluate`
+(doctor mode, default data) and recorded which component produced each response
+(`evaluation/results/route_census_2026-12-21.json`):
+
+| Component | Questions | Answered | Abstained |
+|---|---|---|---|
+| Label/topic quote answerer (`cds_module/label_answerer.py` over `data/corpus_real/candidate_chunks.json`) | 301 | 267 | 34 |
+| Earlier steps (emergency triage, injection block, curated pair rules) | 12 | 8 | 4 |
+| Frozen RAG pipeline (FAISS + BM25 + RRF + cross-encoder + TinyLlama + verifier) | 12 | 0 | 12 |
+
+How the quote answerer retrieves: it finds medicine/topic names in the question (dictionary match against the
+corpus names and `corpus_drug_names.txt`), picks label sections by intent patterns, takes that entity's passages
+in those sections from `candidate_chunks.json`, and orders them with the **cross-encoder** (shared with the
+frozen pipeline). It uses **no vector search and no BM25**. The embedding model is loaded only for its
+vocabulary list (to tell ordinary words from unknown medicine names).
+
+So on these benchmarks the FAISS/BM25/RRF hybrid retriever never produced an answer: it was reached only by 11
+off-topic questions (capital of France, weather, poems) and one medicine missing from the corpus (gliclazide),
+and abstained each time. It stays loaded and frozen as the fallback (its 2,204-chunk index in `rag_module/data/faiss_index/` is loaded at
+startup). The citation provenance verifier reads passage JSON, not an index. The 320 MB evaluation index is
+unused at runtime.
+Nothing was removed. Limit: this is the benchmark question mix, not real traffic.
+
 ## 3. Principles
 
 1. **Unreviewed knowledge is never served.** Drafts live in `data/knowledge_drafts/<id>/`; nothing at
@@ -68,17 +93,27 @@ Five permissions, held in `knowledge_permission_grants`, separate from clinical 
   (signup → `pending_approval`, approved like other staff). It has no EHR access: every EHR route checks its
   own role. This is the only new account type.
 - **Grants are issued and revoked only through the operator secret** (`x-operator-secret`, constant-time
-  compare) on `/api/knowledge/grants`, so no web account can grant itself anything. Revocation is immediate:
-  grants are read from the database on every request.
+  compare) on `/api/knowledge/grants`, and only inside a time-boxed operator window (§12), so no web account can
+  grant itself anything and the secret is not a standing administrator. Revocation is immediate: grants are read
+  from the database on every request.
+- **Pharmacist isolation (verified):** the knowledge suite calls every route in `doctorRoutes.js`,
+  `patientRoutes.js` and `receptionistRoutes.js` (47) with a pharmacist token and gets 401/403 on all; staff
+  approval, receptionist provisioning and grants are refused too. Pre-existing gap, not knowledge-specific:
+  `/chat` and `/rag/query` accept any valid JWT (`authenticateAnyUser`), so a pharmacist, or a revoked
+  account until its 1-day token expires, can ask general knowledge questions there (no patient data).
 
-## 5. Two-person rule
+## 5. Separation of duties (three people)
 
-1. A contributor creates a draft (URL on a trusted publisher, or an uploaded saved HTML page) and submits it.
-   Drafts that fail validation cannot be submitted.
-2. A reviewer with the matching scope, who is **not the author**, approves or rejects with a note (≥10 characters).
-3. A holder of `knowledge.publish` who is **not the author** publishes. Publication requires status `approved`
-   and a recorded reviewer, re-validates, and refuses a draft whose text hash changed after review.
-   (The reviewer may also publish if granted `knowledge.publish`; the author never can.)
+1. A **contributor** creates a draft (URL on a trusted publisher, or an uploaded saved HTML page) and submits it.
+   Drafts that fail validation cannot be submitted; a second submission is refused (409).
+2. A **clinical or pharmaceutical reviewer** with the matching scope, who is **not the contributor**, approves or
+   rejects with a note (≥10 characters).
+3. An **independent publisher** (`knowledge.publish`), who is **neither the contributor nor the reviewer of that
+   proposal**, publishes. Publication requires status `approved` and a recorded reviewer, re-validates inside the
+   release lock, and refuses a draft whose text hash changed after review.
+
+`knowledge_proposals` records each identity and time separately: `created_by`/`created_at`, `submitted_at`,
+`reviewed_by`/`reviewed_at`, `published_by`/`published_at` (reviewer and publisher are foreign keys to `users`).
 
 Every step, including each refusal, is written to `knowledge_audit_log`.
 
@@ -96,6 +131,22 @@ Every step, including each refusal, is written to `knowledge_audit_log`.
   recorded as `emergency_rollback` and shown separately in versions and audit. It does not need a reviewer,
   because it removes content rather than adding it. Content removed this way returns to `rolled_back` and
   must be reviewed and published again.
+
+### 6a. Integrity under failure and concurrency (DEC-090)
+
+| Case | Behaviour | Evidence |
+|---|---|---|
+| Two publishers at once (also the same proposal twice) | A MySQL named lock (`GET_LOCK('cdss_knowledge_release', 0)`) lets one release run; the others get 409. Proposal status is re-checked inside the lock. The lock is released if the server dies (connection ends). | knowledge suite: 3 parallel publishes → 200, 409, 409; versions consecutive |
+| Release fails the corpus check, or any error before or during the swap | Files restored, snapshot removed, no version recorded; the published knowledge is served throughout. | `test_draft_publish_fail_and_rollback` |
+| Process killed half way through the file swap | `STAGING/.swap-journal.json` lists the moves. The next release (backend always passes `--recover-stale`, as it holds the DB lock) or `knowledge_admin.py recover` puts the published files back, removes the half-made snapshot and the stale lock. A plain CLI run refuses until then. | `test_release_killed_half_way_is_undone` |
+| Server stops after the files changed but before the database row | Each snapshot has `release.json` (action, proposals, performer, digest). The next release records the missing version and updates proposal statuses first (`reconcile`, audited). | suite: "unrecorded release recorded from release.json" |
+| Published files changed outside the module (hand edit, `build_real_corpus.py`) | The live inputs digest no longer matches the latest recorded version: publish and rollback are refused (409) until an administrator resolves it (roll the files back, or record the change). | suite: "files changed outside the module block releases" |
+| Gateway sees a half-written or broken file | It keeps serving the previously loaded knowledge and logs the error; it does not reload on every question. | `test_gateway_reloads_published_files` |
+| Rollback to a version holding proposals removed since (emergency correction, later rollback) | Refused (409), listing the proposal ids: removed content returns only as a new proposal with a new review. A rollback only removes. | suite: "rollback cannot bring back content an emergency correction removed" |
+| Rollback correctness | The new version's inputs digest equals the target version's. | suite |
+
+Operational rule: do not run `knowledge_admin.py publish/rollback` by hand while the backend serves the
+module; use `recover` only when no release can be running.
 
 ## 7. Source provenance and licensing
 
@@ -138,6 +189,11 @@ reports; the server checks again.
   the assistant → second doctor approves → receptionist publishes → assistant quotes it with no restart →
   emergency rollback → assistant abstains → audit shows every step; pharmacist sign-in at phone width.
 
+Re-verified after DEC-090: `cds_module/test_knowledge_admin.py` 3 passed; knowledge suite 81 checks
+(adds reviewer≠publisher, separate identities and times, repeated submission, 47-route pharmacist sweep,
+concurrency, rollback reintroduction guard, reconcile, outside-change guard, operator refusal audit).
+Not automated: the expired or over-long operator window (checked by reading the code, `operatorWindowProblem`).
+
 ## 11. Backlog (retained, not done here)
 
 - Android: session lost when the app process is killed; signup and password-reset testing; signed release
@@ -149,3 +205,28 @@ reports; the server checks again.
 - Clinical and pharmacist validation of the content and of this workflow with real reviewers.
 - New medicines through the module (fetch the DailyMed label, rebuild pair quotes), PDF sources, scheduled
   re-fetch with change detection, coverage analytics.
+
+## 12. Operator secret: initial grants, rotation and recovery
+
+The operator secret is break-glass, not a standing administrator.
+
+- **Generate:** `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` (64 characters; under
+  32 is refused for grants). Never commit it; keep it only in the backend's environment (`.env` on the server).
+- **Open a window:** set `OPERATOR_SECRET` and `OPERATOR_SECRET_EXPIRES_AT` (ISO time, in the future, at most
+  7 days ahead), restart the backend. Outside the window every grant call is refused.
+- **Initial grants (bootstrap):** two people present. Approve the staff accounts, then grant: contributors,
+  reviewers with scope and qualification (registration number), and publishers who are not reviewers. Check
+  `GET /api/knowledge/grants` and the audit tab.
+- **Close:** remove both variables (or let the time pass) and restart. Grants stay; only new grants need the
+  secret.
+- **Rotate:** new value, restart; the old value stops working at once. Rotate after any suspected exposure and
+  after staff with access leave.
+- **Audit:** every operator call, allowed or refused, is in `knowledge_audit_log` as `operator@<ip>`; refusals
+  record the reason (wrong secret, window expired, not configured) and user agent.
+- **Recovery** (all publishers or reviewers gone, or a grant made in error): open a window, revoke or grant,
+  close it. Revocation applies on the next request.
+- **Limits:** the same secret also approves staff accounts and provisions receptionists (pre-existing,
+  `authController`); those calls are now constant-time but are not time-boxed. Time-boxing them, or replacing
+  the secret with an admin role, is backlog. Make `knowledge_audit_log` append-only with database privileges
+  (grant the app user INSERT and SELECT only on it) when deploying.
+

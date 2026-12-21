@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const { verifySupabaseSessionToken } = require("../services/supabaseAuthService");
 const { isDevTokenEchoAllowed, deliverOutOfBandLink } = require("../services/outOfBandDeliveryService");
+const { operatorSecretMatches } = require("../middleware/knowledgeAuth");
 
 const getClientIp = (req) => {
     const fwd = req.headers["x-forwarded-for"];
@@ -816,7 +817,7 @@ const provisionReceptionist = async (req, res) => {
         const configuredSecret = (process.env.OPERATOR_SECRET && process.env.OPERATOR_SECRET.trim().length > 0)
             ? process.env.OPERATOR_SECRET.trim()
             : null;
-        const hasValidSecret = Boolean(configuredSecret && operatorSecret && operatorSecret === configuredSecret);
+        const hasValidSecret = Boolean(configuredSecret && operatorSecretMatches(operatorSecret));  // constant time (DEC-090)
 
         let hasValidStaffAuth = false;
         if (req.headers.authorization && req.headers.authorization.startsWith("Bearer ")) {
@@ -1078,7 +1079,7 @@ const updateStaffApprovalStatus = async (req, res) => {
         const configuredSecret = (process.env.OPERATOR_SECRET && process.env.OPERATOR_SECRET.trim().length > 0)
             ? process.env.OPERATOR_SECRET.trim()
             : null;
-        let isAuthorizedOperator = Boolean(configuredSecret && operatorSecret && operatorSecret === configuredSecret);
+        let isAuthorizedOperator = Boolean(configuredSecret && operatorSecretMatches(operatorSecret));  // constant time (DEC-090)
         let callerUserId = null;
 
         if (req.headers.authorization && req.headers.authorization.startsWith("Bearer ")) {

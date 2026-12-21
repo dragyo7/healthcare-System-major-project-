@@ -11,6 +11,7 @@ the passages, corpus_drug_names.txt holds other names of medicines. Nothing here
     python scripts/knowledge_admin.py publish --version 3 --changes changes.json
     python scripts/knowledge_admin.py rollback --to 1 --version 4
     python scripts/knowledge_admin.py stats
+    python scripts/knowledge_admin.py recover   # only when no release can be running (see recover())
 
 Drafts live in data/knowledge_drafts, which the answerer never reads. Only publish and rollback change what is served:
 they build in data/knowledge_staging, run the corpus check there, keep the inputs of every release in
@@ -36,6 +37,7 @@ DATA = Path(os.getenv("KNOWLEDGE_DATA_ROOT") or ROOT / "data")
 SOURCES, CORPUS = DATA / "knowledge_sources", DATA / "corpus_real"
 NAMES = DATA / "corpus_drug_names.txt" if os.getenv("KNOWLEDGE_DATA_ROOT") else ROOT / "scripts" / "corpus_drug_names.txt"
 DRAFTS, VERSIONS, STAGING = DATA / "knowledge_drafts", DATA / "knowledge_versions", DATA / "knowledge_staging"
+JOURNAL = STAGING / ".swap-journal.json"
 REUSABLE = re.compile(r"public domain|creative commons|\bcc[ -]?by\b|open government licen[cs]e|permission", re.I)
 
 
@@ -203,9 +205,13 @@ def add_aliases(text: str, medicine: str, aliases: list[str]) -> str:
 
 
 @contextlib.contextmanager
-def release_lock():
+def release_lock(recover_stale: bool = False):
+    """One release at a time. recover_stale: the caller guarantees no other release runs (the backend holds a
+    database lock for every release), so a lock file left here belongs to a killed run and is recovered first."""
     STAGING.mkdir(parents=True, exist_ok=True)
     lock = STAGING / ".lock"
+    if recover_stale:
+        recover(None)
     try:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
@@ -217,19 +223,47 @@ def release_lock():
         lock.unlink(missing_ok=True)
 
 
-def snapshot(version: str, sources: Path, names: Path) -> None:
+def snapshot(version: str, sources: Path, names: Path, meta: dict) -> None:
+    """Saves the inputs of a release and release.json (who, what, digest), from which the backend can record a
+    release that finished on disk but not in the database (server stopped in between)."""
     snap = VERSIONS / version
     if snap.exists():
         raise Refused(f"version {version} already exists")
     shutil.copytree(sources, snap / "sources")
     shutil.copy2(names, snap / "corpus_drug_names.txt")
+    meta = {**meta, "version": int(version), "inputs_sha256": inputs_digest(snap / "sources", snap / "corpus_drug_names.txt")}
+    (snap / "release.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
 
 
-def release(version: str, stage: Path) -> dict:
+def recover(_a) -> dict:
+    """Undoes a file swap that a killed release left half done (from the journal), removes its snapshot, staging
+    folders and lock. Run only when no release can be running."""
+    restored = False
+    if JOURNAL.exists():
+        j = json.loads(JOURNAL.read_text(encoding="utf-8"))
+        for live, aside in reversed([(Path(a), Path(b)) for a, b in j["moves"]]):
+            if aside.exists():
+                if live.is_dir():
+                    shutil.rmtree(live)
+                elif live.exists():
+                    live.unlink()
+                os.replace(aside, live)
+        shutil.rmtree(VERSIONS / str(j["version"]), ignore_errors=True)
+        JOURNAL.unlink()
+        restored = True
+    for stage in STAGING.glob("v*"):
+        shutil.rmtree(stage, ignore_errors=True)
+    (STAGING / ".lock").unlink(missing_ok=True)
+    return {"recovered_interrupted_swap": restored}
+
+
+def release(version: str, stage: Path, meta: dict) -> dict:
     """stage/sources and stage/corpus_drug_names.txt become the published inputs; the passages are rebuilt and checked
     first. The published files are moved aside, the new ones moved in, and moved back if any move fails."""
     if not (VERSIONS / "0").exists():  # what was published before the first release, so it can be restored
-        snapshot("0", SOURCES, NAMES)
+        manifest = json.loads((CORPUS / "candidate_provenance_manifest.json").read_text(encoding="utf-8"))
+        snapshot("0", SOURCES, NAMES, {"action": "baseline", "proposal_ids": [], "total_chunks": manifest["total_chunks"],
+                                       "reason": "published before the knowledge module", "performed_by": meta.get("performed_by")})
     rebuild = not same_sources(stage / "sources", SOURCES)
     if rebuild:
         build_real_corpus.SOURCES = stage / "sources"
@@ -238,13 +272,15 @@ def release(version: str, stage: Path) -> dict:
         total = len(chunks)
     else:
         total = json.loads((CORPUS / "candidate_provenance_manifest.json").read_text(encoding="utf-8"))["total_chunks"]
-    snapshot(version, stage / "sources", stage / "corpus_drug_names.txt")
+    snapshot(version, stage / "sources", stage / "corpus_drug_names.txt", {**meta, "total_chunks": total})
     old = stage / "previous"
     old.mkdir()
     moves = [(SOURCES, old / "sources", stage / "sources"), (NAMES, old / NAMES.name, stage / "corpus_drug_names.txt")]
     if rebuild:
         moves += [(CORPUS / n, old / n, stage / "corpus_real" / n) for n in ("candidate_chunks.json", "candidate_provenance_manifest.json")]
     done = []
+    # If the process dies during the moves, recover() reads this journal and puts the published files back.
+    JOURNAL.write_text(json.dumps({"version": version, "moves": [(str(l), str(a)) for l, a, _ in moves]}), encoding="utf-8")
     try:
         for live, aside, new in moves:
             os.replace(live, aside)
@@ -256,7 +292,9 @@ def release(version: str, stage: Path) -> dict:
                 shutil.rmtree(live, ignore_errors=True)
             os.replace(aside, live)
         shutil.rmtree(VERSIONS / version, ignore_errors=True)
+        JOURNAL.unlink(missing_ok=True)
         raise
+    JOURNAL.unlink()
     shutil.rmtree(stage, ignore_errors=True)
     return {"version": version, "rebuilt_passages": rebuild, "total_chunks": total, "inputs_sha256": inputs_digest(SOURCES, NAMES)}
 
@@ -270,7 +308,8 @@ def new_stage(version: str) -> Path:
 
 def publish(a):
     changes = json.loads(Path(a.changes).read_text(encoding="utf-8"))
-    with release_lock():
+    meta = {"action": "publish", "proposal_ids": [int(c["proposal_id"]) for c in changes], "performed_by": a.performed_by}
+    with release_lock(a.recover_stale):
         stage = new_stage(a.version)
         shutil.copytree(SOURCES, stage / "sources")
         names = NAMES.read_text(encoding="utf-8")
@@ -286,18 +325,20 @@ def publish(a):
             else:
                 raise Refused(f"unknown change kind {ch['kind']}")
         (stage / "corpus_drug_names.txt").write_text(names, encoding="utf-8")
-        return release(a.version, stage)
+        return release(a.version, stage, meta)
 
 
 def rollback(a):
     snap = VERSIONS / str(a.to)
     if not snap.exists():
         raise Refused(f"version {a.to} has no saved inputs")
-    with release_lock():
+    meta = {"action": "emergency_rollback" if a.emergency else "rollback", "rolled_back_to": int(a.to),
+            "reason": a.reason, "proposal_ids": [], "performed_by": a.performed_by}
+    with release_lock(a.recover_stale):
         stage = new_stage(a.version)
         shutil.copytree(snap / "sources", stage / "sources")
         shutil.copy2(snap / "corpus_drug_names.txt", stage / "corpus_drug_names.txt")
-        return release(a.version, stage)
+        return release(a.version, stage, meta)
 
 
 def stats(a):
@@ -316,6 +357,8 @@ def stats(a):
         # The FAISS/BM25 index under corpus_real is read only by evaluation/run_answer_facts.py, not by the app.
         "evaluation_index_built_at": os.path.getmtime(index_meta) if index_meta.exists() else None,
         "inputs_sha256": inputs_digest(SOURCES, NAMES),
+        "releases": {p.parent.name: json.loads(p.read_text(encoding="utf-8")) for p in VERSIONS.glob("*/release.json")},
+        "release_interrupted": JOURNAL.exists(),
         "saved_versions": sorted((p.name for p in VERSIONS.glob("*") if p.is_dir()), key=lambda v: int(v) if v.isdigit() else -1),
     }
 
@@ -339,13 +382,21 @@ def main():
     p = sub.add_parser("publish")
     p.add_argument("--version", required=True)
     p.add_argument("--changes", required=True)
+    releases = [p]
     p = sub.add_parser("rollback")
     p.add_argument("--to", required=True)
     p.add_argument("--version", required=True)
+    p.add_argument("--reason", default="")
+    p.add_argument("--emergency", action="store_true")
+    releases.append(p)
+    for p in releases:
+        p.add_argument("--performed-by", type=int, default=None)
+        p.add_argument("--recover-stale", action="store_true")
     sub.add_parser("stats")
+    sub.add_parser("recover")
     a = ap.parse_args()
     run = {"draft-source": draft_source, "show": show, "validate-source": validate_source, "validate-alias": validate_alias,
-           "preview": preview, "publish": publish, "rollback": rollback, "stats": stats}[a.cmd]
+           "preview": preview, "publish": publish, "rollback": rollback, "stats": stats, "recover": recover}[a.cmd]
     try:
         result = {"ok": True, **run(a)}
     except (Refused, AssertionError) as e:  # AssertionError: the corpus check failed; nothing was published

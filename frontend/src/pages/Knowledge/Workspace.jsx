@@ -205,6 +205,7 @@ function Proposal({ id, me, can, run, busy, onChange }) {
   useEffect(() => { load(); }, [id]);
   if (!p) return null;
   const mine = p.created_by === me.user_id;
+  const reviewedByMe = p.reviewed_by === me.user_id;
   const act = async (label, fn, done) => { if (await run(label, fn, done)) { load(); onChange(); } };
   const scopeOk = me.reviewScopes.includes(p.review_scope);
   const v = p.validation || {};
@@ -212,9 +213,11 @@ function Proposal({ id, me, can, run, busy, onChange }) {
     <div className={`${card} space-y-3`}>
       <div className="flex items-start justify-between gap-2">
         <div><h2 className="font-semibold">#{p.proposal_id} {p.title}</h2>
-          <p className="text-xs text-slate-500">{p.kind === "source" ? "Source page" : "Medicine names"}, {p.review_scope} review. By {p.author_name}, {when(p.created_at)}.
+          <p className="text-xs text-slate-500">{p.kind === "source" ? "Source page" : "Medicine names"}, {p.review_scope} review.
+            {` Contributed by ${p.author_name}, ${when(p.created_at)}.`}
+            {p.submitted_at && ` Submitted ${when(p.submitted_at)}.`}
             {p.reviewer_name && ` Reviewed by ${p.reviewer_name}, ${when(p.reviewed_at)}.`}
-            {p.published_version !== null && p.published_version !== undefined && ` Published in version ${p.published_version} by ${p.publisher_name}.`}</p></div>
+            {p.published_version !== null && p.published_version !== undefined && ` Published in version ${p.published_version} by ${p.publisher_name}, ${when(p.published_at)}.`}</p></div>
         <Status value={p.status} />
       </div>
       {p.review_note && <p className="rounded-xl bg-slate-50 p-2 text-sm dark:bg-slate-800">Review note: {p.review_note}</p>}
@@ -244,7 +247,8 @@ function Proposal({ id, me, can, run, busy, onChange }) {
       <div className="flex flex-wrap gap-2">
         {mine && p.status === "draft" && <button className={primary} disabled={!!busy || !v.valid} onClick={() => act("Submitting", () => knowledgeApi.submit(id), "Submitted for review.")}>Submit for review</button>}
         {mine && ["draft", "submitted", "approved", "rejected"].includes(p.status) && <button className={quiet} disabled={!!busy} onClick={() => act("Withdrawing", () => knowledgeApi.withdraw(id), "Withdrawn.")}>Withdraw</button>}
-        {can("publish") && !mine && p.status === "approved" && <button className={primary} disabled={!!busy} onClick={() => act("Publishing: checking every passage", () => knowledgeApi.publish([id]), (o) => `Published as version ${o.version}: ${o.total_chunks} passages served.`)}>Publish</button>}
+        {can("publish") && !mine && reviewedByMe && p.status === "approved" && <p className="text-xs text-slate-500">You approved this proposal, so an independent publisher must publish it.</p>}
+        {can("publish") && !mine && !reviewedByMe && p.status === "approved" && <button className={primary} disabled={!!busy} onClick={() => act("Publishing: checking every passage", () => knowledgeApi.publish([id]), (o) => `Published as version ${o.version}: ${o.total_chunks} passages served.`)}>Publish</button>}
       </div>
       {can("review") && p.status === "submitted" && (mine ? <p className="text-xs text-slate-500">You wrote this proposal, so someone else must review it.</p>
         : !scopeOk ? <p className="text-xs text-slate-500">This needs a {p.review_scope} reviewer.</p> : (

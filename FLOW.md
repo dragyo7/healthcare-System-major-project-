@@ -435,6 +435,13 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-090
+
+- Express `knowledgeController.publish`/`rollback` → `withReleaseLock` (dedicated pool connection, `GET_LOCK`) → `reconcile()` (`runAdmin stats` → insert versions from `releases[*]` (`release.json`) → digest check) → re-check proposals → `runAdmin publish|rollback --performed-by --recover-stale` → version row and statuses (`published_by`, `published_at`) → `RELEASE_LOCK`. `publish` refuses the reviewer; `rollback` refuses targets whose live proposals are not live now.
+- Python `release()`: journal `knowledge_staging/.swap-journal.json` → swaps → journal removed; `snapshot()` writes `release.json`; `recover()` replays the journal backwards.
+- `requireOperator` → `operatorWindowProblem()` + `operatorSecretMatches()` → audit `operator@<ip>`; `authController` staff approval and receptionist provisioning use `operatorSecretMatches`.
+- Gateway `CDSOrchestrator.label_answerer`: `load()` failure keeps the previous answerer.
+
 ### 2026-12-21 — DEC-089
 
 - Express: `/api/knowledge` (`knowledgeRoutes.js`). `authenticateKnowledgeUser` checks the JWT, the account (doctor, pharmacist or receptionist; approved; not disabled) and loads active grants from `knowledge_permission_grants`; `requireKnowledgePermission` refuses and audits. Handlers in `knowledgeController.js` change proposal status with conditional updates and write `knowledge_audit_log`; `knowledgeService.runAdmin` runs `scripts/knowledge_admin.py` with `execFile`. Pharmacist signup/login in `authController.js`.

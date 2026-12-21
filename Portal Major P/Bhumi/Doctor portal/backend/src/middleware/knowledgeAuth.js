@@ -50,17 +50,37 @@ const requireKnowledgePermission = (...permissions) => async (req, res, next) =>
     return res.status(403).json({ message: `This action requires the ${permissions.join(" or ")} permission`, error: "KNOWLEDGE_PERMISSION_REQUIRED" });
 };
 
-// Granting permissions is an operator action, as staff approval is: the OPERATOR_SECRET header, compared in constant time.
-const requireOperator = (req, res, next) => {
+// The OPERATOR_SECRET header, compared in constant time. Shared by every operator check.
+const operatorSecretMatches = (given) => {
     const configured = (process.env.OPERATOR_SECRET || "").trim();
-    const given = String(req.headers["x-operator-secret"] || "");
-    const ok = configured.length > 0 && given.length === configured.length
+    given = String(given || "");
+    return configured.length > 0 && given.length === configured.length
         && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(configured));
-    if (!ok) {
-        return res.status(403).json({ message: "Granting knowledge permissions requires the operator secret", error: "OPERATOR_REQUIRED" });
+};
+
+// Knowledge permissions are granted only in a time-boxed operator window (break-glass), so the secret cannot become a
+// standing administrator: OPERATOR_SECRET of at least 32 characters, and OPERATOR_SECRET_EXPIRES_AT (ISO time) in the
+// future and at most 7 days ahead. Every attempt, allowed or refused, is audited with the caller's address.
+const MAX_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+const operatorWindowProblem = () => {
+    if ((process.env.OPERATOR_SECRET || "").trim().length < 32) return "OPERATOR_SECRET is not set or shorter than 32 characters";
+    const expires = Date.parse(process.env.OPERATOR_SECRET_EXPIRES_AT || "");
+    if (Number.isNaN(expires)) return "OPERATOR_SECRET_EXPIRES_AT is not set";
+    if (expires <= Date.now()) return "the operator window has expired";
+    if (expires - Date.now() > MAX_WINDOW_MS) return "OPERATOR_SECRET_EXPIRES_AT is more than 7 days ahead";
+    return null;
+};
+
+const requireOperator = async (req, res, next) => {
+    const operator = { user_id: null, label: `operator@${req.ip}`, permissions: [], reviewScopes: [] };
+    const problem = operatorWindowProblem() || (operatorSecretMatches(req.headers["x-operator-secret"]) ? null : "wrong or missing operator secret");
+    if (problem) {
+        await audit(operator, `operator ${req.method} ${req.baseUrl}${req.route ? req.route.path : ""}`, "refused",
+            { details: { reason: problem, user_agent: String(req.headers["user-agent"] || "").slice(0, 120) } }).catch(() => {});
+        return res.status(403).json({ message: "Granting knowledge permissions requires the operator secret within an open operator window", error: "OPERATOR_REQUIRED" });
     }
-    req.knowledgeUser = { user_id: null, label: "operator", permissions: [], reviewScopes: [] };
+    req.knowledgeUser = operator;
     next();
 };
 
-module.exports = { authenticateKnowledgeUser, requireKnowledgePermission, requireOperator };
+module.exports = { authenticateKnowledgeUser, requireKnowledgePermission, requireOperator, operatorSecretMatches };

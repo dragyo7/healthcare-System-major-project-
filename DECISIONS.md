@@ -2639,3 +2639,25 @@
   - Tests: `cds_module` + `multilingual_module` 191 passed (2 new); knowledge suite 60/60, twice against the same data copy; Node runner 17/17 suites against the test DB; frontend build passes.
   - Browser (production build): doctor drafts and previews a page; the assistant does not answer from the draft; a second doctor approves; a receptionist with publish permission publishes; the assistant quotes it word for word with no restart; emergency rollback; the assistant abstains again; audit lists every step. Pharmacist sign-in at phone width.
   - Primary `rag_healthcare` data files unchanged (MD5, 18 files); the real `data/knowledge_sources`, names file and passages unchanged.
+
+### DEC-090: Knowledge Management Security and Integrity Review
+- **Date**: 2026-12-21
+- **Status**: **Implemented on the branch; verified on the test database and a scratch data copy. Migration 014 is still applied only to `rag_healthcare_test`.**
+- **Context**: Review before merging or applying migration 014 to the primary database. Findings: the reviewer could also publish what they approved; proposals had no submitted/published times; concurrent publications could compute the same version; a process killed mid-swap left files moved aside and a stale lock blocking every release; a release finished on disk but not recorded made later versions collide; a gateway reload failure broke requests; rollback to an older version could silently bring back content removed by an emergency correction; the operator secret had no expiry, no failure audit, and two staff-approval checks compared it with `===`.
+- **Decision**:
+  1. *Separation of duties*: contributor, reviewer and publisher must be three people; `publish` refuses the proposal's reviewer (403) and the UI hides Publish for them. Migration 014 (never applied in production) gains `submitted_at`, `published_at`, and foreign keys on `reviewed_by`/`published_by`.
+  2. *One release at a time across processes*: MySQL `GET_LOCK('cdss_knowledge_release', 0)` around publish and rollback (409 if held); statuses re-checked inside it. The Python lock file stays for CLI use; the backend passes `--recover-stale` because it holds the DB lock.
+  3. *Crash recovery*: `knowledge_admin.py` writes a swap journal before moving files; `recover` (or `--recover-stale`) undoes a half-done swap, removes its snapshot, staging and lock.
+  4. *Reconcile*: every snapshot writes `release.json`; before each release the backend records versions present on disk but missing in the database, then refuses to release if the live inputs digest differs from the latest recorded version (files changed outside the module).
+  5. *Rollback guard*: refused when the target version contains proposals that are not live now; removed content returns only through a new review.
+  6. *Gateway*: on a failed reload, keep serving the previous knowledge and log; raise only if nothing was ever loaded.
+  7. *Operator secret*: one constant-time helper (`operatorSecretMatches`) for all uses; knowledge grants require a secret of ≥32 characters and `OPERATOR_SECRET_EXPIRES_AT` within 7 days; every allowed or refused operator call is audited as `operator@<ip>`. Procedure in `docs/KNOWLEDGE_MANAGEMENT_DESIGN.md` §12.
+  8. *Retrieval census*: `evaluation/route_census.py` records which component answers each benchmark question (design doc §2a).
+- **Alternatives rejected**: database triggers for an append-only audit log (risky in a production migration; use privileges instead); a new migration 015 for the columns (014 is unapplied in production, so editing it keeps one clean migration; the test DB was rolled back and re-applied); time-boxing the staff-approval secret now (pre-existing feature, changes deployment behaviour; listed as backlog); removing the unused index files (owner asked to keep them).
+- **Trade-offs**: a second publisher waits for a 409 and retries; a published file edited by hand blocks releases until resolved; grants need an operator window to be opened by restart.
+- **Database**: 014 rehearsed on `rag_healthcare_test`: rollback refused while pharmacist accounts existed (nothing changed); after removing the 11 test pharmacist accounts it reverted `users.role` and dropped the four tables; re-applied with the new columns through `run_migrations.js` (checksum `fce24f06…`).
+- **Results**:
+  - Tests: `cds_module` + `multilingual_module` 192 passed (1 new: killed release); knowledge suite 81/81 (47 EHR routes refuse a pharmacist; 3 parallel publishes → one 200, two 409; reconcile; rollback guard); Node runner 17/17 suites against the test DB; frontend build passes. Not automated: expired or over-long operator window.
+  - Route census, 325 benchmark questions: quote answerer 301 (267 answered), earlier steps 12, frozen RAG 12 (all abstained).
+  - PR #1 head `fe36f4a` (before these changes): 4/4 checks green, mergeable.
+  - Primary `rag_healthcare` data files unchanged (MD5, 18 files); real knowledge data unchanged.

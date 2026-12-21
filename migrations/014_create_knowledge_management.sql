@@ -31,16 +31,21 @@ CREATE TABLE knowledge_proposals (
     draft_summary JSON NULL,
     validation JSON NULL,
     status ENUM('draft', 'submitted', 'approved', 'rejected', 'published', 'withdrawn', 'rolled_back') NOT NULL DEFAULT 'draft',
+    -- Contributor, reviewer and publisher are recorded separately, each with its own time (three different people).
     created_by INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    submitted_at TIMESTAMP NULL,
     reviewed_by INT NULL,
     review_note TEXT NULL,
     reviewed_at TIMESTAMP NULL,
     published_by INT NULL,
+    published_at TIMESTAMP NULL,
     published_version INT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_kprop_status (status),
-    CONSTRAINT fk_kprop_author FOREIGN KEY (created_by) REFERENCES users(user_id)
+    CONSTRAINT fk_kprop_author FOREIGN KEY (created_by) REFERENCES users(user_id),
+    CONSTRAINT fk_kprop_reviewer FOREIGN KEY (reviewed_by) REFERENCES users(user_id),
+    CONSTRAINT fk_kprop_publisher FOREIGN KEY (published_by) REFERENCES users(user_id)
 );
 
 CREATE TABLE knowledge_versions (
