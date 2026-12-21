@@ -1,0 +1,1 @@
+module.exports = require("./tour")("patient", "02-patient", ["My Dashboard", "Appointments & Doctors", "Post-Discharge Care", "Post-Discharge Assistant", "My Prescriptions", "Medical History", "My Profile"]);
