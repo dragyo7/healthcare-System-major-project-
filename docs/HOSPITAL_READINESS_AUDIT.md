@@ -124,7 +124,7 @@ Production web build (`vite preview`) and Android debug APK on an emulator (Pixe
 | Feature | Web | Android | Notes |
 |---|---|---|---|
 | Patient self-signup | VERIFIED | NOT TESTED | Mismatched passwords refused; account signed in on creation |
-| Staff self-signup | LIMITED | NOT TESTED | Creates `pending_approval`, no token. Approval only by operator secret or an approved receptionist via API; no screen |
+| Staff self-signup | VERIFIED (DEC-095) | NOT TESTED | Creates `pending_approval`, no token. Receptionists approve or reject on the Staff Approvals screen (`/receptionist/staff`); browser-tested on the test database |
 | Activation (single-use link) | VERIFIED (DEC-087) | NOT TESTED | |
 | Login, all three roles | VERIFIED | VERIFIED (after fix 1) | Before DEC-088 every Android sign-in failed (mixed content) |
 | Forgot / reset password | LIMITED | NOT TESTED | Reset works, old password 401, token single-use. Link is shown on screen only in dev mode; production needs `OUT_OF_BAND_DELIVERY_WEBHOOK_URL` (no email provider configured). Existing sessions are not ended by a reset |

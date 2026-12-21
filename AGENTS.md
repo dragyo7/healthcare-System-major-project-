@@ -160,7 +160,7 @@ The Node suites below, and eight more, run together against MySQL `rag_healthcar
 ```powershell
 $env:ALLOW_DESTRUCTIVE_DATABASE_TESTS="true"; $env:DB_NAME="rag_healthcare_test"; $env:DB_USER="cdss_test_user"; $env:TEST_EXPRESS_PORT="5001"; node tests/run_all_tests.js
 ```
-Last run 2026-12-21: 17/17 suites passed (the knowledge suite needs `OPERATOR_SECRET` set to the test backend's value; since DEC-090 the test backend also needs `OPERATOR_SECRET_EXPIRES_AT` within 7 days, and `KNOWLEDGE_DATA_ROOT` set to the same scratch copy enables the disk-level checks). Per-assertion counts for the Node suites were not re-counted on that date.
+Last run 2026-12-22: 17/17 suites passed; the 18th, the staff approval queue (DEC-095), was added afterwards and passed on its own (the knowledge suite needs `OPERATOR_SECRET` set to the test backend's value; since DEC-090 the test backend also needs `OPERATOR_SECRET_EXPIRES_AT` within 7 days, and `KNOWLEDGE_DATA_ROOT` set to the same scratch copy enables the disk-level checks). Per-assertion counts for the Node suites were not re-counted on that date.
 
 1. **RAG Core Regression (193 passed, 2 skipped, 2026-12-21)**:
    ```powershell
@@ -240,7 +240,7 @@ Last run 2026-12-21: 17/17 suites passed (the knowledge suite needs `OPERATOR_SE
 
 * [`FINAL_GOAL.md`](file:///E:/Major%20Project%20Code/FINAL_GOAL.md): Authoritative product completion contract & acceptance criteria.
 * [`PROJECT_STATUS.md`](file:///E:/Major%20Project%20Code/PROJECT_STATUS.md): Living reality snapshot (verified vs reported functionality, test results).
-* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-093 as of 2026-12-22).
+* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-095 as of 2026-12-22).
 * [`FLOW.md`](file:///E:/Major%20Project%20Code/FLOW.md): Function-by-function execution and data-flow map.
 * [`docs/CURRENT_STATE.md`](file:///E:/Major%20Project%20Code/docs/CURRENT_STATE.md): Canonical state inventory and subsystem architecture.
 * [`docs/DO_NOT_BREAK.md`](file:///E:/Major%20Project%20Code/docs/DO_NOT_BREAK.md): Non-negotiable architectural invariants & freeze rules.

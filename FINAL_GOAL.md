@@ -120,5 +120,5 @@ The system is considered **complete and ready for academic demonstration** when:
    - Doctor: `doctor@gmail.com` / `doctor123`
    - Receptionist: `receptionist@gmail.com` / `receptionist123`
    - Patient: `aarav@gmail.com` / `patient123`
-4. The integration test suites in `tests/run_all_tests.js` (17 on 2026-12-21) pass with 0 failures.
+4. The integration test suites in `tests/run_all_tests.js` (18 since DEC-095) pass with 0 failures.
 5. All limitations are explicitly documented in `README.md`, `FINAL_GOAL.md`, and research documentation.
