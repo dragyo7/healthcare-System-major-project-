@@ -22,7 +22,10 @@ const {
 const { generatePrescriptionPdfStream } = require("../services/prescriptionPdfService");
 const {
     validateClinicHours,
-    checkAppointmentConflict
+    checkAppointmentConflict,
+    normalizeTime,
+    CLINIC_START_HOUR,
+    CLINIC_END_HOUR
 } = require("../utils/appointmentValidation");
 const { generateConsultationToken, checkConsultationJoinWindow } = require("../services/consultationService");
 const crypto = require("crypto");
@@ -369,7 +372,7 @@ const getPatientDetails = async (req, res) => {
                 pr.prescription_id,
                 pr.diagnosis,
                 pr.prescription_date,
-                pr.notes,
+                CONCAT_WS(' ', pr.safety_override_reason, pr.notes) AS notes,
                 pm.medicine_name,
                 pm.dosage,
                 pm.frequency,
@@ -818,13 +821,13 @@ async function executePrescriptionSafetyGateAndPersist({
             }
         }
 
-        // Clinician override audit trail in notes
-        let finalNotes = notes || null;
+        // Clinician override audit trail: its own column, never the patient-visible notes (DEC-096)
+        const finalNotes = notes || null;
+        let overrideRecord = null;
         if (safetyOverride && safetyOverrideReason) {
-            const overridePrefix = safetyScreenFailed
+            overrideRecord = safetyScreenFailed
                 ? `[EMERGENCY CLINICIAN OVERRIDE - SAFETY SERVICE OUTAGE: ${safetyOverrideReason.trim()}]`
                 : `[CLINICIAN OVERRIDE: ${safetyOverrideReason.trim()}]`;
-            finalNotes = finalNotes ? `${overridePrefix} ${finalNotes}` : overridePrefix;
         }
 
         // Start transaction
@@ -833,9 +836,9 @@ async function executePrescriptionSafetyGateAndPersist({
         // Create prescription
         const [prescriptionResult] = await connection.execute(
             `INSERT INTO prescriptions
-             (doctor_id, patient_id, diagnosis, notes)
-             VALUES (?, ?, ?, ?)`,
-            [doctorId, patientId, diagnosis || (source === "ocr_confirmation" ? "Prescription via Verified Clinical OCR" : null), finalNotes]
+             (doctor_id, patient_id, diagnosis, notes, safety_override_reason)
+             VALUES (?, ?, ?, ?, ?)`,
+            [doctorId, patientId, diagnosis || (source === "ocr_confirmation" ? "Prescription via Verified Clinical OCR" : null), finalNotes, overrideRecord]
         );
 
         const prescriptionId = prescriptionResult.insertId;
@@ -1017,7 +1020,7 @@ const getPatientPrescriptions = async (req, res) => {
                 pr.prescription_id,
                 pr.diagnosis,
                 pr.prescription_date,
-                pr.notes,
+                CONCAT_WS(' ', pr.safety_override_reason, pr.notes) AS notes,
                 pm.medicine_name,
                 pm.dosage,
                 pm.frequency,
@@ -1449,6 +1452,18 @@ const createDoctorSchedule = async (req, res) => {
             });
         }
 
+        const timePattern = /^\d{1,2}:\d{2}(:\d{2})?$/;
+        const start = timePattern.test(start_time) ? normalizeTime(start_time) : null;
+        const end = timePattern.test(end_time) ? normalizeTime(end_time) : null;
+        if (!start || !end || start >= end) {
+            return res.status(400).json({
+                message: "Start time must be before end time (HH:MM)"
+            });
+        }
+        // Clinic hours win (DEC-096): only Mon-Sat 09:00-17:00 entries count as available;
+        // other entries (surgery, rounds, leave) are kept but marked not available
+        const available = day_of_week !== "Sunday" && start >= CLINIC_START_HOUR && end <= CLINIC_END_HOUR;
+
         // Find doctor
         const [doctors] = await db.execute(
             `SELECT doctor_id
@@ -1470,21 +1485,23 @@ const createDoctorSchedule = async (req, res) => {
             `INSERT INTO doctor_schedule
              (doctor_id, day_of_week, start_time, end_time,
               activity_type, location, notes, available)
-             VALUES (?, ?, ?, ?, ?, ?, ?, TRUE)`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
             [
                 doctorId,
                 day_of_week,
-                start_time,
-                end_time,
+                start,
+                end,
                 activity_type,
                 location || null,
-                notes || null
+                notes || null,
+                available
             ]
         );
 
         res.status(201).json({
             message: "Doctor schedule created successfully",
-            schedule_id: result.insertId
+            schedule_id: result.insertId,
+            available
         });
 
     } catch (error) {
@@ -1599,6 +1616,7 @@ const generatePrescriptionPDF = async (req, res) => {
                 p.patient_id,
                 p.diagnosis,
                 p.notes,
+                p.safety_override_reason,
                 p.prescription_date,
                 u.full_name AS patient_name,
                 pt.gender,

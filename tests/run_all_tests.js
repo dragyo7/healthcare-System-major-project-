@@ -38,6 +38,8 @@ const suites = [
   { name: "Authentication & Role Tampering Security", script: "scratch/test_auth_and_tampering_security.js" },
   { name: "Concurrent Prescription Idempotency & Locking", script: "tests/integration/test_concurrent_prescription_idempotency.js" },
   { name: "Staff Approval Queue", script: "tests/integration/test_staff_approval_queue.js" },
+  { name: "Doctor Schedule Clinic Hours", script: "tests/integration/test_doctor_schedule_hours.js" },
+  { name: "Doctor Safety, Alternatives, Override Privacy & OCR", script: "tests/integration/test_doctor_safety_and_alternatives_e2e.js" },
   { name: "Prescription PDF Ownership & Lock Failure", script: "tests/integration/test_pdf_ownership_and_lock_failure.js" },
   { name: "JWT Security & Fail-Closed Configuration", script: "tests/test_jwt_security_configuration.js" },
   { name: "Destructive Test Guard Rejection & Safety Invariants", script: "tests/test_destructive_guard_rejection.js" },

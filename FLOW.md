@@ -435,6 +435,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-096
+
+- Doctor `POST /api/doctor/schedule` → `createDoctorSchedule`: HH:MM and start < end, else 400 → `available` = Mon–Sat within `CLINIC_START_HOUR`–`CLINIC_END_HOUR`.
+- `createPrescription` override → `prescriptions.safety_override_reason` (notes untouched). Doctor dossier: `CONCAT_WS(' ', safety_override_reason, notes)`. Patient list → `utils/overrideNotes.patientNotes()`. PDF → `patientNotes()` for text, `hasLegacyOverride() || safety_override_reason` for the badge.
+- `server.js` preflight → requires `prescriptions.safety_override_reason` (migration 015).
+
 ### 2026-12-22 — DEC-095
 
 - Receptionist → `/receptionist/staff` (`pages/Receptionist/StaffApprovals.jsx`) → `receptionistApi.getPendingStaff()` → `GET /api/receptionist/staff/pending` (`authenticateReceptionist` → `getPendingStaff`).

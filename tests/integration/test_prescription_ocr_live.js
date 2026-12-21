@@ -53,7 +53,7 @@ function sendMultipartRequest(urlPath, token, boundary, payloadBuffer) {
   return new Promise((resolve, reject) => {
     const req = http.request({
       hostname: "127.0.0.1",
-      port: 5000,
+      port: parseInt(process.env.TEST_EXPRESS_PORT || "5000", 10),
       path: urlPath,
       method: "POST",
       headers: {
@@ -99,7 +99,7 @@ async function runPrescriptionOcrLiveTest() {
     synthUserId = userRes.insertId;
 
     const [patRes] = await db.execute(
-      `INSERT INTO patients (user_id, age, gender, allergies) VALUES (?, 45, 'M', 'Amoxicillin')`,
+      `INSERT INTO patients (user_id, date_of_birth, gender, allergies) VALUES (?, '1980-01-01', 'Male', 'Amoxicillin')`,
       [synthUserId]
     );
     synthPatientId = patRes.insertId;
