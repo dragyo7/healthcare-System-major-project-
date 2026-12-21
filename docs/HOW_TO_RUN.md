@@ -52,8 +52,7 @@ E:\Major Project Code\
 │   ├── safety/                    # Guardrails, EvidencePolicy, AnswerGroundingVerifier
 │   └── data/faiss_index/          # 2,204 chunks, index_v2.bin (BAAI/bge-small-en)
 ├── cds_module/                    # CDS orchestration endpoints (/cds/evaluate, /cds/screen-prescription)
-├── drug_module/                   # Medication safety, DDI engine, SIDER adverse effect lookup
-├── prescription_module/           # Prescription regex parser, entity extraction
+├── drug_module/                   # Medication safety: interaction rules, allergy classes, label evidence
 ├── multilingual_module/           # Multilingual translation & formatting (en, hi, mr, gu)
 ├── Portal Major P/                # Healthcare Portals (Doctor, Receptionist, Patient)
 │   └── Bhumi/Doctor portal/

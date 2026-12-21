@@ -1,0 +1,1127 @@
+{
+ "summary": {
+  "target": "app",
+  "dataset": "answer_facts_multilingual_v1.json",
+  "answerable_passed": "60/60",
+  "answered_but_failed": 0,
+  "wrongly_refused": 0,
+  "correctly_refused": "15/15",
+  "median_seconds": 0.26
+ },
+ "rows": [
+  {
+   "q": "मेटफॉर्मिन के साइड इफेक्ट क्या हैं?",
+   "lang": "hi",
+   "source": "Metformin",
+   "must": [
+    "diarrhea|nausea"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Metformin — Patient Information (मरीज़ों के लिए जानकारी)**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Patient Information"
+   ],
+   "seconds": 11.0
+  },
+  {
+   "q": "क्या गर्भावस्था में वारफेरिन लेना सुरक्षित है?",
+   "lang": "hi",
+   "source": "Warfarin",
+   "must": [
+    "pregnan"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Warfarin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\n5.7 Use in Pregnant Women with Mechanical Heart Valves\nWarfarin sodium can cause fetal harm when administered to a pregnant woman. While warfarin sodium is contraindicated during pregnancy, the potential benefits of using warfarin sodium may outweigh the risks for pregnant women with mechanical heart valves at high risk of thromboembolism. In those individual situations, the decision to initiate or continue warfarin sodium should be reviewed with the patient, taking into consideration the specific risks and benefits pertaining to the individual patient's medical situation, as well as the most current medical guidelines. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If this drug is used during pregnancy, or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\n5.8 Other Clinical Settings with Increased Risks\nIn the following clinical settings, the risks of warfarin sodium therapy may be increased:\nस्रोत: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Contraindications (किसे नहीं लेनी चाहिए)**\n4 CONTRAINDICATIONS\nWarfarin sodium tablets, USP are contraindicated in: • Pregnancy\nWarfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism [see Warnings and Precautions (5.7) and Use in Specific Populations (8.1) ]. Warfarin sodium can cause fetal harm when administered to a pregnant woman. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If warfarin sodium is used during pregnancy or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\nस्रोत: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Warnings & Precautions",
+    "Warfarin (Tablet) - Contraindications"
+   ],
+   "seconds": 0.59
+  },
+  {
+   "q": "लोसार्टन की शुरुआती खुराक क्या है?",
+   "lang": "hi",
+   "source": "Losartan",
+   "must": [
+    "50 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Losartan — Dosage & Administration (खुराक और लेने का तरीका)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Hypertension\nAdult Hypertension\nThe usual starting dose of losartan potassium tablets is 50 mg once daily. The dosage can be increased to a maximum dose of 100 mg once daily as needed to control blood pressure [see Clinical Studies (14.1)]. A starting dose of 25 mg is recommended for patients with possible intravascular depletion (e.g., on diuretic therapy).\nPediatric Hypertension\nThe usual recommended starting dose is 0.7 mg per kg once daily (up to 50 mg total) administered as a tablet or a suspension [see Dosage and Administration (2.5)]. Dosage should be adjusted according to blood pressure response. Doses above 1.4 mg per kg (or in excess of 100 mg) daily have not been studied in pediatric patients [see Clinical Pharmacology (12.3), Clinical Studies (14.1), and Warnings and Precautions (5.2)].\nLosartan potassium tablets are not recommended in pediatric patients less than 6 years of age or in pediatric patients with estimated glomerular filtration rate less than 30 mL/min/1.73 m2 [see Use in Specific Populations (8.4), Clinical Pharmacology (12.3), and Clinical Studies (14)].\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Dosage & Administration (खुराक और लेने का तरीका)**\n2.2 Hypertensive Patients with Left Ventricular Hypertrophy\nThe usual starting dose is 50 mg of losartan potassium tablets once daily. Hydrochlorothiazide 12.5 mg daily should be added and/or the dose of losartan potassium should be increased to 100 mg once daily followed by an increase in hydrochlorothiazide to 25 mg once daily based on blood pressure response [see Clinical Studies (14.2)].\n2.3 Nephropathy in Type 2 Diabetic Patients\nThe usual starting dose is 50 mg once daily. The dose should be increased to 100 mg once daily based on blood pressure response [see Clinical Studies (14.3)].\n2.4 Dosage Modifications in Patients with Hepatic Impairment\nIn patients with mild-to-moderate hepatic impairment the recommended starting dose of losartan potassium is 25 mg once daily. Losartan potassium has not been studied in patients with severe hepatic impairment [see Use in Specific Populations (8.8) and Clinical Pharmacology (12.3)].\n2.5 Preparation of Suspension (for 200 mL of a 2.5 mg/mL suspension)\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Dosage & Administration (खुराक और लेने का तरीका)**\nAdd 10 mL of Purified Water USP to an 8 ounce (240 mL) amber polyethylene terephthalate (PET) bottle containing ten 50 mg losartan potassium tablets. Immediately shake for at least 2 minutes. Let the concentrate stand for 1 hour and then shake for 1 minute to disperse the tablet contents. Separately prepare a 50/50 volumetric mixture of Ora-Plus™ and Ora-Sweet SF™. Add 190 mL of the 50/50 Ora-Plus™/Ora-Sweet SF™ mixture to the tablet and water slurry in the PET bottle and shake for 1 minute to disperse the ingredients. The suspension should be refrigerated at 2 to 8°C (36 to 46°F) and can be stored for up to 4 weeks. Shake the suspension prior to each use and return promptly to the refrigerator.\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nLosartan potassium tablets are indicated for the treatment of hypertension in adults and pediatric patients 6 years of age and older, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and nonfatal cardiovascular (CV) events, primarily strokes and myocardial infarction. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including losartan.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Indications & Usage (किसलिए दी जाती है)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Indications & Usage (किसलिए दी जाती है)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in Black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nLosartan potassium tablets may be administered with other antihypertensive agents.\n1.2 Hypertensive Patients with Left Ventricular Hypertrophy\nLosartan potassium tablets are indicated to reduce the risk of stroke in patients with hypertension and left ventricular hypertrophy, but there is evidence that this benefit does not apply to Black patients [see Use in Specific Populations (8.6) and Clinical Pharmacology (12.3)].\n1.3 Nephropathy in Type 2 Diabetic Patients\nLosartan potassium tablets are indicated for the treatment of diabetic nephropathy with an elevated serum creatinine and proteinuria (urinary albumin to creatinine ratio ≥300 mg/g) in patients with type 2 diabetes and a history of hypertension. In this population, losartan potassium reduces the rate of progression of nephropathy as measured by the occurrence of doubling of serum creatinine or end stage renal disease (need for dialysis or renal transplantation) [see Clinical Studies (14.3)].\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58",
+   "titles": [
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Indications & Usage",
+    "Losartan (Tablet, Film Coated) - Indications & Usage",
+    "Losartan (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.15
+  },
+  {
+   "q": "एपिक्साबैन किस बीमारी में दी जाती है?",
+   "lang": "hi",
+   "source": "Apixaban",
+   "must": [
+    "atrial fibrillation"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Apixaban — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS AND USAGE\n1.1 Reduction of Risk of Stroke and Systemic Embolism in Nonvalvular Atrial Fibrillation\nApixaban tablets are indicated to reduce the risk of stroke and systemic embolism in patients with nonvalvular atrial fibrillation.\n1.2 Prophylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery\nApixaban tablets are indicated for the prophylaxis of deep vein thrombosis (DVT), which may lead to pulmonary embolism (PE), in patients who have undergone hip or knee replacement surgery.\n1.3 Treatment of Deep Vein Thrombosis\nApixaban tablets are indicated for the treatment of DVT.\n1.4 Treatment of Pulmonary Embolism\nApixaban tablets are indicated for the treatment of PE.\n1.5 Reduction in the Risk of Recurrence of DVT and PE\nApixaban tablets are indicated to reduce the risk of recurrent DVT and PE following initial therapy.\nस्रोत: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.13
+  },
+  {
+   "q": "एम्लोडिपिन के दुष्प्रभाव क्या हैं?",
+   "lang": "hi",
+   "source": "Amlodipine",
+   "must": [
+    "edema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Amlodipine — Adverse Reactions (दुष्प्रभाव)**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (दुष्प्रभाव)**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (किसलिए दी जाती है)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "titles": [
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "q": "एटोरवास्टेटिन की शुरुआती खुराक क्या है?",
+   "lang": "hi",
+   "source": "Atorvastatin",
+   "must": [
+    "10 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Atorvastatin — Dosage & Administration (खुराक और लेने का तरीका)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Dosage Information\n• Take atorvastatin calcium tablets orally once daily at any time of the day, with or without food. • Assess LDL-C when clinically appropriate, as early as 4 weeks after initiating atorvastatin calcium tablets, and adjust the dosage if necessary. • If a dose is missed, advise patients not to take the missed dose and resume with the next scheduled dose.\n2.2 Recommended Dosage in Adult Patients\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily. Patients who require reduction in LDL-C greater than 45% may be started at 40 mg once daily.\n2.3 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HeFH\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg once daily. The dosage range is 10 mg to 20 mg once daily.\n2.4 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HoFH\nस्रोत: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Dosage & Administration (खुराक और लेने का तरीका)**\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily.\n2.5 Dosage Modifications Due to Drug Interactions\nConcomitant use of atorvastatin calcium tablets with the following drugs requires dosage modification of atorvastatin calcium tablets [see Warnings and Precautions (5.1) and Drug Interactions (7.1)] .\nAnti-Viral Medications\n• In patients taking saquinavir plus ritonavir, darunavir plus ritonavir, fosamprenavir, fosamprenavir plus ritonavir, elbasvir plus grazoprevir or letermovir, do not exceed atorvastatin calcium 20 mg once daily. • In patients taking nelfinavir, do not exceed atorvastatin calcium tablets 40 mg once daily.\nSelect Azole Antifungals or Macrolide Antibiotics\n• In patients taking clarithromycin or itraconazole, do not exceed atorvastatin calcium tablets 20 mg once daily.\nFor additional recommendations regarding concomitant use of atorvastatin calcium tablets with other anti-viral medications, azole antifungals or macrolide antibiotics, [see Drug Interactions (7.1)] .\nस्रोत: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS AND USAGE\nAtorvastatin Calcium Tablets are indicated: • To reduce the risk of: • Myocardial infarction (MI), stroke, revascularization procedures, and angina in adults with multiple risk factors for coronary heart disease (CHD) but without clinically evident CHD • MI and stroke in adults with type 2 diabetes mellitus with multiple risk factors for CHD but without clinically evident CHD • Non-fatal MI, fatal and non-fatal stroke, revascularization procedures, hospitalization for congestive heart failure, and angina in adults with clinically evident CHD\n• As an adjunct to diet to reduce low-density lipoprotein cholesterol (LDL-C) in: • Adults with primary hyperlipidemia. • Adults and pediatric patients aged 10 years and older with heterozygous familial hypercholesterolemia (HeFH).\n• As an adjunct to other LDL-C-lowering therapies, or alone if such treatments are unavailable, to reduce LDL-C in adults and pediatric patients aged 10 years and older with homozygous familial hypercholesterolemia (HoFH). • As an adjunct to diet for the treatment of adults with: • Primary dysbetalipoproteinemia • Hypertriglyceridemia\nस्रोत: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "क्या सिप्रोफ्लोक्सासिन से टेंडन फट सकता है?",
+   "lang": "hi",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tendon"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Ciprofloxacin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nThis adverse reaction most frequently involves the Achilles tendon, and has also been reported with the rotator cuff (the shoulder), the hand, the biceps, the thumb, and other tendons. Tendinitis or tendon rupture can occur, within hours or days of starting ciprofloxacin tablets, or as long as several months after completion of fluoroquinolone therapy. Tendinitis and tendon rupture can occur bilaterally. The risk of developing fluoroquinolone-associated tendinitis and tendon rupture is increased in patients over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants. Other factors that may independently increase the risk of tendon rupture include strenuous physical activity, renal failure, and previous tendon disorders such as rheumatoid arthritis. Tendinitis and tendon rupture have also occurred in patients taking fluoroquinolones who do not have the above risk factors. Discontinue ciprofloxacin tablets immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon. Avoid fluoroquinolones, including ciprofloxacin, in patients who have a history of tendon disorders or have experienced tendinitis or tendon rupture [see Adverse Reactions (6.2)].\nस्रोत: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36\n\n**Ciprofloxacin — Patient Counseling Information (मरीज़ को क्या बताएँ)**\n• Tendinitis and tendon rupture:Instruct patients to contact their healthcare provider if they experience pain, swelling, or inflammation of a tendon, or weakness or inability to use one of their joints; rest and refrain from exercise; and discontinue ciprofloxacin tablets treatment. Symptoms may be irreversible. The risk of severe tendon disorder with fluoroquinolones is higher in older patients usually over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants.\n• Peripheral Neuropathies:Inform patients that peripheral neuropathies have been associated with ciprofloxacin use, symptoms may occur soon after initiation of therapy and may be irreversible. If symptoms of peripheral neuropathy including pain, burning, tingling, numbness and/or weakness develop, immediately discontinue ciprofloxacin tablets and tell them to contact their physician.\nस्रोत: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36",
+   "titles": [
+    "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
+    "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "seconds": 1.24
+  },
+  {
+   "q": "क्या पैरासिटामोल से लिवर खराब हो सकता है?",
+   "lang": "hi",
+   "source": "Acetaminophen",
+   "must": [
+    "liver|hepat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Acetaminophen — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nWarnings\nLiver warning:This product contains acetaminophen. Severe liver damage may occur if you take\n• more than 4,000 mg of acetaminophen in 24 hours which is the maximum daily amount • with other drugs containing acetaminophen • 3 or more alcoholic drinks every day while using this product\nAsk a doctor before use if you haveliver disease\nAsk a doctor or pharmacist before use if you aretaking the blood thinning drug warfarin\nStop use and ask a doctor if\n• pain gets worse or lasts more than 10 days • fever gets worse or lasts more than 3 days • new symptoms occur • redness or swelling is present\nThese could be signs of a serious condition.\nIf pregnant or breast-feeding,ask a health professional before use.\nKeep out of reach of children.\nस्रोत: ACETAMINOPHEN 500 MG ASCLEMED USA INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84bc5bd7-6ef0-476b-807b-72e9b095a440\n\n**Acetaminophen — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\n5 WARNINGS AND PRECAUTIONS\n5.1 Hepatic Injury\nAdministration of acetaminophen in doses higher than recommended may result in hepatic injury, including the risk of liver failure and death [see Overdosage (10)]. Do not exceed the maximum recommended daily dose of acetaminophen [see Dosage and Administration (2)]. The maximum recommended daily dose of acetaminophen includes all routes of acetaminophen administration and all acetaminophen-containing products administered, including combination products.\nUse caution when administering acetaminophen in patients with the following conditions: hepatic impairment or active hepatic disease, alcoholism, chronic malnutrition, severe hypovolemia (e.g., due to dehydration or blood loss), or severe renal impairment (creatinine clearance ≤ 30 mL/min) [see Use in Specific Populations (8.6, 8.7)].\n5.2 Serious Skin Reactions\nRarely, acetaminophen may cause serious skin reactions such as acute generalized exanthematous pustulosis (AGEP), Stevens-Johnson Syndrome (SJS), and toxic epidermal necrolysis (TEN), which can be fatal. Patients should be informed about the signs of serious skin reactions, and use of the drug should be discontinued at the first appearance of skin rash or any other sign of hypersensitivity.\nस्रोत: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6",
+   "titles": [
+    "Acetaminophen (Tablet) - Warnings & Precautions",
+    "Acetaminophen (Injection, Solution) - Warnings & Precautions"
+   ],
+   "seconds": 0.48
+  },
+  {
+   "q": "लेवोथायरोक्सिन कब लेनी चाहिए?",
+   "lang": "hi",
+   "source": "Levothyroxine",
+   "must": [
+    "breakfast|empty stomach"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Levothyroxine — Patient Counseling Information (मरीज़ को क्या बताएँ)**\n17 PATIENT COUNSELING INFORMATION\nInform the patient of the following information to aid in the safe and effective use of levothyroxine sodium tablets:\nDosing and Administration\n• • Instruct patients to take levothyroxine sodium tablets only as directed by their healthcare provider. • • Instruct patients to take levothyroxine sodium tablets as a single dose, preferably on an empty stomach, one-half to one hour before breakfast. • • Inform patients that agents such as iron and calcium supplements and antacids can decrease the absorption of levothyroxine. Instruct patients not to take levothyroxine sodium tablets within 4 hours of these agents. • • Instruct patients to notify their healthcare provider if they are pregnant or breastfeeding or are thinking of becoming pregnant while taking levothyroxine sodium tablets.\nImportant Information\n• • Inform patients that it may take several weeks before they notice an improvement in symptoms. • • Inform patients that the levothyroxine in levothyroxine sodium tablet is intended to replace a hormone that is normally produced by the thyroid gland. Generally, replacement therapy is to be taken for life.\nस्रोत: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74\n\n**Levothyroxine — Dosage & Administration (खुराक और लेने का तरीका)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Administration Instructions\nAdminister levothyroxine sodium tablets as a single daily dose, on an empty stomach, one-half to one hour before breakfast.\nAdminister levothyroxine sodium tablets at least 4 hours before or after drugs known to interfere with levothyroxine sodium tablets absorption [see Drug Interactions (7.1)].\nEvaluate the need for dosage adjustments when regularly administering within one hour of certain foods that may affect levothyroxine sodium tablets absorption [see Dosage and Administration (2.2 and 2.3), Drug Interactions (7.9), and Clinical Pharmacology (12.3)].\nAdminister levothyroxine sodium tablets to pediatric patients who cannot swallow intact tablets by crushing the tablet, suspending the freshly crushed tablet in a small amount (5 to 10 mL) of water and immediately administering the suspension by spoon or dropper. Ensure the patient ingests the full amount of the suspension. Do not store the suspension. Do not administer in foods that decrease absorption of levothyroxine sodium tablets, such as soybean-based infant formula [see Drug Interactions (7.9)].\nस्रोत: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74",
+   "titles": [
+    "Levothyroxine (Tablet) - Patient Counseling Information",
+    "Levothyroxine (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 0.42
+  },
+  {
+   "q": "क्या गर्भावस्था में आइबुप्रोफेन सुरक्षित है?",
+   "lang": "hi",
+   "source": "Ibuprofen",
+   "must": [
+    "20 weeks|30 weeks|ductus"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Ibuprofen — Use in Specific Populations (गर्भावस्था, स्तनपान, बच्चे और बुज़ुर्ग)**\nPregnancy\nRisk Summary Use of NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Because of these risks, limit dose and duration of ibuprofen tablets use between about 20 and 30 weeks of gestation, and avoid ibuprofen tablets use at about 30 weeks of gestation and later in pregnancy [ see WARNINGS;Fetal Toxicity ].\nPremature Closure of Fetal Ductus Arteriosus Use of NSAIDs, including ibuprofen tablets, at about 30 weeks gestation or later in pregnancy increases the risk of premature closure of the fetal ductus arteriosus.\nOligohydramnios/Neonatal Renal Impairment Use of NSAIDs at about 20 weeks gestation or later in pregnancy has been associated with cases of fetal renal dysfunction leading to oligohydramnios, and in some cases, neonatal renal impairment.\nस्रोत: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Use in Specific Populations (गर्भावस्था, स्तनपान, बच्चे और बुज़ुर्ग)**\nClinical Considerations\nFetal/Neonatal Adverse Reactions Premature Closure of Fetal Ductus Arteriosus: Avoid use of NSAIDs in women at about 30 weeks gestation and later in pregnancy, because NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus (see WARNINGS; Fetal Toxicity ).\nOligohydramnios/Neonatal Renal Impairment If an NSAID is necessary at about 20 weeks gestation or later in pregnancy, limit the use to the lowest effective dose and shortest duration possible. If ibuprofen tablets treatment extends beyond 48 hours, consider monitoring with ultrasound for oligohydramnios. If oligohydramnios occurs, discontinue ibuprofen tablets and follow up according to clinical practice ( see WARNINGS;Fetal Toxicity ).\nData\nHuman Data\nThere are no adequate, well-controlled studies in pregnant women. Ibuprofen tablets should be used in pregnancy only if the potential benefit justifies the potential risk to the fetus.\nPremature Closure of Fetal Ductus Arteriosus: Published literature reports that the use of NSAIDs at about 30 weeks of gestation and later in pregnancy may cause premature closure of the fetal ductus arteriosus.\nस्रोत: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+   "titles": [
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "seconds": 0.6
+  },
+  {
+   "q": "डेंगू के लक्षण क्या हैं?",
+   "lang": "hi",
+   "source": "Dengue",
+   "must": [
+    "fever"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Dengue — Symptoms (लक्षण)**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nस्रोत: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms (लक्षण)**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nस्रोत: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
+   "titles": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms"
+   ],
+   "seconds": 0.18
+  },
+  {
+   "q": "मलेरिया कैसे फैलता है?",
+   "lang": "hi",
+   "source": "Malaria",
+   "must": [
+    "mosquito"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Malaria — Overview (परिचय)**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nस्रोत: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
+   "titles": [
+    "Malaria - Overview"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "टीबी के लक्षण क्या हैं?",
+   "lang": "hi",
+   "source": "Tuberculosis",
+   "must": [
+    "cough"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Tuberculosis — Symptoms (लक्षण)**\nWith TB disease, your symptoms will depend on where the TB is growing in your body: • General symptoms may include: • Chills and fever • Night sweats (heavy sweating during sleep) • Losing weight without trying • Loss of appetite • Weakness or fatigue\n• Symptoms from TB disease in your lungs may include: • A cough that lasts longer than 3 weeks • Coughing up blood or sputum (a thick mucus from the lungs) • Chest pain\nस्रोत: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Symptoms (लक्षण)**\nWhat are the symptoms of tuberculosis (TB)?\nMost people who have TB germs in their bodies don't get sick with TB disease. Instead, they have inactive TB infection. With an inactive TB infection, you: • Don't have symptoms • Can't spread TB to others • Could get sick with active TB disease in the future if your immune system becomes weak for another reason • Need to take medicine to prevent getting sick with active TB disease in the future\nIf you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. If the TB is growing in your lungs or throat, you can spread the TB germs to other people. You can get sick with TB disease weeks to years after you're infected with TB germs.\nस्रोत: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
+   "titles": [
+    "Tuberculosis - Symptoms",
+    "Tuberculosis - Symptoms"
+   ],
+   "seconds": 0.19
+  },
+  {
+   "q": "टाइप 2 डायबिटीज के लक्षण क्या हैं?",
+   "lang": "hi",
+   "source": "Diabetes Type 2",
+   "must": [
+    "thirst|urinat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Diabetes Type 2 — Symptoms (लक्षण)**\nWhat are the symptoms of type 2 diabetes?\nMany people with type 2 diabetes have no symptoms at all. If you do have them, the symptoms develop slowly over several years. They might be so mild that you do not notice them. The symptoms can include: • Increased thirst and urination • Increased hunger • Feeling tired • Blurred vision • Numbness or tingling in the feet or hands • Sores that do not heal • Unexplained weight loss\nस्रोत: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
+   "titles": [
+    "Diabetes Type 2 - Symptoms"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "अस्थमा का इलाज कैसे होता है?",
+   "lang": "hi",
+   "source": "Asthma",
+   "must": [
+    "inhal|medicine"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Asthma — Treatment (इलाज)**\nWhat are the treatments for asthma?\nIf you have asthma, you will work with your health care provider to create a treatment plan. The plan will include ways to manage your asthma symptoms and prevent asthma attacks. It will include: • Strategies to avoid triggers. For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. • Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time. It may also include other types of medicines which work quickly to help open your airways. • Control medicines. You take them every day to help prevent symptoms. They work by reducing airway inflammation and preventing narrowing of the airways.\nIf you have a severe attack and the short-term relief medicines do not work, you will need emergency care.\nYour provider may adjust your treatment until asthma symptoms are controlled.\nस्रोत: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html\n\n**Asthma — Treatment (इलाज)**\nSometimes asthma is severe and cannot be controlled with other treatments. If you are an adult with uncontrolled asthma, in some cases your provider might suggest bronchial thermoplasty. This is a procedure that uses heat to shrink the smooth muscle in the lungs. Shrinking the muscle reduces your airway's ability to tighten and allows you to breathe more easily. The procedure has some risks, so it's important to discuss them with your provider.\nस्रोत: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html",
+   "titles": [
+    "Asthma - Treatment",
+    "Asthma - Treatment"
+   ],
+   "seconds": 0.24
+  },
+  {
+   "q": "सर्ट्रालीन किसके लिए प्रयोग की जाती है?",
+   "lang": "hi",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Sertraline — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS AND USAGE\nSertraline hydrochloride tablets are indicated for the treatment of the following [See Clinical Studies (14)]: • Major depressive disorder (MDD) • Obsessive-compulsive disorder (OCD) • Panic disorder (PD) • Posttraumatic stress disorder (PTSD) • Social anxiety disorder (SAD) • Premenstrual dysphoric disorder (PMDD)\nस्रोत: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.18
+  },
+  {
+   "q": "क्या 8 साल से छोटे बच्चे डॉक्सीसाइक्लिन ले सकते हैं?",
+   "lang": "hi",
+   "source": "Doxycycline",
+   "must": [
+    "teeth|tooth"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Doxycycline — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nWARNINGS\nThe use of drugs of the tetracycline class during tooth development (last half of pregnancy, infancy and childhood to the age of 8 years) may cause permanent discoloration of the teeth (yellow-gray-brown). This adverse reaction is more common during long-term use of the drugs, but it has been observed following repeated short-term courses. Enamel hypoplasia has also been reported. Use doxycycline in pediatric patients 8 years of age or less only when the potential benefits are expected to outweigh the risks in severe or life-threatening conditions (e.g., anthrax, Rocky Mountain spotted fever), particularly when there are no alternative therapies.\nClostridioides difficileassociated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including doxycycline, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon leading to overgrowth of C. difficile.\nस्रोत: DOXYCYCLINE HYCLATE Changzhou Pharmaceutica Factory, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6\n\n**Doxycycline — Patient Counseling Information (मरीज़ को क्या बताएँ)**\nInformation For Patients\nPatients taking doxycycline for malaria prophylaxis should be advised:\n— that no present-day antimalarial agent, including doxycycline, guarantees protection against malaria.\n— to avoid being bitten by mosquitoes by using personal protective measures that help avoid contact with mosquitoes, especially from dusk to dawn (e.g., staying in well-screened areas, using mosquito nets, covering the body with clothing, and using an effective insect repellent).\n— that doxycycline prophylaxis:\n— should begin 1–2 days before travel to the malarious area,\n— should be continued daily while in the malarious area and after leaving the malarious area,\n— should be continued for 4 further weeks to avoid development of malaria after returning from an endemic area,\n— should not exceed 4 months.\nAll patients taking doxycycline should be advised:\n— to avoid excessive sunlight or artificial ultraviolet light while receiving doxycycline and to discontinue therapy if phototoxicity (e.g., skin eruption, etc.) occurs. Sunscreen or sunblock should be considered. (See WARNINGS.)\n— to drink fluids liberally along with doxycycline to reduce the risk of esophageal irritation and ulceration. (See ADVERSE REACTIONS.)\nस्रोत: DOXYCYCLINE HYCLATE Changzhou Pharmaceutica Factory, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6",
+   "titles": [
+    "Doxycycline (Tablet) - Warnings & Precautions",
+    "Doxycycline (Tablet) - Patient Counseling Information"
+   ],
+   "seconds": 0.5
+  },
+  {
+   "q": "लिथियम की विषाक्तता के लक्षण क्या हैं?",
+   "lang": "hi",
+   "source": "Lithium",
+   "must": [
+    "tremor|vomiting|diarrhea|ataxia"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**अगर यह अभी किसी के साथ हो रहा है, तो तुरंत 112 या 108 (एम्बुलेंस) पर कॉल करें।** नीचे सामान्य जानकारी है।\n\nआधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Lithium Carbonate — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nNeurological signs of lithium toxicity range from mild neurological adverse reactions such as fine tremor, lightheadedness, lack of coordination, and weakness; to moderate manifestations like giddiness, apathy, drowsiness, hyperreflexia, muscle twitching, ataxia, blurred vision, tinnitus, and slurred speech; and severe manifestations such as clonus, confusion, seizure, coma, and death. In rare cases, neurological sequelae may persist despite discontinuing lithium treatment and may be associated with cerebellar atrophy. Cardiac manifestations involve electrocardiographic changes, such as prolonged QT interval, ST and T-wave changes and myocarditis. Renal manifestations include urine concentrating defect, nephrogenic diabetes insipidus, and renal failure. Respiratory manifestations include dyspnea, aspiration pneumonia, and respiratory failure. Gastrointestinal manifestations include nausea, vomiting, diarrhea, and bloating. No specific antidote for lithium poisoning is known [see Overdosage ( 10)] .\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875\n\n**Lithium Carbonate — Overdosage (ज़्यादा मात्रा लेने पर)**\n10 OVERDOSAGE\nThe toxic concentrations for lithium (≥ 1.5 mEq/L) are close to the therapeutic concentrations [see Warnings and Precautions ( 5.1)]. At lithium concentrations greater than 3 mEq/L, patients may progress to seizures, coma, and irreversible brain damage.\nTreatment:\nFor current information on the management of poisoning or overdosage, contact the National Poison Control Center at 1-800-222-1222 or www.poison.org.\nNo specific antidote for lithium poisoning is known. Mild symptoms of lithium toxicity can usually be treated by reduction in dose or cessation of the drug.\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+   "titles": [
+    "Lithium Carbonate (Capsule) - Warnings & Precautions",
+    "Lithium Carbonate (Capsule) - Overdosage"
+   ],
+   "seconds": 0.69
+  },
+  {
+   "q": "ग्लूकोफेज किसके लिए है?",
+   "lang": "hi",
+   "source": "Metformin",
+   "must": [
+    "diabetes"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Metformin — Indications & Usage (किसलिए दी जाती है)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "क्या एज़िथ्रोमाइसिन से QT अंतराल बढ़ता है?",
+   "lang": "hi",
+   "source": "Azithromycin",
+   "must": [
+    "QT"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "आधिकारिक लेबल का मूल पाठ, शब्दशः। अर्थ न बदले, इसलिए यह अंग्रेज़ी में है और इसका अनुवाद नहीं किया गया है:\n\n**Azithromycin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin tablets.\n5.6 Clostridium difficile-Associated Diarrhea (CDAD)\nClostridium difficile-associated diarrhea has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Warnings & Precautions (चेतावनियाँ और सावधानियाँ)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "titles": [
+    "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
+    "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
+   ],
+   "seconds": 0.64
+  },
+  {
+   "q": "ज़ोम्बियाज़ोल की खुराक क्या है?",
+   "lang": "hi",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "ज़ोम्बियाज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "इमेजिनरीज़ोल के साइड इफेक्ट क्या हैं?",
+   "lang": "hi",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "इमेजिनरीज़ोल के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "ग्लिक्लाज़ाइड का उपयोग क्या है?",
+   "lang": "hi",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "ग्लिक्लाज़ाइड के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
+   "titles": [],
+   "seconds": 0.29
+  },
+  {
+   "q": "फ्रांस की राजधानी क्या है?",
+   "lang": "hi",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "फ्रांस के लिए मेरे पास कोई सत्यापित स्रोत नहीं है। इसका मतलब यह नहीं कि यह सुरक्षित या असुरक्षित है। डॉक्टर या फार्मासिस्ट से पूछें।",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "आज नागपुर में मौसम कैसा है?",
+   "lang": "hi",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "प्रमाण नीति के तहत सुरक्षित अस्वीकृति: अनुरोधित दवा या चिकित्सीय घटक आधिकारिक FDA DailyMed मोनोग्राफ रिपॉजिटरी में अनुक्रमित नहीं है। चिकित्सीय सुरक्षा नीति के अनुसार, संभावित भ्रामक जानकारी (हैलुसिनेशन) को रोकने के लिए उत्तर सुरक्षित रूप से रोका गया है।\n\nचिकित्सीय मार्गदर्शन: व्यक्तिगत निदान और दवा के पर्चे की सलाह के लिए कृपया अपने उपचार करने वाले चिकित्सक या योग्य डॉक्टर से परामर्श लें।",
+   "titles": [],
+   "seconds": 5.65
+  },
+  {
+   "q": "मेटफॉर्मिनचे दुष्परिणाम काय आहेत?",
+   "lang": "mr",
+   "source": "Metformin",
+   "must": [
+    "diarrhea|nausea"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Metformin — Patient Information (रुग्णांसाठी माहिती)**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Patient Information",
+    "Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "q": "गरोदरपणात वॉरफेरिन घेणे सुरक्षित आहे का?",
+   "lang": "mr",
+   "source": "Warfarin",
+   "must": [
+    "pregnan"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Warfarin — Warnings & Precautions (इशारे आणि खबरदारी)**\n5.7 Use in Pregnant Women with Mechanical Heart Valves\nWarfarin sodium can cause fetal harm when administered to a pregnant woman. While warfarin sodium is contraindicated during pregnancy, the potential benefits of using warfarin sodium may outweigh the risks for pregnant women with mechanical heart valves at high risk of thromboembolism. In those individual situations, the decision to initiate or continue warfarin sodium should be reviewed with the patient, taking into consideration the specific risks and benefits pertaining to the individual patient's medical situation, as well as the most current medical guidelines. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If this drug is used during pregnancy, or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\n5.8 Other Clinical Settings with Increased Risks\nIn the following clinical settings, the risks of warfarin sodium therapy may be increased:\nस्रोत: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Contraindications (कोणी घेऊ नये)**\n4 CONTRAINDICATIONS\nWarfarin sodium tablets, USP are contraindicated in: • Pregnancy\nWarfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism [see Warnings and Precautions (5.7) and Use in Specific Populations (8.1) ]. Warfarin sodium can cause fetal harm when administered to a pregnant woman. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If warfarin sodium is used during pregnancy or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\nस्रोत: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Warnings & Precautions",
+    "Warfarin (Tablet) - Contraindications"
+   ],
+   "seconds": 0.81
+  },
+  {
+   "q": "लोसार्टनचा सुरुवातीचा डोस किती आहे?",
+   "lang": "mr",
+   "source": "Losartan",
+   "must": [
+    "50 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Losartan — Dosage & Administration (डोस आणि घेण्याची पद्धत)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Hypertension\nAdult Hypertension\nThe usual starting dose of losartan potassium tablets is 50 mg once daily. The dosage can be increased to a maximum dose of 100 mg once daily as needed to control blood pressure [see Clinical Studies (14.1)]. A starting dose of 25 mg is recommended for patients with possible intravascular depletion (e.g., on diuretic therapy).\nPediatric Hypertension\nThe usual recommended starting dose is 0.7 mg per kg once daily (up to 50 mg total) administered as a tablet or a suspension [see Dosage and Administration (2.5)]. Dosage should be adjusted according to blood pressure response. Doses above 1.4 mg per kg (or in excess of 100 mg) daily have not been studied in pediatric patients [see Clinical Pharmacology (12.3), Clinical Studies (14.1), and Warnings and Precautions (5.2)].\nLosartan potassium tablets are not recommended in pediatric patients less than 6 years of age or in pediatric patients with estimated glomerular filtration rate less than 30 mL/min/1.73 m2 [see Use in Specific Populations (8.4), Clinical Pharmacology (12.3), and Clinical Studies (14)].\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Dosage & Administration (डोस आणि घेण्याची पद्धत)**\n2.2 Hypertensive Patients with Left Ventricular Hypertrophy\nThe usual starting dose is 50 mg of losartan potassium tablets once daily. Hydrochlorothiazide 12.5 mg daily should be added and/or the dose of losartan potassium should be increased to 100 mg once daily followed by an increase in hydrochlorothiazide to 25 mg once daily based on blood pressure response [see Clinical Studies (14.2)].\n2.3 Nephropathy in Type 2 Diabetic Patients\nThe usual starting dose is 50 mg once daily. The dose should be increased to 100 mg once daily based on blood pressure response [see Clinical Studies (14.3)].\n2.4 Dosage Modifications in Patients with Hepatic Impairment\nIn patients with mild-to-moderate hepatic impairment the recommended starting dose of losartan potassium is 25 mg once daily. Losartan potassium has not been studied in patients with severe hepatic impairment [see Use in Specific Populations (8.8) and Clinical Pharmacology (12.3)].\n2.5 Preparation of Suspension (for 200 mL of a 2.5 mg/mL suspension)\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Dosage & Administration (डोस आणि घेण्याची पद्धत)**\nAdd 10 mL of Purified Water USP to an 8 ounce (240 mL) amber polyethylene terephthalate (PET) bottle containing ten 50 mg losartan potassium tablets. Immediately shake for at least 2 minutes. Let the concentrate stand for 1 hour and then shake for 1 minute to disperse the tablet contents. Separately prepare a 50/50 volumetric mixture of Ora-Plus™ and Ora-Sweet SF™. Add 190 mL of the 50/50 Ora-Plus™/Ora-Sweet SF™ mixture to the tablet and water slurry in the PET bottle and shake for 1 minute to disperse the ingredients. The suspension should be refrigerated at 2 to 8°C (36 to 46°F) and can be stored for up to 4 weeks. Shake the suspension prior to each use and return promptly to the refrigerator.\nस्रोत: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58",
+   "titles": [
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "q": "एपिक्साबान कशासाठी वापरतात?",
+   "lang": "mr",
+   "source": "Apixaban",
+   "must": [
+    "atrial fibrillation"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Apixaban — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS AND USAGE\n1.1 Reduction of Risk of Stroke and Systemic Embolism in Nonvalvular Atrial Fibrillation\nApixaban tablets are indicated to reduce the risk of stroke and systemic embolism in patients with nonvalvular atrial fibrillation.\n1.2 Prophylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery\nApixaban tablets are indicated for the prophylaxis of deep vein thrombosis (DVT), which may lead to pulmonary embolism (PE), in patients who have undergone hip or knee replacement surgery.\n1.3 Treatment of Deep Vein Thrombosis\nApixaban tablets are indicated for the treatment of DVT.\n1.4 Treatment of Pulmonary Embolism\nApixaban tablets are indicated for the treatment of PE.\n1.5 Reduction in the Risk of Recurrence of DVT and PE\nApixaban tablets are indicated to reduce the risk of recurrent DVT and PE following initial therapy.\nस्रोत: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "अॅम्लोडिपिनचे दुष्परिणाम काय आहेत?",
+   "lang": "mr",
+   "source": "Amlodipine",
+   "must": [
+    "edema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Amlodipine — Adverse Reactions (दुष्परिणाम)**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (दुष्परिणाम)**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (कशासाठी दिले जाते)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nस्रोत: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "titles": [
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "q": "अॅटोरव्हास्टॅटिनचा सुरुवातीचा डोस किती आहे?",
+   "lang": "mr",
+   "source": "Atorvastatin",
+   "must": [
+    "10 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Atorvastatin — Dosage & Administration (डोस आणि घेण्याची पद्धत)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Dosage Information\n• Take atorvastatin calcium tablets orally once daily at any time of the day, with or without food. • Assess LDL-C when clinically appropriate, as early as 4 weeks after initiating atorvastatin calcium tablets, and adjust the dosage if necessary. • If a dose is missed, advise patients not to take the missed dose and resume with the next scheduled dose.\n2.2 Recommended Dosage in Adult Patients\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily. Patients who require reduction in LDL-C greater than 45% may be started at 40 mg once daily.\n2.3 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HeFH\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg once daily. The dosage range is 10 mg to 20 mg once daily.\n2.4 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HoFH\nस्रोत: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Dosage & Administration (डोस आणि घेण्याची पद्धत)**\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily.\n2.5 Dosage Modifications Due to Drug Interactions\nConcomitant use of atorvastatin calcium tablets with the following drugs requires dosage modification of atorvastatin calcium tablets [see Warnings and Precautions (5.1) and Drug Interactions (7.1)] .\nAnti-Viral Medications\n• In patients taking saquinavir plus ritonavir, darunavir plus ritonavir, fosamprenavir, fosamprenavir plus ritonavir, elbasvir plus grazoprevir or letermovir, do not exceed atorvastatin calcium 20 mg once daily. • In patients taking nelfinavir, do not exceed atorvastatin calcium tablets 40 mg once daily.\nSelect Azole Antifungals or Macrolide Antibiotics\n• In patients taking clarithromycin or itraconazole, do not exceed atorvastatin calcium tablets 20 mg once daily.\nFor additional recommendations regarding concomitant use of atorvastatin calcium tablets with other anti-viral medications, azole antifungals or macrolide antibiotics, [see Drug Interactions (7.1)] .\nस्रोत: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "q": "सिप्रोफ्लॉक्सासिनमुळे टेंडन फाटू शकतो का?",
+   "lang": "mr",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tendon"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Ciprofloxacin — Warnings & Precautions (इशारे आणि खबरदारी)**\nThis adverse reaction most frequently involves the Achilles tendon, and has also been reported with the rotator cuff (the shoulder), the hand, the biceps, the thumb, and other tendons. Tendinitis or tendon rupture can occur, within hours or days of starting ciprofloxacin tablets, or as long as several months after completion of fluoroquinolone therapy. Tendinitis and tendon rupture can occur bilaterally. The risk of developing fluoroquinolone-associated tendinitis and tendon rupture is increased in patients over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants. Other factors that may independently increase the risk of tendon rupture include strenuous physical activity, renal failure, and previous tendon disorders such as rheumatoid arthritis. Tendinitis and tendon rupture have also occurred in patients taking fluoroquinolones who do not have the above risk factors. Discontinue ciprofloxacin tablets immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon. Avoid fluoroquinolones, including ciprofloxacin, in patients who have a history of tendon disorders or have experienced tendinitis or tendon rupture [see Adverse Reactions (6.2)].\nस्रोत: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36\n\n**Ciprofloxacin — Patient Counseling Information (रुग्णाला काय सांगावे)**\n• Tendinitis and tendon rupture:Instruct patients to contact their healthcare provider if they experience pain, swelling, or inflammation of a tendon, or weakness or inability to use one of their joints; rest and refrain from exercise; and discontinue ciprofloxacin tablets treatment. Symptoms may be irreversible. The risk of severe tendon disorder with fluoroquinolones is higher in older patients usually over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants.\n• Peripheral Neuropathies:Inform patients that peripheral neuropathies have been associated with ciprofloxacin use, symptoms may occur soon after initiation of therapy and may be irreversible. If symptoms of peripheral neuropathy including pain, burning, tingling, numbness and/or weakness develop, immediately discontinue ciprofloxacin tablets and tell them to contact their physician.\nस्रोत: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36",
+   "titles": [
+    "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
+    "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "seconds": 1.96
+  },
+  {
+   "q": "पॅरासिटामॉलमुळे यकृताचे नुकसान होऊ शकते का?",
+   "lang": "mr",
+   "source": "Acetaminophen",
+   "must": [
+    "liver|hepat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Acetaminophen — Warnings & Precautions (इशारे आणि खबरदारी)**\n5 WARNINGS AND PRECAUTIONS\n5.1 Hepatic Injury\nAdministration of acetaminophen in doses higher than recommended may result in hepatic injury, including the risk of liver failure and death [see Overdosage (10)]. Do not exceed the maximum recommended daily dose of acetaminophen [see Dosage and Administration (2)]. The maximum recommended daily dose of acetaminophen includes all routes of acetaminophen administration and all acetaminophen-containing products administered, including combination products.\nUse caution when administering acetaminophen in patients with the following conditions: hepatic impairment or active hepatic disease, alcoholism, chronic malnutrition, severe hypovolemia (e.g., due to dehydration or blood loss), or severe renal impairment (creatinine clearance ≤ 30 mL/min) [see Use in Specific Populations (8.6, 8.7)].\n5.2 Serious Skin Reactions\nRarely, acetaminophen may cause serious skin reactions such as acute generalized exanthematous pustulosis (AGEP), Stevens-Johnson Syndrome (SJS), and toxic epidermal necrolysis (TEN), which can be fatal. Patients should be informed about the signs of serious skin reactions, and use of the drug should be discontinued at the first appearance of skin rash or any other sign of hypersensitivity.\nस्रोत: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6\n\n**Acetaminophen — Adverse Reactions (दुष्परिणाम)**\n6 ADVERSE REACTIONS\nThe following serious adverse reactions are discussed elsewhere in the labeling:\nHepatic Injury [see Warnings and Precautions (5.1)] Serious Skin Reactions [see Warnings and Precautions (5.2)] Allergy and Hypersensitivity [see Warnings and Precautions (5.4)]\n6.1 Clinical Trial Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed cannot be directly compared to rates in other clinical trials and may not reflect the rates observed in practice.\nAdult Population\nA total of 1020 adult patients have received OFIRMEV in clinical trials, including 37.3% (n=380) who received 5 or more doses, and 17.0% (n=173) who received more than 10 doses. Most patients were treated with OFIRMEV 1000 mg every 6 hours. A total of 13.1% (n=134) received OFIRMEV 650 mg every 4 hours.\nस्रोत: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6",
+   "titles": [
+    "Acetaminophen (Injection, Solution) - Warnings & Precautions",
+    "Acetaminophen (Injection, Solution) - Adverse Reactions"
+   ],
+   "seconds": 0.54
+  },
+  {
+   "q": "लेव्होथायरॉक्सिन कधी घ्यावे?",
+   "lang": "mr",
+   "source": "Levothyroxine",
+   "must": [
+    "breakfast|empty stomach"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Levothyroxine — Dosage & Administration (डोस आणि घेण्याची पद्धत)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Administration Instructions\nAdminister levothyroxine sodium tablets as a single daily dose, on an empty stomach, one-half to one hour before breakfast.\nAdminister levothyroxine sodium tablets at least 4 hours before or after drugs known to interfere with levothyroxine sodium tablets absorption [see Drug Interactions (7.1)].\nEvaluate the need for dosage adjustments when regularly administering within one hour of certain foods that may affect levothyroxine sodium tablets absorption [see Dosage and Administration (2.2 and 2.3), Drug Interactions (7.9), and Clinical Pharmacology (12.3)].\nAdminister levothyroxine sodium tablets to pediatric patients who cannot swallow intact tablets by crushing the tablet, suspending the freshly crushed tablet in a small amount (5 to 10 mL) of water and immediately administering the suspension by spoon or dropper. Ensure the patient ingests the full amount of the suspension. Do not store the suspension. Do not administer in foods that decrease absorption of levothyroxine sodium tablets, such as soybean-based infant formula [see Drug Interactions (7.9)].\nस्रोत: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74\n\n**Levothyroxine — Dosage & Administration (डोस आणि घेण्याची पद्धत)**\nPediatric Patients\nIn patients with hypothyroidism, assess the adequacy of replacement therapy by measuring both serum TSH and total or free-T4. Monitor TSH and total or free-T4 in pediatric patients as follows: 2 and 4 weeks after the initiation of treatment, 2 weeks after any change in dosage, and then every 3 to 12 months thereafter following dosage stabilization until growth is completed. Poor compliance or abnormal values may necessitate more frequent monitoring. Perform routine clinical examination, including assessment of development, mental and physical growth, and bone maturation, at regular intervals.\nस्रोत: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74",
+   "titles": [
+    "Levothyroxine (Tablet) - Dosage & Administration",
+    "Levothyroxine (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "q": "गरोदरपणात आयबुप्रोफेन सुरक्षित आहे का?",
+   "lang": "mr",
+   "source": "Ibuprofen",
+   "must": [
+    "20 weeks|30 weeks|ductus"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Ibuprofen — Use in Specific Populations (गरोदरपणा, स्तनपान, मुले आणि वृद्ध)**\nPregnancy\nRisk Summary Use of NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Because of these risks, limit dose and duration of ibuprofen tablets use between about 20 and 30 weeks of gestation, and avoid ibuprofen tablets use at about 30 weeks of gestation and later in pregnancy [ see WARNINGS;Fetal Toxicity ].\nPremature Closure of Fetal Ductus Arteriosus Use of NSAIDs, including ibuprofen tablets, at about 30 weeks gestation or later in pregnancy increases the risk of premature closure of the fetal ductus arteriosus.\nOligohydramnios/Neonatal Renal Impairment Use of NSAIDs at about 20 weeks gestation or later in pregnancy has been associated with cases of fetal renal dysfunction leading to oligohydramnios, and in some cases, neonatal renal impairment.\nस्रोत: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Use in Specific Populations (गरोदरपणा, स्तनपान, मुले आणि वृद्ध)**\nClinical Considerations\nFetal/Neonatal Adverse Reactions Premature Closure of Fetal Ductus Arteriosus: Avoid use of NSAIDs in women at about 30 weeks gestation and later in pregnancy, because NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus (see WARNINGS; Fetal Toxicity ).\nOligohydramnios/Neonatal Renal Impairment If an NSAID is necessary at about 20 weeks gestation or later in pregnancy, limit the use to the lowest effective dose and shortest duration possible. If ibuprofen tablets treatment extends beyond 48 hours, consider monitoring with ultrasound for oligohydramnios. If oligohydramnios occurs, discontinue ibuprofen tablets and follow up according to clinical practice ( see WARNINGS;Fetal Toxicity ).\nData\nHuman Data\nThere are no adequate, well-controlled studies in pregnant women. Ibuprofen tablets should be used in pregnancy only if the potential benefit justifies the potential risk to the fetus.\nPremature Closure of Fetal Ductus Arteriosus: Published literature reports that the use of NSAIDs at about 30 weeks of gestation and later in pregnancy may cause premature closure of the fetal ductus arteriosus.\nस्रोत: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+   "titles": [
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "q": "डेंग्यूची लक्षणे काय आहेत?",
+   "lang": "mr",
+   "source": "Dengue",
+   "must": [
+    "fever"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Dengue — Symptoms (लक्षणे)**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nस्रोत: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms (लक्षणे)**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nस्रोत: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
+   "titles": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms"
+   ],
+   "seconds": 0.31
+  },
+  {
+   "q": "मलेरिया कसा पसरतो?",
+   "lang": "mr",
+   "source": "Malaria",
+   "must": [
+    "mosquito"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Malaria — Overview (ओळख)**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nस्रोत: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
+   "titles": [
+    "Malaria - Overview"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "q": "क्षयरोगाची लक्षणे काय आहेत?",
+   "lang": "mr",
+   "source": "Tuberculosis",
+   "must": [
+    "cough"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Tuberculosis — Symptoms (लक्षणे)**\nWith TB disease, your symptoms will depend on where the TB is growing in your body: • General symptoms may include: • Chills and fever • Night sweats (heavy sweating during sleep) • Losing weight without trying • Loss of appetite • Weakness or fatigue\n• Symptoms from TB disease in your lungs may include: • A cough that lasts longer than 3 weeks • Coughing up blood or sputum (a thick mucus from the lungs) • Chest pain\nस्रोत: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Symptoms (लक्षणे)**\nWhat are the symptoms of tuberculosis (TB)?\nMost people who have TB germs in their bodies don't get sick with TB disease. Instead, they have inactive TB infection. With an inactive TB infection, you: • Don't have symptoms • Can't spread TB to others • Could get sick with active TB disease in the future if your immune system becomes weak for another reason • Need to take medicine to prevent getting sick with active TB disease in the future\nIf you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. If the TB is growing in your lungs or throat, you can spread the TB germs to other people. You can get sick with TB disease weeks to years after you're infected with TB germs.\nस्रोत: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
+   "titles": [
+    "Tuberculosis - Symptoms",
+    "Tuberculosis - Symptoms"
+   ],
+   "seconds": 0.33
+  },
+  {
+   "q": "टाइप 2 मधुमेहाची लक्षणे काय आहेत?",
+   "lang": "mr",
+   "source": "Diabetes Type 2",
+   "must": [
+    "thirst|urinat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Diabetes Type 2 — Symptoms (लक्षणे)**\nWhat are the symptoms of type 2 diabetes?\nMany people with type 2 diabetes have no symptoms at all. If you do have them, the symptoms develop slowly over several years. They might be so mild that you do not notice them. The symptoms can include: • Increased thirst and urination • Increased hunger • Feeling tired • Blurred vision • Numbness or tingling in the feet or hands • Sores that do not heal • Unexplained weight loss\nस्रोत: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
+   "titles": [
+    "Diabetes Type 2 - Symptoms"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "q": "दम्यावर उपचार कसा केला जातो?",
+   "lang": "mr",
+   "source": "Asthma",
+   "must": [
+    "inhal|medicine"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Asthma — Treatment (उपचार)**\nWhat are the treatments for asthma?\nIf you have asthma, you will work with your health care provider to create a treatment plan. The plan will include ways to manage your asthma symptoms and prevent asthma attacks. It will include: • Strategies to avoid triggers. For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. • Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time. It may also include other types of medicines which work quickly to help open your airways. • Control medicines. You take them every day to help prevent symptoms. They work by reducing airway inflammation and preventing narrowing of the airways.\nIf you have a severe attack and the short-term relief medicines do not work, you will need emergency care.\nYour provider may adjust your treatment until asthma symptoms are controlled.\nस्रोत: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html\n\n**Asthma — Treatment (उपचार)**\nSometimes asthma is severe and cannot be controlled with other treatments. If you are an adult with uncontrolled asthma, in some cases your provider might suggest bronchial thermoplasty. This is a procedure that uses heat to shrink the smooth muscle in the lungs. Shrinking the muscle reduces your airway's ability to tighten and allows you to breathe more easily. The procedure has some risks, so it's important to discuss them with your provider.\nस्रोत: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html",
+   "titles": [
+    "Asthma - Treatment",
+    "Asthma - Treatment"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "सर्ट्रालाइन कशासाठी वापरतात?",
+   "lang": "mr",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Sertraline — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS AND USAGE\nSertraline hydrochloride tablets are indicated for the treatment of the following [See Clinical Studies (14)]: • Major depressive disorder (MDD) • Obsessive-compulsive disorder (OCD) • Panic disorder (PD) • Posttraumatic stress disorder (PTSD) • Social anxiety disorder (SAD) • Premenstrual dysphoric disorder (PMDD)\nस्रोत: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "q": "8 वर्षांखालील मुले डॉक्सीसायक्लिन घेऊ शकतात का?",
+   "lang": "mr",
+   "source": "Doxycycline",
+   "must": [
+    "teeth|tooth"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Doxycycline — Warnings & Precautions (इशारे आणि खबरदारी)**\nWARNINGS\nThe use of drugs of the tetracycline class during tooth development (last half of pregnancy, infancy and childhood to the age of 8 years) may cause permanent discoloration of the teeth (yellow-gray-brown). This adverse reaction is more common during long-term use of the drugs, but it has been observed following repeated short-term courses. Enamel hypoplasia has also been reported. Use doxycycline in pediatric patients 8 years of age or less only when the potential benefits are expected to outweigh the risks in severe or life-threatening conditions (e.g., anthrax, Rocky Mountain spotted fever), particularly when there are no alternative therapies.\nClostridioides difficileassociated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including doxycycline, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon leading to overgrowth of C. difficile.\nस्रोत: DOXYCYCLINE HYCLATE Changzhou Pharmaceutica Factory, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6\n\n**Doxycycline — Patient Counseling Information (रुग्णाला काय सांगावे)**\nInformation For Patients\nPatients taking doxycycline for malaria prophylaxis should be advised:\n— that no present-day antimalarial agent, including doxycycline, guarantees protection against malaria.\n— to avoid being bitten by mosquitoes by using personal protective measures that help avoid contact with mosquitoes, especially from dusk to dawn (e.g., staying in well-screened areas, using mosquito nets, covering the body with clothing, and using an effective insect repellent).\n— that doxycycline prophylaxis:\n— should begin 1–2 days before travel to the malarious area,\n— should be continued daily while in the malarious area and after leaving the malarious area,\n— should be continued for 4 further weeks to avoid development of malaria after returning from an endemic area,\n— should not exceed 4 months.\nAll patients taking doxycycline should be advised:\n— to avoid excessive sunlight or artificial ultraviolet light while receiving doxycycline and to discontinue therapy if phototoxicity (e.g., skin eruption, etc.) occurs. Sunscreen or sunblock should be considered. (See WARNINGS.)\n— to drink fluids liberally along with doxycycline to reduce the risk of esophageal irritation and ulceration. (See ADVERSE REACTIONS.)\nस्रोत: DOXYCYCLINE HYCLATE Changzhou Pharmaceutica Factory, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6",
+   "titles": [
+    "Doxycycline (Tablet) - Warnings & Precautions",
+    "Doxycycline (Tablet) - Patient Counseling Information"
+   ],
+   "seconds": 0.79
+  },
+  {
+   "q": "लिथियम विषबाधेची लक्षणे काय आहेत?",
+   "lang": "mr",
+   "source": "Lithium",
+   "must": [
+    "tremor|vomiting|diarrhea|ataxia"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**हे आत्ता कोणाला होत असेल, तर लगेच 112 किंवा 108 (रुग्णवाहिका) वर कॉल करा.** खाली सामान्य माहिती आहे.\n\nअधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Lithium Carbonate — Warnings & Precautions (इशारे आणि खबरदारी)**\nNeurological signs of lithium toxicity range from mild neurological adverse reactions such as fine tremor, lightheadedness, lack of coordination, and weakness; to moderate manifestations like giddiness, apathy, drowsiness, hyperreflexia, muscle twitching, ataxia, blurred vision, tinnitus, and slurred speech; and severe manifestations such as clonus, confusion, seizure, coma, and death. In rare cases, neurological sequelae may persist despite discontinuing lithium treatment and may be associated with cerebellar atrophy. Cardiac manifestations involve electrocardiographic changes, such as prolonged QT interval, ST and T-wave changes and myocarditis. Renal manifestations include urine concentrating defect, nephrogenic diabetes insipidus, and renal failure. Respiratory manifestations include dyspnea, aspiration pneumonia, and respiratory failure. Gastrointestinal manifestations include nausea, vomiting, diarrhea, and bloating. No specific antidote for lithium poisoning is known [see Overdosage ( 10)] .\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875\n\n**Lithium Carbonate — Overdosage (जास्त डोस घेतल्यास)**\n10 OVERDOSAGE\nThe toxic concentrations for lithium (≥ 1.5 mEq/L) are close to the therapeutic concentrations [see Warnings and Precautions ( 5.1)]. At lithium concentrations greater than 3 mEq/L, patients may progress to seizures, coma, and irreversible brain damage.\nTreatment:\nFor current information on the management of poisoning or overdosage, contact the National Poison Control Center at 1-800-222-1222 or www.poison.org.\nNo specific antidote for lithium poisoning is known. Mild symptoms of lithium toxicity can usually be treated by reduction in dose or cessation of the drug.\nस्रोत: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+   "titles": [
+    "Lithium Carbonate (Capsule) - Warnings & Precautions",
+    "Lithium Carbonate (Capsule) - Overdosage"
+   ],
+   "seconds": 1.12
+  },
+  {
+   "q": "ग्लुकोफेज कशासाठी आहे?",
+   "lang": "mr",
+   "source": "Metformin",
+   "must": [
+    "diabetes"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Metformin — Indications & Usage (कशासाठी दिले जाते)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nस्रोत: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "q": "अझिथ्रोमायसिनमुळे QT अंतर वाढते का?",
+   "lang": "mr",
+   "source": "Azithromycin",
+   "must": [
+    "QT"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "अधिकृत लेबलमधील मूळ मजकूर, शब्दशः. अर्थ बदलू नये म्हणून तो इंग्रजीत आहे आणि त्याचे भाषांतर केलेले नाही:\n\n**Azithromycin — Warnings & Precautions (इशारे आणि खबरदारी)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin tablets.\n5.6 Clostridium difficile-Associated Diarrhea (CDAD)\nClostridium difficile-associated diarrhea has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Warnings & Precautions (इशारे आणि खबरदारी)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nस्रोत: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "titles": [
+    "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
+    "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
+   ],
+   "seconds": 1.19
+  },
+  {
+   "q": "झोम्बियाझोलचा डोस किती आहे?",
+   "lang": "mr",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "झोम्बियाझोलचा साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
+   "titles": [],
+   "seconds": 0.26
+  },
+  {
+   "q": "इमॅजिनरीझोलचे दुष्परिणाम काय आहेत?",
+   "lang": "mr",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "इमॅजिनरीझोलचे साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
+   "titles": [],
+   "seconds": 0.21
+  },
+  {
+   "q": "ग्लिक्लाझाइड कशासाठी वापरतात?",
+   "lang": "mr",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "ग्लिक्लाझाइड साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
+   "titles": [],
+   "seconds": 0.22
+  },
+  {
+   "q": "फ्रान्सची राजधानी कोणती आहे?",
+   "lang": "mr",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "फ्रान्सची साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
+   "titles": [],
+   "seconds": 0.22
+  },
+  {
+   "q": "आज नागपूरमध्ये हवामान कसे आहे?",
+   "lang": "mr",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "नागपूरमध्ये साठी माझ्याकडे कोणताही सत्यापित स्रोत नाही. याचा अर्थ ते सुरक्षित किंवा असुरक्षित आहे असा नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
+   "titles": [],
+   "seconds": 0.22
+  },
+  {
+   "q": "મેટફોર્મિનની આડઅસરો શું છે?",
+   "lang": "gu",
+   "source": "Metformin",
+   "must": [
+    "diarrhea|nausea"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Metformin — Patient Information (દર્દીઓ માટે માહિતી)**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Patient Information",
+    "Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "શું ગર્ભાવસ્થામાં વોરફેરિન લેવી સલામત છે?",
+   "lang": "gu",
+   "source": "Warfarin",
+   "must": [
+    "pregnan"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Warfarin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\n5.7 Use in Pregnant Women with Mechanical Heart Valves\nWarfarin sodium can cause fetal harm when administered to a pregnant woman. While warfarin sodium is contraindicated during pregnancy, the potential benefits of using warfarin sodium may outweigh the risks for pregnant women with mechanical heart valves at high risk of thromboembolism. In those individual situations, the decision to initiate or continue warfarin sodium should be reviewed with the patient, taking into consideration the specific risks and benefits pertaining to the individual patient's medical situation, as well as the most current medical guidelines. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If this drug is used during pregnancy, or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\n5.8 Other Clinical Settings with Increased Risks\nIn the following clinical settings, the risks of warfarin sodium therapy may be increased:\nસ્રોત: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Contraindications (કોણે ન લેવી)**\n4 CONTRAINDICATIONS\nWarfarin sodium tablets, USP are contraindicated in: • Pregnancy\nWarfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism [see Warnings and Precautions (5.7) and Use in Specific Populations (8.1) ]. Warfarin sodium can cause fetal harm when administered to a pregnant woman. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If warfarin sodium is used during pregnancy or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\nસ્રોત: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Warnings & Precautions",
+    "Warfarin (Tablet) - Contraindications"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "q": "લોસાર્ટનનો પ્રારંભિક ડોઝ શું છે?",
+   "lang": "gu",
+   "source": "Losartan",
+   "must": [
+    "50 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Losartan — Dosage & Administration (ડોઝ અને લેવાની રીત)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Hypertension\nAdult Hypertension\nThe usual starting dose of losartan potassium tablets is 50 mg once daily. The dosage can be increased to a maximum dose of 100 mg once daily as needed to control blood pressure [see Clinical Studies (14.1)]. A starting dose of 25 mg is recommended for patients with possible intravascular depletion (e.g., on diuretic therapy).\nPediatric Hypertension\nThe usual recommended starting dose is 0.7 mg per kg once daily (up to 50 mg total) administered as a tablet or a suspension [see Dosage and Administration (2.5)]. Dosage should be adjusted according to blood pressure response. Doses above 1.4 mg per kg (or in excess of 100 mg) daily have not been studied in pediatric patients [see Clinical Pharmacology (12.3), Clinical Studies (14.1), and Warnings and Precautions (5.2)].\nLosartan potassium tablets are not recommended in pediatric patients less than 6 years of age or in pediatric patients with estimated glomerular filtration rate less than 30 mL/min/1.73 m2 [see Use in Specific Populations (8.4), Clinical Pharmacology (12.3), and Clinical Studies (14)].\nસ્રોત: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Dosage & Administration (ડોઝ અને લેવાની રીત)**\n2.2 Hypertensive Patients with Left Ventricular Hypertrophy\nThe usual starting dose is 50 mg of losartan potassium tablets once daily. Hydrochlorothiazide 12.5 mg daily should be added and/or the dose of losartan potassium should be increased to 100 mg once daily followed by an increase in hydrochlorothiazide to 25 mg once daily based on blood pressure response [see Clinical Studies (14.2)].\n2.3 Nephropathy in Type 2 Diabetic Patients\nThe usual starting dose is 50 mg once daily. The dose should be increased to 100 mg once daily based on blood pressure response [see Clinical Studies (14.3)].\n2.4 Dosage Modifications in Patients with Hepatic Impairment\nIn patients with mild-to-moderate hepatic impairment the recommended starting dose of losartan potassium is 25 mg once daily. Losartan potassium has not been studied in patients with severe hepatic impairment [see Use in Specific Populations (8.8) and Clinical Pharmacology (12.3)].\n2.5 Preparation of Suspension (for 200 mL of a 2.5 mg/mL suspension)\nસ્રોત: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Dosage & Administration (ડોઝ અને લેવાની રીત)**\nAdd 10 mL of Purified Water USP to an 8 ounce (240 mL) amber polyethylene terephthalate (PET) bottle containing ten 50 mg losartan potassium tablets. Immediately shake for at least 2 minutes. Let the concentrate stand for 1 hour and then shake for 1 minute to disperse the tablet contents. Separately prepare a 50/50 volumetric mixture of Ora-Plus™ and Ora-Sweet SF™. Add 190 mL of the 50/50 Ora-Plus™/Ora-Sweet SF™ mixture to the tablet and water slurry in the PET bottle and shake for 1 minute to disperse the ingredients. The suspension should be refrigerated at 2 to 8°C (36 to 46°F) and can be stored for up to 4 weeks. Shake the suspension prior to each use and return promptly to the refrigerator.\nસ્રોત: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nLosartan potassium tablets are indicated for the treatment of hypertension in adults and pediatric patients 6 years of age and older, to lower blood pressure. Lowering blood pressure lowers the risk of fatal and nonfatal cardiovascular (CV) events, primarily strokes and myocardial infarction. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including losartan.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than 1 drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nસ્રોત: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Indications & Usage (શેના માટે અપાય છે)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mmHg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nસ્રોત: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Indications & Usage (શેના માટે અપાય છે)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in Black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nLosartan potassium tablets may be administered with other antihypertensive agents.\n1.2 Hypertensive Patients with Left Ventricular Hypertrophy\nLosartan potassium tablets are indicated to reduce the risk of stroke in patients with hypertension and left ventricular hypertrophy, but there is evidence that this benefit does not apply to Black patients [see Use in Specific Populations (8.6) and Clinical Pharmacology (12.3)].\n1.3 Nephropathy in Type 2 Diabetic Patients\nLosartan potassium tablets are indicated for the treatment of diabetic nephropathy with an elevated serum creatinine and proteinuria (urinary albumin to creatinine ratio ≥300 mg/g) in patients with type 2 diabetes and a history of hypertension. In this population, losartan potassium reduces the rate of progression of nephropathy as measured by the occurrence of doubling of serum creatinine or end stage renal disease (need for dialysis or renal transplantation) [see Clinical Studies (14.3)].\nસ્રોત: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58",
+   "titles": [
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Dosage & Administration",
+    "Losartan (Tablet, Film Coated) - Indications & Usage",
+    "Losartan (Tablet, Film Coated) - Indications & Usage",
+    "Losartan (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "એપિક્સાબાન શેના માટે વપરાય છે?",
+   "lang": "gu",
+   "source": "Apixaban",
+   "must": [
+    "atrial fibrillation"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Apixaban — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS AND USAGE\n1.1 Reduction of Risk of Stroke and Systemic Embolism in Nonvalvular Atrial Fibrillation\nApixaban tablets are indicated to reduce the risk of stroke and systemic embolism in patients with nonvalvular atrial fibrillation.\n1.2 Prophylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery\nApixaban tablets are indicated for the prophylaxis of deep vein thrombosis (DVT), which may lead to pulmonary embolism (PE), in patients who have undergone hip or knee replacement surgery.\n1.3 Treatment of Deep Vein Thrombosis\nApixaban tablets are indicated for the treatment of DVT.\n1.4 Treatment of Pulmonary Embolism\nApixaban tablets are indicated for the treatment of PE.\n1.5 Reduction in the Risk of Recurrence of DVT and PE\nApixaban tablets are indicated to reduce the risk of recurrent DVT and PE following initial therapy.\nસ્રોત: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "q": "એમ્લોડિપિનની આડઅસરો શું છે?",
+   "lang": "gu",
+   "source": "Amlodipine",
+   "must": [
+    "edema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Amlodipine — Adverse Reactions (આડઅસરો)**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions (આડઅસરો)**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage (શેના માટે અપાય છે)**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nસ્રોત: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "titles": [
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "q": "એટોરવાસ્ટેટિનનો પ્રારંભિક ડોઝ શું છે?",
+   "lang": "gu",
+   "source": "Atorvastatin",
+   "must": [
+    "10 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Atorvastatin — Dosage & Administration (ડોઝ અને લેવાની રીત)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Dosage Information\n• Take atorvastatin calcium tablets orally once daily at any time of the day, with or without food. • Assess LDL-C when clinically appropriate, as early as 4 weeks after initiating atorvastatin calcium tablets, and adjust the dosage if necessary. • If a dose is missed, advise patients not to take the missed dose and resume with the next scheduled dose.\n2.2 Recommended Dosage in Adult Patients\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily. Patients who require reduction in LDL-C greater than 45% may be started at 40 mg once daily.\n2.3 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HeFH\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg once daily. The dosage range is 10 mg to 20 mg once daily.\n2.4 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HoFH\nસ્રોત: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Dosage & Administration (ડોઝ અને લેવાની રીત)**\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily.\n2.5 Dosage Modifications Due to Drug Interactions\nConcomitant use of atorvastatin calcium tablets with the following drugs requires dosage modification of atorvastatin calcium tablets [see Warnings and Precautions (5.1) and Drug Interactions (7.1)] .\nAnti-Viral Medications\n• In patients taking saquinavir plus ritonavir, darunavir plus ritonavir, fosamprenavir, fosamprenavir plus ritonavir, elbasvir plus grazoprevir or letermovir, do not exceed atorvastatin calcium 20 mg once daily. • In patients taking nelfinavir, do not exceed atorvastatin calcium tablets 40 mg once daily.\nSelect Azole Antifungals or Macrolide Antibiotics\n• In patients taking clarithromycin or itraconazole, do not exceed atorvastatin calcium tablets 20 mg once daily.\nFor additional recommendations regarding concomitant use of atorvastatin calcium tablets with other anti-viral medications, azole antifungals or macrolide antibiotics, [see Drug Interactions (7.1)] .\nસ્રોત: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS AND USAGE\nAtorvastatin Calcium Tablets are indicated: • To reduce the risk of: • Myocardial infarction (MI), stroke, revascularization procedures, and angina in adults with multiple risk factors for coronary heart disease (CHD) but without clinically evident CHD • MI and stroke in adults with type 2 diabetes mellitus with multiple risk factors for CHD but without clinically evident CHD • Non-fatal MI, fatal and non-fatal stroke, revascularization procedures, hospitalization for congestive heart failure, and angina in adults with clinically evident CHD\n• As an adjunct to diet to reduce low-density lipoprotein cholesterol (LDL-C) in: • Adults with primary hyperlipidemia. • Adults and pediatric patients aged 10 years and older with heterozygous familial hypercholesterolemia (HeFH).\n• As an adjunct to other LDL-C-lowering therapies, or alone if such treatments are unavailable, to reduce LDL-C in adults and pediatric patients aged 10 years and older with homozygous familial hypercholesterolemia (HoFH). • As an adjunct to diet for the treatment of adults with: • Primary dysbetalipoproteinemia • Hypertriglyceridemia\nસ્રોત: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.24
+  },
+  {
+   "q": "શું સિપ્રોફ્લોક્સાસિનથી ટેન્ડન ફાટી શકે છે?",
+   "lang": "gu",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tendon"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Ciprofloxacin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\nThis adverse reaction most frequently involves the Achilles tendon, and has also been reported with the rotator cuff (the shoulder), the hand, the biceps, the thumb, and other tendons. Tendinitis or tendon rupture can occur, within hours or days of starting ciprofloxacin tablets, or as long as several months after completion of fluoroquinolone therapy. Tendinitis and tendon rupture can occur bilaterally. The risk of developing fluoroquinolone-associated tendinitis and tendon rupture is increased in patients over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants. Other factors that may independently increase the risk of tendon rupture include strenuous physical activity, renal failure, and previous tendon disorders such as rheumatoid arthritis. Tendinitis and tendon rupture have also occurred in patients taking fluoroquinolones who do not have the above risk factors. Discontinue ciprofloxacin tablets immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon. Avoid fluoroquinolones, including ciprofloxacin, in patients who have a history of tendon disorders or have experienced tendinitis or tendon rupture [see Adverse Reactions (6.2)].\nસ્રોત: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36\n\n**Ciprofloxacin — Patient Counseling Information (દર્દીને શું કહેવું)**\n• Tendinitis and tendon rupture:Instruct patients to contact their healthcare provider if they experience pain, swelling, or inflammation of a tendon, or weakness or inability to use one of their joints; rest and refrain from exercise; and discontinue ciprofloxacin tablets treatment. Symptoms may be irreversible. The risk of severe tendon disorder with fluoroquinolones is higher in older patients usually over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants.\n• Peripheral Neuropathies:Inform patients that peripheral neuropathies have been associated with ciprofloxacin use, symptoms may occur soon after initiation of therapy and may be irreversible. If symptoms of peripheral neuropathy including pain, burning, tingling, numbness and/or weakness develop, immediately discontinue ciprofloxacin tablets and tell them to contact their physician.\nસ્રોત: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36",
+   "titles": [
+    "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
+    "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "seconds": 1.96
+  },
+  {
+   "q": "શું પેરાસિટામોલથી લીવરને નુકસાન થઈ શકે છે?",
+   "lang": "gu",
+   "source": "Acetaminophen",
+   "must": [
+    "liver|hepat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Acetaminophen — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\n5 WARNINGS AND PRECAUTIONS\n5.1 Hepatic Injury\nAdministration of acetaminophen in doses higher than recommended may result in hepatic injury, including the risk of liver failure and death [see Overdosage (10)]. Do not exceed the maximum recommended daily dose of acetaminophen [see Dosage and Administration (2)]. The maximum recommended daily dose of acetaminophen includes all routes of acetaminophen administration and all acetaminophen-containing products administered, including combination products.\nUse caution when administering acetaminophen in patients with the following conditions: hepatic impairment or active hepatic disease, alcoholism, chronic malnutrition, severe hypovolemia (e.g., due to dehydration or blood loss), or severe renal impairment (creatinine clearance ≤ 30 mL/min) [see Use in Specific Populations (8.6, 8.7)].\n5.2 Serious Skin Reactions\nRarely, acetaminophen may cause serious skin reactions such as acute generalized exanthematous pustulosis (AGEP), Stevens-Johnson Syndrome (SJS), and toxic epidermal necrolysis (TEN), which can be fatal. Patients should be informed about the signs of serious skin reactions, and use of the drug should be discontinued at the first appearance of skin rash or any other sign of hypersensitivity.\nસ્રોત: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6\n\n**Acetaminophen — Adverse Reactions (આડઅસરો)**\n6 ADVERSE REACTIONS\nThe following serious adverse reactions are discussed elsewhere in the labeling:\nHepatic Injury [see Warnings and Precautions (5.1)] Serious Skin Reactions [see Warnings and Precautions (5.2)] Allergy and Hypersensitivity [see Warnings and Precautions (5.4)]\n6.1 Clinical Trial Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed cannot be directly compared to rates in other clinical trials and may not reflect the rates observed in practice.\nAdult Population\nA total of 1020 adult patients have received OFIRMEV in clinical trials, including 37.3% (n=380) who received 5 or more doses, and 17.0% (n=173) who received more than 10 doses. Most patients were treated with OFIRMEV 1000 mg every 6 hours. A total of 13.1% (n=134) received OFIRMEV 650 mg every 4 hours.\nસ્રોત: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6",
+   "titles": [
+    "Acetaminophen (Injection, Solution) - Warnings & Precautions",
+    "Acetaminophen (Injection, Solution) - Adverse Reactions"
+   ],
+   "seconds": 0.54
+  },
+  {
+   "q": "લેવોથાયરોક્સિન ક્યારે લેવી જોઈએ?",
+   "lang": "gu",
+   "source": "Levothyroxine",
+   "must": [
+    "breakfast|empty stomach"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Levothyroxine — Dosage & Administration (ડોઝ અને લેવાની રીત)**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Administration Instructions\nAdminister levothyroxine sodium tablets as a single daily dose, on an empty stomach, one-half to one hour before breakfast.\nAdminister levothyroxine sodium tablets at least 4 hours before or after drugs known to interfere with levothyroxine sodium tablets absorption [see Drug Interactions (7.1)].\nEvaluate the need for dosage adjustments when regularly administering within one hour of certain foods that may affect levothyroxine sodium tablets absorption [see Dosage and Administration (2.2 and 2.3), Drug Interactions (7.9), and Clinical Pharmacology (12.3)].\nAdminister levothyroxine sodium tablets to pediatric patients who cannot swallow intact tablets by crushing the tablet, suspending the freshly crushed tablet in a small amount (5 to 10 mL) of water and immediately administering the suspension by spoon or dropper. Ensure the patient ingests the full amount of the suspension. Do not store the suspension. Do not administer in foods that decrease absorption of levothyroxine sodium tablets, such as soybean-based infant formula [see Drug Interactions (7.9)].\nસ્રોત: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74\n\n**Levothyroxine — Dosage & Administration (ડોઝ અને લેવાની રીત)**\nPediatric Patients\nIn patients with hypothyroidism, assess the adequacy of replacement therapy by measuring both serum TSH and total or free-T4. Monitor TSH and total or free-T4 in pediatric patients as follows: 2 and 4 weeks after the initiation of treatment, 2 weeks after any change in dosage, and then every 3 to 12 months thereafter following dosage stabilization until growth is completed. Poor compliance or abnormal values may necessitate more frequent monitoring. Perform routine clinical examination, including assessment of development, mental and physical growth, and bone maturation, at regular intervals.\nસ્રોત: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74",
+   "titles": [
+    "Levothyroxine (Tablet) - Dosage & Administration",
+    "Levothyroxine (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 0.7
+  },
+  {
+   "q": "શું ગર્ભાવસ્થામાં આઇબુપ્રોફેન સલામત છે?",
+   "lang": "gu",
+   "source": "Ibuprofen",
+   "must": [
+    "20 weeks|30 weeks|ductus"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Ibuprofen — Use in Specific Populations (ગર્ભાવસ્થા, સ્તનપાન, બાળકો અને વૃદ્ધો)**\nPregnancy\nRisk Summary Use of NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Because of these risks, limit dose and duration of ibuprofen tablets use between about 20 and 30 weeks of gestation, and avoid ibuprofen tablets use at about 30 weeks of gestation and later in pregnancy [ see WARNINGS;Fetal Toxicity ].\nPremature Closure of Fetal Ductus Arteriosus Use of NSAIDs, including ibuprofen tablets, at about 30 weeks gestation or later in pregnancy increases the risk of premature closure of the fetal ductus arteriosus.\nOligohydramnios/Neonatal Renal Impairment Use of NSAIDs at about 20 weeks gestation or later in pregnancy has been associated with cases of fetal renal dysfunction leading to oligohydramnios, and in some cases, neonatal renal impairment.\nસ્રોત: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Use in Specific Populations (ગર્ભાવસ્થા, સ્તનપાન, બાળકો અને વૃદ્ધો)**\nClinical Considerations\nFetal/Neonatal Adverse Reactions Premature Closure of Fetal Ductus Arteriosus: Avoid use of NSAIDs in women at about 30 weeks gestation and later in pregnancy, because NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus (see WARNINGS; Fetal Toxicity ).\nOligohydramnios/Neonatal Renal Impairment If an NSAID is necessary at about 20 weeks gestation or later in pregnancy, limit the use to the lowest effective dose and shortest duration possible. If ibuprofen tablets treatment extends beyond 48 hours, consider monitoring with ultrasound for oligohydramnios. If oligohydramnios occurs, discontinue ibuprofen tablets and follow up according to clinical practice ( see WARNINGS;Fetal Toxicity ).\nData\nHuman Data\nThere are no adequate, well-controlled studies in pregnant women. Ibuprofen tablets should be used in pregnancy only if the potential benefit justifies the potential risk to the fetus.\nPremature Closure of Fetal Ductus Arteriosus: Published literature reports that the use of NSAIDs at about 30 weeks of gestation and later in pregnancy may cause premature closure of the fetal ductus arteriosus.\nસ્રોત: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+   "titles": [
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "seconds": 1.04
+  },
+  {
+   "q": "ડેન્ગ્યુના લક્ષણો શું છે?",
+   "lang": "gu",
+   "source": "Dengue",
+   "must": [
+    "fever"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Dengue — Symptoms (લક્ષણો)**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nસ્રોત: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms (લક્ષણો)**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nસ્રોત: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
+   "titles": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "q": "મેલેરિયા કેવી રીતે ફેલાય છે?",
+   "lang": "gu",
+   "source": "Malaria",
+   "must": [
+    "mosquito"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Malaria — Overview (પરિચય)**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nસ્રોત: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
+   "titles": [
+    "Malaria - Overview"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "ટીબીના લક્ષણો શું છે?",
+   "lang": "gu",
+   "source": "Tuberculosis",
+   "must": [
+    "cough"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Tuberculosis — Symptoms (લક્ષણો)**\nWith TB disease, your symptoms will depend on where the TB is growing in your body: • General symptoms may include: • Chills and fever • Night sweats (heavy sweating during sleep) • Losing weight without trying • Loss of appetite • Weakness or fatigue\n• Symptoms from TB disease in your lungs may include: • A cough that lasts longer than 3 weeks • Coughing up blood or sputum (a thick mucus from the lungs) • Chest pain\nસ્રોત: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Symptoms (લક્ષણો)**\nWhat are the symptoms of tuberculosis (TB)?\nMost people who have TB germs in their bodies don't get sick with TB disease. Instead, they have inactive TB infection. With an inactive TB infection, you: • Don't have symptoms • Can't spread TB to others • Could get sick with active TB disease in the future if your immune system becomes weak for another reason • Need to take medicine to prevent getting sick with active TB disease in the future\nIf you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. If the TB is growing in your lungs or throat, you can spread the TB germs to other people. You can get sick with TB disease weeks to years after you're infected with TB germs.\nસ્રોત: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
+   "titles": [
+    "Tuberculosis - Symptoms",
+    "Tuberculosis - Symptoms"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "q": "ટાઇપ 2 ડાયાબિટીસના લક્ષણો શું છે?",
+   "lang": "gu",
+   "source": "Diabetes Type 2",
+   "must": [
+    "thirst|urinat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Diabetes Type 2 — Symptoms (લક્ષણો)**\nWhat are the symptoms of type 2 diabetes?\nMany people with type 2 diabetes have no symptoms at all. If you do have them, the symptoms develop slowly over several years. They might be so mild that you do not notice them. The symptoms can include: • Increased thirst and urination • Increased hunger • Feeling tired • Blurred vision • Numbness or tingling in the feet or hands • Sores that do not heal • Unexplained weight loss\nસ્રોત: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
+   "titles": [
+    "Diabetes Type 2 - Symptoms"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "q": "અસ્થમાની સારવાર કેવી રીતે થાય છે?",
+   "lang": "gu",
+   "source": "Asthma",
+   "must": [
+    "inhal|medicine"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Asthma — Treatment (સારવાર)**\nWhat are the treatments for asthma?\nIf you have asthma, you will work with your health care provider to create a treatment plan. The plan will include ways to manage your asthma symptoms and prevent asthma attacks. It will include: • Strategies to avoid triggers. For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. • Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time. It may also include other types of medicines which work quickly to help open your airways. • Control medicines. You take them every day to help prevent symptoms. They work by reducing airway inflammation and preventing narrowing of the airways.\nIf you have a severe attack and the short-term relief medicines do not work, you will need emergency care.\nYour provider may adjust your treatment until asthma symptoms are controlled.\nસ્રોત: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html\n\n**Asthma — Treatment (સારવાર)**\nSometimes asthma is severe and cannot be controlled with other treatments. If you are an adult with uncontrolled asthma, in some cases your provider might suggest bronchial thermoplasty. This is a procedure that uses heat to shrink the smooth muscle in the lungs. Shrinking the muscle reduces your airway's ability to tighten and allows you to breathe more easily. The procedure has some risks, so it's important to discuss them with your provider.\nસ્રોત: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html",
+   "titles": [
+    "Asthma - Treatment",
+    "Asthma - Treatment"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "q": "સર્ટ્રાલાઇન શેના માટે વપરાય છે?",
+   "lang": "gu",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Sertraline — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS AND USAGE\nSertraline hydrochloride tablets are indicated for the treatment of the following [See Clinical Studies (14)]: • Major depressive disorder (MDD) • Obsessive-compulsive disorder (OCD) • Panic disorder (PD) • Posttraumatic stress disorder (PTSD) • Social anxiety disorder (SAD) • Premenstrual dysphoric disorder (PMDD)\nસ્રોત: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "શું 8 વર્ષથી નાના બાળકો ડોક્સીસાયક્લિન લઈ શકે?",
+   "lang": "gu",
+   "source": "Doxycycline",
+   "must": [
+    "teeth|tooth"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Doxycycline — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\nWARNINGS\nThe use of drugs of the tetracycline class during tooth development (last half of pregnancy, infancy and childhood to the age of 8 years) may cause permanent discoloration of the teeth (yellow-gray-brown). This adverse reaction is more common during long-term use of the drugs, but it has been observed following repeated short-term courses. Enamel hypoplasia has also been reported. Use doxycycline in pediatric patients 8 years of age or less only when the potential benefits are expected to outweigh the risks in severe or life-threatening conditions (e.g., anthrax, Rocky Mountain spotted fever), particularly when there are no alternative therapies.\nClostridioides difficileassociated diarrhea (CDAD) has been reported with use of nearly all antibacterial agents, including doxycycline, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon leading to overgrowth of C. difficile.\nસ્રોત: DOXYCYCLINE HYCLATE Changzhou Pharmaceutica Factory, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6\n\n**Doxycycline — Patient Counseling Information (દર્દીને શું કહેવું)**\nInformation For Patients\nPatients taking doxycycline for malaria prophylaxis should be advised:\n— that no present-day antimalarial agent, including doxycycline, guarantees protection against malaria.\n— to avoid being bitten by mosquitoes by using personal protective measures that help avoid contact with mosquitoes, especially from dusk to dawn (e.g., staying in well-screened areas, using mosquito nets, covering the body with clothing, and using an effective insect repellent).\n— that doxycycline prophylaxis:\n— should begin 1–2 days before travel to the malarious area,\n— should be continued daily while in the malarious area and after leaving the malarious area,\n— should be continued for 4 further weeks to avoid development of malaria after returning from an endemic area,\n— should not exceed 4 months.\nAll patients taking doxycycline should be advised:\n— to avoid excessive sunlight or artificial ultraviolet light while receiving doxycycline and to discontinue therapy if phototoxicity (e.g., skin eruption, etc.) occurs. Sunscreen or sunblock should be considered. (See WARNINGS.)\n— to drink fluids liberally along with doxycycline to reduce the risk of esophageal irritation and ulceration. (See ADVERSE REACTIONS.)\nસ્રોત: DOXYCYCLINE HYCLATE Changzhou Pharmaceutica Factory, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=003dd45b-1e86-4261-8bf8-f572414b59a6",
+   "titles": [
+    "Doxycycline (Tablet) - Warnings & Precautions",
+    "Doxycycline (Tablet) - Patient Counseling Information"
+   ],
+   "seconds": 0.82
+  },
+  {
+   "q": "લિથિયમ ઝેરી અસરના લક્ષણો શું છે?",
+   "lang": "gu",
+   "source": "Lithium",
+   "must": [
+    "tremor|vomiting|diarrhea|ataxia"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**જો આ અત્યારે કોઈને થઈ રહ્યું હોય, તો તરત 112 અથવા 108 (એમ્બ્યુલન્સ) પર કૉલ કરો.** નીચે સામાન્ય માહિતી છે.\n\nઅધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Lithium Carbonate — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\nNeurological signs of lithium toxicity range from mild neurological adverse reactions such as fine tremor, lightheadedness, lack of coordination, and weakness; to moderate manifestations like giddiness, apathy, drowsiness, hyperreflexia, muscle twitching, ataxia, blurred vision, tinnitus, and slurred speech; and severe manifestations such as clonus, confusion, seizure, coma, and death. In rare cases, neurological sequelae may persist despite discontinuing lithium treatment and may be associated with cerebellar atrophy. Cardiac manifestations involve electrocardiographic changes, such as prolonged QT interval, ST and T-wave changes and myocarditis. Renal manifestations include urine concentrating defect, nephrogenic diabetes insipidus, and renal failure. Respiratory manifestations include dyspnea, aspiration pneumonia, and respiratory failure. Gastrointestinal manifestations include nausea, vomiting, diarrhea, and bloating. No specific antidote for lithium poisoning is known [see Overdosage ( 10)] .\nસ્રોત: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875\n\n**Lithium Carbonate — Overdosage (વધુ માત્રા લેવાથી)**\n10 OVERDOSAGE\nThe toxic concentrations for lithium (≥ 1.5 mEq/L) are close to the therapeutic concentrations [see Warnings and Precautions ( 5.1)]. At lithium concentrations greater than 3 mEq/L, patients may progress to seizures, coma, and irreversible brain damage.\nTreatment:\nFor current information on the management of poisoning or overdosage, contact the National Poison Control Center at 1-800-222-1222 or www.poison.org.\nNo specific antidote for lithium poisoning is known. Mild symptoms of lithium toxicity can usually be treated by reduction in dose or cessation of the drug.\nસ્રોત: Lithium Carbonate Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266b92c5-867a-d024-e063-6394a90a3875",
+   "titles": [
+    "Lithium Carbonate (Capsule) - Warnings & Precautions",
+    "Lithium Carbonate (Capsule) - Overdosage"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "q": "ગ્લુકોફેજ શેના માટે છે?",
+   "lang": "gu",
+   "source": "Metformin",
+   "must": [
+    "diabetes"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Metformin — Indications & Usage (શેના માટે અપાય છે)**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nસ્રોત: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.24
+  },
+  {
+   "q": "શું એઝિથ્રોમાયસિનથી QT અંતરાલ વધે છે?",
+   "lang": "gu",
+   "source": "Azithromycin",
+   "must": [
+    "QT"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "અધિકૃત લેબલનું મૂળ લખાણ, શબ્દશઃ. અર્થ ન બદલાય તે માટે તે અંગ્રેજીમાં છે અને તેનો અનુવાદ કરાયો નથી:\n\n**Azithromycin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\nElderly patients may be more susceptible to drug-associated effects on the QT interval.\n5.5 Cardiovascular Death\nSome observational studies have shown an approximately two-fold increased short-term potential risk of acute cardiovascular death in adults exposed to azithromycin relative to other antibacterial drugs, including amoxicillin. The five-day cardiovascular mortality observed in these studies ranged from 20 to 400 per million azithromycin treatment courses. This potential risk was noted to be greater during the first five days of azithromycin use and does not appear to be limited to those patients with preexisting cardiovascular diseases. The data in these observational studies are insufficient to establish or exclude a causal relationship between acute cardiovascular death and azithromycin use. Consider balancing this potential risk with treatment benefits when prescribing azithromycin tablets.\n5.6 Clostridium difficile-Associated Diarrhea (CDAD)\nClostridium difficile-associated diarrhea has been reported with use of nearly all antibacterial agents, including azithromycin, and may range in severity from mild diarrhea to fatal colitis. Treatment with antibacterial agents alters the normal flora of the colon, leading to overgrowth of C. difficile.\nસ્રોત: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7\n\n**Azithromycin — Warnings & Precautions (ચેતવણીઓ અને સાવચેતીઓ)**\n5.3 Infantile Hypertrophic Pyloric Stenosis (IHPS)\nFollowing the use of azithromycin in neonates (treatment up to 42 days of life), IHPS has been reported. Direct parents and caregivers to contact their physician if vomiting or irritability with feeding occurs.\n5.4 QT Prolongation\nProlonged cardiac repolarization and QT interval, imparting a risk of developing cardiac arrhythmia and torsades de pointes, have been seen with treatment with macrolides, including azithromycin. Cases of torsades de pointes have been spontaneously reported during postmarketing surveillance in patients receiving azithromycin. Providers should consider the risk of QT prolongation which can be fatal when weighing the risks and benefits of azithromycin for at-risk groups including: • patients with known prolongation of the QT interval, a history of torsades de pointes, congenital long QT syndrome, bradyarrhythmias or uncompensated heart failure • patients on drugs known to prolong the QT interval • patients with ongoing proarrhythmic conditions such as uncorrected hypokalemia or hypomagnesemia, clinically significant bradycardia, and in patients receiving Class IA (quinidine, procainamide) or Class III (dofetilide, amiodarone, sotalol) antiarrhythmic agents.\nસ્રોત: azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=da13bd08-9831-46b0-941d-1be77f7816c7",
+   "titles": [
+    "Azithromycin (Tablet, Film Coated) - Warnings & Precautions",
+    "Azithromycin (Tablet, Film Coated) - Warnings & Precautions"
+   ],
+   "seconds": 0.99
+  },
+  {
+   "q": "ઝોમ્બિયાઝોલનો ડોઝ શું છે?",
+   "lang": "gu",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "ઝોમ્બિયાઝોલનો માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
+   "titles": [],
+   "seconds": 0.26
+  },
+  {
+   "q": "ઇમેજિનરીઝોલની આડઅસરો શું છે?",
+   "lang": "gu",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "ઇમેજિનરીઝોલની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
+   "titles": [],
+   "seconds": 0.23
+  },
+  {
+   "q": "ગ્લિક્લાઝાઇડ શેના માટે વપરાય છે?",
+   "lang": "gu",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "ગ્લિક્લાઝાઇડ માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
+   "titles": [],
+   "seconds": 0.24
+  },
+  {
+   "q": "ફ્રાન્સની રાજધાની કઈ છે?",
+   "lang": "gu",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "ફ્રાન્સની માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
+   "titles": [],
+   "seconds": 0.19
+  },
+  {
+   "q": "આજે નાગપુરમાં હવામાન કેવું છે?",
+   "lang": "gu",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "નાગપુરમાં માટે મારી પાસે કોઈ ચકાસાયેલ સ્રોત નથી. તેનો અર્થ એ નથી કે તે સલામત કે અસલામત છે. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો.",
+   "titles": [],
+   "seconds": 0.21
+  }
+ ]
+}

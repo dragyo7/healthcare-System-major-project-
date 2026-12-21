@@ -82,15 +82,10 @@ E:\Major Project Code\
 │   └── tests/                        # 192 RAG regression tests (190 pass, 2 skip)
 │
 ├── drug_module/                      # Deterministic Medication Safety Engine
-│   ├── api.py                        # Standalone API routes
-│   ├── data_loader.py                # DrugBank & SIDER JSON loader
+│   ├── data_loader.py                # Interaction rule loader
 │   ├── interaction_engine.py         # Multi-drug interaction rule evaluator
-│   └── side_effect_engine.py         # Adverse effect profile matcher
-│
-├── prescription_module/              # Free-Text Clinical Prescription Extractor
-│   ├── api.py                        # Standalone API routes
-│   ├── extractor.py                  # Dosing & frequency extraction
-│   └── regex_rules.py                # Regex extraction patterns
+│   ├── allergy.py                    # Allergy class matching
+│   └── label_evidence.py             # Label quotes for interaction pairs
 │
 ├── multilingual_module/              # Cross-Cutting Multilingual Foundation
 │   ├── languages.py                  # SupportedLanguage enum (en, hi, mr)

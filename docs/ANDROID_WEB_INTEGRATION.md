@@ -1,8 +1,10 @@
-# MedAI Android & Web Application Integration Report
+# CDSS Healthcare Android & Web Application Integration Report
+
+> **Correction (2026-12-21).** `frontend/` is now the only web app; the three `Portal Major P` frontends below were removed (DEC-081). The app name is "CDSS Healthcare" (DEC-082). The Android package id stays `com.abhyudaya.medai`, because changing it would make it a different app on installed devices. Sections 3 onward describe the earlier two-surface layout and are kept as history.
 
 > **Authoritative Technical Document: Android Architecture, Parity Analysis & Build Verification**  
 > **Repository Root**: `E:\Major Project Code`  
-> **Capacitor Application Name**: `MedAI`  
+> **Capacitor Application Name**: `CDSS Healthcare`  
 > **Android Package Identifier**: `com.abhyudaya.medai`  
 > **Workspace Roots**: `frontend/` (prototype unified app) & `Portal Major P/` (active 3-role portal suite)  
 > **Date**: October 2026  
@@ -30,7 +32,7 @@
   ```json
   {
     "appId": "com.abhyudaya.medai",
-    "appName": "MedAI",
+    "appName": "CDSS Healthcare",
     "webDir": "dist"
   }
   ```

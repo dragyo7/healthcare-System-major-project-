@@ -39,8 +39,8 @@ Express EHR & security gateway  (5000) ── MySQL 8
 FastAPI CDS gateway  (8000)
    ├── drug_module           deterministic interaction + allergy engine
    ├── rag_module            hybrid retrieval, reranker, grounding verifier
-   ├── multilingual_module   entity-preserving translation
-   └── prescription_module   OCR parsing and review
+   └── multilingual_module   entity-preserving translation
+(prescription OCR and extraction run in the Express backend)
 ```
 
 ## Run it

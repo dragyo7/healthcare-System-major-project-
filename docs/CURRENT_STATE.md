@@ -12,10 +12,10 @@
 
 This project is a **Modular AI-Powered Multilingual Clinical Decision Support (CDS) System** designed as a 4th-year Major Project for healthcare environments.
 
-The system connects three role-specific portals (Doctor, Patient, Receptionist) to a centralized clinical intelligence engine:
+The system serves three roles (Doctor, Patient, Receptionist) from one web app, "CDSS Healthcare" (`frontend/`, port 5173), connected to a centralized clinical intelligence engine:
 1. **Evidence-Grounded Medical Intelligence (RAG)**: Multi-source, citation-backed answers with strict fail-closed verification.
 2. **Deterministic Medication Safety Engine (`drug_module`)**: Multi-drug interaction screening and contraindication detection based on verified clinical rules (DrugBank, SIDER).
-3. **Prescription Extraction & Safety Flow (`prescription_module`)**: Structured prescription entity extraction, offline OCR (`tesseract.js`) image scanning, and safety screening.
+3. **Prescription Extraction & Safety Flow (Express backend)**: Offline OCR (`tesseract.js`) image scanning, regex entity extraction and safety screening. The old Python `prescription_module` was removed (DEC-081).
 4. **Post-Discharge Care & Follow-Up**: Doctor discharge summaries, red-flag warning signs, and restricted patient post-discharge CDS.
 5. **Multilingual Foundation (`multilingual_module`)**: Cross-cutting language identification, canonical medical normalization, and localized response generation for English, Hindi, Marathi, and Gujarati.
 6. **Electronic Health Record (EHR) Gateway (`backend`)**: Express + MySQL backend enforcing server-side JWT authentication, role-based access control (RBAC), Broken Object Level Authorization (BOLA) defenses, and Zero-PII sanitization.
@@ -129,12 +129,12 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
   * Receptionist authentication, JWT verification, and RBAC authorization boundary.
   * Verified endpoints: `GET /api/receptionist/doctors`, `GET /api/receptionist/patients`, `POST /api/receptionist/patients`, `GET /api/receptionist/appointments`, `POST /api/receptionist/appointments`, `PATCH /api/receptionist/appointments/:id/status`.
   * Administrative boundary: 403 Forbidden when receptionist attempts clinical CDS or patient dossier routes.
-  * Adapted Ketki Receptionist React Frontend running on Port 5174 (`Portal Major P/Ketki/receptionist_frontend`).
+  * Receptionist pages in the web app (`frontend/src/pages/Receptionist`, port 5173). The old port-5174 portal was removed (DEC-081).
 * **Patient Self-Service Portal (14/14 Verified)**:
   * Patient authentication, JWT issuance, and patient identity scoping.
   * Verified endpoints: `GET /api/patient/profile`, `GET /api/patient/dashboard`, `GET /api/patient/medical-history`, `GET /api/patient/prescriptions`, `GET /api/patient/medications`, `GET /api/patient/discharge`, `GET /api/patient/appointments`, `POST /api/patient/cds`.
   * Restricted educational CDS assistant with sanitized patient context (Zero PII).
-  * Dedicated Patient React Frontend running on Port 5175 (`Portal Major P/patient_frontend`).
+  * Patient pages in the web app (`frontend/src/pages/Patient`, port 5173). The old port-5175 portal was removed (DEC-081).
 * **Post-Discharge Care & Follow-Up (Verified)**:
   * Authoritative `discharges` table with `discharge_summary`, `follow_up_date`, `discharge_status`, `red_flag_warning_signs`, `dietary_lifestyle_precautions`.
   * Doctor endpoints: `POST /api/doctor/discharge` and `GET /api/doctor/patients/:patientId/discharge`.
@@ -160,7 +160,10 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
 
 ## 6. Partially Implemented Components
 
-* *None*. All planned portal workflows, post-discharge tracking, and prescription OCR extraction pipelines are fully implemented and verified in the live environment.
+* **Telehealth video consultations (LiveKit)**: code and migration `012` exist; they work only when LiveKit credentials are configured on the backend. Not exercised by the test suites.
+* **Google sign-in (Supabase)**: code and migration `013` exist; it needs a Supabase project and keys. Not exercised by the test suites.
+* **Clinical review**: the unreviewed interaction rules and the label answers await a pharmacist's review; the Hindi, Marathi and Gujarati wording awaits native-speaker review.
+* Portal workflows, post-discharge tracking and the prescription OCR pipeline are implemented and covered by the suites in section 8.
 
 ---
 
@@ -173,28 +176,22 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
 
 ## 8. Verified Test Baseline
 
-The current baseline is proven by the following automated test executions in the live environment:
+Last full run: 2026-12-21, branch `real-dailymed-corpus`, MySQL `rag_healthcare_test`.
 
-| Test Suite | Command | Total | Passed | Skipped | Failed | Duration |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **RAG Regression Suite** | `pytest rag_module/tests/ -q` | 192 | **190** | 2 | 0 | 216s |
-| **FastAPI CDS Gateway** | `pytest cds_module/ -v` | 9 | **9** | 0 | 0 | 130s |
-| **Express $\to$ FastAPI Bridge** | `node scratch/test_phase3_express_bridge.js` | 7 | **7** | 0 | 0 | 3s |
-| **Portal CDS Responsibilities** | `node scratch/test_portal_cds_responsibilities.js` | 25 | **25** | 0 | 0 | 4s |
-| **Doctor Portal E2E Suite** | `node scratch/test_doctor_portal_e2e.js` | 26 | **26** | 0 | 0 | 5s |
-| **Multilingual Foundation** | `pytest multilingual_module/tests/ -v` | 16 | **16** | 0 | 0 | 64s |
-| **Receptionist Endpoints** | `node scratch/test_receptionist_endpoints.js` | 9 | **9** | 0 | 0 | 2s |
-| **Patient & Discharge Care** | `node scratch/test_patient_and_discharge.js` | 14 | **14** | 0 | 0 | 4s |
-| **Prescription OCR Pipeline** | `node scratch/test_prescription_ocr_pipeline.js` | 12 | **12** | 0 | 0 | 3s |
-| **Full-System Multi-Role E2E**| `node scratch/test_full_system_multi_role_e2e.js` | 20 | **20** | 0 | 0 | 5s |
-| **Account Activation & RBAC** | `node scratch/test_activation_and_role_mismatch.js` | 12 | **12** | 0 | 0 | 2s |
-| **Total Automated Assertions**| **All 11 Suites Combined** | **342** | **340** | **2** | **0** | **~8m** |
-| **Doctor Frontend Build** | `npm run build` (Doctor Portal :5173) | — | **0 errors** | — | — | 199ms |
-| **Receptionist Frontend Build**| `npm run build` (Receptionist Portal :5174) | — | **0 errors** | — | — | 135ms |
-| **Patient Frontend Build** | `npm run build` (Patient Portal :5175) | — | **0 errors** | — | — | 183ms |
-| **Root Frontend Build** | `npm run build` (Root Frontend) | — | **0 errors** | — | — | 974ms |
+| Test Suite | Command | Result |
+| :--- | :--- | :--- |
+| RAG regression | `python -m pytest rag_module/tests/ -q` | 193 passed, 2 skipped |
+| CDS gateway | `python -m pytest cds_module/ -q` | 136 passed |
+| Multilingual | `python -m pytest multilingual_module/ -q` | 41 passed |
+| Knowledge ingestion | `python -m pytest tests/test_clinical_knowledge_ingestion.py -q` | 14 passed |
+| Node integration (16 suites, listed in `tests/run_all_tests.js`) | `node tests/run_all_tests.js` (env in `AGENTS.md` section 6) | 16/16 suites passed |
+| Prescription save safety | `node tests/test_prescription_save_safety.js` | 11 passed, 0 failed |
+| Rate limiter | `node tests/unit/test_rate_limiter.js` | pass |
+| Frontend build | `cd frontend; npm run build` | builds (one web app since DEC-081) |
+| Answer facts, in process | `python evaluation/run_answer_facts.py app evaluation/datasets/<set>.json` | v1 59/60 answerable + 10/10 refusals; held-out 48/50 + 10/10; multilingual 60/60 + 15/15; side effects 18/20 |
+| Answer facts, through the browser | the same 225 questions typed into the doctor CDS page | 220/225; every answer the gateway returned was shown on the page |
 
-> **Arithmetic Clarification Note**: An earlier audit report cited 308 passing tests by summing Suites 1–9 (190 + 9 + 7 + 25 + 26 + 16 + 9 + 14 + 12 = 308 passed, 2 skipped). When Suite 10 (Full-System Multi-Role Journey, 20 assertions) was included, the sum became 328. With Suite 11 (Account Activation & Role Mismatch, 12 assertions), the exact sum is 340 passed assertions and 2 skipped across all 11 suites.
+The Node suites print pass or fail per suite; their per-assertion counts were not re-counted on this date. Older figures (340 assertions across 11 suites, four frontend builds) describe the layout before DEC-080 and DEC-081.
 
 ---
 
@@ -246,14 +243,12 @@ The current baseline is proven by the following automated test executions in the
 
 ## 13. System Port Allocation & Access
 
-* **Doctor Portal**: `http://localhost:5173` (Synthetic doctor account: `doctor@gmail.com` [credentials redacted from docs])
-* **Receptionist Portal**: `http://localhost:5174` (Synthetic receptionist account: `receptionist@gmail.com` [credentials redacted from docs])
-* **Patient Portal**: `http://localhost:5175` (Synthetic patient account: `aarav@gmail.com` [credentials redacted from docs])
-* **Patient Account Activation**: `http://localhost:5175/activate` (Single-use token setup)
+* **Web app, all three roles**: `http://localhost:5173` (synthetic accounts `doctor@gmail.com`, `receptionist@gmail.com`, `aarav@gmail.com`; credentials redacted from docs)
+* **Patient Account Activation**: `http://localhost:5173/activate` (single-use token setup)
 * **Android Mobile Client (Capacitor)**: `com.abhyudaya.medai` on Pixel 8 (`emulator-5554`, Android 15 API 35)
 * **Express API Gateway**: `http://localhost:5000`
 * **FastAPI CDS Gateway**: `http://127.0.0.1:8000`
-* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`, migrations 001–004 applied)
+* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`; migrations `000`–`013`, 18 tables)
 
 ---
 

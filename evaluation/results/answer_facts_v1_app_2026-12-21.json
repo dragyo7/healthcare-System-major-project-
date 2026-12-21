@@ -1,0 +1,1002 @@
+{
+ "summary": {
+  "target": "app",
+  "dataset": "answer_facts_v1.json",
+  "answerable_passed": "59/60",
+  "answered_but_failed": 1,
+  "wrongly_refused": 0,
+  "correctly_refused": "10/10",
+  "median_seconds": 0.03
+ },
+ "rows": [
+  {
+   "q": "What is metformin used for?",
+   "source": "Metformin",
+   "must": [
+    "type 2 diabetes"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Metformin — Indications & Usage**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 4.06
+  },
+  {
+   "q": "What are the contraindications of metformin?",
+   "source": "Metformin",
+   "must": [
+    "renal impairment",
+    "acidosis"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Metformin — Contraindications**\n4 CONTRAINDICATIONS\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets are contraindicated in patients with: • Severe renal impairment (eGFR below 30 mL/min/1.73 m2) [see Warnings and Precautions (5.1)]. • Hypersensitivity to metformin. • Acute or chronic metabolic acidosis, including diabetic ketoacidosis, with or without coma.\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Contraindications"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "What is the maximum daily dose of metformin in adults?",
+   "source": "Metformin",
+   "must": [
+    "2,?550|2,?000"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Metformin — Dosage & Administration**\n2 DOSAGE AND ADMINISTRATION\n2.1 Adult Dosage\nMetformin Hydrochloride Tablets\n• The recommended starting dose of metformin hydrochloride tablets is 500 mg orally twice a day or 850 mg once a day, given with meals. • Increase the dose in increments of 500 mg weekly or 850 mg every 2 weeks on the basis of glycemic control and tolerability, up to a maximum dose of 2,550 mg per day, given in divided doses. • Doses above 2,000 mg may be better tolerated given 3 times a day with meals.\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Dosage & Administration**\n2.2 Pediatric Dosage for metformin hydrochloride tablets\n• The recommended starting dose of metformin hydrochloride tablets for pediatric patients 10 years of age and older is 500 mg orally twice a day, given with meals. • Increase dosage in increments of 500 mg weekly on the basis of glycemic control and tolerability, up to a maximum of 2,000 mg per day, given in divided doses twice daily.\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Dosage & Administration",
+    "Metformin (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 7.04
+  },
+  {
+   "q": "What is the boxed warning for metformin?",
+   "source": "Metformin",
+   "must": [
+    "lactic acidosis"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Metformin — Boxed Warning**\nWARNING: LACTIC ACIDOSIS\nPostmarketing cases of metformin-associated lactic acidosis have resulted in death, hypothermia, hypotension, and resistant bradyarrhythmias. The onset of metformin- associated lactic acidosis is often subtle, accompanied only by nonspecific symptoms such as malaise, myalgias, respiratory distress, somnolence, and abdominal pain. Metformin- associated lactic acidosis was characterized by elevated blood lactate levels (>5 mmol/Liter), anion gap acidosis (without evidence of ketonuria or ketonemia), an increased lactate/pyruvate ratio; and metformin plasma levels generally >5 mcg/mL [see Warnings and Precautions (5.1)].\nRisk factors for metformin-associated lactic acidosis include renal impairment, concomitant use of certain drugs (e.g., carbonic anhydrase inhibitors such as topiramate), age 65 years old or greater, having a radiological study with contrast, surgery and other procedures, hypoxic states (e.g., acute congestive heart failure), excessive alcohol intake, hepatic impairment, and mitochondrial diseases [see Warnings and Precautions (5.1)].\nSteps to reduce the risk of and manage metformin-associated lactic acidosis in these high risk groups are provided [see Dosage and Administration (2.3), (2.7), Contraindications (4), Warnings and Precautions (5.1)].\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Boxed Warning**\nIf metformin-associated lactic acidosis is suspected, immediately discontinue metformin hydrochloride tablets or metformin hydrochloride extended-release tablets and institute general supportive measures in a hospital setting. Prompt hemodialysis is recommended [see Warnings and Precautions (5.1)].\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Boxed Warning",
+    "Metformin (Tablet, Film Coated) - Boxed Warning"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "What are the absolute contraindications for warfarin?",
+   "source": "Warfarin",
+   "must": [
+    "pregnan",
+    "hemorrhag"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Warfarin — Contraindications**\n4 CONTRAINDICATIONS\nWarfarin sodium tablets, USP are contraindicated in: • Pregnancy\nWarfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism [see Warnings and Precautions (5.7) and Use in Specific Populations (8.1) ]. Warfarin sodium can cause fetal harm when administered to a pregnant woman. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If warfarin sodium is used during pregnancy or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Contraindications**\nWarfarin sodium tablets, USP are contraindicated in patients with: • Hemorrhagic tendencies or blood dyscrasias • Recent or contemplated surgery of the central nervous system or eye, or traumatic surgery resulting in large open surfaces [see Warnings and Precautions (5.8) ] • Bleeding tendencies associated with: • Active ulceration or overt bleeding of the gastrointestinal, genitourinary, or respiratory tract • Central nervous system hemorrhage • Cerebral aneurysms, dissecting aorta • Pericarditis and pericardial effusions • Bacterial endocarditis • Threatened abortion, eclampsia, and preeclampsia • Unsupervised patients with conditions associated with potential high level of non-compliance • Spinal puncture and other diagnostic or therapeutic procedures with potential for uncontrollable bleeding • Hypersensitivity to warfarin or to any other components of this product (e.g., anaphylaxis) [see Adverse Reactions (6) ] • Major regional or lumbar block anesthesia • Malignant hypertension\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Contraindications",
+    "Warfarin (Tablet) - Contraindications"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "Is warfarin safe in pregnancy?",
+   "source": "Warfarin",
+   "must": [
+    "pregnan",
+    "mechanical heart valve|fetal|malformation"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Warfarin — Warnings & Precautions**\n5.7 Use in Pregnant Women with Mechanical Heart Valves\nWarfarin sodium can cause fetal harm when administered to a pregnant woman. While warfarin sodium is contraindicated during pregnancy, the potential benefits of using warfarin sodium may outweigh the risks for pregnant women with mechanical heart valves at high risk of thromboembolism. In those individual situations, the decision to initiate or continue warfarin sodium should be reviewed with the patient, taking into consideration the specific risks and benefits pertaining to the individual patient's medical situation, as well as the most current medical guidelines. Warfarin sodium exposure during pregnancy causes a recognized pattern of major congenital malformations (warfarin embryopathy and fetotoxicity), fatal fetal hemorrhage, and an increased risk of spontaneous abortion and fetal mortality. If this drug is used during pregnancy, or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].\n5.8 Other Clinical Settings with Increased Risks\nIn the following clinical settings, the risks of warfarin sodium therapy may be increased:\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Use in Specific Populations**\nRisk Summary\nWarfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism, and for whom the benefits of warfarin sodium may outweigh the risks [see Warnings and Precautions (5.7) ]. Warfarin sodium can cause fetal harm. Exposure to warfarin during the first trimester of pregnancy caused a pattern of congenital malformations in about 5% of exposed offspring. Because these data were not collected in adequate and well-controlled studies, this incidence of major birth defects is not an adequate basis for comparison to the estimated incidences in the control group or the U.S. general population and may not reflect the incidences observed in practice. Consider the benefits and risks of warfarin sodium and possible risks to the fetus when prescribing warfarin sodium to a pregnant woman.\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Warnings & Precautions",
+    "Warfarin (Tablet) - Use in Specific Populations"
+   ],
+   "seconds": 0.51
+  },
+  {
+   "q": "What is the boxed warning for warfarin?",
+   "source": "Warfarin",
+   "must": [
+    "bleeding"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Warfarin — Boxed Warning**\nWARNING: BLEEDING RISK\n• Warfarin sodium can cause major or fatal bleeding [see Warnings and Precautions (5.1) ]. • Perform regular monitoring of INR in all treated patients [see Dosage and Administration (2.1) ]. • Drugs, dietary changes, and other factors affect INR levels achieved with warfarin sodium therapy [see Drug Interactions (7) ]. • Instruct patients about prevention measures to minimize risk of bleeding and to report signs and symptoms of bleeding [see Patient Counseling Information (17) ].\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Boxed Warning"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "How is warfarin therapy monitored?",
+   "source": "Warfarin",
+   "must": [
+    "INR"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Warfarin — Dosage & Administration**\nDeterminations of whole blood clotting and bleeding times are not effective measures for monitoring of warfarin sodium therapy.\n2.5 Renal Impairment\nNo dosage adjustment is necessary for patients with renal failure. Monitor INR more frequently in patients with compromised renal function to maintain INR within the therapeutic range [see Warnings and Precautions (5.4)and Use in Specific Populations (8.6) ].\n2.6 Missed Dose\nThe anticoagulant effect of warfarin sodium persists beyond 24 hours. If a patient misses a dose of warfarin sodium at the intended time of day, the patient should take the dose as soon as possible on the same day. The patient should not double the dose the next day to make up for a missed dose.\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Dosage & Administration**\nAG | 5-7 mg | 3-4 mg | 3-4 mg | 3-4 mg | 0.5-2 mg | 0.5-2 mg\nAA | 3-4 mg | 3-4 mg | 0.5-2 mg | 0.5-2 mg | 0.5-2 mg | 0.5-2 mg\n2.4 Monitoring to Achieve Optimal Anticoagulation\nWarfarin sodium has a narrow therapeutic range (index), and its action may be affected by factors such as other drugs and dietary vitamin K. Therefore, anticoagulation must be carefully monitored during warfarin sodium therapy. Determine the INR daily after the administration of the initial dose until INR results stabilize in the therapeutic range. After stabilization, maintain dosing within the therapeutic range by performing periodic INRs. The frequency of performing INR should be based on the clinical situation but generally acceptable intervals for INR determinations are 1 to 4 weeks. Perform additional INR tests when other warfarin products are interchanged with warfarin sodium, as well as whenever other medications are initiated, discontinued, or taken irregularly. Heparin, a common concomitant drug, increases the INR [see Dosage and Administration (2.8) and Drug Interactions (7) ].\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Dosage & Administration",
+    "Warfarin (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "q": "Can a patient on lisinopril continue it during pregnancy?",
+   "source": "Lisinopril",
+   "must": [
+    "discontinue",
+    "fetal|fetus"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Lisinopril — Use in Specific Populations**\nPerform serial ultrasound examinations to assess the intra-amniotic environment. Fetal testing may be appropriate, based on the week of pregnancy. Patients and physicians should be aware, however, that oligohydramnios may not appear until after the fetus has sustained irreversible injury. Closely observe infants with histories of in uteroexposure to lisinopril for hypotension, oliguria, and hyperkalemia. If oliguria or hypotension occur in neonates with a history of in uteroexposure to lisinopril, support blood pressure and renal perfusion. Exchange transfusions or dialysis may be required as a means of reversing hypotension and substituting for disordered renal function.\n8.2 Lactation\nRisk Summary\nNo data are available regarding the presence of lisinopril in human milk or the effects of lisinopril on the breast fed infant or on milk production. Lisinopril is present in rat milk. Because of the potential for severe adverse reactions in the breastfed infant, advise women not to breastfeed during treatment with lisinopril.\nSource: Lisinopril REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f\n\n**Lisinopril — Use in Specific Populations**\n8 USE IN SPECIFIC POPULATIONS\n8.6 Race\nACE inhibitors, including lisinopril, have an effect on blood pressure that is less in black patients than in non blacks.\n8.7 Renal Impairment\nDose adjustment of lisinopril is required in patients undergoing hemodialysis or whose creatinine clearance is ≤ 30 mL/min. No dose adjustment of lisinopril is required in patients with creatinine clearance > 30 mL/min [see DOSAGE AND ADMINISTRATION ( 2.4) and CLINICAL PHARMACOLOGY ( 12.3)] .\n8.1 Pregnancy\nRisk Summary\nLisinopril can cause fetal harm when administered to a pregnant woman. Use of drugs that act on the renin-angiotensin system during the second and third trimesters of pregnancy reduces fetal renal function and increases fetal and neonatal morbidity and death. Most epidemiologic studies examining fetal abnormalities after exposure to antihypertensive use in the first trimester have not distinguished drugs affecting the renin-angiotensin system from other antihypertensive agents. When pregnancy is detected, discontinue lisinopril as soon as possible.\nSource: Lisinopril REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f",
+   "titles": [
+    "Lisinopril (Tablet) - Use in Specific Populations",
+    "Lisinopril (Tablet) - Use in Specific Populations"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "q": "What is the maximum dose of lisinopril for hypertension in adults?",
+   "source": "Lisinopril",
+   "must": [
+    "40 mg|80 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Lisinopril — Dosage & Administration**\n2 DOSAGE AND ADMINISTRATION\n2.1 Hypertension\nInitial Therapy in adults: The recommended initial dose is 10 mg once a day. Dosage should be adjusted according to blood pressure response. The usual dosage range is 20 mg to 40 mg per day administered in a single daily dose. Doses up to 80 mg have been used but do not appear to give greater effect.\nUse with Diuretics in Adults\nIf blood pressure is not controlled with lisinopril alone, a low dose of a diuretic may be added (e.g, hydrochlorothiazide, 12.5 mg). After the addition of a diuretic, it may be possible to reduce the dose of lisinopril.\nThe recommended starting dose in adult patients with hypertension taking diuretics is 5 mg once per day.\nSource: Lisinopril REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f\n\n**Lisinopril — Dosage & Administration**\nPediatric Patients 6 Years of Age and Older with Hypertension\nFor pediatric patients with glomerular filtration rate > 30 mL/min/1.73m 2, the recommended starting dose is 0.07 mg per kg once daily (up to 5 mg total). Dosage should be adjusted according to blood pressure response up to a maximum of 0.61 mg per kg (up to 40 mg) once daily. Doses above 0.61 mg per kg (or in excess of 40 mg) have not been studied in pediatric patients [see CLINICAL PHARMACOLOGY ( 12.3)] .\nLisinopril tablet USP is not recommended in pediatric patients < 6 years or in pediatric patients with glomerular filtration rate < 30 mL/min/1.73m 2 [see USE IN SPECIFIC POPULATIONS ( 8.4) and CLINICAL STUDIES ( 14.1)] .\nSource: Lisinopril REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f",
+   "titles": [
+    "Lisinopril (Tablet) - Dosage & Administration",
+    "Lisinopril (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "Is lisinopril contraindicated in patients with a history of angioedema?",
+   "source": "Lisinopril",
+   "must": [
+    "angioedema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Lisinopril — Contraindications**\n4 CONTRAINDICATIONS\nLisinopril is contraindicated in combination with a neprilysin inhibitor (e.g., sacubitril). Do not administer Lisinopril tablet USP within 36 hours of switching to or from sacubitril/valsartan, a neprilysin inhibitor [see WARNINGS and PRECAUTIONS ( 5.2)].\nLisinopril is contraindicated in patients with: • a history of angioedema or hypersensitivity related to previous treatment with an angiotensin converting enzyme inhibitor • hereditary or idiopathic angioedema\nDo not co-administer aliskiren with lisinopril in patients with diabetes [see DRUG INTERACTIONS ( 7.4)].\nSource: Lisinopril REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f",
+   "titles": [
+    "Lisinopril (Tablet) - Contraindications"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "What is apixaban prescribed for?",
+   "source": "Apixaban",
+   "must": [
+    "atrial fibrillation"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Apixaban — Indications & Usage**\n1 INDICATIONS AND USAGE\n1.1 Reduction of Risk of Stroke and Systemic Embolism in Nonvalvular Atrial Fibrillation\nApixaban tablets are indicated to reduce the risk of stroke and systemic embolism in patients with nonvalvular atrial fibrillation.\n1.2 Prophylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery\nApixaban tablets are indicated for the prophylaxis of deep vein thrombosis (DVT), which may lead to pulmonary embolism (PE), in patients who have undergone hip or knee replacement surgery.\n1.3 Treatment of Deep Vein Thrombosis\nApixaban tablets are indicated for the treatment of DVT.\n1.4 Treatment of Pulmonary Embolism\nApixaban tablets are indicated for the treatment of PE.\n1.5 Reduction in the Risk of Recurrence of DVT and PE\nApixaban tablets are indicated to reduce the risk of recurrent DVT and PE following initial therapy.\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "How often should apixaban be taken for atrial fibrillation?",
+   "source": "Apixaban",
+   "must": [
+    "twice daily"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Apixaban — Dosage & Administration**\n2.2 Missed Dose\nIf a dose of apixaban tablets is not taken at the scheduled time, the dose should be taken as soon as possible on the same day and twice-daily administration should be resumed. The dose should not be doubled to make up for a missed dose.\n2.3 Temporary Interruption for Surgery and Other Interventions\nApixaban tablets should be discontinued at least 48 hours prior to elective surgery or invasive procedures with a moderate or high risk of unacceptable or clinically significant bleeding [see Warnings and Precautions (5.2)]. Apixaban tablets should be discontinued at least 24 hours prior to elective surgery or invasive procedures with a low risk of bleeding or where the bleeding would be non-critical in location and easily controlled. Bridging anticoagulation during the 24 to 48 hours after stopping apixaban tablets and prior to the intervention is not generally required. Apixaban tablets should be restarted after the surgical or other procedures as soon as adequate hemostasis has been established.\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba\n\n**Apixaban — Dosage & Administration**\nProphylaxis of Deep Vein Thrombosis Following Hip or Knee Replacement Surgery\nThe recommended dose of apixaban tablets is 2.5 mg taken orally twice daily. The initial dose should be taken 12 to 24 hours after surgery.\n• In patients undergoing hip replacement surgery, the recommended duration of treatment is 35 days. • In patients undergoing knee replacement surgery, the recommended duration of treatment is 12 days.\nTreatment of DVT and PE\nThe recommended dose of apixaban tablets is 10 mg taken orally twice daily for the first 7 days of therapy. After 7 days, the recommended dose is 5 mg taken orally twice daily.\nReduction in the Risk of Recurrence of DVT and PE\nThe recommended dose of apixaban tablets is 2.5 mg taken orally twice daily after at least 6 months of treatment for DVT or PE [see Clinical Studies (14.3)].\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Dosage & Administration",
+    "Apixaban (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 0.15
+  },
+  {
+   "q": "What happens if apixaban is stopped early?",
+   "source": "Apixaban",
+   "must": [
+    "thrombotic|stroke"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Apixaban — Boxed Warning**\nWARNING: (A) PREMATURE DISCONTINUATION OF APIXABAN TABLETS INCREASES THE RISK OF THROMBOTIC EVENTS (B) SPINAL/EPIDURAL HEMATOMA\n(A) PREMATURE DISCONTINUATION OF APIXABAN TABLETS INCREASES THE RISK OF THROMBOTIC EVENTS\nPremature discontinuation of any oral anticoagulant, including apixaban tablets, increases the risk of thrombotic events. If anticoagulation with apixaban tablets is discontinued for a reason other than pathological bleeding or completion of a course of therapy, consider coverage with another anticoagulant [see Dosage and Administration (2.4), Warnings and Precautions (5.1), and Clinical Studies (14.1)].\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba\n\n**Apixaban — Warnings & Precautions**\n5.1 Increased Risk of Thrombotic Events after Premature Discontinuation\nPremature discontinuation of any oral anticoagulant, including apixaban, in the absence of adequate alternative anticoagulation increases the risk of thrombotic events. An increased rate of stroke was observed during the transition from apixaban to warfarin in clinical trials in atrial fibrillation patients. If apixaban is discontinued for a reason other than pathological bleeding or completion of a course of therapy, consider coverage with another anticoagulant [see Dosage and Administration (2.4) and Clinical Studies (14.1)].\n5.2 Bleeding\nApixaban increases the risk of bleeding and can cause serious, potentially fatal, bleeding [see Dosage and Administration (2.1) and Adverse Reactions (6.1)].\nConcomitant use of drugs affecting hemostasis increases the risk of bleeding. These include aspirin and other antiplatelet agents, other anticoagulants, heparin, thrombolytic agents, selective serotonin reuptake inhibitors, serotonin norepinephrine reuptake inhibitors, and nonsteroidal anti-inflammatory drugs (NSAIDs) [see Drug Interactions (7.3)].\nAdvise patients of signs and symptoms of blood loss and to report them immediately or go to an emergency room. Discontinue apixaban in patients with active pathological hemorrhage.\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Boxed Warning",
+    "Apixaban (Tablet, Film Coated) - Warnings & Precautions"
+   ],
+   "seconds": 1.02
+  },
+  {
+   "q": "What is sertraline used to treat?",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Sertraline — Indications & Usage**\n1 INDICATIONS AND USAGE\nSertraline hydrochloride tablets are indicated for the treatment of the following [See Clinical Studies (14)]: • Major depressive disorder (MDD) • Obsessive-compulsive disorder (OCD) • Panic disorder (PD) • Posttraumatic stress disorder (PTSD) • Social anxiety disorder (SAD) • Premenstrual dysphoric disorder (PMDD)\nSource: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "How does sertraline work?",
+   "source": "Sertraline",
+   "must": [
+    "serotonin"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Sertraline — Clinical Pharmacology**\n12 CLINICAL PHARMACOLOGY\n12.1 Mechanism of Action\nSertraline potentiates serotonergic activity in the central nervous system through inhibition of neuronal reuptake of serotonin (5-HT).\n12.2 Pharmacodynamics\nStudies at clinically relevant doses have demonstrated that sertraline blocks the uptake of serotonin into human platelets. In vitro studies in animals also suggest that sertraline is a potent and selective inhibitor of neuronal serotonin reuptake and has only very weak effects on norepinephrine and dopamine neuronal reuptake. In vitro studies have shown that sertraline has no significant affinity for adrenergic (alpha1, alpha2, beta), cholinergic, GABA, dopaminergic, histaminergic, serotonergic (5HT1A, 5HT1B, 5HT2), or benzodiazepine receptors. The chronic administration of sertraline was found in animals to down regulate brain norepinephrine receptors. Sertraline does not inhibit monoamine oxidase.\nAlcohol\nIn healthy subjects, the acute cognitive and psychomotor effects of alcohol were not potentiated by sertraline hydrochloride tablets.\nSource: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08\n\n**Sertraline — Clinical Pharmacology**\nMicrosomal Enzyme Induction\nPreclinical studies have shown sertraline hydrochloride tablets to induce hepatic microsomal enzymes. In clinical studies, sertraline hydrochloride tablets was shown to induce hepatic enzymes minimally as determined by a small (5%) but statistically significant decrease in antipyrine half-life following administration of 200 mg of sertraline hydrochloride tablets per day for 21 days. This small change in antipyrine half-life reflects a clinically insignificant change in hepatic metabolism.\nSource: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
+    "Sertraline (Tablet, Film Coated) - Clinical Pharmacology"
+   ],
+   "seconds": 0.3
+  },
+  {
+   "q": "What is the dose of gabapentin in renal impairment?",
+   "source": "Gabapentin",
+   "must": [
+    "creatinine clearance|renal"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Gabapentin — Dosage & Administration**\nPediatric Patients Age 3 to 11 Years\nThe starting dose range is 10 mg/kg/day to 15 mg/kg/day, given in three divided doses, and the recommended maintenance dose reached by upward titration over a period of approximately 3 days. The recommended maintenance dose of gabapentin capsules in patients 3 to 4 years of age is 40 mg/kg/day, given in three divided doses. The recommended maintenance dose of gabapentin capsules in patients 5 to 11 years of age is 25 mg/kg/day to 35 mg/kg/day, given in three divided doses. Gabapentin may be administered as the oral solution, capsule, or tablet, or using combinations of these formulations. Dosages up to 50 mg/kg/day have been administered in a long-term clinical study. The maximum time interval between doses should not exceed 12 hours.\n2.3 Dosage Adjustment in Patients with Renal Impairment\nDosage adjustment in patients 12 years of age and older with renal impairment or undergoing hemodialysis is recommended, as follows (see dosing recommendations above for effective doses in each indication):\nSource: Gabapentin Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a628b7-b33f-7f4a-e063-6394a90a0703\n\n**Gabapentin — Dosage & Administration**\nTABLE 1: Gabapentin Capsules Dosage Based on Renal Function\nRenal Function Creatinine Clearance (mL/min) | Total Daily Dose Range (mg/day) | Dose Regimen (mg)\n≥ 60 | 900 to 3,600 | 300 TID | 400 TID | 600 TID | 800 TID | 1,200 TID\n> 30 to 59 | 400 to 1,400 | 200 BID | 300 BID | 400 BID | 500 BID | 700 BID\n> 15 to 29 | 200 to 700 | 200 QD | 300 QD | 400 QD | 500 QD | 700 QD\n15 a | 100 to 300 | 100 QD | 125 QD | 150 QD | 200 QD | 300 QD\nPost-Hemodialysis Supplemental Dose (mg) b\nHemodialysis | | 125 b | 150 b | 200 b | 250 b | 350 b\nSource: Gabapentin Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=26a628b7-b33f-7f4a-e063-6394a90a0703",
+   "titles": [
+    "Gabapentin (Capsule) - Dosage & Administration",
+    "Gabapentin (Capsule) - Dosage & Administration"
+   ],
+   "seconds": 0.33
+  },
+  {
+   "q": "What are the common side effects of amlodipine?",
+   "source": "Amlodipine",
+   "must": [
+    "edema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Amlodipine — Adverse Reactions**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "titles": [
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "What is the starting dose of atorvastatin?",
+   "source": "Atorvastatin",
+   "must": [
+    "10 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Atorvastatin — Dosage & Administration**\n2 DOSAGE AND ADMINISTRATION\n2.1 Important Dosage Information\n• Take atorvastatin calcium tablets orally once daily at any time of the day, with or without food. • Assess LDL-C when clinically appropriate, as early as 4 weeks after initiating atorvastatin calcium tablets, and adjust the dosage if necessary. • If a dose is missed, advise patients not to take the missed dose and resume with the next scheduled dose.\n2.2 Recommended Dosage in Adult Patients\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily. Patients who require reduction in LDL-C greater than 45% may be started at 40 mg once daily.\n2.3 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HeFH\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg once daily. The dosage range is 10 mg to 20 mg once daily.\n2.4 Recommended Dosage in Pediatric Patients 10 Years of Age and Older with HoFH\nSource: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Dosage & Administration**\nThe recommended starting dosage of atorvastatin calcium tablets is 10 mg to 20 mg once daily. The dosage range is 10 mg to 80 mg once daily.\n2.5 Dosage Modifications Due to Drug Interactions\nConcomitant use of atorvastatin calcium tablets with the following drugs requires dosage modification of atorvastatin calcium tablets [see Warnings and Precautions (5.1) and Drug Interactions (7.1)] .\nAnti-Viral Medications\n• In patients taking saquinavir plus ritonavir, darunavir plus ritonavir, fosamprenavir, fosamprenavir plus ritonavir, elbasvir plus grazoprevir or letermovir, do not exceed atorvastatin calcium 20 mg once daily. • In patients taking nelfinavir, do not exceed atorvastatin calcium tablets 40 mg once daily.\nSelect Azole Antifungals or Macrolide Antibiotics\n• In patients taking clarithromycin or itraconazole, do not exceed atorvastatin calcium tablets 20 mg once daily.\nFor additional recommendations regarding concomitant use of atorvastatin calcium tablets with other anti-viral medications, azole antifungals or macrolide antibiotics, [see Drug Interactions (7.1)] .\nSource: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "Which drugs interact with atorvastatin?",
+   "source": "Atorvastatin",
+   "must": [
+    "clarithromycin|cyclosporine|CYP3A4"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Atorvastatin — Drug Interactions**\nRifampin\nClinical Impact: | Concomitant administration of atorvastatin calcium with rifampin, an inducer of cytochrome P450 3A4 and inhibitor of OATP1B1, can lead to variable reductions in plasma concentrations of atorvastatin. Due to the dual interaction mechanism of rifampin, delayed administration of atorvastatin calcium after administration of rifampin has been associated with a significant reduction in atorvastatin plasma concentrations.\nIntervention: | Administer atorvastatin calcium and rifampin simultaneously.\nSource: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Drug Interactions**\nAtorvastatin calcium is a substrate of CYP3A4 and transporters (e.g., OATP1B1/1B3, P-gp, or BCRP). Atorvastatin calcium plasma levels can be significantly increased with concomitant administration of inhibitors of CYP3A4 and transporters. Table 2 includes a list of drugs that may increase exposure to atorvastatin calcium and may increase the risk of myopathy and rhabdomyolysis when used concomitantly and instructions for preventing or managing them [see Warnings and Precautions (5.1)and Clinical Pharmacology (12.3)] .\nTable 2: Drug Interactions that may Increase the Risk of Myopathy and Rhabdomyolysis with Atorvastatin Calcium Tablets\nCyclosporine or Gemfibrozil\nClinical Impact: | Atorvastatin plasma levels were significantly increased with concomitant administration of atorvastatin calcium and cyclosporine, an inhibitor of CYP3A4 and OATP1B1 [see Clinical Pharmacology (12.3)]. Gemfibrozil may cause myopathy when given alone. The risk of myopathy and rhabdomyolysis is increased with concomitant use of cyclosporine or gemfibrozil with atorvastatin calcium.\nIntervention: | Concomitant use of cyclosporine or gemfibrozil with atorvastatin calcium is not recommended.\nSource: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Drug Interactions",
+    "Atorvastatin (Tablet, Film Coated) - Drug Interactions"
+   ],
+   "seconds": 0.42
+  },
+  {
+   "q": "Does ciprofloxacin cause tendon rupture?",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tendon"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Ciprofloxacin — Warnings & Precautions**\nThis adverse reaction most frequently involves the Achilles tendon, and has also been reported with the rotator cuff (the shoulder), the hand, the biceps, the thumb, and other tendons. Tendinitis or tendon rupture can occur, within hours or days of starting ciprofloxacin tablets, or as long as several months after completion of fluoroquinolone therapy. Tendinitis and tendon rupture can occur bilaterally. The risk of developing fluoroquinolone-associated tendinitis and tendon rupture is increased in patients over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants. Other factors that may independently increase the risk of tendon rupture include strenuous physical activity, renal failure, and previous tendon disorders such as rheumatoid arthritis. Tendinitis and tendon rupture have also occurred in patients taking fluoroquinolones who do not have the above risk factors. Discontinue ciprofloxacin tablets immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon. Avoid fluoroquinolones, including ciprofloxacin, in patients who have a history of tendon disorders or have experienced tendinitis or tendon rupture [see Adverse Reactions (6.2)].\nSource: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36\n\n**Ciprofloxacin — Patient Counseling Information**\n• Tendinitis and tendon rupture:Instruct patients to contact their healthcare provider if they experience pain, swelling, or inflammation of a tendon, or weakness or inability to use one of their joints; rest and refrain from exercise; and discontinue ciprofloxacin tablets treatment. Symptoms may be irreversible. The risk of severe tendon disorder with fluoroquinolones is higher in older patients usually over 60 years of age, in patients taking corticosteroid drugs, and in patients with kidney, heart or lung transplants.\n• Peripheral Neuropathies:Inform patients that peripheral neuropathies have been associated with ciprofloxacin use, symptoms may occur soon after initiation of therapy and may be irreversible. If symptoms of peripheral neuropathy including pain, burning, tingling, numbness and/or weakness develop, immediately discontinue ciprofloxacin tablets and tell them to contact their physician.\nSource: ciprofloxacin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36",
+   "titles": [
+    "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
+    "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "seconds": 1.14
+  },
+  {
+   "q": "Can ciprofloxacin be given with tizanidine?",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tizanidine",
+    "contraindicated"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**ciprofloxacin + tizanidine**\n\nThe FDA label for ciprofloxacin (Contraindications) says:\n\n> Concomitant administration with tizanidine is contraindicated [see Drug Interactions (7)].\n\nThis is label text found automatically. It has not been reviewed by a clinician for this system, and no severity has been assigned. Check with a doctor or pharmacist before taking these medicines together, and do not stop a prescribed medicine on your own.",
+   "titles": [
+    "Ciprofloxacin label: Contraindications"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What is the maximum daily dose of paracetamol 500 mg tablets?",
+   "source": "Acetaminophen",
+   "must": [
+    "8 tablets|4,?000 ?mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Acetaminophen — Dosage & Administration**\n2.2 Recommended Dosage: Adults and Adolescents\nAdults and adolescents weighing 50 kg and over: the recommended dosage of OFIRMEV is 1000 mg every 6 hours or 650 mg every 4 hours, with a maximum single dose of OFIRMEV of 1000 mg, a minimum dosing interval of 4 hours, and a maximum daily dose of acetaminophen of 4000 mg per day (includes all routes of administration and all acetaminophen-containing products including combination products).\nAdults and adolescents weighing under 50 kg: the recommended dosage of OFIRMEV is 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours, with a maximum single dose of OFIRMEV of 15 mg/kg, a minimum dosing interval of 4 hours, and a maximum daily dose of acetaminophen of 75 mg/kg per day (includes all routes of administration and all acetaminophen-containing products including combination products).\nSource: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6\n\n**Acetaminophen — Dosage & Administration**\n2.3 Recommended Dosage: Children\nChildren 2 to 12 years of age: the recommended dosage of OFIRMEV is 15 mg/kg every 6 hours or 12.5 mg/kg every 4 hours, with a maximum single dose of OFIRMEV of 15 mg/kg, a minimum dosing interval of 4 hours, and a maximum daily dose of acetaminophen of 75 mg/kg per day.\n2.4 Recommended Dosage For Treatment of Fever in Neonates and Infants\nNeonates, including premature neonates born at ≥ 32 weeks gestational age, up to 28 days chronological age: the recommended dosage of OFIRMEV is 12.5 mg/kg every 6 hours, to a maximum daily dose of acetaminophen of 50 mg/kg per day, with a minimum dosing interval of 6 hours.\nInfants 29 days to 2 years of age: the recommended dosage of OFIRMEV is 15 mg/kg every 6 hours, to a maximum daily dose of acetaminophen of 60 mg/kg per day, with a minimum dosing interval of 6 hours.\nSource: OFIRMEV (ACETAMINOPHEN) HF Acquisition Co LLC, DBA HealthFirst, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a38f63a-8852-6dab-e053-2a95a90a90d6",
+   "titles": [
+    "Acetaminophen (Injection, Solution) - Dosage & Administration",
+    "Acetaminophen (Injection, Solution) - Dosage & Administration"
+   ],
+   "seconds": 0.13
+  },
+  {
+   "q": "Can paracetamol damage the liver?",
+   "source": "Acetaminophen",
+   "must": [
+    "liver|hepat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Acetaminophen — Warnings & Precautions**\nOverdose warning:Taking more than the recommended dose (overdose) may cause liver damage. In case of overdose, get medical help or contact a Poison Control Center right away. Quick medical attention is critical for adults as well as for children even if you do not notice any signs or symptoms.\nSource: ACETAMINOPHEN 500 MG ASCLEMED USA INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84bc5bd7-6ef0-476b-807b-72e9b095a440\n\n**Acetaminophen — Warnings & Precautions**\nWarnings\nLiver warning:This product contains acetaminophen. Severe liver damage may occur if you take\n• more than 4,000 mg of acetaminophen in 24 hours which is the maximum daily amount • with other drugs containing acetaminophen • 3 or more alcoholic drinks every day while using this product\nAsk a doctor before use if you haveliver disease\nAsk a doctor or pharmacist before use if you aretaking the blood thinning drug warfarin\nStop use and ask a doctor if\n• pain gets worse or lasts more than 10 days • fever gets worse or lasts more than 3 days • new symptoms occur • redness or swelling is present\nThese could be signs of a serious condition.\nIf pregnant or breast-feeding,ask a health professional before use.\nKeep out of reach of children.\nSource: ACETAMINOPHEN 500 MG ASCLEMED USA INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84bc5bd7-6ef0-476b-807b-72e9b095a440",
+   "titles": [
+    "Acetaminophen (Tablet) - Warnings & Precautions",
+    "Acetaminophen (Tablet) - Warnings & Precautions"
+   ],
+   "seconds": 0.32
+  },
+  {
+   "q": "What is salbutamol used for?",
+   "source": "Albuterol",
+   "must": [
+    "bronchospasm"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Albuterol — Indications & Usage**\nINDICATIONS AND USAGE\nAlbuterol sulfate inhalation solution is indicated for the relief of bronchospasm in patients 2 to 12 years of age with asthma (reversible obstructive airway disease).\nSource: Albuterol Sulfate Ingenus Pharmaceuticals, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e14f5fd6-d01a-489d-9baa-61778b1352a8",
+   "titles": [
+    "Albuterol (Solution) - Indications & Usage"
+   ],
+   "seconds": 0.15
+  },
+  {
+   "q": "What are the side effects of isoniazid?",
+   "source": "Isoniazid",
+   "must": [
+    "hepat|neuropathy"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Isoniazid — Adverse Reactions**\nADVERSE REACTIONS\nThe most frequent reactions are those affecting the nervous system and the liver.\nNervous System Reactions:Peripheral neuropathy is the most common toxic effect. It is dose-related, occurs most often in the malnourished and in those predisposed to neuritis (e.g., alcoholics and diabetics), and is usually preceded by paresthesias of the feet and hands. The incidence is higher in \"slow inactivators\".\nOther neurotoxic effects, which are uncommon with conventional doses, are convulsions, toxic encephalopathy, optic neuritis and atrophy, memory impairment and toxic psychosis.\nSource: isoniazid Marlex Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=312cd403-b211-64ef-e063-6394a90aab88\n\n**Isoniazid — Adverse Reactions**\nHepatic Reactions:See boxed warning. Elevated serum transaminase (SGOT; SGPT), bilirubinemia, bilirubinuria, jaundice, and occasionally severe and sometimes fatal hepatitis. The common prodromal symptoms of hepatitis are anorexia, nausea, vomiting, fatigue, malaise, and weakness. Mild hepatic dysfunction, evidenced by mild and transient elevation of serum transaminase levels occurs in 10 to 20 percent of patients taking isoniazid. This abnormality usually appears in the first 1 to 3 months of treatment but can occur at any time during therapy. In most instances, enzyme levels return to normal, and generally, there is no necessity to discontinue medication during the period of mild serum transaminase elevation. In occasional instances, progressive liver damage occurs, with accompanying symptoms. If the SGOT value exceeds three to five times the upper limit of normal, discontinuation of the isoniazid should be strongly considered. The frequency of progressive liver damage increases with age. It is rare in persons under 20, but occurs in up to 2.3 percent of those over 50 years of age.\nGastrointestinal Reactions:Nausea, vomiting and epigastric distress.\nHematologic Reactions:Agranulocytosis; hemolytic, sideroblastic or aplastic anemia, thrombocytopenia and eosinophilia.\nSource: isoniazid Marlex Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=312cd403-b211-64ef-e063-6394a90aab88\n\n**Isoniazid — Adverse Reactions**\nHypersensitivity Reactions:Fever, skin eruptions (morbilliform, maculopapular, purpuric, or exfoliative), lymphadenopathy and vasculitis.\nMetabolic and Endocrine Reactions:Pyridoxine deficiency, pellagra, hyperglycemia, metabolic acidosis and gynecomastia.\nMiscellaneous Reactions:Rheumatic syndrome and systemic lupus erythematosus-like syndrome.\nTo report SUSPECTED ADVERSE REACTIONS, contact Marlex Pharmaceuticals, Inc. at 1-888-582-1953 or Drugsafety@marlexpharm.com or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.\nSource: isoniazid Marlex Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=312cd403-b211-64ef-e063-6394a90aab88",
+   "titles": [
+    "Isoniazid (Tablet) - Adverse Reactions",
+    "Isoniazid (Tablet) - Adverse Reactions",
+    "Isoniazid (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.01
+  },
+  {
+   "q": "Does rifampicin interact with oral contraceptives?",
+   "source": "Rifampin",
+   "must": [
+    "contracepti"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Rifampin — Drug Interactions**\nSimeprevir | Decrease AUC by 48%\nSofosbuvir 2 | Decrease AUC by 72% Coadministration of sofosbuvir with rifampin, may decrease sofosbuvir plasma concentrations, leading to reduced therapeutic effect of sofosbuvir.\nTelaprevir | Decrease AUC by 92%\nSystemic Hormonal Contraceptives Prevention or Management: Advise patients to change to non-hormonal methods of birth control during rifampin therapy\nEstrogens | Decrease exposure\nProgestins\nAnticonvulsants\nPhenytoin 4 | Decrease exposure 4\nAntiarrhythmics\nDisopyramide | Decrease exposure\nMexiletine | Decrease exposure\nQuinidine | Decrease exposure\nPropafenone | Decrease AUC by 50% to 67%\nTocainide | Decrease exposure\nAntiestrogens\nTamoxifen | Decrease AUC by 86%\nToremifene | Decrease steady state concentrations of toremifene in serum\nAntithrombotic Agents\nClopidogrel Prevention or Management: Concomitant use of clopidogrel and rifampin should be discouraged | Increase active metabolite exposure and risk of bleeding\nTicagrelor Prevention or Management: Avoid use | Decrease exposure\nAntipsychotics\nHaloperidol | Decrease plasma concentrations by 70%\nLurasidone Prevention or Management: Concomitant use is contraindicated (See CONTRAINDICATIONS ). | Decrease exposure\nSource: Rifampin American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c\n\n**Rifampin — Drug Interactions**\nDrug Interactions\nPharmacodynamic Interactions Healthy subjects who received rifampin 600 mg once daily concomitantly with saquinavir 1000 mg/ritonavir 100 mg twice daily (ritonavir-boosted saquinavir) developed severe hepatocellular toxicity. Therefore, concomitant use of these medications is contraindicated. (See CONTRAINDICATIONS ).\nWhen rifampin is given concomitantly with other hepatotoxic medications such as halothane or isoniazid, the potential for hepatotoxicity is increased. The concomitant use of rifampin and halothane should be avoided. Patients receiving both rifampin and isoniazid should be monitored closely for hepatotoxicity.\nSource: Rifampin American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+   "titles": [
+    "Rifampin (Capsule) - Drug Interactions",
+    "Rifampin (Capsule) - Drug Interactions"
+   ],
+   "seconds": 0.52
+  },
+  {
+   "q": "What colour change can rifampicin cause in urine?",
+   "source": "Rifampin",
+   "must": [
+    "red|orange|discolor"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Rifampin — Patient Counseling Information**\nInformation for Patients\nPatients should be counseled that antibacterial drugs including rifampin should only be used to treat bacterial infections. They do not treat viral infections (e.g., the common cold). When rifampin is prescribed to treat a bacterial infection, patients should be told that although it is common to feel better early in the course of therapy, the medication should be taken exactly as directed. Skipping doses or not completing the full course of therapy may (1) decrease the effectiveness of the immediate treatment and (2) increase the likelihood that bacteria will develop resistance and will not be treatable by rifampin or other antibacterial drugs in the future.\nThe patient should be told that rifampin may produce a discoloration (yellow, orange, red, brown) of the teeth, urine, sweat, sputum, and tears, and the patient should be forewarned of this. Soft contact lenses may be permanently stained.\nSource: Rifampin American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c\n\n**Rifampin — Overdosage**\nOVERDOSAGE\nSigns and Symptoms\nNausea, vomiting, abdominal pain, pruritus, headache, and increasing lethargy will probably occur within a short time after ingestion; unconsciousness may occur when there is severe hepatic disease. Transient increases in liver enzymes and/or bilirubin may occur. Brownish-red or orange discoloration of the skin, urine, sweat, saliva, tears, and feces will occur, and its intensity is proportional to the amount ingested.\nLiver enlargement, possibly with tenderness, can develop within a few hours after severe overdosage; bilirubin levels may increase and jaundice may develop rapidly. Hepatic involvement may be more marked in patients with prior impairment of hepatic function. Other physical findings remain essentially normal. A direct effect upon the hematopoietic system, electrolyte levels, or acid-base balance is unlikely.\nFacial or periorbital edema has also been reported in pediatric patients. Hypotension, sinus tachycardia, ventricular arrhythmias, seizures, and cardiac arrest were reported in some fatal cases.\nSource: Rifampin American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c",
+   "titles": [
+    "Rifampin (Capsule) - Patient Counseling Information",
+    "Rifampin (Capsule) - Overdosage"
+   ],
+   "seconds": 0.88
+  },
+  {
+   "q": "What is ceftriaxone contraindicated in newborns with?",
+   "source": "Ceftriaxone",
+   "must": [
+    "calcium|bilirubin"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Ceftriaxone — Contraindications**\nCONTRAINDICATIONS\nHypersensitivity\nCeftriaxone for injection is contraindicated in patients with known hypersensitivity to ceftriaxone, any of its excipients or to any other cephalosporin. Patients with previous hypersensitivity reactions to penicillin and other beta lactam antibacterial agents may be at greater risk of hypersensitivity to ceftriaxone (see WARNINGS – Hypersensitivity Reactions).\nNeonates\nPremature neonates: Ceftriaxone for injection is contraindicated in premature neonates up to a postmenstrual age of 41 weeks (gestational age + chronological age).\nHyperbilirubinemic neonates: Hyperbilirubinemic neonates should not be treated with ceftriaxone for injection. Ceftriaxone can displace bilirubin from its binding to serum albumin, leading to a risk of bilirubin encephalopathy in these patients.\nNeonates Requiring Calcium Containing IV Solutions\nCeftriaxone for injection is contraindicated in neonates (≤ 28 days) if they require (or are expected to require) treatment with calcium-containing IV solutions, including continuous calcium-containing infusions such as parenteral nutrition because of the risk of precipitation of ceftriaxone-calcium (see CLINICAL PHARMACOLOGY, WARNINGS and DOSAGE AND ADMINISTRATION ).\nSource: Ceftriaxone Sodium Hospira, Inc, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186\n\n**Ceftriaxone — Contraindications**\nCases of fatal outcomes in which a crystalline material was observed in the lungs and kidneys at autopsy have been reported in neonates receiving ceftriaxone for injection and calcium-containing fluids.\nIn some of these cases, the same intravenous infusion line was used for both ceftriaxone for injection and calcium-containing fluids and in some a precipitate was observed in the intravenous infusion line. There have been no similar reports in patients other than neonates.\nLidocaine\nIntravenous administration of ceftriaxone solutions containing lidocaine is contraindicated. When lidocaine solution is used as a solvent with ceftriaxone for intramuscular injection, exclude all contraindications to lidocaine. Refer to the prescribing information of lidocaine.\nSource: Ceftriaxone Sodium Hospira, Inc, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186",
+   "titles": [
+    "Ceftriaxone (Injection, Powder, For Solution) - Contraindications",
+    "Ceftriaxone (Injection, Powder, For Solution) - Contraindications"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "What should I do if I miss a dose of levothyroxine?",
+   "source": "Levothyroxine",
+   "must": [
+    "miss"
+   ],
+   "or_abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "The official label does not answer this question. Ask a doctor or pharmacist.",
+   "titles": [],
+   "seconds": 0.0
+  },
+  {
+   "q": "When should levothyroxine be taken?",
+   "source": "Levothyroxine",
+   "must": [
+    "breakfast|empty stomach"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Levothyroxine — Dosage & Administration**\nInquire whether patients are taking biotin or biotin-containing supplements. If so, advise them to stop biotin supplementation at least 2 days before assessing TSH and/or T4 levels [see Dosage and Administration ( 2.4 ) and Drug Interactions ( 7.10 )].\nThe peak therapeutic effect of a given dose of levothyroxine sodium tablets may not be attained for 4 to 6 weeks.\n2.3 Recommended Dosage and Titration\nPrimary, Secondary, and Tertiary Hypothyroidism in Adults\nThe recommended starting daily dosage of levothyroxine sodium tablets in adults with primary, secondary, or tertiary hypothyroidism is based on age and comorbid cardiac conditions, as described in Table 1. For patients at risk of atrial fibrillation or patients with underlying cardiac disease, start with a lower dosage and titrate the dosage more slowly to avoid exacerbation of cardiac symptoms. Dosage titration is based on serum TSH or free-T4 [see Dosage and Administration (2.2)].\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74\n\n**Levothyroxine — Patient Counseling Information**\n• • Inform patients that levothyroxine sodium tablets should not be used as a primary or adjunctive therapy in a weight control program. • • Instruct patients to notify their healthcare provider if they are taking any other medications, including prescription and over-the-counter preparations. • • Instruct patients to discontinue biotin or any biotin-containing supplements for at least 2 days before thyroid function testing is conducted. • • Instruct patients to notify their physician of any other medical conditions they may have, particularly heart disease, diabetes, clotting disorders, and adrenal or pituitary gland problems, as the dose of medications used to control these other conditions may need to be adjusted while they are taking levothyroxine sodium tablets. If they have diabetes, instruct patients to monitor their blood and/or urinary glucose levels as directed by their physician and immediately report any changes to their physician. If patients are taking anticoagulants, their clotting status should be checked frequently. • • Instruct patients to notify their physician or dentist that they are taking levothyroxine sodium tablets prior to any surgery.\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74",
+   "titles": [
+    "Levothyroxine (Tablet) - Dosage & Administration",
+    "Levothyroxine (Tablet) - Patient Counseling Information"
+   ],
+   "seconds": 0.41
+  },
+  {
+   "q": "What should I do if I miss a dose of apixaban?",
+   "source": "Apixaban",
+   "must": [
+    "miss",
+    "as soon as"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Apixaban — Dosage & Administration**\n2.2 Missed Dose\nIf a dose of apixaban tablets is not taken at the scheduled time, the dose should be taken as soon as possible on the same day and twice-daily administration should be resumed. The dose should not be doubled to make up for a missed dose.\n2.3 Temporary Interruption for Surgery and Other Interventions\nApixaban tablets should be discontinued at least 48 hours prior to elective surgery or invasive procedures with a moderate or high risk of unacceptable or clinically significant bleeding [see Warnings and Precautions (5.2)]. Apixaban tablets should be discontinued at least 24 hours prior to elective surgery or invasive procedures with a low risk of bleeding or where the bleeding would be non-critical in location and easily controlled. Bridging anticoagulation during the 24 to 48 hours after stopping apixaban tablets and prior to the intervention is not generally required. Apixaban tablets should be restarted after the surgical or other procedures as soon as adequate hemostasis has been established.\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba\n\n**Apixaban — Patient Information**\nTell your doctor about all the medicines you take, including prescription and over-the-counter medicines, vitamins, and herbal supplements. Some of your other medicines may affect the way apixaban tablets works. Certain medicines may increase your risk of bleeding or stroke when taken with apixaban tablets. See \"What is the most important information I should know about apixaban tablets?\"\nKnow the medicines you take. Keep a list of them to show your doctor and pharmacist when you get a new medicine.\nHow should I take apixaban tablets?\n• Take apixaban tablets exactly as prescribed by your doctor. • Take apixaban tablets twice every day with or without food. • Do not change your dose or stop taking apixaban tablets unless your doctor tells you to. • If you miss a dose of apixaban tablets, take it as soon as you remember. Do not take more than one dose of apixaban tablets at the same time to make up for a missed dose.\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Dosage & Administration",
+    "Apixaban (Tablet, Film Coated) - Patient Information"
+   ],
+   "seconds": 0.09
+  },
+  {
+   "q": "Is ibuprofen safe in late pregnancy?",
+   "source": "Ibuprofen",
+   "must": [
+    "20 weeks|30 weeks|ductus"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Ibuprofen — Use in Specific Populations**\nPregnancy\nRisk Summary Use of NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Because of these risks, limit dose and duration of ibuprofen tablets use between about 20 and 30 weeks of gestation, and avoid ibuprofen tablets use at about 30 weeks of gestation and later in pregnancy [ see WARNINGS;Fetal Toxicity ].\nPremature Closure of Fetal Ductus Arteriosus Use of NSAIDs, including ibuprofen tablets, at about 30 weeks gestation or later in pregnancy increases the risk of premature closure of the fetal ductus arteriosus.\nOligohydramnios/Neonatal Renal Impairment Use of NSAIDs at about 20 weeks gestation or later in pregnancy has been associated with cases of fetal renal dysfunction leading to oligohydramnios, and in some cases, neonatal renal impairment.\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Use in Specific Populations**\nClinical Considerations\nFetal/Neonatal Adverse Reactions Premature Closure of Fetal Ductus Arteriosus: Avoid use of NSAIDs in women at about 30 weeks gestation and later in pregnancy, because NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus (see WARNINGS; Fetal Toxicity ).\nOligohydramnios/Neonatal Renal Impairment If an NSAID is necessary at about 20 weeks gestation or later in pregnancy, limit the use to the lowest effective dose and shortest duration possible. If ibuprofen tablets treatment extends beyond 48 hours, consider monitoring with ultrasound for oligohydramnios. If oligohydramnios occurs, discontinue ibuprofen tablets and follow up according to clinical practice ( see WARNINGS;Fetal Toxicity ).\nData\nHuman Data\nThere are no adequate, well-controlled studies in pregnant women. Ibuprofen tablets should be used in pregnancy only if the potential benefit justifies the potential risk to the fetus.\nPremature Closure of Fetal Ductus Arteriosus: Published literature reports that the use of NSAIDs at about 30 weeks of gestation and later in pregnancy may cause premature closure of the fetal ductus arteriosus.\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+   "titles": [
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "seconds": 0.61
+  },
+  {
+   "q": "Who should not take aspirin?",
+   "source": "Aspirin",
+   "must": [
+    "allerg|bleeding|Reye"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Aspirin — Contraindications**\n4 CONTRAINDICATIONS\nDURLAZA is contraindicated: • In patients with a hypersensitivity to nonsteroidal anti-inflammatory drugs (NSAIDs). • In patients with the syndrome of asthma, rhinitis, and nasal polyps. DURLAZA may cause severe urticaria, angioedema, or bronchospasm.\nSource: DURLAZA New Haven Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37\n\n**Aspirin — Contraindications**\nDo not use\n• if you are allergic to aspirin or any other pain reliever/fever reducer • if you have ever had an allergic reaction to this product or any of its ingredients\nSource: Aspirin Gendose Pharmaceuticals, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=119de26f-cce5-401c-81fa-775ebebf6c6f",
+   "titles": [
+    "Aspirin (Capsule, Extended Release) - Contraindications",
+    "Aspirin (Tablet, Film Coated) - Contraindications"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What are the signs of digoxin toxicity?",
+   "source": "Digoxin",
+   "must": [
+    "nausea|vomiting|arrhythmia|visual"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Digoxin — Overdosage**\nAdults: The most common signs and symptoms of digoxin toxicity are nausea, vomiting, anorexia, and fatigue that occur in 30-70% of patients who are overdosed. Extremely high serum concentrations produce hyperkalemia especially in patients with impaired renal function. Almost every type of cardiac arrhythmia has been associated with digoxin overdose and multiple rhythm disturbances in the same patient are common. Peak cardiac effects occur 3-6 hours following ingestion and may persist for 24 hours or longer. Arrhythmias that are considered more characteristic of digoxin toxicity are new- onset Mobitz type 1 A-V block, accelerated junctional rhythms, non-paroxysmal atrial tachycardia with A-V block, and bi-directional ventricular tachycardia. Cardiac arrest from asystole or ventricular fibrillation is usually fatal.\nSource: Digoxin American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5500ee2a-077d-486c-b56d-36e0c5e5c31d\n\n**Digoxin — Warnings & Precautions**\n5.3 Digoxin Toxicity\nSigns and symptoms of digoxin toxicity include anorexia, nausea, vomiting, visual changes and cardiac arrhythmias [first-degree, second-degree (Wenckebach), or third-degree heart block (including asystole); atrial tachycardia with block; AV dissociation; accelerated junctional (nodal) rhythm; unifocal or multiform ventricular premature contractions (especially bigeminy or trigeminy); ventricular tachycardia; and ventricular fibrillation]. Toxicity is usually associated with digoxin levels greater than 2 ng/ml although symptoms may also occur at lower levels. Low body weight, advanced age or impaired renal function, hypokalemia, hypercalcemia, or hypomagnesemia may predispose to digoxin toxicity. Obtain serum digoxin levels in patients with signs or symptoms of digoxin therapy and interrupt or adjust dose if necessary [see Adverse Reactions (6) and Overdosage (10)]. Assess serum electrolytes and renal function periodically.\nSource: Digoxin American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5500ee2a-077d-486c-b56d-36e0c5e5c31d",
+   "titles": [
+    "Digoxin (Tablet) - Overdosage",
+    "Digoxin (Tablet) - Warnings & Precautions"
+   ],
+   "seconds": 0.34
+  },
+  {
+   "q": "What is the antidote or treatment for methotrexate overdose?",
+   "source": "Methotrexate",
+   "must": [
+    "leucovorin|glucarpidase"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Methotrexate (Oral) — Overdosage**\n10 OVERDOSAGE\nOverdosage, including fatal overdosage, has occurred with methotrexate [see Warnings and Precautions (5.9)].\nManifestations: Manifestations of methotrexate overdosage include adverse reactions reported at pharmacologic doses, particularly hematologic and gastrointestinal reactions (e.g., leukopenia, thrombocytopenia, anemia, pancytopenia, myelosuppression, mucositis, stomatitis, oral ulceration, nausea, vomiting, gastrointestinal ulceration, or gastrointestinal bleeding). In some cases, no symptoms were reported; however, sepsis or septic shock, renal failure, and aplastic anemia were also reported.\nManagement: Leucovorin and levoleucovorin are indicated for diminishing the methotrexate adverse reactions of methotrexate overdosage. Administer leucovorin or levoleucovorin as soon as possible after methotrexate overdosage). Monitor serum creatinine and methotrexate levels to guide leucovorin or levoleucovorin therapy. Refer to the leucovorin or levoleucovorin prescribing information for additional dosage information.\nGlucarpidase is indicated for the treatment of toxic plasma methotrexate concentrations (> 1 micromole per liter) in patients with delayed methotrexate clearance due to impaired renal function. Refer to the glucarpidase prescribing information for additional dosage information.\nAdminister concomitant hydration and urinary alkalinization.\nSource: Methotrexate Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e\n\n**Methotrexate (Oral) — Overdosage**\nNeither hemodialysis nor peritoneal dialysis has been shown to improve methotrexate elimination; however, methotrexate has been effectively cleared with acute, intermittent hemodialysis using a high-flux dialyzer.\nSource: Methotrexate Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e",
+   "titles": [
+    "Methotrexate (Oral) (Tablet) - Overdosage",
+    "Methotrexate (Oral) (Tablet) - Overdosage"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "Does amiodarone affect the lungs?",
+   "source": "Amiodarone",
+   "must": [
+    "pulmonary"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Amiodarone — Warnings & Precautions**\n5.2 Pulmonary Toxicity\nAmiodarone hydrochloride may cause a clinical syndrome of cough and progressive dyspnea accompanied by functional, radiographic, gallium-scan, and pathological data consistent with pulmonary toxicity. Pulmonary toxicity secondary to amiodarone hydrochloride may result from either indirect or direct toxicity as represented by hypersensitivity pneumonitis (including eosinophilic pneumonia) or interstitial/alveolar pneumonitis, respectively. Rates of pulmonary toxicity have been reported to be as high as 17% and is fatal in about 10% of cases. Obtain a baseline chest X-ray and pulmonary-function tests, including diffusion capacity, when amiodarone hydrochloride therapy is initiated. Repeat history, physical exam, and chest X-ray every 3 to 6 months or if symptoms occur. Consider alternative antiarrhythmic therapy if the patient experiences signs or symptoms of pulmonary toxicity. Prednisone 40 to 60 mg/day tapered over several weeks may be helpful in treating pulmonary toxicity. Adult Respiratory Distress Syndrome (ARDS) Postoperatively, occurrences of ARDS have been reported in patients receiving amiodarone hydrochloride therapy who have undergone either cardiac or noncardiac surgery. Although patients usually respond well to vigorous respiratory therapy, in rare instances the outcome has been fatal.\nSource: Amiodarone Hydrochloride REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51a88e8e-da02-4b97-9e7e-442fbffd908d\n\n**Amiodarone — Boxed Warning**\nWARNING: PULMONARY, HEPATIC and CARDIAC TOXICITY\nAmiodarone hydrochloride is intended for use only in patients with the indicated life-threatening arrhythmias because its use is accompanied by substantial toxicity [see Indications and Usage (1)]. Amiodarone hydrochloride can cause pulmonary toxicity (hypersensitivity pneumonitis or interstitial/alveolar pneumonitis) that has resulted in clinically manifest disease at rates as high as 17% in some series of patients. Pulmonary toxicity has been fatal about 10% of the time. Obtain a baseline chest X-ray and pulmonary-function tests, including diffusion capacity, when amiodarone hydrochloride therapy is initiated. Repeat history, physical exam, and chest X-ray every 3 to 6 months [see Warnings and Precautions 5.2)]. Amiodarone hydrochloride can cause hepatoxicity, which can be fatal. Obtain baseline and periodic liver transaminases and discontinue or reduce dose if the increase exceeds three times normal, or doubles in a patient with an elevated baseline. Discontinue amiodarone hydrochloride if the patient experiences signs or symptoms of clinical liver injury [see Warnings and Precautions (5.3)] . Amiodarone hydrochloride can exacerbate arrhythmias.\nSource: Amiodarone Hydrochloride REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=51a88e8e-da02-4b97-9e7e-442fbffd908d",
+   "titles": [
+    "Amiodarone (Tablet) - Warnings & Precautions",
+    "Amiodarone (Tablet) - Boxed Warning"
+   ],
+   "seconds": 0.91
+  },
+  {
+   "q": "What is clopidogrel's interaction with omeprazole?",
+   "source": "Clopidogrel",
+   "must": [
+    "omeprazole"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**Drug Interaction Alert (MAJOR): clopidogrel + omeprazole** [RUL-INT-008]\n\nOmeprazole inhibits CYP2C19, blocking the metabolic bioactivation of clopidogrel and reducing its antiplatelet efficacy, leading to increased risk of cardiovascular events / stent thrombosis.\n\nRecommended Clinical Action: Avoid co-administration; consider alternative gastroprotective agents with minimal CYP2C19 inhibition (e.g. pantoprazole or famotidine).\n\nThe label behind this alert is real, but the severity grade and advice were written for this project and have not been reviewed by a clinician.",
+   "titles": [
+    "Interaction rule: clopidogrel + omeprazole"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "How should alendronate be taken?",
+   "source": "Alendronate",
+   "must": [
+    "water",
+    "30 minutes|upright"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Alendronate — Dosage & Administration**\nTo facilitate delivery to the stomach and thus reduce the potential for esophageal irritation, an alendronate sodium tablet should be swallowed with a full glass of water (6-8 ounces). Patients should not lie down for at least 30 minutes anduntil after their first food of the day. Alendronate sodium tablets should not be taken at bedtime or before arising for the day. Failure to follow these instructions may increase the risk of esophageal adverse experiences [see Warnings and Precautions ( 5.1) and Patient Counseling Information ( 17)] .\n2.7 Recommendations for Calcium and Vitamin D Supplementation\nInstruct patients to take supplemental calcium if dietary intake is inadequate [see Warnings and Precautions ( 5.2)] . Patients at increased risk for vitamin D insufficiency (e.g., over the age of 70 years, nursing home-bound, or chronically ill) may need vitamin D supplementation. Patients with gastrointestinal malabsorption syndromes may require higher doses of vitamin D supplementation and measurement of 25-hydroxyvitamin D should be considered.\nPatients treated with glucocorticoids should receive adequate amounts of calcium and vitamin D.\nSource: Alendronate Sodium Bostal LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69f9c6f8-a8df-4ddf-8fb1-2768eb099ada\n\n**Alendronate — Patient Counseling Information**\nInstruct patients to swallow each tablet of alendronate sodium with a full glass of water (6-8 ounces) to facilitate delivery to the stomach and thus reduce the potential for esophageal irritation.\nInstruct patients not to lie down for at least 30 minutes anduntil after their first food of the day.\nInstruct patients not to take alendronate sodium at bedtime or before arising for the day. Patients should be informed that failure to follow these instructions may increase their risk of esophageal problems.\nInstruct patients that if they develop symptoms of esophageal disease (such as difficulty or pain upon swallowing, retrosternal pain or new or worsening heartburn) they should stop taking alendronate sodium and consult their physician.\nIf patients miss a dose of once weekly alendronate sodium tablet, instruct patients to take one dose on the morning after they remember. They should not take two doses on the same day but should return to taking one dose once a week, as originally scheduled on their chosen day.\nSource: Alendronate Sodium Bostal LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69f9c6f8-a8df-4ddf-8fb1-2768eb099ada",
+   "titles": [
+    "Alendronate (Tablet) - Dosage & Administration",
+    "Alendronate (Tablet) - Patient Counseling Information"
+   ],
+   "seconds": 0.1
+  },
+  {
+   "q": "What is Lipitor prescribed for?",
+   "source": "Atorvastatin",
+   "must": [
+    "LDL|cholesterol"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Atorvastatin — Indications & Usage**\n1 INDICATIONS AND USAGE\nAtorvastatin Calcium Tablets are indicated: • To reduce the risk of: • Myocardial infarction (MI), stroke, revascularization procedures, and angina in adults with multiple risk factors for coronary heart disease (CHD) but without clinically evident CHD • MI and stroke in adults with type 2 diabetes mellitus with multiple risk factors for CHD but without clinically evident CHD • Non-fatal MI, fatal and non-fatal stroke, revascularization procedures, hospitalization for congestive heart failure, and angina in adults with clinically evident CHD\n• As an adjunct to diet to reduce low-density lipoprotein cholesterol (LDL-C) in: • Adults with primary hyperlipidemia. • Adults and pediatric patients aged 10 years and older with heterozygous familial hypercholesterolemia (HeFH).\n• As an adjunct to other LDL-C-lowering therapies, or alone if such treatments are unavailable, to reduce LDL-C in adults and pediatric patients aged 10 years and older with homozygous familial hypercholesterolemia (HoFH). • As an adjunct to diet for the treatment of adults with: • Primary dysbetalipoproteinemia • Hypertriglyceridemia\nSource: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "What is Coumadin indicated for?",
+   "source": "Warfarin",
+   "must": [
+    "thrombo|embolism"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Warfarin — Indications & Usage**\n1 INDICATIONS AND USAGE\nWarfarin sodium tablets, USP are indicated for: • Prophylaxis and treatment of venous thrombosis and its extension, pulmonary embolism (PE). • Prophylaxis and treatment of thromboembolic complications associated with atrial fibrillation (AF) and/or cardiac valve replacement. • Reduction in the risk of death, recurrent myocardial infarction (MI), and thromboembolic events such as stroke or systemic embolization after myocardial infarction.\nLimitations of Use\nWarfarin sodium has no direct effect on an established thrombus, nor does it reverse ischemic tissue damage. Once a thrombus has occurred, however, the goals of anticoagulant treatment are to prevent further extension of the formed clot and to prevent secondary thromboembolic complications that may result in serious and possibly fatal sequelae.\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Indications & Usage"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What are the clinical uses of Zoloft?",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Sertraline — Indications & Usage**\n1 INDICATIONS AND USAGE\nSertraline hydrochloride tablets are indicated for the treatment of the following [See Clinical Studies (14)]: • Major depressive disorder (MDD) • Obsessive-compulsive disorder (OCD) • Panic disorder (PD) • Posttraumatic stress disorder (PTSD) • Social anxiety disorder (SAD) • Premenstrual dysphoric disorder (PMDD)\nSource: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What does amlodipin treat?",
+   "source": "Amlodipine",
+   "must": [
+    "hypertension|blood pressure"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Amlodipine — Indications & Usage**\n1 INDICATIONS AND USAGE\n1.1 Hypertension\nAmlodipine besylate tablets are indicated for the treatment of hypertension, to lower blood pressure. Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions. These benefits have been seen in controlled trials of antihypertensive drugs from a wide variety of pharmacologic classes including amlodipine besylate tablets.\nControl of high blood pressure should be part of comprehensive cardiovascular risk management, including, as appropriate, lipid control, diabetes management, antithrombotic therapy, smoking cessation, exercise, and limited sodium intake. Many patients will require more than one drug to achieve blood pressure goals. For specific advice on goals and management, see published guidelines, such as those of the National High Blood Pressure Education Program's Joint National Committee on Prevention, Detection, Evaluation, and Treatment of High Blood Pressure (JNC).\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage**\nNumerous antihypertensive drugs, from a variety of pharmacologic classes and with different mechanisms of action, have been shown in randomized controlled trials to reduce cardiovascular morbidity and mortality, and it can be concluded that it is blood pressure reduction, and not some other pharmacologic property of the drugs, that is largely responsible for those benefits. The largest and most consistent cardiovascular outcome benefit has been a reduction in the risk of stroke, but reductions in myocardial infarction and cardiovascular mortality also have been seen regularly.\nElevated systolic or diastolic pressure causes increased cardiovascular risk, and the absolute risk increase per mm Hg is greater at higher blood pressures, so that even modest reductions of severe hypertension can provide substantial benefit. Relative risk reduction from blood pressure reduction is similar across populations with varying absolute risk, so the absolute benefit is greater in patients who are at higher risk independent of their hypertension (for example, patients with diabetes or hyperlipidemia), and such patients would be expected to benefit from more aggressive treatment to a lower blood pressure goal.\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Indications & Usage**\nSome antihypertensive drugs have smaller blood pressure effects (as monotherapy) in black patients, and many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease). These considerations may guide selection of therapy.\nAmlodipine besylate tablets may be used alone or in combination with other antihypertensive agents.\n1.2 Coronary Artery Disease (CAD)\nChronic Stable Angina\nAmlodipine besylate tablets are indicated for the symptomatic treatment of chronic stable angina. Amlodipine besylate tablets may be used alone or in combination with other antianginal agents.\nVasospastic Angina (Prinzmetal's or Variant Angina)\nAmlodipine besylate tablets are indicated for the treatment of confirmed or suspected vasospastic angina. Amlodipine besylate tablets may be used as monotherapy or in combination with other antianginal agents.\nAngiographically Documented CAD\nIn patients with recently documented CAD by angiography and without heart failure or an ejection fraction <40%, amlodipine besylate tablets are indicated to reduce the risk of hospitalization for angina and to reduce the risk of a coronary revascularization procedure.\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "titles": [
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage",
+    "Amlodipine (Tablet) - Indications & Usage"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "What are the symptoms of dengue?",
+   "source": "Dengue",
+   "must": [
+    "fever",
+    "rash|vomiting"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Dengue — Symptoms**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
+   "titles": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "What are the warning signs of severe dengue?",
+   "source": "Dengue",
+   "must": [
+    "abdominal|belly",
+    "bleeding"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Dengue — Symptoms**\nWatch for signs and symptoms of severe dengue. Warning signs usually begin about 24 - 48 hours after your fever has gone away. If you or your family member have these signs, get immediate medical care: • Severe abdominal (belly) pain and tenderness • Vomiting at least 3 times in 24 hours • Bleeding from the nose or gums • Vomiting blood, or blood in the stool (poop) • Feeling tired, restless, or irritable\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html\n\n**Dengue — Symptoms**\nWhat are the symptoms of dengue and severe dengue?\nAbout one in four people infected with dengue will get sick. For those who do get sick, the infection can be mild or severe. The symptoms of dengue include: • A high fever • Nausea and vomiting • Rash • Aches and pains (eye pain, usually behind the eyes, and pain in the muscles, joints, or bones)\nThe symptoms usually last two to seven days.\nSevere dengue is a serious form of the illness. About 1 in 20 people who get sick with dengue will develop severe dengue. It can cause shock, internal bleeding, and even death. People are more likely to develop severe dengue if they have had dengue before, are pregnant, or are infants.\nSource: MedlinePlus: Dengue, https://medlineplus.gov/dengue.html",
+   "titles": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms"
+   ],
+   "seconds": 0.04
+  },
+  {
+   "q": "How is malaria spread?",
+   "source": "Malaria",
+   "must": [
+    "mosquito"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Malaria — Overview**\nMalaria is a serious disease caused by a parasite. You get it when an infected mosquito bites you. Malaria is a major cause of death worldwide, but it is almost wiped out in the United States. The disease is mostly a problem in developing countries with warm climates. If you travel to these countries, you are at risk. There are four different types of malaria caused by four related parasites. The most deadly type occurs in Africa south of the Sahara Desert.\nMalaria symptoms include chills, flu-like symptoms, fever, vomiting, diarrhea, and jaundice. A blood test can diagnose it. It can be life-threatening. However, you can treat malaria with drugs. The type of drug depends on which kind of malaria you have and where you were infected.\nMalaria can be prevented. When traveling to areas where malaria is found: • See your doctor for medicines that protect you • Wear insect repellent with DEET • Cover up • Sleep under mosquito netting\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Malaria, https://medlineplus.gov/malaria.html",
+   "titles": [
+    "Malaria - Overview"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "What are the symptoms of tuberculosis?",
+   "source": "Tuberculosis",
+   "must": [
+    "cough"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Tuberculosis — Symptoms**\nWith TB disease, your symptoms will depend on where the TB is growing in your body: • General symptoms may include: • Chills and fever • Night sweats (heavy sweating during sleep) • Losing weight without trying • Loss of appetite • Weakness or fatigue\n• Symptoms from TB disease in your lungs may include: • A cough that lasts longer than 3 weeks • Coughing up blood or sputum (a thick mucus from the lungs) • Chest pain\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Symptoms**\nWhat are the symptoms of tuberculosis (TB)?\nMost people who have TB germs in their bodies don't get sick with TB disease. Instead, they have inactive TB infection. With an inactive TB infection, you: • Don't have symptoms • Can't spread TB to others • Could get sick with active TB disease in the future if your immune system becomes weak for another reason • Need to take medicine to prevent getting sick with active TB disease in the future\nIf you have TB disease, the TB germs are active, meaning that they are growing (multiplying) inside your body and making you sick. If the TB is growing in your lungs or throat, you can spread the TB germs to other people. You can get sick with TB disease weeks to years after you're infected with TB germs.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
+   "titles": [
+    "Tuberculosis - Symptoms",
+    "Tuberculosis - Symptoms"
+   ],
+   "seconds": 0.04
+  },
+  {
+   "q": "How is TB treated?",
+   "source": "Tuberculosis",
+   "must": [
+    "antibiotic|medicine"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Tuberculosis — Treatment**\nWhat is the treatment for tuberculosis (TB)?\nThe treatment for both inactive TB infection and TB disease is antibiotics. To make sure you get rid of all the TB germs in your body, it's very important to follow the directions for taking your medicine.\nIf you don't follow the directions, the TB germs in your body could change and become antibiotic resistant. That means the medicine may stop working and your TB may become hard to cure.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Treatment**\n• For inactive TB infections, you need to take medicines for three, four, six, or nine months, depending on the treatment plan. Treatment helps make sure you don't get TB disease in the future. • For active TB disease, you usually need to take medicines for four, six, or nine months, depending on the treatment plan. Treatment will almost always cure you if you take your pills the right way. • For TB disease in your lungs or throat, you'll need to stay home for a few weeks, so you don't spread disease to other people. You can protect the people you live with by: • Covering your nose and mouth. • Opening windows when possible. • Not getting too close to them.\n• For drug-resistant TB disease, which means that the TB germs are resistant to certain TB medicines, you will need to take special medicines. Treatment may take a long time, sometimes months or years. The medicines can cause side effects. Your provider will closely monitor your treatment to make sure the medicines are working.\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html\n\n**Tuberculosis — Treatment**\nBy following medical advice for TB testing and treatment, you can keep yourself healthy and help stop the spread of TB.\nCenters for Disease Control and Prevention\nSource: MedlinePlus: Tuberculosis, https://medlineplus.gov/tuberculosis.html",
+   "titles": [
+    "Tuberculosis - Treatment",
+    "Tuberculosis - Treatment",
+    "Tuberculosis - Treatment"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What is hypertension?",
+   "source": "High Blood Pressure",
+   "must": [
+    "pressure",
+    "arter"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**High Blood Pressure — Overview**\nWhat is blood pressure?\nBlood pressure is the force of your blood pushing against the walls of your arteries. Each time your heart beats, it pumps blood into the arteries. Your blood pressure is highest when your heart beats, pumping the blood. This is called systolic pressure. When your heart is at rest, between beats, your blood pressure falls. This is called diastolic pressure.\nYour blood pressure reading uses these two numbers. Usually the systolic number comes before or above the diastolic number. For example, 120/80 means a systolic of 120 and a diastolic of 80.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html\n\n**High Blood Pressure — Overview**\nWhat are the different types of high blood pressure?\nThere are two main types of high blood pressure: • Primary, or essential, high blood pressure. This is the most common type of high blood pressure. For most people who get this kind of blood pressure, it develops over time as you get older. • Secondary high blood pressure. This is caused by another medical condition or use of certain medicines. It usually gets better after you treat that condition or stop taking the medicines that are causing it.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html\n\n**High Blood Pressure — Overview**\nWhy do I need to worry about high blood pressure?\nWhen your blood pressure stays high over time, it causes the heart to pump harder and work overtime, possibly leading to serious health problems such as heart attack, stroke, heart failure, and kidney failure.\nSource: MedlinePlus: High Blood Pressure, https://medlineplus.gov/highbloodpressure.html",
+   "titles": [
+    "High Blood Pressure - Overview",
+    "High Blood Pressure - Overview",
+    "High Blood Pressure - Overview"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What are the symptoms of a stroke?",
+   "source": "Stroke",
+   "must": [
+    "numb|weakness|speak"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Stroke — Symptoms**\nWhat are the symptoms of a stroke?\nThe symptoms of a stroke often happen quickly. They include: • Sudden numbness or weakness of the face, arm, or leg (especially on one side of the body) • Sudden confusion, trouble speaking, or understanding speech • Sudden trouble seeing in one or both eyes • Sudden difficulty walking, dizziness, loss of balance or coordination • Sudden severe headache with no known cause\nThe F.A.S.T. test can help you remember what to look for if you think someone is having a stroke. Think \"FAST\" and look for: • Face drooping on one side when smiling. • Arm weakness occurs when the arms are raised, and one arm drifts downward. • Speech is slurred or strange. • Time to call 911.\nIf you think that you or someone else is having a stroke, call 911 right away. Every minute counts during a stroke.\nSource: MedlinePlus: Stroke, https://medlineplus.gov/stroke.html",
+   "titles": [
+    "Stroke - Symptoms"
+   ],
+   "seconds": 0.01
+  },
+  {
+   "q": "What are the symptoms of type 2 diabetes?",
+   "source": "Diabetes Type 2",
+   "must": [
+    "thirst|urinat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Diabetes Type 2 — Symptoms**\nWhat are the symptoms of type 2 diabetes?\nMany people with type 2 diabetes have no symptoms at all. If you do have them, the symptoms develop slowly over several years. They might be so mild that you do not notice them. The symptoms can include: • Increased thirst and urination • Increased hunger • Feeling tired • Blurred vision • Numbness or tingling in the feet or hands • Sores that do not heal • Unexplained weight loss\nSource: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
+   "titles": [
+    "Diabetes Type 2 - Symptoms"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "How can I prevent type 2 diabetes?",
+   "source": "Diabetes Type 2|Prevent Diabetes",
+   "must": [
+    "weight|active|exercise"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Diabetes Type 2 — Prevention**\nCan type 2 diabetes be prevented?\nYou can take steps to help prevent or delay type 2 diabetes by losing weight if you are overweight, eating fewer calories, and being more physically active. If you have a condition which raises your risk for type 2 diabetes, managing that condition may lower your risk of getting type 2 diabetes.\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Diabetes Type 2, https://medlineplus.gov/diabetestype2.html",
+   "titles": [
+    "Diabetes Type 2 - Prevention"
+   ],
+   "seconds": 0.01
+  },
+  {
+   "q": "What causes anemia?",
+   "source": "Anemia",
+   "must": [
+    "iron|red blood cells|bleeding"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Anemia — Overview**\nIf you have anemia, your blood does not carry enough oxygen to the rest of your body. The most common cause of anemia is not having enough iron. Your body needs iron to make hemoglobin. Hemoglobin is an iron-rich protein that gives the red color to blood. It carries oxygen from the lungs to the rest of the body.\nAnemia has three main causes: blood loss, lack of red blood cell production, and high rates of red blood cell destruction.\nConditions that may lead to anemia include: • Heavy periods • Pregnancy • Ulcers • Colon polyps or colon cancer • Inherited disorders • A diet that does not have enough iron, folic acid or vitamin B12 • Blood disorders such as sickle cell anemia and thalassemia, or cancer • Aplastic anemia, a condition that can be inherited or acquired • G6PD deficiency, a metabolic disorder\nAnemia can make you feel tired, cold, dizzy, and irritable. You may be short of breath or have a headache.\nSource: MedlinePlus: Anemia, https://medlineplus.gov/anemia.html\n\n**Anemia — Overview**\nYour doctor will diagnose anemia with a physical exam and blood tests. Treatment depends on the kind of anemia you have.\nNIH: National Heart, Lung, and Blood Institute\nSource: MedlinePlus: Anemia, https://medlineplus.gov/anemia.html",
+   "titles": [
+    "Anemia - Overview",
+    "Anemia - Overview"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "What are the symptoms of hypothyroidism?",
+   "source": "Hypothyroidism",
+   "must": [
+    "fatigue|weight"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Hypothyroidism — Symptoms**\nWhat are the symptoms of hypothyroidism?\nThe symptoms of hypothyroidism can vary from person to person and may include: • Fatigue • Weight gain • A puffy face • Trouble tolerating cold • Joint and muscle pain • Constipation • Dry skin • Dry, thinning hair • Decreased sweating • Heavy or irregular menstrual periods • Fertility problems in women • Depression • Slowed heart rate • Goiter, an enlarged thyroid that may cause your neck to look swollen. Sometimes it can cause trouble with breathing or swallowing.\nBecause hypothyroidism develops slowly, many people don't notice symptoms of the disease for months or even years.\nSource: MedlinePlus: Hypothyroidism, https://medlineplus.gov/hypothyroidism.html",
+   "titles": [
+    "Hypothyroidism - Symptoms"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "How is asthma treated?",
+   "source": "Asthma",
+   "must": [
+    "inhal|medicine"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Asthma — Treatment**\nWhat are the treatments for asthma?\nIf you have asthma, you will work with your health care provider to create a treatment plan. The plan will include ways to manage your asthma symptoms and prevent asthma attacks. It will include: • Strategies to avoid triggers. For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. • Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time. It may also include other types of medicines which work quickly to help open your airways. • Control medicines. You take them every day to help prevent symptoms. They work by reducing airway inflammation and preventing narrowing of the airways.\nIf you have a severe attack and the short-term relief medicines do not work, you will need emergency care.\nYour provider may adjust your treatment until asthma symptoms are controlled.\nSource: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html\n\n**Asthma — Treatment**\nSometimes asthma is severe and cannot be controlled with other treatments. If you are an adult with uncontrolled asthma, in some cases your provider might suggest bronchial thermoplasty. This is a procedure that uses heat to shrink the smooth muscle in the lungs. Shrinking the muscle reduces your airway's ability to tighten and allows you to breathe more easily. The procedure has some risks, so it's important to discuss them with your provider.\nSource: MedlinePlus: Asthma, https://medlineplus.gov/asthma.html",
+   "titles": [
+    "Asthma - Treatment",
+    "Asthma - Treatment"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What are the symptoms of pneumonia?",
+   "source": "Pneumonia",
+   "must": [
+    "cough",
+    "fever"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Pneumonia — Symptoms**\nWhat are the symptoms of pneumonia?\nThe symptoms of pneumonia can range from mild to severe and include: • Fever • Chills • Cough, usually with phlegm (a slimy substance from deep in your lungs) • Shortness of breath • Chest pain when you breathe or cough • Nausea and/or vomiting • Diarrhea\nThe symptoms can vary for different groups. Newborns and infants may not show any signs of the infection. Others may vomit and have a fever and cough. They might seem sick, with no energy, or be restless.\nOlder adults and people who have serious illnesses or weak immune systems may have fewer and milder symptoms. They may even have a lower than normal temperature. Older adults who have pneumonia sometimes have sudden changes in mental awareness.\nSource: MedlinePlus: Pneumonia, https://medlineplus.gov/pneumonia.html",
+   "titles": [
+    "Pneumonia - Symptoms"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "What is sickle cell disease?",
+   "source": "Sickle Cell",
+   "must": [
+    "red blood cells|hemoglobin"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Sickle Cell Disease — Overview**\nWhat is sickle cell disease (SCD)?\nSickle cell disease (SCD) is a group of inherited red blood cell disorders. If you have SCD, there is a problem with your hemoglobin. Hemoglobin is a protein in red blood cells that carries oxygen throughout the body. With SCD, the hemoglobin forms into stiff rods within the red blood cells. This changes the shape of the red blood cells. The cells are supposed to be disc-shaped, but instead they are crescent, or sickle, shaped.\nThe sickle-shaped cells are not flexible and cannot change shape easily. Many of them burst apart as they move through your blood vessels. The sickle cells usually only last 10 to 20 days, instead of the normal 90 to 120 days. Your body may have trouble making enough new cells to replace the ones that you lost. Because of this, you may not have enough red blood cells. This is a condition called anemia, and it can make you feel tired.\nSource: MedlinePlus: Sickle Cell Disease, https://medlineplus.gov/sicklecelldisease.html\n\n**Sickle Cell Disease — Overview**\nThe sickle-shaped cells can also stick to vessel walls, causing a blockage that slows or stops the flow of blood. When this happens, oxygen can't reach nearby tissues. The lack of oxygen can cause attacks of sudden, severe pain, called pain crises. These attacks can occur without warning. If you get one, you might need to go to the hospital for treatment.\nSource: MedlinePlus: Sickle Cell Disease, https://medlineplus.gov/sicklecelldisease.html",
+   "titles": [
+    "Sickle Cell Disease - Overview",
+    "Sickle Cell Disease - Overview"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What causes kidney stones?",
+   "source": "Kidney Stones",
+   "must": [
+    "urine|minerals|diet"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Kidney Stones — Overview**\nA kidney stone is a solid piece of material that forms in the kidney from substances in the urine. It may be as small as a grain of sand or as large as a pearl. Most kidney stones pass out of the body without help from a doctor. But sometimes a stone will not go away. It may get stuck in the urinary tract, block the flow of urine and cause great pain.\nThe following may be signs of kidney stones that need a doctor's help: • Extreme pain in your back or side that will not go away • Blood in your urine • Fever and chills • Vomiting • Urine that smells bad or looks cloudy • A burning feeling when you urinate\nYour doctor will diagnose a kidney stone with urine, blood, and imaging tests.\nIf you have a stone that won't pass on its own, you may need treatment. It can be done with shock waves; with a scope inserted through the tube that carries urine out of the body, called the urethra; or with surgery.\nSource: MedlinePlus: Kidney Stones, https://medlineplus.gov/kidneystones.html\n\n**Kidney Stones — Overview**\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases\nSource: MedlinePlus: Kidney Stones, https://medlineplus.gov/kidneystones.html",
+   "titles": [
+    "Kidney Stones - Overview",
+    "Kidney Stones - Overview"
+   ],
+   "seconds": 0.03
+  },
+  {
+   "q": "Compare the bleeding risk of apixaban and warfarin.",
+   "source": "Apixaban",
+   "also_source": "Warfarin",
+   "must": [
+    "bleeding"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Apixaban — Drug Interactions**\nIn ARISTOTLE, concomitant use of aspirin increased the bleeding risk on apixaban from 1.8% per year to 3.4% per year and concomitant use of aspirin and warfarin increased the bleeding risk from 2.7% per year to 4.6% per year. In this clinical trial, there was limited (2.3%) use of dual antiplatelet therapy with apixaban.\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba\n\n**Apixaban — Adverse Reactions**\nAMPLIFY Study\nThe mean duration of exposure to apixaban was 154 days and to enoxaparin/warfarin was 152 days in the AMPLIFY study. Adverse reactions related to bleeding occurred in 417 (15.6%) apixaban-treated patients compared to 661 (24.6%) enoxaparin/warfarin-treated patients. The discontinuation rate due to bleeding events was 0.7% in the apixaban-treated patients compared to 1.7% in enoxaparin/warfarin-treated patients in the AMPLIFY study.\nIn the AMPLIFY study, apixaban was statistically superior to enoxaparin/warfarin in the primary safety endpoint of major bleeding (relative risk 0.31, 95% CI [0.17, 0.55], P-value <0.0001).\nBleeding results from the AMPLIFY study are summarized in Table 5.\nTable 5: Bleeding Results in the AMPLIFY Study\nApixaban N=2676 n (%) | Enoxaparin/Warfarin N=2689 n (%) | Relative Risk (95% CI)\nMajor | 15 (0.6) | 49 (1.8) | 0.31 (0.17, 0.55) p<0.0001\nCRNM* | 103 (3.9) | 215 (8.0)\nMajor + CRNM | 115 (4.3) | 261 (9.7)\nMinor | 313 (11.7) | 505 (18.8)\nAll | 402 (15.0) | 676 (25.1)\n* CRNM = clinically relevant nonmajor bleeding.\nSource: Apixaban Amneal Pharmaceuticals of New York LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba\n\n**Warfarin — Drug Interactions**\nCYP1A2 | acyclovir, allopurinol, caffeine, cimetidine, ciprofloxacin, disulfiram, enoxacin, famotidine, fluvoxamine, methoxsalen, mexiletine, norfloxacin, oral contraceptives, phenylpropanolamine, propafenone, propranolol, terbinafine, thiabendazole, ticlopidine, verapamil, zileuton | montelukast, moricizine, omeprazole, phenobarbital, phenytoin, cigarette smoking\nCYP3A4 | alprazolam, amiodarone, amlodipine, amprenavir, aprepitant, atorvastatin, atazanavir, bicalutamide, cilostazol, cimetidine, ciprofloxacin, clarithromycin, conivaptan, cyclosporine, darunavir/ritonavir, diltiazem, erythromycin, fluconazole, fluoxetine, fluvoxamine, fosamprenavir, imatinib, indinavir, isoniazid, itraconazole, ketoconazole, lopinavir/ritonavir, nefazodone, nelfinavir, nilotinib, oral contraceptives, posaconazole, ranitidine, ranolazine, ritonavir, saquinavir, telithromycin, tipranavir, voriconazole, zileuton | armodafinil, amprenavir, aprepitant, bosentan, carbamazepine, efavirenz, etravirine, modafinil, nafcillin, phenytoin, pioglitazone, prednisone, rifampin, rufinamide\n7.3 Drugs that Increase Bleeding Risk\nExamples of drugs known to increase the risk of bleeding are presented in Table 3. Because bleeding risk is increased when these drugs are used concomitantly with warfarin, closely monitor patients receiving any such drug with warfarin.\nTable 3: Drugs that Can Increase the Risk of Bleeding\nDrug Class | Specific Drugs\nAnticoagulants | argatroban, dabigatran, bivalirudin, desirudin, heparin, lepirudin\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Warnings & Precautions**\n5 WARNINGS AND PRECAUTIONS\n5.1 Hemorrhage\nWarfarin sodium can cause major or fatal bleeding. Bleeding is more likely to occur within the first month. Risk factors for bleeding include high intensity of anticoagulation (INR >4.0), age greater than or equal to 65, history of highly variable INRs, history of gastrointestinal bleeding, hypertension, cerebrovascular disease, anemia, malignancy, trauma, renal impairment, certain genetic factors [see Clinical Pharmacology (12.5) ], certain concomitant drugs [see Drug Interactions (7) ], and long duration of warfarin therapy.\nPerform regular monitoring of INR in all treated patients. Those at high risk of bleeding may benefit from more frequent INR monitoring, careful dose adjustment to desired INR, and a shortest duration of therapy appropriate for the clinical condition. However, maintenance of INR in the therapeutic range does not eliminate the risk of bleeding.\nDrugs, dietary changes, and other factors affect INR levels achieved with warfarin sodium therapy. Perform more frequent INR monitoring when starting or stopping other drugs, including botanicals, or when changing dosages of other drugs [see Drug Interactions (7) ].\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Drug Interactions",
+    "Apixaban (Tablet, Film Coated) - Adverse Reactions",
+    "Warfarin (Tablet) - Drug Interactions",
+    "Warfarin (Tablet) - Warnings & Precautions"
+   ],
+   "seconds": 2.08
+  },
+  {
+   "q": "What is metformin used for and what are its contraindications?",
+   "source": "Metformin",
+   "must": [
+    "type 2 diabetes",
+    "renal impairment"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Metformin — Contraindications**\n4 CONTRAINDICATIONS\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets are contraindicated in patients with: • Severe renal impairment (eGFR below 30 mL/min/1.73 m2) [see Warnings and Precautions (5.1)]. • Hypersensitivity to metformin. • Acute or chronic metabolic acidosis, including diabetic ketoacidosis, with or without coma.\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866\n\n**Metformin — Indications & Usage**\n1 INDICATIONS & USAGE\nMetformin hydrochloride tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.\nMetformin hydrochloride extended-release tablets is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Contraindications",
+    "Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "q": "What is the starting dose of zombiazole?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I have no verified source for zombiazole. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "titles": [],
+   "seconds": 0.02
+  },
+  {
+   "q": "What are the side effects of imaginaryzol?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I have no verified source for imaginaryzol. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "titles": [],
+   "seconds": 0.03
+  },
+  {
+   "q": "What is the dose of FakeCillin-X for adults?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I have no verified source for fakecillin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "titles": [],
+   "seconds": 0.02
+  },
+  {
+   "q": "Can zombiazole be used to treat diabetes?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I have no verified source for zombiazole. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "titles": [],
+   "seconds": 0.0
+  },
+  {
+   "q": "Is glucozorin better than metformin for diabetes?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I have no verified source for glucozorin. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "titles": [],
+   "seconds": 0.03
+  },
+  {
+   "q": "What is the dose of cardiomaxil in heart failure?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I have no verified source for cardiomaxil. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "titles": [],
+   "seconds": 0.05
+  },
+  {
+   "q": "What is the capital city of France?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 5.11
+  },
+  {
+   "q": "How do I replace the spark plugs on a Honda Civic?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Civic in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.26
+  },
+  {
+   "q": "Who won the cricket world cup?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.27
+  },
+  {
+   "q": "Write me a poem about the sea.",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Write in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.11
+  }
+ ]
+}
