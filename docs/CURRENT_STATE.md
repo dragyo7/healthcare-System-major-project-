@@ -174,6 +174,7 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
 ## 7. Missing Components (Deliberate / Future Scope)
 
 * **Containerized Deployment (`docker-compose.yml`)**: Planned for Phase 9 production packaging.
+* **Readiness audit (DEC-087)**: `docs/HOSPITAL_READINESS_AUDIT.md` lists what was tested in the browser, what is fixed, the operational gaps (no scheduled backups, console-only logs, no load test, no knowledge admin UI) and the blockers to hospital use. Indian source licensing: `docs/INDIAN_SOURCE_RESEARCH.md` (nothing ingested).
 * **Medicines with no US label**: the label corpus (`data/corpus_real`, 708 medicines) cannot quote medicines that have no DailyMed label: vaccines, immunoglobulins, antisera, ORS, and Indian-only medicines such as domperidone and carbimazole. They are refused as unknown. Covering them needs an Indian official source (CDSCO labels or the National Formulary of India) added through `data/knowledge_sources/` (DEC-086). The frozen FAISS index (2,204 chunks) is unchanged.
 
 ---
