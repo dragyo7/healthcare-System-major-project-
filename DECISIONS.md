@@ -2748,3 +2748,13 @@
 - **Ceilings (marked `ponytail:` in code)**: the blocklist is a short built-in list, not a breached-password corpus; the lockout is in memory and per process (lost on restart, not shared across servers).
 - **Alternatives rejected**: 12 characters (below NIST for password-only sign-in); composition rules (NIST says not to); a breached-password API call (outbound dependency from a clinical server).
 - **Results**: `node tests/unit/test_rate_limiter.js` (3 PASS, runs in CI); `node src/utils/passwordPolicy.js` self-check; `tests/integration/test_password_policy_and_lockout.js` 7/7. Two suites failed after the change only because their fixtures used short passwords (`test_full_system_multi_role_e2e.js`, `test_knowledge_management.js`); fixtures updated, then 20/20 and 81/81.
+
+### DEC-098: Problem-Statement Claims Measured or Reworded
+- **Date**: 2026-12-22
+- **Status**: **Implemented**.
+- **Context**: FINAL_GOAL.md stated "sub-15ms" screening (its only measurement, 12.59 ms, came from a deleted script) and that the system "eliminates" medical fabrication (no test can show that). PROJECT_STATUS.md said "8 verified DrugBank rules … SIDER adverse profiles".
+- **Decision**:
+  1. `evaluation/measure_screening_latency.py` times `screen_prescription` in process and over HTTP (200 runs × 4 cases) and writes `evaluation/results/screening_latency_<date>.json`. 2026-12-22 on the development laptop: in-process median 0.23–6.49 ms, p95 ≤ 8.31 ms; HTTP median 3.42–10.23 ms, p95 12.05–26.66 ms. So "under 15 ms" holds for the rules engine, not for every request end to end. The docs now state both.
+  2. "Eliminates unconstrained medical fabrication" → "reduces unsupported claims", with label quoting and the fail-closed verifier described as they work, and the missing leak-rate measurement marked TODO.
+  3. The rules are 8 interactions quoted from DailyMed labels (`provenance_status: VERIFIED` means the quote matches the label; `review_status: NOT_CLINICIAN_REVIEWED`), not DrugBank. `medication_side_effects.json` is empty, so SIDER is not used.
+- **Not changed**: dated reports under `audit_evidence/` keep their original wording as historical records and are superseded by this entry. `docs/frontend-spec/` uses "sub-15ms" as a UI requirement, which the in-process numbers meet.
