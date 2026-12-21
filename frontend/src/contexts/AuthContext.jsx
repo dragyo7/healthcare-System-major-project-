@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { authApi } from "../api/authApi";
 import { supabase, clearOAuthIntent } from "../lib/supabase";
+import { saveSession } from "../lib/nativeSession";
 
 const AuthContext = createContext();
 
@@ -140,6 +141,11 @@ export function AuthProvider({ children }) {
     setUser(null);
     return { success: true };
   };
+
+  // Every sign-in, sign-up and sign-out ends in setUser: mirror the session keys to native storage (Android)
+  useEffect(() => {
+    if (!loading) saveSession().catch(() => {});
+  }, [user, loading]);
 
   // api/client.js raises this when a signed-in request gets 401 (expired or invalid token).
   useEffect(() => {

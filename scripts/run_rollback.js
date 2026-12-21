@@ -69,7 +69,9 @@ async function main() {
         port: dbPort,
         waitForConnections: true,
         connectionLimit: 2,
-        multipleStatements: true
+        multipleStatements: true,
+        // mysql2 >= 3.26 fetches MySQL's RSA key only on opt-in; safe over loopback (no network path), remote needs TLS
+        allowPublicKeyRetrieval: ["localhost", "127.0.0.1", "::1"].includes(dbHost)
     });
 
     let connection;

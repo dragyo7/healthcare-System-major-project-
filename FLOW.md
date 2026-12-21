@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-094
+
+- `main.jsx` → `restoreSession()` (native only: Preferences → localStorage for missing session keys) → render → `AuthContext` reads localStorage as before; effect on `user` → `saveSession()` (localStorage → Preferences, removes cleared keys).
+- `src/config/db.js` pool and `scripts/run_*migrations.js`, `run_rollback.js`, `seed_disposable_test_db.js`: `allowPublicKeyRetrieval` only for localhost / 127.0.0.1 / ::1.
+
 ### 2026-12-22 — DEC-093
 
 - `api/client.js` `resilientFetch`: AbortController fires after `options.timeoutMs` (default 60 s; CDS 90 s; knowledge 10 min) → error "timed out after <timeoutMs/1000> seconds", `status 504`, `isTimeout` → CDS page error + Retry; patient assistant message + Retry.
