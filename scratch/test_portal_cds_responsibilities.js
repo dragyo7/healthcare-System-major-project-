@@ -540,9 +540,11 @@ async function runAudit() {
     // Express bridge service verifies FastAPI is configured on internal host 127.0.0.1:8000
     // and frontend Vite config proxies or connects only through Express :5000
     const fs = require("fs");
-    const doctorAppJs = fs.readFileSync("Portal Major P/Bhumi/Doctor portal/frontend/src/App.jsx", "utf8");
-    const hasDirectFastAPICall = doctorAppJs.includes(":8000") || doctorAppJs.includes("/cds/evaluate");
-    record(21, "Browser cannot directly call FastAPI", !hasDirectFastAPICall, `Direct :8000 in Doctor App.jsx: ${hasDirectFastAPICall}`);
+    // Scans the live web app (frontend/src); the old Doctor portal frontend was removed (DEC-081)
+    const srcFiles = [];
+    (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p) : /\.(jsx?|tsx?)$/.test(f) && srcFiles.push(p); } })("frontend/src");
+    const direct = srcFiles.filter(f => { const s = fs.readFileSync(f, "utf8"); return s.includes(":8000") || s.includes("/cds/evaluate"); });
+    record(21, "Browser cannot directly call FastAPI", direct.length === 0, `Files in frontend/src calling :8000 or /cds/evaluate: ${direct.length ? direct.join(", ") : "none"}`);
 
     // Test 22: PII does not cross the Express -> FastAPI boundary
     const cdsBridgeSrc = fs.readFileSync("Portal Major P/Bhumi/Doctor portal/backend/src/services/cdsBridgeService.js", "utf8");

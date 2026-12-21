@@ -435,6 +435,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-081
+
+- Every role uses the web app on 5173; the 5174 and 5175 portals and their CORS origins are gone. `start_demo.ps1` runs `scripts/start_platform.ps1`.
+- Removed modules had no callers: `prescription_module/`, `drug_module/api.py`, `drug_module/side_effect_engine.py`.
+
 ### 2026-12-21 — DEC-080
 
 - `frontend/src` holds only code reachable from `main.jsx` (66 files). No route or call path changed.
