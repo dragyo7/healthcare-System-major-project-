@@ -240,7 +240,7 @@ Last run 2026-12-21: 17/17 suites passed (the knowledge suite needs `OPERATOR_SE
 
 * [`FINAL_GOAL.md`](file:///E:/Major%20Project%20Code/FINAL_GOAL.md): Authoritative product completion contract & acceptance criteria.
 * [`PROJECT_STATUS.md`](file:///E:/Major%20Project%20Code/PROJECT_STATUS.md): Living reality snapshot (verified vs reported functionality, test results).
-* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-013).
+* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-093 as of 2026-12-22).
 * [`FLOW.md`](file:///E:/Major%20Project%20Code/FLOW.md): Function-by-function execution and data-flow map.
 * [`docs/CURRENT_STATE.md`](file:///E:/Major%20Project%20Code/docs/CURRENT_STATE.md): Canonical state inventory and subsystem architecture.
 * [`docs/DO_NOT_BREAK.md`](file:///E:/Major%20Project%20Code/docs/DO_NOT_BREAK.md): Non-negotiable architectural invariants & freeze rules.

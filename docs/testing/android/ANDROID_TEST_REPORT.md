@@ -31,6 +31,7 @@ Status: **VERIFIED** = done on the device and the result checked; **FAILED**; **
 | Pharmacist sign-in | VERIFIED (after approval; refused while pending) | 05-pharmacist/02–04 |
 | Logout | VERIFIED | 04 |
 | Session after background/resume, force-stop/relaunch, kill right after login | VERIFIED — the DEC-088 session-loss defect did not reproduce | 05–07 |
+| Session after WebView storage is wiped (DEC-094) | VERIFIED — Local Storage deleted on disk, relaunch stays on `/doctor`; control with native Preferences also deleted lands on `/login`; sign-out clears the native copy | `01-authentication/10`, `logs/18_session_survives_storage_loss.log` |
 | Expired and tampered tokens return to sign-in | VERIFIED (no "session expired" message is shown) | 08, 09 |
 | Patient signup and first login | VERIFIED | 10–12 |
 | Password reset | VERIFIED after fix 1 (the link was missing) | 13–15 |

@@ -1,0 +1,515 @@
+[22:15:22] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[22:15:25] tap "" -> INPUT "you@example.com" at 540,1521
+[22:15:26] type "doctor@gmail.com"
+[22:15:29] tap "" -> INPUT "••••••••" at 540,890
+[22:15:30] type "doctor123"
+[22:15:31] key 4
+[22:15:34] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[22:15:37] after doctor sign-in: /doctor
+[22:15:45] control, WebView and native copies wiped: /login
+[22:15:47] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[22:15:50] tap "" -> INPUT "you@example.com" at 540,1521
+[22:15:52] type "doctor@gmail.com"
+[22:15:54] tap "" -> INPUT "••••••••" at 540,890
+[22:15:55] type "doctor123"
+[22:15:56] key 4
+[22:16:00] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[22:16:02] after doctor sign-in: /doctor
+[22:16:04] native Preferences keys after sign-in: name="doctor" name="cdss_user" name="cdss_role" name="cdss_token" name="token"
+[22:16:10] WebView copy wiped, native kept: /doctor
+[22:16:10] screenshot 01-authentication\10_session_restored_after_storage_wipe.png
+[22:16:18] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[22:16:19] after sign-out: /login
+[22:16:20] native Preferences after sign-out: (none)
+
+WEBVIEW CONSOLE:
+startGroupCollapsed: %cnative %cPreferences.get (#19374095) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374095) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"[REDACTED-test-session-token]"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#19374096) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374096) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"doctor"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#19374097) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374097) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"{\"user_id\":1,\"doctor_id\":1,\"name\":\"Dr. Rahul Sharma\",\"email\":\"doctor@gmail.com\",\"role\":\"doctor\",\"specialization\":\"Cardiology\",\"qualification\":\"MD, DM (Cardiology)\",\"license_number\":\"MCI-2015-8921\",\"token\":\"[REDACTED-test-session-token]
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#19374098) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374098) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"[REDACTED-test-session-token]"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#19374099) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374099) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"{\"user_id\":1,\"doctor_id\":1,\"name\":\"Dr. Rahul Sharma\",\"email\":\"doctor@gmail.com\",\"role\":\"doctor\",\"specialization\":\"Cardiology\",\"qualification\":\"MD, DM (Cardiology)\",\"license_number\":\"MCI-2015-8921\"}"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#19374100) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374100) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#19374101) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374101) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#19374102) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#19374102) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374103) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374104) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374105) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374106) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374107) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374108) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374109) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374110) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374103) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374104) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374105) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374106) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374107) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374108) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374109) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374110) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374111) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374112) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374113) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374114) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374115) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374116) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374117) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374118) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374111) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374112) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374113) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374114) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374115) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374116) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374117) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374118) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+startGroupCollapsed: %cnative %cPreferences.set (#19374119) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374120) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374121) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374122) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#19374123) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374124) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374125) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#19374126) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+startGroupCollapsed: %cresult %cPreferences.set (#19374119) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374120) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374121) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374122) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#19374123) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374124) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374125) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#19374126) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+error: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+startGroupCollapsed: %cnative %cPreferences.get (#43536290) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536290) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#43536291) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536291) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#43536292) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536292) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#43536293) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536293) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#43536294) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536294) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#43536295) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536295) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#43536296) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536296) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#43536297) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#43536297) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536298) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536299) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536300) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536301) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536302) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536303) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536304) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536305) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536298) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536299) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536300) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536301) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536302) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536303) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536304) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536305) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+startGroupCollapsed: %cnative %cPreferences.set (#43536306) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#43536307) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#43536308) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#43536309) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#43536310) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536311) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536312) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#43536313) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#43536306) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#43536307) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#43536308) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#43536309) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#43536310) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536311) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536312) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#43536313) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+error: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+startGroupCollapsed: %cnative %cPreferences.get (#129543845) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543845) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"[REDACTED-test-session-token]"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#129543846) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543846) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"doctor"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#129543847) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543847) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"{\"user_id\":1,\"doctor_id\":1,\"name\":\"Dr. Rahul Sharma\",\"email\":\"doctor@gmail.com\",\"role\":\"doctor\",\"specialization\":\"Cardiology\",\"qualification\":\"MD, DM (Cardiology)\",\"license_number\":\"MCI-2015-8921\",\"token\":\"[REDACTED-test-session-token]
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#129543848) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543848) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"[REDACTED-test-session-token]"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#129543849) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543849) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":"{\"user_id\":1,\"doctor_id\":1,\"name\":\"Dr. Rahul Sharma\",\"email\":\"doctor@gmail.com\",\"role\":\"doctor\",\"specialization\":\"Cardiology\",\"qualification\":\"MD, DM (Cardiology)\",\"license_number\":\"MCI-2015-8921\"}"}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#129543850) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543850) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#129543851) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543851) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.get (#129543852) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.get (#129543852) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: {"value":null}
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#129543853) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#129543854) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#129543855) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#129543856) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.set (#129543857) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543858) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543859) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543860) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#129543853) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#129543854) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#129543855) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#129543856) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.set (#129543857) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543858) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543859) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543860) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+startGroupCollapsed: %cnative %cPreferences.remove (#129543861) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543862) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543863) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543864) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543865) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543866) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543867) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cnative %cPreferences.remove (#129543868) font-weight: lighter; color: gray font-weight: bold; color: #000
+dir: Object
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543861) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543862) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543863) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543864) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543865) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543866) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543867) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd
+startGroupCollapsed: %cresult %cPreferences.remove (#129543868) font-style: italic; font-weight: lighter; color: gray font-style: italic; font-weight: bold; color: #444
+dir: 
+endGroup: console.groupEnd

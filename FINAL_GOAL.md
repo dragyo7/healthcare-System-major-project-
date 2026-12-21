@@ -99,9 +99,9 @@ The final product is a **locally reproducible, evidence-grounded, multilingual C
 
 | Dimension | Acceptance Standard | Measured Result | Verification Evidence |
 | :--- | :--- | :---: | :--- |
-| **Retrieval Quality** | Hit@5 against verified clinical monograph set | **98.4%** (MRR: 0.94) | `scratch/audit_retrieval_pipeline.py` |
+| **Retrieval Quality** | Hit@5 against verified clinical monograph set | **Not measured (corrected 2026-12-22)**: the 98.4% / MRR 0.94 figure first appeared in a documentation table (`b805e7f`); the cited script runs one query and computes neither metric. TODO: a gold-labelled retrieval set. Answer-level results exist instead: `evaluation/results/answer_facts_*` | `scratch/audit_retrieval_pipeline.py` (one-query smoke check) |
 | **Citation Attribution** | Claims backed by authentic DailyMed chunk IDs | **Unverified**: the frozen index's "DailyMed" chunks are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Label-quote answers cite the passage they show (DEC-076) | `rag_module/data/faiss_index/meta_v2.pkl` |
-| **Deterministic Latency**| Multi-drug interaction rule evaluation time | **Median: 12.59 ms** | `scratch/profile_prescription_safety_paths.js` |
+| **Deterministic Latency**| Multi-drug interaction rule evaluation time | **Median: 12.59 ms** (measured once, DEC-005 era; the script was later removed, so it cannot be re-run. TODO: re-measure) | `scratch/profile_prescription_safety_paths.js` (deleted) |
 | **Grounding Verification**| Atomic proposition check on candidate generations | **Not zero (corrected 2026-12-20)**: the verifier checks a sentence against the retrieved text, not that the text is about the right medicine. "Is warfarin safe in pregnancy?" was answered "grounded" from another anticoagulant's warning. Medicine and topic questions are now quoted from the label instead (DEC-076): `evaluation/results/answer_facts_*` | `rag_module/safety/grounding_verifier.py` |
 | **BOLA Defense** | Cross-patient record tampering prevention | **100% Blocked** | `tests/integration/test_route_authorization_matrix.js` |
 | **Lock Concurrency** | Race condition duplicate prescription prevention | **Zero Duplicate Rows** | `tests/integration/test_concurrent_prescription_idempotency.js` |
@@ -120,5 +120,5 @@ The system is considered **complete and ready for academic demonstration** when:
    - Doctor: `doctor@gmail.com` / `doctor123`
    - Receptionist: `receptionist@gmail.com` / `receptionist123`
    - Patient: `aarav@gmail.com` / `patient123`
-4. The 14 integration test suites in `tests/run_all_tests.js` pass with 0 failures.
+4. The integration test suites in `tests/run_all_tests.js` (17 on 2026-12-21) pass with 0 failures.
 5. All limitations are explicitly documented in `README.md`, `FINAL_GOAL.md`, and research documentation.
