@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { patientApi } from "../../api/patientApi";
 import { authApi } from "../../api/authApi";

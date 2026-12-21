@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
-import { Search, User, FileText, Pill, AlertTriangle, Sparkles, ArrowLeft, Calendar, Activity, ShieldCheck, Heart } from "lucide-react";
+import { Search, User, FileText, Pill, AlertTriangle, Sparkles, ArrowLeft, Activity } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 
@@ -13,7 +13,6 @@ export default function DoctorPatients() {
   const [selectedPatientId, setSelectedPatientId] = useState(null);
   const [dossier, setDossier] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [dossierLoading, setDossierLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -59,7 +58,6 @@ export default function DoctorPatients() {
         setDossier(null);
         return;
       }
-      setDossierLoading(true);
       try {
         const details = await doctorApi.getPatientDetails(selectedPatientId);
         if (!isCancelled) {
@@ -68,10 +66,6 @@ export default function DoctorPatients() {
       } catch (err) {
         if (!isCancelled) {
           setError(`Failed to load patient dossier: ${err.message}`);
-        }
-      } finally {
-        if (!isCancelled) {
-          setDossierLoading(false);
         }
       }
     }
@@ -107,7 +101,6 @@ export default function DoctorPatients() {
     const symptoms = dossier.symptoms || [];
     const history = dossier.medical_history || [];
     const prescriptions = dossier.prescriptions || [];
-    const reports = dossier.reports || [];
     const discharge = dossier.discharge || null;
 
     return (

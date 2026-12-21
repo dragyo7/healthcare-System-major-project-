@@ -1,18 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import {
-  KeyRound,
-  Lock,
-  Eye,
-  EyeOff,
-  Globe,
-  Sun,
-  Moon,
-  CheckCircle2,
-  AlertCircle,
-  ShieldCheck,
-  ArrowRight
-} from "lucide-react";
+import { KeyRound, Lock, Globe, Sun, Moon, CheckCircle2, AlertCircle, ShieldCheck } from "lucide-react";
 import { authApi } from "../../api/authApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { useTheme } from "../../contexts/ThemeContext";

@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { formatDoctorName } from "../../utils/formatters";
-import { User, Mail, Shield, Award, Phone, Clock, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Mail, Shield, Award, Clock, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 export default function DoctorProfile() {
   const { user } = useAuth();

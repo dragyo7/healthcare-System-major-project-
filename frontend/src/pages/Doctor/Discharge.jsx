@@ -1,18 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import {
-  FileText,
-  User,
-  Calendar,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Send,
-  Loader2,
-  ShieldAlert,
-  Info,
-} from "lucide-react";
+import { FileText, Calendar, AlertTriangle, CheckCircle2, Send, Loader2, ShieldAlert, Info } from "lucide-react";
 
 export default function DoctorDischarge() {
   const { t } = useLanguage();

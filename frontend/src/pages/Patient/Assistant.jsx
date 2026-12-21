@@ -1,26 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import { patientApi } from "../../api/patientApi";
-import {
-  Bot,
-  User,
-  Send,
-  Loader2,
-  AlertTriangle,
-  ShieldCheck,
-  ShieldAlert,
-  BookOpen,
-  Globe,
-  Sparkles,
-  Info,
-  CheckCircle2,
-  AlertOctagon,
-  Database,
-} from "lucide-react";
+import { Bot, User, Send, Loader2, AlertTriangle, ShieldAlert, BookOpen, Globe, Sparkles, CheckCircle2, AlertOctagon, Database } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function PatientAssistant() {
-  const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
+  const { language: globalLanguage } = useLanguage();
   const [language, setLanguage] = useState(globalLanguage && globalLanguage !== "en" ? globalLanguage : "auto");
   const [corpusTarget, setCorpusTarget] = useState(() => {
     // Corpus choice is a developer option; production always uses the default index.

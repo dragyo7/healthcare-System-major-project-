@@ -96,7 +96,7 @@ export function clearOAuthIntent() {
   try {
     sessionStorage.removeItem(OAUTH_INTENT_KEY);
     sessionStorage.removeItem(OAUTH_ACTIVATION_TOKEN_KEY);
-  } catch (_) {}
+  } catch {}
 }
 
 export function consumeOAuthIntent() {

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Calendar, Clock, Plus, CheckCircle2, XCircle, Trash2, User, Filter, ChevronLeft, ChevronRight, Eye, Video, AlertCircle, Info, ShieldCheck, X } from "lucide-react";
+import { Calendar, Clock, Plus, CheckCircle2, XCircle, Trash2, Filter, ChevronLeft, ChevronRight, Eye, Video, AlertCircle, Info, X } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import TelehealthRoom from "../../components/TelehealthRoom";
 import { useLanguage } from "../../contexts/LanguageContext";

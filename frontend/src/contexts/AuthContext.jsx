@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { authApi } from "../api/authApi";
 import { supabase, clearOAuthIntent } from "../lib/supabase";
 
@@ -59,10 +59,10 @@ export function AuthProvider({ children }) {
       // Auto-detect role
       try {
         result = await authApi.loginDoctor(email, password);
-      } catch (docErr) {
+      } catch {
         try {
           result = await authApi.loginReceptionist(email, password);
-        } catch (recErr) {
+        } catch {
           result = await authApi.loginPatient(email, password);
         }
       }
@@ -134,7 +134,7 @@ export function AuthProvider({ children }) {
     clearOAuthIntent();
     try {
       await supabase.auth.signOut({ scope: "local" });
-    } catch (_) {}
+    } catch {}
     setUser(null);
     return { success: true };
   };
@@ -212,7 +212,7 @@ export function AuthProvider({ children }) {
     });
   };
 
-  const updatePassword = async (newPassword) => {
+  const updatePassword = async () => {
     // In this on-premises clinical architecture, credential modifications are governed by institutional admin verification
     return {
       error: new Error("Institutional Security Policy: Direct password resets are disabled in this prototype. Please contact the hospital administrator or front desk to re-issue credentials.")

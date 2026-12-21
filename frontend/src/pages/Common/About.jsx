@@ -1,27 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import {
-  ShieldCheck,
-  Activity,
-  BookOpen,
-  AlertTriangle,
-  Lock,
-  FileText,
-  Users,
-  Scale,
-  HeartHandshake,
-  ArrowLeft,
-  ExternalLink,
-  Info,
-  CheckCircle2,
-  FileCheck2,
-  Eye,
-  Mail,
-  HelpCircle,
-  Database,
-  Cpu,
-  PhoneCall
-} from "lucide-react";
+import { ShieldCheck, BookOpen, AlertTriangle, Lock, Users, Scale, ArrowLeft, ExternalLink, Info, CheckCircle2, FileCheck2, Mail, PhoneCall } from "lucide-react";
 import Button from "../../components/ui/Button";
 import Card from "../../components/shared/Card";
 

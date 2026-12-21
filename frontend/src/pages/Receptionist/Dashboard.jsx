@@ -1,20 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { formatDoctorName } from "../../utils/formatters";
-import {
-  Users,
-  Calendar,
-  Activity,
-  UserPlus,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowRight,
-  Shield,
-  Loader2,
-} from "lucide-react";
+import { Users, Calendar, Activity, UserPlus, Clock, AlertTriangle, ArrowRight, Loader2 } from "lucide-react";
 
 export default function ReceptionistDashboard() {
   const { t } = useLanguage();

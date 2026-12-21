@@ -1,21 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { patientApi } from "../../api/patientApi";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { formatDoctorName } from "../../utils/formatters";
-import {
-  FileText,
-  Calendar,
-  Pill,
-  Bot,
-  AlertTriangle,
-  ArrowRight,
-  Clock,
-  ShieldAlert,
-  Loader2,
-  CheckCircle2,
-} from "lucide-react";
+import { FileText, Calendar, Pill, Bot, AlertTriangle, ArrowRight, Clock, ShieldAlert, Loader2 } from "lucide-react";
 
 export default function PatientDashboard() {
   const { user } = useAuth();

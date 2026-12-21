@@ -435,6 +435,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-080
+
+- `frontend/src` holds only code reachable from `main.jsx` (66 files). No route or call path changed.
+
 ### 2026-12-20 — DEC-079
 
 - Receptionist intake (`frontend/src/pages/Receptionist/Patients.jsx`) -> `POST /api/receptionist/patients` without a password -> `account_status: activation_pending` and, in development, `activation_token` -> the page shows `<web app origin>/activate?token=...`. With a password the account is active, as before.

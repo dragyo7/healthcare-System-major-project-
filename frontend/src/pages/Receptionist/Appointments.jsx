@@ -1,19 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { formatDoctorName } from "../../utils/formatters";
-import {
-  Calendar,
-  Clock,
-  User,
-  Plus,
-  CheckCircle2,
-  XCircle,
-  AlertTriangle,
-  X,
-  Loader2,
-  Filter,
-} from "lucide-react";
+import { Calendar, Plus, AlertTriangle, X, Loader2, Filter } from "lucide-react";
 
 const formatDateSafe = (dStr) => {
   if (!dStr) return "";

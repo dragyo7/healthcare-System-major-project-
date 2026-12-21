@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { LogOut, Sun, Moon, Menu, X, Shield, Sparkles, Globe } from "lucide-react";
+import { LogOut, Sun, Moon, Menu, X, Shield, Globe } from "lucide-react";
 import { DOCTOR_NAV, PATIENT_NAV, RECEPTIONIST_NAV } from "../constants/navigation";
 import { useAuth } from "../contexts/AuthContext";
 import { useLanguage } from "../contexts/LanguageContext";

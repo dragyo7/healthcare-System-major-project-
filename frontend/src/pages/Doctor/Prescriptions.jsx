@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { Pill, Plus, Trash2, ShieldCheck, ShieldAlert, AlertTriangle, FileText, Upload, CheckCircle2, ArrowRight, Download, Camera, RefreshCw, Loader2 } from "lucide-react";
+import { Pill, Plus, Trash2, ShieldCheck, ShieldAlert, AlertTriangle, FileText, Upload, CheckCircle2, ArrowRight, Download, Camera, Loader2 } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { APP_CONFIG } from "../../config/appConfig";
@@ -15,7 +15,6 @@ export default function DoctorPrescriptions() {
   const { t } = useLanguage();
 
   const [activeTab, setActiveTab] = useState("direct"); // "direct" | "assistant" | "ocr" | "history"
-  const [patients, setPatients] = useState([]);
   const [selectedPatientId, setSelectedPatientId] = useState(1);
   const [selectedPatientName, setSelectedPatientName] = useState("Patient");
   const [patientAllergies, setPatientAllergies] = useState([]);
@@ -33,7 +32,6 @@ export default function DoctorPrescriptions() {
 
   // Safety Screening & Dialogue state
   const [safetyChecking, setSafetyChecking] = useState(false);
-  const [safetyFindings, setSafetyFindings] = useState([]);
   const [safetyPassed, setSafetyPassed] = useState(false);
   const [safetyData, setSafetyData] = useState(null);
   const [isSafetyModalOpen, setIsSafetyModalOpen] = useState(false);
@@ -66,7 +64,6 @@ export default function DoctorPrescriptions() {
     async function init() {
       try {
         const list = await doctorApi.getPatients();
-        setPatients(list);
 
         const params = new URLSearchParams(location.search);
         const urlPatientId = params.get("patient_id");
@@ -130,7 +127,6 @@ export default function DoctorPrescriptions() {
       // Invalidate safety checks when patient changes
       setSafetyPassed(false);
       setStaleAnalysis(true);
-      setSafetyFindings([]);
       setSafetyData(null);
       setSafetyOverrideReason("");
     } catch (err) {
@@ -223,7 +219,6 @@ export default function DoctorPrescriptions() {
       });
 
       setSafetyData(res);
-      setSafetyFindings(res.safety_findings || []);
       setIsSafetyModalOpen(true);
     } catch (err) {
       setError(err?.message || "Safety analysis failed. Please check network.");
@@ -404,7 +399,7 @@ export default function DoctorPrescriptions() {
       } else {
         setError("Could not extract structured medicines. Please enter them directly.");
       }
-    } catch (err) {
+    } catch {
       setError("Failed to parse prescription text.");
     } finally {
       setAssistantLoading(false);
@@ -551,7 +546,6 @@ export default function DoctorPrescriptions() {
             setSelectedPatientId(pId);
             setSafetyPassed(false);
             setStaleAnalysis(true);
-            setSafetyFindings([]);
             setSafetyData(null);
             setSafetyOverrideReason("");
             if (pId) {

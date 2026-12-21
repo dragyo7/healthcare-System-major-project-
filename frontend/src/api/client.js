@@ -83,7 +83,7 @@ export async function resilientFetch(endpoint, options = {}) {
       const text = await res.text().catch(() => "");
       try {
         data = JSON.parse(text);
-      } catch (_) {
+      } catch {
         data = { message: text || `HTTP ${res.status}` };
       }
     }

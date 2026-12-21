@@ -1,24 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Mail,
-  Lock,
-  User,
-  Phone,
-  Eye,
-  EyeOff,
-  Globe,
-  Sun,
-  Moon,
-  CheckCircle2,
-  AlertCircle,
-  ShieldCheck,
-  Stethoscope,
-  ClipboardList,
-  GraduationCap,
-  Award,
-  FileBadge
-} from "lucide-react";
+import { Mail, Lock, User, Phone, Globe, Sun, Moon, CheckCircle2, AlertCircle, GraduationCap, Award, FileBadge } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { useTheme } from "../../contexts/ThemeContext";
@@ -38,7 +20,7 @@ export default function Signup() {
   const [licenseNumber, setLicenseNumber] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const showPassword = false;
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);

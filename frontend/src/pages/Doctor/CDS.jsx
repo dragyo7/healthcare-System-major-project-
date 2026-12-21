@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import { Sparkles, User, AlertTriangle, ShieldCheck, Pill, ArrowRight, Send, CheckCircle2, AlertOctagon, BookOpen, Globe2, Database } from "lucide-react";
+import { Sparkles, User, AlertTriangle, ShieldCheck, Pill, ArrowRight, Send, AlertOctagon, BookOpen, Globe2, Database } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { APP_CONFIG } from "../../config/appConfig";
@@ -9,7 +9,7 @@ import { APP_CONFIG } from "../../config/appConfig";
 export default function DoctorCDS() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
+  const { language: globalLanguage } = useLanguage();
 
   const [patients, setPatients] = useState([]);
   const [selectedPatientId, setSelectedPatientId] = useState(1);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   ShieldAlert,
   AlertTriangle,
@@ -60,7 +60,6 @@ export default function SafetyAnalysisModal({
     unchecked_pairs = [],
     duplicate_ingredients = [],
     candidate_alternatives = [],
-    evaluated_drugs = [],
     unindexed_drugs = [],
     candidate_medications = [],
     existing_active_medications = [],

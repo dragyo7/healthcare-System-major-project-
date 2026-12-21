@@ -1,15 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { patientApi } from "../../api/patientApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import {
-  Activity,
-  HeartPulse,
-  FileCheck,
-  AlertTriangle,
-  Loader2,
-  Calendar,
-  CheckCircle2,
-} from "lucide-react";
+import { Activity, HeartPulse, FileCheck, AlertTriangle, Loader2, Calendar } from "lucide-react";
 
 export default function PatientMedicalHistory() {
   const { t } = useLanguage();

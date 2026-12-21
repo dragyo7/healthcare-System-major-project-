@@ -1,22 +1,5 @@
-import React, { useState, useEffect } from "react";
-import {
-  Calendar,
-  Clock,
-  User,
-  Stethoscope,
-  Building,
-  PlusCircle,
-  XCircle,
-  AlertCircle,
-  CheckCircle2,
-  Search,
-  Filter,
-  Loader2,
-  Video,
-  Info,
-  ShieldCheck,
-  X,
-} from "lucide-react";
+import { useState, useEffect } from "react";
+import { Calendar, Clock, User, Stethoscope, Building, PlusCircle, XCircle, AlertCircle, CheckCircle2, Search, Filter, Loader2, Video, Info, X } from "lucide-react";
 import { patientApi } from "../../api/patientApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { formatDoctorName } from "../../utils/formatters";
@@ -51,7 +34,6 @@ export default function PatientAppointments() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Cancellation State
-  const [cancellingId, setCancellingId] = useState(null);
   const [cancelReason, setCancelReason] = useState("");
 
   const loadData = async () => {
@@ -118,7 +100,6 @@ export default function PatientAppointments() {
     try {
       await patientApi.cancelAppointment(appointmentId, cancelReason || "Cancelled by patient");
       setSuccess("Appointment successfully cancelled.");
-      setCancellingId(null);
       setCancelReason("");
       await loadData();
     } catch (err) {

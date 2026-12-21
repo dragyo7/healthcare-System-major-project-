@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Users, Calendar, AlertCircle, Sparkles, Pill, FileText, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { Users, Calendar, AlertCircle, Sparkles, Pill, ArrowRight, Clock } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";

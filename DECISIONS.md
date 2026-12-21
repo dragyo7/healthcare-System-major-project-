@@ -2497,3 +2497,15 @@
 - **Not changed**: 170 unused imports and variables, and React-compiler style warnings (`set-state-in-effect`), remain: dead code is listed, not deleted, until the owner decides. ESLint now reports 215 problems, none of them undefined variables.
 - **Open, owner's decision**: the app has three names: "CareUnity" (login page), "CDSS Healthcare" (header), "MedAI Platform" (`appConfig.appName`).
 - **Verification**: in the browser, a patient registered without a password, opened the link, set a password and signed in; a Hindi question in the patient assistant got a Hindi frame; the patient dashboard listed no past visits. `npx vite build` succeeds and the built files contain neither the corpus picker nor the quick-login buttons. `node tests/run_all_tests.js` on `rag_healthcare_test`: 16/16.
+
+### DEC-080: Remove Unreachable Frontend Code, Unused Imports and Unused Packages
+- **Date**: 2026-12-21
+- **Status**: **Implemented; build and lint checked**
+- **Context**: RECTIFICATION_LIST items 11 and 15 (the frontend part). The owner approved deleting them on 2026-12-21. 52 of 118 files under `frontend/src` could not be reached from `src/main.jsx`, including `CDSAssistant.jsx`, `DrugChecker.jsx`, `ragApi.js` and all of `services/mock/`. ESLint reported 133 unused imports and variables. 11 dependencies were imported nowhere.
+- **Decision**:
+  - Delete the 52 unreachable files. Reachability was computed by following every static and dynamic import from `src/main.jsx`; no test, script or Android file used them except one check (below).
+  - Remove the 110 unused import specifiers, drop 11 unused `catch` bindings (`catch {`), and remove write-only state (`patients`, `safetyFindings`, `dossierLoading`, `cancellingId`, `evaluated_drugs`, `reports`).
+  - Uninstall `@tanstack/react-query`, `axios`, `date-fns`, `react-dropzone`, `react-hook-form`, `react-hot-toast`, `react-icons`, `react-webcam`, `recharts`, `zod` and `@tailwindcss/typography`. `@capacitor/android` stays: `android/capacitor.settings.gradle` builds it from `node_modules`.
+  - `scratch/test_supabase_security_and_deployment.js` check 2.5 read the deleted `authService.js`. It now checks the live path: self sign-up posts to the patient-only endpoint, and section 3 of the same test already checks that the server refuses role escalation.
+- **Not changed**: the `prose` classes in `CDS.jsx` and `Assistant.jsx` never had an effect, because the typography plugin was installed but not registered; removing it changes nothing on screen. ESLint still reports 34 problems: 19 `set-state-in-effect`, 5 `exhaustive-deps`, 5 `no-empty`, 4 `only-export-components`, 1 `no-useless-assignment`. None are unused or undefined variables.
+- **Verification**: `npx vite build` succeeds; `npx eslint src` reports 0 `no-unused-vars` and 0 `no-undef`; the reachability script reports 0 of 66 files unreachable.

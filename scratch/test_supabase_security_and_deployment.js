@@ -99,10 +99,11 @@ async function run() {
   assert(authContextContent.includes("sbUser.app_metadata?.role"), "2.3 AuthContext validates server-assigned app_metadata");
   assert(authContextContent.includes("role = (serverAssignedRole === \"doctor\" || serverAssignedRole === \"receptionist\")"), "2.4 Privileged roles require server assignment; unverified users default to patient");
 
-  // Verify authService.js sanitization
-  const authServicePath = path.resolve(__dirname, '../frontend/src/services/auth/authService.js');
-  const authServiceContent = fs.readFileSync(authServicePath, 'utf8');
-  assert(authServiceContent.includes('role === "doctor" ? "patient" : (role || "patient")'), "2.5 authService.signUp sanitizes client role to prevent self-promoted doctor registration");
+  // Verify the live self sign-up path only reaches the patient-only endpoint
+  // (the old authService.js was unreachable and was removed, DEC-080)
+  const authApiPath = path.resolve(__dirname, '../frontend/src/api/authApi.js');
+  const authApiContent = fs.readFileSync(authApiPath, 'utf8');
+  assert(/signupPatient:[\s\S]{0,80}"\/auth\/patient\/signup"/.test(authApiContent), "2.5 Self sign-up posts to the patient-only endpoint; the server assigns the role");
 
   // ========================================================================
   // Section 3: Server-Side Registration Anti-Escalation (Express Gateway)

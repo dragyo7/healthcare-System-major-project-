@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Room, RoomEvent, createLocalTracks } from "livekit-client";
-import { Video, Mic, MicOff, VideoOff, PhoneOff, AlertCircle, ShieldCheck, Users } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Room, RoomEvent } from "livekit-client";
+import { Video, Mic, MicOff, VideoOff, PhoneOff, AlertCircle, Users } from "lucide-react";
 
 export default function TelehealthRoom({
   token,
@@ -64,7 +64,7 @@ export default function TelehealthRoom({
           setRemoteParticipants((prev) => prev.filter((p) => p.identity !== participant.identity));
         });
 
-        room.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
+        room.on(RoomEvent.TrackSubscribed, (track) => {
           if (!isMounted) return;
           if (track.kind === "video" && remoteVideoRef.current) {
             track.attach(remoteVideoRef.current);

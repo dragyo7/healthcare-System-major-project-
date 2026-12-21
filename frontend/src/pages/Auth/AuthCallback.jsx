@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { supabase, consumeOAuthIntent } from "../../lib/supabase";
@@ -35,7 +35,7 @@ export default function AuthCallback() {
       if (oauthError) {
         try {
           await supabase.auth.signOut({ scope: "local" });
-        } catch (_) {}
+        } catch {}
         setStatus("error");
         setMessage(oauthErrorDesc || `Google authentication was cancelled or rejected (${oauthError}).`);
         return;
@@ -72,7 +72,7 @@ export default function AuthCallback() {
           await authApi.linkSupabaseGoogle(session.access_token);
           try {
             await supabase.auth.signOut({ scope: "local" });
-          } catch (_) {}
+          } catch {}
           setStatus("success");
           setMessage("Google account linked to your patient profile. Redirecting...");
           setTimeout(() => navigate("/patient/profile?google_linked=true", { replace: true }), 500);
@@ -86,7 +86,7 @@ export default function AuthCallback() {
       } catch (err) {
         try {
           await supabase.auth.signOut({ scope: "local" });
-        } catch (_) {}
+        } catch {}
         setStatus("error");
         setMessage(err?.message || "Unable to complete Google sign-in.");
       }

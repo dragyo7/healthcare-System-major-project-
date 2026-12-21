@@ -1,22 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import {
-  Users,
-  Search,
-  UserPlus,
-  Mail,
-  Phone,
-  Calendar,
-  Heart,
-  Copy,
-  ExternalLink,
-  CheckCircle2,
-  AlertTriangle,
-  X,
-  Loader2,
-  ShieldCheck,
-} from "lucide-react";
+import { Users, Search, UserPlus, Copy, CheckCircle2, AlertTriangle, X, Loader2 } from "lucide-react";
 
 export default function ReceptionistPatients() {
   const { t } = useLanguage();
