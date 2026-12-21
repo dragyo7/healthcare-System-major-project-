@@ -100,3 +100,10 @@ backups/
 data/knowledge_drafts/
 data/knowledge_staging/
 data/knowledge_versions/
+
+# Service logs written by scripts/start_platform.ps1 (DEC-100)
+logs/
+
+# Written by scripts/ci_integration.sh
+ci_backend.log
+ci_suite.log

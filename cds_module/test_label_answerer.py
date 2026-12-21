@@ -126,3 +126,9 @@ def test_own_name_beats_another_topics_other_name():
     a = LabelAnswerer(chunks, FirstK())
     assert a.find_entities("How is typhoid fever spread?")[0] == [("topic", "Typhoid Fever")]
     assert a.find_entities("what about salmonella infections")[0] == [("topic", "Salmonella Infections")]
+
+
+def test_routes_question_wording_to_the_asked_section():
+    # Found by evaluation/run_retrieval_eval.py (DEC-100): these fell through to Indications or Patient Counseling.
+    assert A.sections_for("What is the most serious warning on the Rivaroxaban label?", "drug")[0][0] == "Boxed Warning"
+    assert A.sections_for("Why would a doctor prescribe Finasteride?", "drug")[0] == ["Indications & Usage"]

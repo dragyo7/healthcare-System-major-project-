@@ -32,7 +32,9 @@ async function main() {
         user: process.env.DB_USER || "root",
         password: process.env.DB_PASSWORD || "",
         port: Number(process.env.DB_PORT) || 3306,
-        multipleStatements: true
+        multipleStatements: true,
+        // Same rule as seed_disposable_test_db.js: a fresh server has no cached root login yet (CI, DEC-100)
+        allowPublicKeyRetrieval: ["localhost", "127.0.0.1", "::1"].includes(process.env.DB_HOST || "localhost")
     });
 
     try {
@@ -109,7 +111,8 @@ async function main() {
         port: testConfig.port,
         user: testConfig.user,
         password: testConfig.password,
-        database: testConfig.database
+        database: testConfig.database,
+        allowPublicKeyRetrieval: ["localhost", "127.0.0.1", "::1"].includes(testConfig.host)
     });
 
     try {

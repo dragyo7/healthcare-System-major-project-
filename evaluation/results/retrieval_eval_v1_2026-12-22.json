@@ -6354,7 +6354,11 @@
   },
   "over_abstention": 0.0,
   "leak_rate_on_unanswerable": 0.0,
+  "answered_by_pipeline": {
+   "label_quote": 39
+  },
   "answered_citing_asked_medicine": "39/39",
+  "answered_citing_gold_section": "34/39",
   "by_language": {
    "en": "30/30 answered",
    "gu": "3/3 answered",
@@ -6367,393 +6371,491 @@
    "id": "d001",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d002",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": false,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d003",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d004",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d005",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d006",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d007",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d008",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d009",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d010",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d011",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": false,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d012",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d013",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d014",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d015",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d016",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d017",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d018",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d019",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d020",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d021",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": false,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d022",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d023",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d024",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d025",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d026",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": false,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d027",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d028",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d029",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d030",
    "language": "en",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d031",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d032",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d033",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d034",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d035",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d036",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d037",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d038",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d039",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d040",
    "language": "en",
    "expected": "ABSTAIN",
+   "cites_gold_section": null,
    "got": "ABSTAIN",
    "cites_asked_medicine": null,
-   "verification_status": "abstained_policy"
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d041",
    "language": "hi",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d042",
    "language": "hi",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d043",
    "language": "hi",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d044",
    "language": "mr",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d045",
    "language": "mr",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d046",
    "language": "mr",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d047",
    "language": "gu",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d048",
    "language": "gu",
    "expected": "ANSWER",
+   "cites_gold_section": false,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   },
   {
    "id": "d049",
    "language": "gu",
    "expected": "ANSWER",
+   "cites_gold_section": true,
    "got": "ANSWER",
    "cites_asked_medicine": true,
-   "verification_status": "grounded"
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
   }
  ]
 }

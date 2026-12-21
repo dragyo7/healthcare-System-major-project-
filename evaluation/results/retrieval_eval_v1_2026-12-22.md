@@ -11,7 +11,9 @@ Dataset: retrieval_gold_v1 (developer-written, NOT clinician reviewed; hi/mr/gu 
 | rrf | 0.608 | 0.8 | 0.9 | 0.983 | 0.725 |
 | rrf_rerank | 0.842 | 0.967 | 1.0 | 1.0 | 0.905 |
 
-Production passes the top 3 after reranking to the generator, so R@3 of rrf_rerank is the figure that matters.
+This layer measures the frozen FAISS/BM25 index. In production it serves questions that do NOT name a medicine;
+since DEC-076 a question naming a medicine is answered by quoting data/corpus_real (pipeline_mode label_quote).
+When the frozen RAG answers, it passes the top 3 after reranking to the generator, so R@3 of rrf_rerank is its figure.
 
 | Section (rrf_rerank) | n | R@3 | MRR@10 |
 |---|---|---|---|
@@ -30,5 +32,7 @@ Production passes the top 3 after reranking to the generator, so R@3 of rrf_rera
 
 Confusion: {'ANSWER->ANSWER': 39, 'ANSWER->ABSTAIN': 0, 'ABSTAIN->ANSWER': 0, 'ABSTAIN->ABSTAIN': 10}
 Over-abstention: 0.0; leak rate on unanswerable: 0.0
+Answered by pipeline: {'label_quote': 39}
 Answered items citing the asked medicine: 39/39
+Answered items quoting the asked label section: 34/39
 By language: {'en': '30/30 answered', 'gu': '3/3 answered', 'hi': '3/3 answered', 'mr': '3/3 answered'}

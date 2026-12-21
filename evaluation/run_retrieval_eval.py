@@ -5,7 +5,7 @@
 Retrieval layer (in process, frozen index, production settings 20 dense + 20 BM25 candidates, RRF k=60):
   recall@1/3/5/10 and MRR@10 against gold chunk ids, for dense, BM25, RRF fusion, and RRF + cross-encoder rerank.
   recall@k = share of questions with at least one gold chunk in the top k.
-Decision layer (needs the gateway on 127.0.0.1:8000): POST /cds/evaluate, doctor mode. ANSWER = not abstained and
+Decision layer (needs the gateway on 127.0.0.1:8000): POST /cds/evaluate, doctor mode; records which pipeline answered. ANSWER = not abstained and
   not diverted as an emergency. Reports the confusion matrix, over-abstention and leak rate separately, and whether
   answered items cite the asked-about medicine.
 Writes evaluation/results/retrieval_eval_v1_<date>.json and .md.
@@ -82,9 +82,11 @@ def decision_layer(items):
             continue
         answered = not res.get("abstained") and not res.get("is_emergency")
         cites_drug = any(it["drug"].split(" (")[0].split("/")[0].lower() in json.dumps(c).lower() for c in res.get("citations", []))
+        cites_section = it.get("section", "").lower() in json.dumps(res.get("citations", [])).lower() if it.get("section") else None
         rows.append({"id": it["id"], "language": it["language"], "expected": it["expected"],
+                     "cites_gold_section": cites_section if answered else None,
                      "got": "ANSWER" if answered else "ABSTAIN", "cites_asked_medicine": cites_drug if answered else None,
-                     "verification_status": res.get("verification_status")})
+                     "verification_status": res.get("verification_status"), "pipeline_mode": res.get("pipeline_mode")})
     ok = [r for r in rows if "error" not in r]
     cm = {f"{e}->{g}": sum(r["expected"] == e and r["got"] == g for r in ok) for e in ("ANSWER", "ABSTAIN") for g in ("ANSWER", "ABSTAIN")}
     exp_answer = [r for r in ok if r["expected"] == "ANSWER"]
@@ -94,7 +96,10 @@ def decision_layer(items):
         "n": len(rows), "errors": len(rows) - len(ok), "confusion": cm,
         "over_abstention": round(cm["ANSWER->ABSTAIN"] / len(exp_answer), 3) if exp_answer else None,
         "leak_rate_on_unanswerable": round(cm["ABSTAIN->ANSWER"] / len(exp_abstain), 3) if exp_abstain else None,
+        "answered_by_pipeline": {m: sum(1 for r in ok if r["got"] == "ANSWER" and r["pipeline_mode"] == m)
+                                 for m in sorted({r["pipeline_mode"] for r in ok if r["got"] == "ANSWER"})},
         "answered_citing_asked_medicine": f"{sum(bool(r['cites_asked_medicine']) for r in answered)}/{len(answered)}",
+        "answered_citing_gold_section": f"{sum(bool(r['cites_gold_section']) for r in answered)}/{len(answered)}",
         "by_language": {lang: f"{sum(r['got'] == 'ANSWER' for r in ok if r['language'] == lang and r['expected'] == 'ANSWER')}/"
                               f"{sum(1 for r in ok if r['language'] == lang and r['expected'] == 'ANSWER')} answered"
                         for lang in sorted({r['language'] for r in ok})},
@@ -121,14 +126,18 @@ def main():
           "| Method | R@1 | R@3 | R@5 | R@10 | MRR@10 |", "|---|---|---|---|---|---|"]
     for name, t in table.items():
         md.append(f"| {name} | {t['recall@1']} | {t['recall@3']} | {t['recall@5']} | {t['recall@10']} | {t['mrr@10']} |")
-    md += ["", "Production passes the top 3 after reranking to the generator, so R@3 of rrf_rerank is the figure that matters.",
+    md += ["", "This layer measures the frozen FAISS/BM25 index. In production it serves questions that do NOT name a medicine;",
+           "since DEC-076 a question naming a medicine is answered by quoting data/corpus_real (pipeline_mode label_quote).",
+           "When the frozen RAG answers, it passes the top 3 after reranking to the generator, so R@3 of rrf_rerank is its figure.",
            "", "| Section (rrf_rerank) | n | R@3 | MRR@10 |", "|---|---|---|---|"]
     md += [f"| {s} | {v['n']} | {v['recall@3']} | {v['mrr@10']} |" for s, v in sections.items()]
     if "decision" in result:
         d = result["decision"]
         md += ["", f"## Answer / abstain (n={d['n']}, errors={d['errors']})", "", f"Confusion: {d['confusion']}",
                f"Over-abstention: {d['over_abstention']}; leak rate on unanswerable: {d['leak_rate_on_unanswerable']}",
+               f"Answered by pipeline: {d['answered_by_pipeline']}",
                f"Answered items citing the asked medicine: {d['answered_citing_asked_medicine']}",
+               f"Answered items quoting the asked label section: {d['answered_citing_gold_section']}",
                f"By language: {d['by_language']}"]
     out.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))

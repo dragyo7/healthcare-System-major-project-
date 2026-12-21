@@ -287,6 +287,9 @@ CLINICAL_INTENT_MAP = {
     "विरोधाभास": "contraindications",
     "વિરોધાભાસ": "contraindications",
     "कधी घेऊ नये": "contraindications",
+    "कोणी घेऊ नये": "contraindications",  # the localizer's own Marathi heading (DEC-100)
+    "કોણે ન લેવી": "contraindications",  # the localizer's own Gujarati heading
+    "किसे नहीं लेनी चाहिए": "contraindications",  # the localizer's own Hindi heading
     "कब नहीं लेना चाहिए": "contraindications",
     "ક્યારે ન લેવી": "contraindications",
     "परस्परसंवाद": "drug interactions",

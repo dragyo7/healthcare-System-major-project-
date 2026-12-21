@@ -30,6 +30,7 @@ MISSED_DOSE = r"\bmiss(ed|ing|es)?\b.*\bdose|forg[eo]t"
 INTENTS: list[tuple[str, list[str]]] = [
     (MISSED_DOSE, ["Patient Information", "Patient Counseling Information", "Dosage & Administration"]),
     (r"boxed|black box", ["Boxed Warning"]),
+    (r"(serious|important|main|biggest) (warning|risk|danger)", ["Boxed Warning", "Warnings & Precautions"]),
     (r"contraindicat|should not (take|use)|who (should|can)(not|n't| not)|\bavoid", ["Contraindications", "Warnings & Precautions"]),
     (r"pregnan|breast ?feed|lactat|trimester|nursing", ["Use in Specific Populations", "Contraindications", "Boxed Warning", "Warnings & Precautions"]),
     (r"overdos|antidote|toxicity", ["Overdosage", "Warnings & Precautions", "Boxed Warning", "Adverse Reactions"]),
@@ -41,7 +42,7 @@ INTENTS: list[tuple[str, list[str]]] = [
      ["Dosage & Administration", "Patient Counseling Information"]),
     (r"how does .*work|mechanism|pharmacolog", ["Clinical Pharmacology"]),
     (r"stor(e|age|ed)\b|refrigerat", ["Storage & Handling", "How Supplied & Storage", "Patient Counseling Information"]),
-    (r"used (for|to)|\buses?\b|indicat|prescribed|\btreats?\b|approved|^what (is|are) [\w/ -]+\??$", ["Indications & Usage"]),
+    (r"used (for|to)|\buses?\b|indicat|prescrib|\btreats?\b|approved|^what (is|are) [\w/ -]+\??$", ["Indications & Usage"]),
 ]
 COMMON_REACTIONS = re.compile(r"(most )?common(ly reported)? (adverse reactions|side effects)", re.IGNORECASE)
 PERCENT = re.compile(r"\d+(\.\d+)?\s?%")

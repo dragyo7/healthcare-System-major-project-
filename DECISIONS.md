@@ -2768,8 +2768,54 @@
   - Gold = every chunk of that medicine's section, taken from index metadata, never from a retriever.
   - 49 decision questions: 30 answerable English, 10 unanswerable (5 Indian-market medicines absent from both corpora plus 5 invented names), and 9 Hindi/Marathi/Gujarati.
   - `evaluation/run_retrieval_eval.py` reports recall@1/3/5/10 and MRR@10 for dense, BM25, RRF and RRF+rerank at production settings, then sends the decision set through the live `/cds/evaluate`.
+- **Correction (same day, DEC-100)**: the two layers measure different pipelines. A question naming a medicine is answered by
+  quoting `data/corpus_real` (`pipeline_mode: label_quote`, DEC-076); all 39 answered decision items went that way. The
+  retrieval layer measures the frozen FAISS/BM25 index, which in production serves only questions that name no medicine.
+  The runner now records the answering pipeline and whether the quote comes from the asked label section.
 - **Results (2026-12-22)**:
   - Retrieval R@3 / MRR@10: dense 0.950 / 0.911, BM25 0.508 / 0.425, RRF 0.800 / 0.725, RRF+rerank 0.967 / 0.905. Weakest sections after reranking: Overdosage (R@3 0.75) and Use in Specific Populations (0.917).
-  - Decision: 39/39 answerable answered, each citing the asked medicine; 10/10 unanswerable abstained; over-abstention 0.0, leak rate 0.0.
+  - Decision (label_quote path): 39/39 answerable answered, each citing the asked medicine; 10/10 unanswerable abstained; over-abstention 0.0, leak rate 0.0. Only 29/39 quoted the asked label section before the DEC-100 routing fix.
 - **Finding, not acted on**: with equal weights, RRF fusion is worse than dense alone (R@3 0.80 vs 0.95) because BM25 ranks poorly on paraphrased questions. The reranker recovers it. Changing fusion weights touches the frozen RAG and needs the owner's approval plus a before/after run of this script.
 - **Limits**: the questions are developer-written and name the medicine, so this measures finding the right label section, not open clinical reasoning. Gold is strict to one section. The decision set is small (n=49). The hi/mr/gu questions are machine-written. A clinician should review or replace the set before these numbers go in the paper as clinical accuracy.
+
+### DEC-100: Operations, CI, Dependencies, and Label-Section Routing
+- **Date**: 2026-12-22
+- **Status**: **Implemented**. Owner decisions: "Yes, use a .venv" (tested versions + patched jinja2/urllib3/starlette/python-multipart, torch stays 2.6.0).
+- **Label-section routing** (found by DEC-099's runner):
+  - 10/39 label answers quoted a section other than the one asked. Two were clear errors:
+    - "most serious warning" fell through to the `^what is …?` Indications rule;
+    - Marathi "कोणी घेऊ नये" was transliterated, not translated, because the canonicalizer did not know the localizer's own headings.
+  - Fixes in `cds_module/label_answerer.py` (new rule `(serious|important|main|biggest) (warning|risk|danger)` → Boxed Warning, then Warnings & Precautions; `prescribed` → `prescrib`) and `multilingual_module/canonicalizer.py` (the hi/mr/gu Contraindications headings).
+  - Each fix has a failing test first.
+  - After the fix, gateway restarted: 34/39 quote the asked section (was 29/39); still 39/39 answered and 10/10 abstained.
+  - Five remain, left as is: side effects from Patient Information (2), "monitoring" from Dosage & Administration (2), and elderly/kidney dosing from Dosage & Administration. A clinician reviewer should judge them.
+- **Dependencies**:
+  - `requirements.txt` is now `pip freeze` of the environment the suites passed on: 388 passed, 2 skipped (`cds_module/`, `multilingual_module/tests/`, `rag_module/tests/`).
+  - Patched releases are pinned (pip-audit fix versions): anyio, certifi, dnspython, filelock, fsspec, Jinja2, protobuf, Pygments, python-multipart, sentence-transformers, setuptools, soupsieve, urllib3, and cryptography 50.0.0.
+  - `orjson` was dropped: nothing imports or requires it, and its advisories have no fix.
+  - pip-audit now reports torch 2.6.0 only.
+  - Before/after on the frozen stack: `evaluation/run_retrieval_eval.py` gives identical metrics and 480/480 identical top-3 lists under the new versions.
+  - The project `.venv` (used by `start_platform.ps1`) was updated to these pins.
+- **Backups**:
+  - `scripts/db_backup.py` gains:
+    - `keygen` (refuses to overwrite a key);
+    - `--key-file` (Fernet; the plaintext dump is deleted);
+    - `--copy-to` (off-site copy);
+    - `--keep N` retention;
+    - `verify` of `.sql.enc` (an altered file raises InvalidToken).
+  - `scripts/register_backup_task.ps1` registers a daily Task Scheduler job (backup, then restore-verify, log in `backups/backup_log.txt`). The DB password stays in MySQL's login-path store.
+  - Tested on `rag_healthcare_test`: 22 tables and 1,207 rows restored from the encrypted and the off-site copy.
+  - Not registered on this machine: the key location and the off-site folder are the owner's choice.
+- **Logs and health**:
+  - `start_platform.ps1` sends the gateway, Express and Vite output to `logs/<service>.log`. A log over 10 MB rotates to `.log.1` at start.
+  - Express `/health` probed nothing and reported `cds_bridge: "active"` and a fixed `indexed_chunks_count: 2204`. It now calls the gateway's `/health` (2 s timeout) and reports `healthy`, `degraded` (gateway down, 200: the EHR still works) or `unhealthy` (DB down, 503), with the gateway's real chunk count.
+- **CI**:
+  - New `integration` job runs `scripts/ci_integration.sh`. It builds `rag_healthcare_test` from an empty server (all 16 migrations) and runs the 9 suites that need MySQL but not the gateway.
+  - It uses the runner's own MySQL: the test user is granted on localhost only, and a service container's connections come from the Docker bridge.
+  - Verified locally against a throwaway `mysqld` on port 3310: provisioning needed `allowPublicKeyRetrieval` for loopback (same rule as the seed script); then 16 migrations and 9/9 suites passed.
+  - The GitHub run itself is pending a push.
+- **Also**:
+  - `docs/data_checksums_2026-12-22.txt` gives the SHA-256 of the index and corpus files the evaluations ran on.
+  - `docs/testing/ORPHAN_TESTS.md` lists 100 test files outside the runner and CI (static check: 9 reference something gone; none deleted).
+  - The 5 empty `catch {}` blocks were reviewed and kept: best-effort local sign-out and sessionStorage cleanup, where failing must not block logout.
+  - DEC-098 and DEC-099 were committed without their FLOW §15 entries; they are added here.

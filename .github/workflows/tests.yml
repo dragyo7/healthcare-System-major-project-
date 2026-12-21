@@ -22,3 +22,25 @@ jobs:
         working-directory: frontend
       - run: npm run build
         working-directory: frontend
+
+  # Builds the test DB from empty (all migrations) and runs the 9 suites that need MySQL but not the CDS
+  # gateway, corpus or models (DEC-100). The runner's own MySQL is used, not a container: the test user is
+  # granted on localhost only, and container connections arrive from the Docker bridge address.
+  integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: sudo systemctl start mysql.service
+      - run: npm ci
+        working-directory: "Portal Major P/Bhumi/Doctor portal/backend"
+      - run: bash scripts/ci_integration.sh
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: "3306"
+          DB_ROOT_PASSWORD: root
+          JWT_SECRET: ci-only-test-secret-not-for-production-use-0123456789
+      - if: failure()
+        run: cat ci_backend.log

@@ -649,3 +649,10 @@ def test_disease_page_quote_is_not_called_a_label():
     assert render_label_answer([drug], "en", "doctor").startswith("From the official label")
     for lang in ("hi", "mr", "gu"):
         assert render_label_answer([topic], lang, "doctor").split("\n")[0] != render_label_answer([drug], lang, "doctor").split("\n")[0]
+
+
+def test_app_own_contraindication_phrases_are_understood():
+    # The localizer shows these as the "Contraindications" heading, so a patient may type them back (DEC-100).
+    from multilingual_module.canonicalizer import canonicalize_medical_query
+    for q in ["Lansoprazole कोणी घेऊ नये?", "Terbinafine કોણે ન લેવી જોઈએ?", "Metformin किसे नहीं लेनी चाहिए?"]:
+        assert "contraindications" in canonicalize_medical_query(q)["canonical_query"].lower(), q

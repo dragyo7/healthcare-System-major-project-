@@ -166,34 +166,36 @@ const getHub = (req, res) => {
   });
 };
 
+const CDS_SERVICE_URL = process.env.CDS_SERVICE_URL || "http://127.0.0.1:8000";
+
+// Probes the gateway instead of claiming it is up (DEC-100). CDS down is "degraded" with 200: the EHR still works.
+const cdsHealth = async () => {
+  try {
+    const r = await fetch(`${CDS_SERVICE_URL}/health`, { signal: AbortSignal.timeout(2000) });
+    const body = await r.json();
+    return r.ok && body.status === "healthy" ? body : null;
+  } catch {
+    return null; // unreachable or timed out: reported as cds_bridge "unreachable"
+  }
+};
+
 const getHealth = async (req, res) => {
+  const database_name = process.env.NODE_ENV !== "production" ? process.env.DB_NAME : undefined;
+  let database = "connected";
   try {
     await db.execute("SELECT 1");
-    return res.status(200).json({
-      status: "healthy",
-      services: {
-        database: "connected",
-        database_name: process.env.NODE_ENV !== "production" ? process.env.DB_NAME : undefined,
-        express_gateway: "active",
-        cds_bridge: "active"
-      },
-      indexed_chunks_count: 2204,
-      version: "2.10",
-      embedding_model: "BAAI/bge-small-en",
-      timestamp: new Date().toISOString()
-    });
-  } catch (err) {
-    return res.status(503).json({
-      status: "degraded",
-      error: err.message,
-      services: {
-        database: "disconnected",
-        database_name: process.env.NODE_ENV !== "production" ? process.env.DB_NAME : undefined,
-        express_gateway: "active"
-      },
-      timestamp: new Date().toISOString()
-    });
+  } catch {
+    database = "disconnected";
   }
+  const cds = await cdsHealth();
+  const status = database !== "connected" ? "unhealthy" : cds ? "healthy" : "degraded";
+  return res.status(database === "connected" ? 200 : 503).json({
+    status,
+    services: { database, database_name, express_gateway: "active", cds_bridge: cds ? "active" : "unreachable" },
+    cds: cds ? { version: cds.version, indexed_chunks_count: cds.indexed_chunks_count, embedding_model: cds.embedding_model,
+                 reranker_status: cds.reranker_status } : undefined,
+    timestamp: new Date().toISOString()
+  });
 };
 
 module.exports = {
