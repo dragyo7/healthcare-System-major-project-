@@ -210,22 +210,35 @@ export default function DoctorPatients() {
               )}
             </div>
 
-            {/* Medical History */}
+            {/* Allergies: the patient's recorded text; blank means never recorded, not "none" (DEC-075) */}
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 text-rose-500" />
-                <span>{t("Allergies & Contraindications")}</span>
+                <span>{t("Allergies")}</span>
+              </h2>
+              {patient.allergies && patient.allergies.trim() ? (
+                <div className="p-2.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 text-xs font-bold text-rose-900 dark:text-rose-300">
+                  {patient.allergies}
+                </div>
+              ) : (
+                <p className="text-xs text-amber-700 dark:text-amber-400">{t("Allergies not recorded.")}</p>
+              )}
+            </div>
+
+            {/* Medical History */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                <FileText className="h-4 w-4 text-primary-600" />
+                <span>{t("Medical History")}</span>
               </h2>
               {history.length === 0 ? (
-                <p className="text-xs text-slate-400">{t("No known contraindications recorded.")}</p>
+                <p className="text-xs text-slate-400">{t("No medical history recorded.")}</p>
               ) : (
                 <div className="space-y-2">
                   {history.map((h, idx) => (
-                    <div key={idx} className="p-2.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 text-xs">
-                      <div className="font-bold text-rose-900 dark:text-rose-300">{h.condition_name || h.diagnosis}</div>
-                      <div className="text-[11px] text-rose-700 dark:text-rose-400">
-                        {h.notes || h.allergies || "Documented clinical condition"}
-                      </div>
+                    <div key={idx} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 text-xs">
+                      <div className="font-bold text-slate-800 dark:text-slate-200">{h.condition_name || h.diagnosis}</div>
+                      {h.notes && <div className="text-[11px] text-slate-600 dark:text-slate-400">{h.notes}</div>}
                     </div>
                   ))}
                 </div>

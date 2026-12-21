@@ -435,6 +435,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-083
+
+- Doctor dossier (`Patients.jsx`): the Allergies card reads `dossier.patient.allergies` from `GET /api/doctor/patients/:id`; the Medical History card reads `dossier.medical_history`.
+
 ### 2026-12-21 — DEC-082
 
 - Display text only: the product name is "CDSS Healthcare" on every page and in the Android app. No call path changed.
