@@ -435,6 +435,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-21 — DEC-084
+
+- No code path changes: `npm audit fix` (no `--force`) updated the root, `frontend` and Express backend lockfiles within their declared ranges.
+
 ### 2026-12-21 — DEC-083
 
 - Doctor dossier (`Patients.jsx`): the Allergies card reads `dossier.patient.allergies` from `GET /api/doctor/patients/:id`; the Medical History card reads `dossier.medical_history`.

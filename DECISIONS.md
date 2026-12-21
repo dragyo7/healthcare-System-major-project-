@@ -2537,3 +2537,11 @@
 - **Decision**: two cards. "Allergies" shows the recorded allergy text; when it is blank it says "Allergies not recorded." (never recorded is not "none", DEC-075). "Medical History" lists the history rows, or "No medical history recorded.". The new labels are added in all four languages (native-speaker review still pending, as for the other strings); the two old keys, now unused, are removed.
 - **Not changed**: the prescription screen already checks allergies on the server (DEC-073); this was a display fault only.
 - **Verification**: in the browser, Aarav Patil's dossier shows "Allergies: Penicillin" and, separately, "Medical History: Essential Hypertension". No test patient linked to the doctor has a blank allergy field, so the "not recorded" text was not seen in the browser.
+
+### DEC-084: Non-Breaking npm Security Updates
+- **Date**: 2026-12-21
+- **Status**: **Implemented; build and all suites re-run**
+- **Context**: `npm audit` on 2026-12-21 reported 5 advisories in `frontend` (including a critical `cross-spawn` and a high `react-router`), 9 at the root and 2 in the Express backend.
+- **Decision**: run `npm audit fix` without `--force` in all three, which only moves packages within their declared version ranges. Only the three lockfiles change.
+- **Result**: `frontend` 0 advisories. Root: 3 left (`tar` high, `glob` and `minimatch` moderate), all pulled in by `@capacitor/cli` 8, which pins `tar` 7; the fix is `@capacitor/cli` 9 (needs `tar` 8), a major upgrade of the Android tooling, not applied. Backend: 2 moderate left, fixed only by a major `nodemon` upgrade (development tool only), not applied.
+- **Verification**: `vite build` succeeds; `tests/run_all_tests.js` 16/16 suites, `test_prescription_save_safety.js` 11/0, rate limiter pass.
