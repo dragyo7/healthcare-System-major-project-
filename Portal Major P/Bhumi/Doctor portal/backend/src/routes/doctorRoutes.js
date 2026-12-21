@@ -30,6 +30,7 @@ const {
 
 const authenticateDoctor = require("../middleware/authMiddleware");
 const upload = require("../middleware/ocrUploadMiddleware");
+const { cdsRateLimiter, uploadRateLimiter } = require("../middleware/rateLimiter");
 
 const router = express.Router();
 
@@ -129,6 +130,7 @@ router.get(
 router.post(
     "/cds",
     authenticateDoctor,
+    cdsRateLimiter,
     evaluateDoctorCDS
 );
 
@@ -156,6 +158,7 @@ router.get(
 router.post(
     "/prescriptions/upload-ocr",
     authenticateDoctor,
+    uploadRateLimiter,
     upload.single("prescription_image"),
     uploadAndProcessPrescriptionOcr
 );

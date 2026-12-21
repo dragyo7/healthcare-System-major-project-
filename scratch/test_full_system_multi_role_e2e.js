@@ -60,7 +60,7 @@ async function runE2E() {
             body: JSON.stringify({
                 full_name: `E2E Patient ${testTimestamp}`,
                 email: `e2e_pat_${testTimestamp}@gmail.com`,
-                password: "patient123",
+                password: "river-lamp-garden-42",
                 phone: `98700${String(testTimestamp).slice(-5)}`,
                 date_of_birth: "1988-06-15",
                 gender: "Female",
@@ -215,7 +215,7 @@ async function runE2E() {
         const patLoginRes = await fetch(`${BASE_URL}/api/auth/patient/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: newPatientEmail, password: "patient123" })
+            body: JSON.stringify({ email: newPatientEmail, password: "river-lamp-garden-42" })
         });
         const patLoginData = await patLoginRes.json();
         assert(patLoginRes.status === 200 && patLoginData.token, "5.1 Newly registered patient logs into Patient Portal");

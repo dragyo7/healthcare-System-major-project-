@@ -435,6 +435,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-097
+
+- Every password set (signups, activation, reset, receptionist provisioning) → `utils/passwordPolicy.passwordProblem()` → 400 with the reason.
+- `POST /api/auth/{doctor,patient,receptionist,pharmacist}/login` → `authRateLimiter` (IP) → `loginLockout` (per email; counts 401s on `finish`) → handler.
+- `POST /api/doctor/cds`, `/api/patient/cds` → auth → `cdsRateLimiter` (per user); `/api/doctor/prescriptions/upload-ocr` → auth → `uploadRateLimiter`.
+
 ### 2026-12-22 — DEC-096
 
 - Doctor `POST /api/doctor/schedule` → `createDoctorSchedule`: HH:MM and start < end, else 400 → `available` = Mon–Sat within `CLINIC_START_HOUR`–`CLINIC_END_HOUR`.

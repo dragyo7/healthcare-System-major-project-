@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
+import { validatePassword } from "../../utils/validators";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { Users, Search, UserPlus, Copy, CheckCircle2, AlertTriangle, X, Loader2 } from "lucide-react";
 import { formatDate } from "../../utils/formatters";
@@ -85,8 +86,8 @@ export default function ReceptionistPatients() {
       return;
     }
     // DEC-011: leave the password blank and the patient sets their own through a single-use activation link.
-    if (formData.password && formData.password.trim().length < 8) {
-      setFormError("An initial password must be at least 8 characters. Leave it blank to issue an activation link instead.");
+    if (formData.password && formData.password.trim() && !validatePassword(formData.password)) {
+      setFormError("An initial password must be at least 15 characters. Leave it blank to issue an activation link instead.");
       return;
     }
     if (formData.date_of_birth) {
@@ -395,7 +396,7 @@ export default function ReceptionistPatients() {
 
                 <div>
                   <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1">
-                    Initial Password (optional, min 8 chars)
+                    Initial Password (optional, min 15 chars)
                   </label>
                   <input
                     type="password"

@@ -14,6 +14,7 @@
 
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
+const { passwordProblem } = require("../utils/passwordPolicy");
 const crypto = require("crypto");
 const { validateClinicHours, checkAppointmentConflict } = require("../utils/appointmentValidation");
 const { isDevTokenEchoAllowed, deliverOutOfBandLink } = require("../services/outOfBandDeliveryService");
@@ -175,16 +176,24 @@ const registerPatient = async (req, res) => {
             });
         }
 
+        // A password that is given must meet the policy; an empty one means "send an activation link" (DEC-097)
+        if (typeof password === "string" && password.trim() !== "") {
+            const passwordIssue = passwordProblem(password, { email });
+            if (passwordIssue) {
+                return res.status(400).json({ message: passwordIssue });
+            }
+        }
+
         await connection.beginTransaction();
 
         // Dual-Mode Secure Patient Provisioning:
-        // If patient provides password (>= 6 chars), provision directly active.
+        // If a password is provided (checked above), provision directly active.
         // Otherwise, generate cryptographic single-use activation token (DEC-011).
         let hashedPassword;
         let rawActivationToken = null;
         let isActivationPending = false;
 
-        if (password && typeof password === "string" && password.trim().length >= 6) {
+        if (typeof password === "string" && password.trim() !== "") {
             hashedPassword = await bcrypt.hash(password.trim(), 10);
         } else {
             isActivationPending = true;
@@ -740,14 +749,22 @@ const registerDoctor = async (req, res) => {
             }
         }
 
+        // A password that is given must meet the policy; an empty one means "send an activation link" (DEC-097)
+        if (typeof password === "string" && password.trim() !== "") {
+            const passwordIssue = passwordProblem(password, { email });
+            if (passwordIssue) {
+                return res.status(400).json({ message: passwordIssue });
+            }
+        }
+
         // Dual-Mode Secure Physician Provisioning:
-        // If password is provided (>= 8 chars), provision directly active.
+        // If a password is provided (checked above), provision directly active.
         // Otherwise, generate cryptographic single-use activation token (DEC-011).
         let hashedPassword;
         let rawActivationToken = null;
         let isActivationPending = false;
 
-        if (password && typeof password === "string" && password.trim().length >= 8) {
+        if (typeof password === "string" && password.trim() !== "") {
             hashedPassword = await bcrypt.hash(password.trim(), 10);
         } else {
             isActivationPending = true;

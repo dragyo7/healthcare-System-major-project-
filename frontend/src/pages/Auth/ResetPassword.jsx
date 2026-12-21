@@ -71,7 +71,7 @@ export default function ResetPassword() {
       return;
     }
     if (!validatePassword(password)) {
-      setError("Password must be at least 8 characters");
+      setError("Password must be at least 15 characters. A short phrase of a few words works well.");
       return;
     }
 

@@ -2735,3 +2735,16 @@
 - **Alternatives rejected**: rewriting old notes rows (a data change to the primary database); a patient-side filter only (the PDF and new rows would still carry the reason).
 - **Results**: `test_doctor_schedule_hours.js` failed before (3 checks) and passes after. `test_doctor_safety_and_alternatives_e2e.js` scenario 9 failed before (unknown column) and passes after: 14/14 scenarios plus 6/6 OCR. That suite and `test_prescription_ocr_live.js` were orphaned and broken by stale fixtures (`users.name`, `patients.age`, hard-coded port 5000). Their fixtures were fixed and the suite is now in the runner.
 - **Deployment note**: apply `migrations/015_add_prescription_override_reason.sql` to `rag_healthcare` before deploying this backend. Without it the backend refuses to start.
+
+### DEC-097: Password Policy, Per-Account Lockout, Clinical Route Limits
+- **Date**: 2026-12-22
+- **Status**: **Implemented and verified** (unit test in CI, integration test, full suite).
+- **Context**: Gap analysis item 11. Eight places set a password with three different rules: 8 characters in five, 6 in receptionist patient registration (which silently fell back to an activation link when shorter), and none in two. There was no lockout, and only the auth routes were rate limited.
+- **Decision**:
+  1. `utils/passwordPolicy.js` is the one rule, following the final NIST SP 800-63B-4 (a password that is the only factor needs at least 15 characters counted as code points, at least 64 allowed, no composition rules, blocklist). It also refuses more than 72 bytes (bcrypt would silently truncate), a built-in list of common long passwords, single repeated characters, and passwords containing the email name or the service name. All eight sites use it. A password given to receptionist registration that fails the rule is now a 400, not a silent switch to an activation link. Existing passwords are not re-checked at sign-in, so the seeded demo accounts still work.
+  2. `loginLockout` on the four login routes: 10 failed sign-ins (401) for one email within 15 minutes lock that account's sign-in for 15 minutes (429 `ACCOUNT_TEMPORARILY_LOCKED`). A success clears the count. The handlers are unchanged; the middleware reads the response status.
+  3. Rate limits on doctor and patient CDS (30/min) and OCR upload (10/min). Once a user is authenticated, limits count per user instead of per IP, so staff behind one hospital network address do not share one limit.
+  4. The frontend's 8-character checks and hints now say 15, through the shared `validatePassword`.
+- **Ceilings (marked `ponytail:` in code)**: the blocklist is a short built-in list, not a breached-password corpus; the lockout is in memory and per process (lost on restart, not shared across servers).
+- **Alternatives rejected**: 12 characters (below NIST for password-only sign-in); composition rules (NIST says not to); a breached-password API call (outbound dependency from a clinical server).
+- **Results**: `node tests/unit/test_rate_limiter.js` (3 PASS, runs in CI); `node src/utils/passwordPolicy.js` self-check; `tests/integration/test_password_policy_and_lockout.js` 7/7. Two suites failed after the change only because their fixtures used short passwords (`test_full_system_multi_role_e2e.js`, `test_knowledge_management.js`); fixtures updated, then 20/20 and 81/81.

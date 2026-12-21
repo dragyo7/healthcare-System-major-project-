@@ -1,5 +1,6 @@
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
+const { passwordProblem } = require("../utils/passwordPolicy");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const { verifySupabaseSessionToken } = require("../services/supabaseAuthService");
@@ -370,10 +371,9 @@ const patientActivate = async (req, res) => {
             });
         }
 
-        if (typeof password !== "string" || password.length < 8) {
-            return res.status(400).json({
-                message: "Password must be at least 8 characters long"
-            });
+        const passwordIssue = passwordProblem(password, { email: req.body.email });
+        if (passwordIssue) {
+            return res.status(400).json({ message: passwordIssue });
         }
 
         const tokenHash = crypto.createHash("sha256").update(token.trim()).digest("hex");
@@ -460,7 +460,7 @@ const patientActivate = async (req, res) => {
  * Self-registration for patients:
  * - Strictly forces role === 'patient' (cannot self-assign doctor or receptionist)
  * - Checks for duplicate email
- * - Validates password length >= 8
+ * - Validates the password with utils/passwordPolicy (DEC-097)
  * - Hashes password with bcrypt (salt = 10)
  * - Transactionally creates user and patient profile records
  * - Signs JWT and returns authenticated session
@@ -524,10 +524,9 @@ const patientSignup = async (req, res) => {
             });
         }
 
-        if (typeof password !== "string" || password.length < 8) {
-            return res.status(400).json({
-                message: "Password must be at least 8 characters long"
-            });
+        const passwordIssue = passwordProblem(password, { email: req.body.email });
+        if (passwordIssue) {
+            return res.status(400).json({ message: passwordIssue });
         }
 
         connection = await db.getConnection();
@@ -689,10 +688,9 @@ const doctorSignup = async (req, res) => {
             });
         }
 
-        if (typeof password !== "string" || password.length < 8) {
-            return res.status(400).json({
-                message: "Password must be at least 8 characters long"
-            });
+        const passwordIssue = passwordProblem(password, { email: req.body.email });
+        if (passwordIssue) {
+            return res.status(400).json({ message: passwordIssue });
         }
 
         let normalizedLicense = null;
@@ -808,7 +806,7 @@ const doctorSignup = async (req, res) => {
  * - Exactly one receptionist account across the facility
  * - Atomic transaction with row lock and database unique constraint
  * - Rejects with HTTP 409 Conflict if receptionist already exists
- * - Password length >= 8, bcrypt hashing
+ * - Password checked by utils/passwordPolicy (DEC-097), bcrypt hashing
  */
 const provisionReceptionist = async (req, res) => {
     let connection;
@@ -845,10 +843,9 @@ const provisionReceptionist = async (req, res) => {
             });
         }
 
-        if (typeof password !== "string" || password.length < 8) {
-            return res.status(400).json({
-                message: "Password must be at least 8 characters long"
-            });
+        const passwordIssue = passwordProblem(password, { email: req.body.email });
+        if (passwordIssue) {
+            return res.status(400).json({ message: passwordIssue });
         }
 
         const normalizedEmail = email.trim().toLowerCase();
@@ -969,10 +966,9 @@ const receptionistSignup = async (req, res) => {
             });
         }
 
-        if (typeof password !== "string" || password.length < 8) {
-            return res.status(400).json({
-                message: "Password must be at least 8 characters long"
-            });
+        const passwordIssue = passwordProblem(password, { email: req.body.email });
+        if (passwordIssue) {
+            return res.status(400).json({ message: passwordIssue });
         }
 
         connection = await db.getConnection();
@@ -1317,10 +1313,9 @@ const resetPassword = async (req, res) => {
             });
         }
 
-        if (!new_password || typeof new_password !== "string" || new_password.trim().length < 8) {
-            return res.status(400).json({
-                message: "New password must be at least 8 characters long"
-            });
+        const passwordIssue = passwordProblem(new_password);
+        if (passwordIssue) {
+            return res.status(400).json({ message: passwordIssue });
         }
 
         const tokenHash = crypto.createHash("sha256").update(token.trim()).digest("hex");
@@ -2033,8 +2028,9 @@ const pharmacistSignup = async (req, res) => {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
             return res.status(400).json({ message: "A valid email address is required" });
         }
-        if (password.length < 8) {
-            return res.status(400).json({ message: "Password must be at least 8 characters long" });
+        const passwordIssue = passwordProblem(password, { email });
+        if (passwordIssue) {
+            return res.status(400).json({ message: passwordIssue });
         }
         const [existing] = await db.execute("SELECT user_id FROM users WHERE email = ?", [normalizedEmail]);
         if (existing.length > 0) {

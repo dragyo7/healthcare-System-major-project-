@@ -52,8 +52,8 @@ export default function Signup() {
       return;
     }
 
-    if (password.length < 8) {
-      setError(t("Password must be at least 8 characters long."));
+    if ([...password.trim()].length < 15) {
+      setError(t("Password must be at least 15 characters long. A short phrase of a few words works well."));
       return;
     }
 
