@@ -1,0 +1,311 @@
+{
+ "summary": {
+  "target": "app",
+  "dataset": "answer_facts_side_effects_v1.json",
+  "answerable_passed": "20/20",
+  "answered_but_failed": 0,
+  "wrongly_refused": 0,
+  "correctly_refused": "0/0",
+  "median_seconds": 0.13
+ },
+ "rows": [
+  {
+   "q": "What are the side effects of amlodipine?",
+   "source": "Amlodipine",
+   "must": [
+    "edema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Amlodipine — Adverse Reactions**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAmlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows:\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884\n\n**Amlodipine — Adverse Reactions**\nAmlodipine | Placebo\n2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520\nEdema | 1.8 | 3.0 | 10.8 | 0.6\nDizziness | 1.1 | 3.4 | 3.4 | 1.5\nFlushing | 0.7 | 1.4 | 2.6 | 0.0\nPalpitation | 0.7 | 1.4 | 4.5 | 0.6\nOther adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following:\nAmlodipine (%) (N=1730) | Placebo (%) (N=1250)\nFatigue | 4.5 | 2.8\nNausea | 2.9 | 1.9\nAbdominal Pain | 1.6 | 0.3\nSomnolence | 1.4 | 0.6\nFor several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table:\nAmlodipine | Placebo\nMale = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336)\nEdema | 5.6 | 14.6 | 1.4 | 5.1\nFlushing | 1.5 | 4.5 | 0.3 | 0.9\nSource: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+   "titles": [
+    "Amlodipine (Tablet) - Adverse Reactions",
+    "Amlodipine (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 12.34
+  },
+  {
+   "q": "What are the common side effects of metformin?",
+   "source": "Metformin",
+   "must": [
+    "diarrh"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Metformin — Patient Information**\n• have a heart attack, severe infection, or stroke\nCommon side effects of metformin hydrochloride tablets and metformin hydrochloride extended-release tablets include diarrhea, nausea, and upset stomach. These side effects generally go away after you take the medicine for a while. Taking your medicine with meals can help reduce these side effects. Tell your doctor if the side effects bother you a lot, last for more than a few weeks, come back after they’ve gone away, or start later in therapy. You may need a lower dose or need to stop taking the medicine for a short period or for good.\nAbout 3 out of every 100 people who take metformin hydrochloride tablets or metformin hydrochloride extended-release tablets have an unpleasant metallic taste when they start taking the medicine. It lasts for a short time.\nMetformin hydrochloride tablets and metformin hydrochloride extended-release tablets rarely cause hypoglycemia (low blood sugar) by themselves. However, hypoglycemia can happen if you do not eat enough, if you drink alcohol, or if you take other medicines to lower blood sugar.\nSource: Metformin Hydrochloride Ascend Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Patient Information"
+   ],
+   "seconds": 0.09
+  },
+  {
+   "q": "What adverse reactions does atorvastatin cause?",
+   "source": "Atorvastatin",
+   "must": [
+    "diarrh"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Atorvastatin — Adverse Reactions**\nIn the atorvastatin calcium placebo-controlled clinical trial database of 16,066 patients (8,755 Atorvastatin Calcium vs. 7,311 placebo; age range 10 years to 93 years, 39% female, 91% White, 3% Black or African American, 2% Asian, 4% other) with a median treatment duration of 53 weeks, the most common adverse reactions in patients treated with atorvastatin calcium that led to treatment discontinuation and occurred at a rate greater than placebo were: myalgia (0.7%), diarrhea (0.5%), nausea (0.4%), alanine aminotransferase increase (0.4%), and hepatic enzyme increase (0.4%).\nTable 1 summarizes adverse reactions reported in ≥ 2% and at a rate greater than placebo in patients treated with Atorvastatin Calcium (n=8,755), from seventeen placebo-controlled trials.\nTable 1: Adverse Reactions Occurring in ≥ 2% in Patients Atorvastatin calcium -Treated with any Dose and Greater than Placebo\nAdverse Reaction | % Placebo N=7311 | % 10 mg N=3908 | % 20 mg N=188 | % 40 mg N=604 | % 80 mg N=4055 | % Any dose N=8755\nNasopharyngitis | 8.2 | 12.9 | 5.3 | 7.0 | 4.2 | 8.3\nSource: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191\n\n**Atorvastatin — Patient Information**\n• feel tired or weak • nausea or vomiting • loss of appetite • upper belly pain • dark amber colored urine • yellowing of your skin or the whites of your eyes • Increase in blood sugar level.Your blood sugar level may increase while you are taking atorvastatin calcium tablets. Exercise regularly and make healthy food choices to maintain healthy body weight. The most common side effects of atorvastatin calcium tablets include: • nasal congestion, sore throat, runny nose • diarrhea • urinary tract infection • nausea • muscle spasms • throat pain | • muscle and joint pain • pain in extremity • upset stomach • musculoskeletal pain • trouble sleeping\nTalk to your healthcare provider or pharmacist if you have side effects that bother you or that will not go away.\nThese are not all the side effects of atorvastatin calcium tablets. Call your healthcare provider for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.\nSource: ATORVASTATIN CALCIUM Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Adverse Reactions",
+    "Atorvastatin (Tablet, Film Coated) - Patient Information"
+   ],
+   "seconds": 0.13
+  },
+  {
+   "q": "lisinopril side effects",
+   "source": "Lisinopril",
+   "must": [
+    "dizziness"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Lisinopril — Adverse Reactions**\nBody as a whole:\nFatigue, asthenia, orthostatic effects.\nDigestive:\nPancreatitis, constipation, flatulence, dry mouth, diarrhea.\nHematologic:\nRare cases of bone marrow depression, hemolytic anemia, leukopenia/neutropenia and thrombocytopenia.\nEndocrine:\nDiabetes mellitus, inappropriate antidiuretic hormone secretion.\nMetabolic:\nGout.\nSkin:\nUrticaria, alopecia, photosensitivity, erythema, flushing, diaphoresis, cutaneous pseudolymphoma, toxic epidermal necrolysis, Stevens-Johnson syndrome, and pruritus.\nSpecial Senses:\nVisual loss, diplopia, blurred vision, tinnitus, photophobia, taste disturbances, olfactory disturbance.\nUrogenital:\nImpotence.\nMiscellaneous:\nA symptom complex has been reported which may include a positive ANA, an elevated erythrocyte sedimentation rate, arthralgia/arthritis, myalgia, fever, vasculitis, eosinophilia, leukocytosis, paresthesia and vertigo. Rash, photosensitivity or other dermatological manifestations may occur alone or in combination with these symptoms.\nClinical Laboratory Test Findings\nSerum Potassium:\nIn clinical trials hyperkalemia (serum potassium greater than 5.7 mEq/L) occurred in 2.2% and 4.8% of lisinopril-treated patients with hypertension and heart failure, respectively [see WARNINGS AND PRECAUTIONS ( 5.5)] .\nSource: Lisinopril REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f\n\n**Lisinopril — Adverse Reactions**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical studies of a drug cannot be directly compared to rates in the clinical studies of another drug and may not reflect the rates observed in practice.\nHypertension\nIn clinical trials in patients with hypertension treated with lisinopril, 5.7% of patients on lisinopril discontinued with adverse reactions.\nThe following adverse reactions (events 2% greater on lisinopril than on placebo) were observed with lisinopril alone: headache (by 3.8%), dizziness (by 3.5%), cough (by 2.5%).\nHeart Failure\nIn patients with systolic heart failure treated with lisinopril for up to four years, 11% discontinued therapy with adverse reactions. In controlled studies in patients with heart failure, therapy was discontinued in 8.1% of patients treated with lisinopril for 12 weeks, compared to 7.7% of patients treated with placebo for 12 weeks.\nThe following adverse reactions (events 2% greater on lisinopril than on placebo) were observed with lisinopril: hypotension (by 3.8%), chest pain (by 2.1%).\nSource: Lisinopril REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f",
+   "titles": [
+    "Lisinopril (Tablet) - Adverse Reactions",
+    "Lisinopril (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "q": "What are the side effects of sertraline?",
+   "source": "Sertraline",
+   "must": [
+    "nausea"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Sertraline — Adverse Reactions**\nMale and Female Sexual Dysfunction\nAlthough changes in sexual desire, sexual performance and sexual satisfaction often occur as manifestations of a psychiatric disorder, they may also be a consequence of SSRI treatment. However, reliable estimates of the incidence and severity of untoward experiences involving sexual desire, performance and satisfaction are difficult to obtain, in part because patients and healthcare providers may be reluctant to discuss them. Accordingly, estimates of the incidence of untoward sexual experience and performance cited in labeling may underestimate their actual incidence.\nTable 4 below displays the incidence of sexual adverse reactions reported by at least 2% of sertraline hydrochloride tablets -treated patients and twice placebo from pooled placebo-controlled trials. For men and all indications, the most common adverse reactions (>2% and twice placebo) included: ejaculation failure, decreased libido, erectile dysfunction, ejaculation disorder, and male sexual dysfunction. For women, the most common adverse reaction (≥2% and twice placebo) was decreased libido.\nSource: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08\n\n**Sertraline — Adverse Reactions**\nThe data described below are from randomized, double-blind, placebo-controlled trials of sertraline hydrochloride tablets (mostly 50 mg to 200 mg per day) in 3066 adults diagnosed with MDD, OCD, PD, PTSD, SAD, and PMDD. These 3066 patients exposed to sertraline hydrochloride tablets for 8 to12 weeks represent 568 patient-years of exposure. The mean age was 40 years; 57% were females and 43% were males.\nThe most common adverse reactions (≥5% and twice placebo) in all pooled placebo-controlled clinical trials of all sertraline hydrochloride tablets -treated patients with MDD, OCD, PD, PTSD, SAD and PMDD were nausea, diarrhea/loose stool, tremor, dyspepsia, decreased appetite, hyperhidrosis, ejaculation failure, and decreased libido (see Table 3). The following are the most common adverse reactions in trials of sertraline hydrochloride tablets (≥5% and twice placebo) by indication that were not mentioned previously.\n• MDD: somnolence; • OCD: insomnia, agitation; • PD: constipation, agitation; • PTSD: fatigue; • PMDD: somnolence, dry mouth, dizziness, fatigue, and abdominal pain; • SAD: insomnia, dizziness, fatigue, dry mouth, malaise.\nSource: Sertraline Hydrochloride TRUPHARMA, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c9e89324-0834-4434-8168-b4f2fa1e0a08",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Adverse Reactions",
+    "Sertraline (Tablet, Film Coated) - Adverse Reactions"
+   ],
+   "seconds": 0.24
+  },
+  {
+   "q": "What are the common side effects of omeprazole?",
+   "source": "Omeprazole",
+   "must": [
+    "headache"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Omeprazole — Patient Information**\nIn addition to the side effects listed above, the most common side effects in children 2 to 16 years of age include: • respiratory system events • fever • Severe skin reactions. Omeprazole delayed-release capsules can cause rare but severe skin reactions that may affect any part of your body. These serious skin reactions may need to be treated in a hospital and may be life threatening: • Skin rash which may have blistering, peeling or bleeding on any part of your skin (including your lips, eyes, mouth, nose, genitals, hands or feet). • You may also have fever, chills, body aches, shortness of breath, or enlarged lymph nodes.\nStop taking omeprazole delayed-release capsules and call your doctor right away. These symptoms may be the first sign of a severe skin reaction.\nOther side effects: Serious allergic reactions. Tell your doctor if you get any of the following symptoms with omeprazole delayed-release capsules: • Rash • face swelling • throat tightness • difficulty breathing\nSource: Omeprazole American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=205652e1-7fbc-4b6a-bbd6-2fd346d812df\n\n**Omeprazole — Patient Information**\nYour doctor may check the level of magnesium in your body before you start taking omeprazole delayed-release capsules or during treatment if you will be taking omeprazole delayed-release capsules for a long period of time.\n• Stomach growths (fundic gland polyps). People who take PPI medicines for a long time have an increased risk of developing a certain type of stomach growths called fundic gland polyps, especially after taking PPI medicines for more than 1 year.\nThe most common side effects with omeprazole delayed-release capsules in adults and children include: • headache • nausea • vomiting • stomach pain • diarrhea • gas\nSource: Omeprazole American Health Packaging, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=205652e1-7fbc-4b6a-bbd6-2fd346d812df",
+   "titles": [
+    "Omeprazole (Capsule, Delayed Release) - Patient Information",
+    "Omeprazole (Capsule, Delayed Release) - Patient Information"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "What adverse reactions does losartan cause?",
+   "source": "Losartan",
+   "must": [
+    "dizziness"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Losartan — Patient Information**\nWhat are the possible side effects of losartan potassium tablets?\nLosartan potassium tablets may cause the following side effects that may be serious: • Injury or death of unborn babies. See \"What is the most important information I should know about losartan potassium tablets?\" • Allergic reaction. Symptoms of an allergic reaction are swelling of the face, lips, throat or tongue. Get emergency medical help right away and stop taking losartan potassium tablets. • Low blood pressure (hypotension). Low blood pressure may cause you to feel faint or dizzy. Lie down if you feel faint or dizzy. Call your doctor right away. • For people who already have kidney problems, you may see a worsening in how well your kidneys work. Call your doctor if you get swelling in your feet, ankles, or hands, or unexplained weight gain. • High blood levels of potassium\nThe most common side effects of losartan potassium tablets in people with high blood pressure are: • \"colds\" (upper respiratory infection) • dizziness • stuffy nose • back pain\nSource: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58\n\n**Losartan — Adverse Reactions**\nTreatment with losartan potassium was well-tolerated with an overall incidence of adverse events similar to that of placebo. In controlled clinical trials, discontinuation of therapy for adverse events occurred in 2.3% of patients treated with losartan potassium and 3.7% of patients given placebo. In 4 clinical trials involving over 1000 patients on various doses (10 to 150 mg) of losartan potassium and over 300 patients given placebo, the adverse events that occurred in ≥2% of patients treated with losartan potassium and more commonly than placebo were: dizziness (3% vs. 2%), upper respiratory infection (8% vs. 7%), nasal congestion (2% vs. 1%), and back pain (2% vs. 1%).\nThe following less common adverse reactions have been reported:\nBlood and lymphatic system disorders: Anemia.\nPsychiatric disorders: Depression.\nNervous system disorders: Somnolence, headache, sleep disorders, paresthesia, migraine.\nEar and labyrinth disorders: Vertigo, tinnitus.\nCardiac disorders: Palpitations, syncope, atrial fibrillation, CVA.\nRespiratory, thoracic and mediastinal disorders: Dyspnea.\nGastrointestinal disorders: Abdominal pain, constipation, nausea, vomiting.\nSkin and subcutaneous tissue disorders: Urticaria, pruritus, rash, photosensitivity.\nMusculoskeletal and connective tissue disorders: Myalgia, arthralgia.\nSource: Losartan Potassium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58",
+   "titles": [
+    "Losartan (Tablet, Film Coated) - Patient Information",
+    "Losartan (Tablet, Film Coated) - Adverse Reactions"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "q": "amoxicillin side effects",
+   "source": "Amoxicillin",
+   "must": [
+    "diarrh"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Amoxicillin — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following are discussed in more detail in other sections of the labeling: • Anaphylactic reactions [see Warnings and Precautions ( 5.1)] • CDAD [see Warnings and Precautions ( 5.2)]\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nThe most common adverse reactions (> 1%) observed in clinical trials of amoxicillin capsules were diarrhea, rash, vomiting, and nausea.\nTriple therapy:The most frequently reported adverse events for patients who received triple therapy (amoxicillin/clarithromycin/ lansoprazole) were diarrhea (7%), headache (6%), and taste perversion (5%).\nDual therapy:The most frequently reported adverse events for patients who received double therapy amoxicillin/lansoprazole were diarrhea (8%) and headache (7%). For more information on adverse reactions with clarithromycin or lansoprazole, refer to the Adverse Reactions section of their package inserts.\nSource: Amoxicillin PD-Rx Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519\n\n**Amoxicillin — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following are discussed in more detail in other sections of the labeling: • Anaphylactic reactions [see Warnings and Precautions (5.1)] • Severe Cutaneous Adverse Reactions [see Warnings and Precautions (5.2)] • Drug-Induced Enterocolitis Syndrome (DIES) [see Warnings and Precautions (5.3)] • Clostridioides difficile-Associated Diarrhea (CDAD) [see Warnings and Precautions (5.4)]\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nThe most common adverse reactions (greater than 1%) observed in clinical trials of amoxicillin capsules, tablets or oral suspension were diarrhea, rash, vomiting, and nausea.\nTriple therapy: The most frequently reported adverse events for patients who received triple therapy (amoxicillin/clarithromycin/ lansoprazole) were diarrhea (7%), headache (6%), and taste perversion (5%).\nSource: Amoxicillin A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c7bccff-00bf-46b0-a9ee-eb27d38d7377",
+   "titles": [
+    "Amoxicillin (Capsule) - Adverse Reactions",
+    "Amoxicillin (Powder, For Suspension) - Adverse Reactions"
+   ],
+   "seconds": 0.1
+  },
+  {
+   "q": "What are the side effects of gabapentin?",
+   "source": "Gabapentin",
+   "must": [
+    "dizziness"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Gabapentin — Patient Information**\nWhat should I avoid while taking Gabapentin capsules? • Do not drink alcohol or take other medicines that make you sleepy or dizzy while taking gabapentin without first talking with your healthcare provider. Taking gabapentin with alcohol or drugs that cause sleepiness or dizziness may make your sleepiness or dizziness worse. • Do not drive, operate heavy machinery, or do other dangerous activities until you know how gabapentin affects you. Gabapentin can slow your thinking and motor skills. What are the possible side effects of gabapentin capsules? Gabapentin may cause serious side effects, including: • See “What is the most important information I should know about Cabapentin capsules?” • problems driving while using gabapentin. See “What should I avoid while taking Gabapentin capsules?” • sleepiness and dizziness, which could increase your chance of having an accidental injury, including falls. The most common side effects of gabapentin include: • lack of coordination • feeling drowsy • viral infection • nausea and vomiting • difficulty with speaking • jerky movements • tremor\nSource: Gabapentin Trifluent Pharma, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59442de1-7cf0-35f6-e063-6294a90a57d7\n\n**Gabapentin — Adverse Reactions**\nEpilepsy with Partial Onset Seizures (Adjunctive Therapy)\nThe most common adverse reactions with gabapentin in combination with other antiepileptic drugs in patients > 12 years of age, not seen at an equivalent frequency among placebo-treated patients, were somnolence, dizziness, ataxia, fatigue, and nystagmus.\nThe most common adverse reactions with gabapentin capsules in combination with other antiepileptic drugs in pediatric patients 3 to 12 years of age, not seen at an equal frequency among placebo-treated patients, were viral infection, fever, nausea and/or vomiting, somnolence, and hostility [see Warnings and Precautions ( 5.9)] .\nSource: Gabapentin Trifluent Pharma, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59442de1-7cf0-35f6-e063-6294a90a57d7",
+   "titles": [
+    "Gabapentin (Capsule) - Patient Information",
+    "Gabapentin (Capsule) - Adverse Reactions"
+   ],
+   "seconds": 0.23
+  },
+  {
+   "q": "What are the common side effects of metoprolol?",
+   "source": "Metoprolol",
+   "must": [
+    "dizziness"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Metoprolol — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following adverse reactions are described elsewhere in labeling: • Worsening angina or myocardial infarction [see Warnings and Precautions (5)] • Worsening heart failure [see Warnings and Precautions (5)]. • Worsening AV block [see Contraindications (4)].\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nHypertension and Angina\nMost adverse effects have been mild and transient.\nCentral Nervous System: Tiredness and dizziness have occurred in about 10% of patients. Depression has been reported in about 5 of 100 patients. Mental confusion and short-term memory loss have been reported. Headache, nightmares, and insomnia have also been reported.\nSource: METOPROLOL TARTRATE REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e1c99d45-8f42-46b1-b770-14d0eb2b300a\n\n**Metoprolol — Adverse Reactions**\nCardiovascular: Shortness of breath and bradycardia have occurred in approximately 3% of patients. Cold extremities; arterial insufficiency, usually of the Raynaud type; palpitations; heart failure exacerbations; peripheral edema; and hypotension have been reported in about 1% of patients. Gangrene in patients with pre-existing severe peripheral circulatory disorders has also been reported [see Contraindications (4) and Warnings and Precautions (5.2)].\nRespiratory: Wheezing (bronchospasm) and dyspnea have been reported in about 1% of patients [see Warnings and Precautions (5.3)].Rhinitis has also been reported.\nGastrointestinal: Diarrhea has occurred in about 5% of patients. Nausea, dry mouth, gastric pain, constipation, flatulence, and heartburn have been reported in about 1% of patients. Vomiting was a common occurrence.\nHypersensitive Reactions: Pruritus or rash have occurred in about 5% of patients. Photosensitivity and worsening of psoriasis has been reported.\nMiscellaneous: Peyronie’s disease, musculoskeletal pain, blurred vision, and tinnitus has been reported.\nMyocardial Infarction\nIn general, the adverse reactions observed in trials with metoprolol in MI are consistent with the hypertension and angina experience.\nSource: METOPROLOL TARTRATE REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e1c99d45-8f42-46b1-b770-14d0eb2b300a",
+   "titles": [
+    "Metoprolol (Tablet) - Adverse Reactions",
+    "Metoprolol (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.12
+  },
+  {
+   "q": "What adverse reactions does warfarin cause?",
+   "source": "Warfarin",
+   "must": [
+    "bleed|hemorrhag"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Warfarin — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following serious adverse reactions to warfarin sodium are discussed in greater detail in other sections of the labeling: • Hemorrhage [see Boxed Warning , Warnings and Precautions (5.1) , and Overdosage (10) ] • Tissue Necrosis [see Warnings and Precautions (5.2) ] • Calciphylaxis [see Warnings and Precautions (5.3) ] • Acute Kidney Injury [see Warnings and Precautions (5.4) ] • Systemic Atheroemboli and Cholesterol Microemboli [see Warnings and Precautions (5.5) ] • Limb Ischemia, Necrosis, and Gangrene in Patients with HIT and HITTS [see Warnings and Precautions (5.6) ] • Other Clinical Settings with Increased Risks [see Warnings and Precautions (5.8) ]\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae\n\n**Warfarin — Adverse Reactions**\nOther adverse reactions to warfarin sodium include: • Immune system disorders: hypersensitivity/allergic reactions (including urticaria and anaphylactic reactions) • Vascular disorders: vasculitis • Hepatobiliary disorders: hepatitis, elevated liver enzymes. Cholestatic hepatitis has been associated with concomitant administration of warfarin sodium and ticlopidine. • Gastrointestinal disorders: nausea, vomiting, diarrhea, taste perversion, abdominal pain, flatulence, bloating • Skin disorders: rash, dermatitis (including bullous eruptions), pruritus, alopecia • Respiratory disorders: tracheal or tracheobronchial calcification • General disorders: chills\nSource: Warfarin Sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+   "titles": [
+    "Warfarin (Tablet) - Adverse Reactions",
+    "Warfarin (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "levothyroxine side effects",
+   "source": "Levothyroxine",
+   "must": [
+    "hyperthyroid"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Levothyroxine — Adverse Reactions**\n6 ADVERSE REACTIONS\nAdverse reactions associated with levothyroxine sodium tablets therapy are primarily those of hyperthyroidism due to therapeutic overdosage [see Warnings and Precautions (5) and Overdosage (10)]. They include the following: • • General: fatigue, increased appetite, weight loss, heat intolerance, fever, excessive sweating • • Central nervous system: headache, hyperactivity, nervousness, anxiety, irritability, emotional lability, insomnia • • Musculoskeletal: tremors, muscle weakness, muscle spasm • • Cardiovascular: palpitations, tachycardia, arrhythmias, increased pulse and blood pressure, heart failure, angina, myocardial infarction, cardiac arrest • • Respiratory: dyspnea • • Gastrointestinal: diarrhea, vomiting, abdominal cramps, elevations in liver function tests • • Dermatologic: hair loss, flushing, rash • • Endocrine: decreased bone mineral density • • Reproductive: menstrual irregularities, impaired fertility\nSeizures have been reported rarely with the institution of levothyroxine therapy.\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74\n\n**Levothyroxine — Adverse Reactions**\nAdverse Reactions in Pediatric Patients\nPseudotumor cerebri and slipped capital femoral epiphysis have been reported in pediatric patients receiving levothyroxine therapy. Overtreatment may result in craniosynostosis in infants who have not undergone complete closure of the fontanelles, and in premature closure of the epiphyses in pediatric patients still experiencing growth with resultant compromised adult height.\nHypersensitivity Reactions\nHypersensitivity reactions to inactive ingredients have occurred in patients treated with thyroid hormone products. These include urticaria, pruritus, skin rash, flushing, angioedema, various gastrointestinal symptoms (abdominal pain, nausea, vomiting and diarrhea), fever, arthralgia, serum sickness, and wheezing. Hypersensitivity to levothyroxine itself is not known to occur.\nSource: Levothyroxine Sodium Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333642fd-93ae-4dc0-9c83-6d6b163c1c74",
+   "titles": [
+    "Levothyroxine (Tablet) - Adverse Reactions",
+    "Levothyroxine (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What are the side effects of cetirizine?",
+   "source": "Cetirizine",
+   "must": [
+    "somnolence|drows"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Cetirizine — Adverse Reactions**\nVomiting | 1.0% | 2.5% | 2.3%\nThe following events were observed infrequently (less than 2%), in either 3982 adults and children 12 years and older or in 659 pediatric patients aged 6 to 11 years who received cetirizine hydrochloride in U.S. trials, including an open adult study of six months duration. A causal relationship of these infrequent events with cetirizine hydrochloride administration has not been established.\nAutonomic Nervous System: anorexia, flushing, increased salivation, urinary retention.\nCardiovascular: cardiac failure, hypertension, palpitation, tachycardia.\nCentral and Peripheral Nervous Systems: abnormal coordination, ataxia, confusion, dysphonia, hyperesthesia, hyperkinesia, hypertonia, hypoesthesia, leg cramps, migraine, myelitis, paralysis, paresthesia, ptosis, syncope, tremor, twitching, vertigo, visual field defect.\nGastrointestinal: abnormal hepatic function, aggravated tooth caries, constipation, dyspepsia, eructation, flatulence, gastritis, hemorrhoids, increased appetite, melena, rectal hemorrhage, stomatitis including ulcerative stomatitis, tongue discoloration, tongue edema.\nGenitourinary: cystitis, dysuria, hematuria, micturition frequency, polyuria, urinary incontinence, urinary tract infection.\nHearing and Vestibular: deafness, earache, ototoxicity, tinnitus.\nMetabolic/Nutritional: dehydration, diabetes mellitus, thirst.\nMusculoskeletal: arthralgia, arthritis, arthrosis, muscle weakness, myalgia.\nSource: Cetirizine Hydrochloride Padagis Israel Pharmaceuticals Ltd, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f47dbc5-dfb4-425c-9fe4-777fa3c4e72e\n\n**Cetirizine — Adverse Reactions**\nThe majority of adverse reactions reported in pediatric patients aged 2 to 11 years with cetirizine hydrochloride were mild or moderate. In placebo-controlled trials, the incidence of discontinuations due to adverse reactions in pediatric patients receiving up to 10 mg of cetirizine hydrochloride was uncommon (0.4% on cetirizine hydrochloride vs. 1.0% on placebo).\nTable 1 lists adverse experiences which were reported for cetirizine hydrochloride 5 and 10 mg in pediatric patients aged 6 to 11 years in placebo-controlled clinical trials in the United States and were more common with cetirizine hydrochloride than placebo. Of these, abdominal pain was considered treatment-related and somnolence appeared to be dose-related, 1.3% in placebo, 1.9% at 5 mg and 4.2% at 10 mg. The adverse experiences reported in pediatric patients aged 2 to 5 years in placebo-controlled trials were qualitatively similar in nature and generally similar in frequency to those reported in trials with children aged 6 to 11 years.\nSource: Cetirizine Hydrochloride Padagis Israel Pharmaceuticals Ltd, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f47dbc5-dfb4-425c-9fe4-777fa3c4e72e",
+   "titles": [
+    "Cetirizine (Solution) - Adverse Reactions",
+    "Cetirizine (Solution) - Adverse Reactions"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "What are the common side effects of ibuprofen?",
+   "source": "Ibuprofen",
+   "must": [
+    "nausea"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Ibuprofen — Adverse Reactions**\nReported side effects were higher at doses of 3200 mg/day than at doses of 2400 mg or less per day in clinical trials of patients with rheumatoid arthritis . The increases in incidence were slight and still within the ranges reported in the table.\nIncidence Greater than 1%(but less than 3%) probable casual Relationship | Precise Incidence Unknown (but less than 1%) probable Casual Relationship* | Precise Incidence Unknown (but less than 1%) Casual Relationship Unknown*\nGASTROINTESTINAL Nausea†, epigastric paint†, heartburn, diarrhea, abdominal distress, nausea and vomiting, indigestion, constipation, abdominal cramps or Pain, fullness of GI tract (bloating and flatulence) | Gastric or duodenal ulcer with bleeding and/or perforation, gastrointestinal hemorrhage, melena, gastritis, hepatitis, jaundice, abnormal liver function tests; pancreatitis\nCENTRAL NERVOUS SYSTEM Dizziness†, headache, nervousness | Depression, insomnia, confusion, emotional liability, somnolence, aseptic meningitis with fever and coma (see PRECAUTIONS ) | Paresthesias, hallucinations, dream abnormalities, pseudo-tumor cerebri\nDERMATOLOGIC Rash† (including maculopapular type), pruritis | Vesiculobullous eruptions, urticaria, erythema multiforme, Stevens-Johnson syndrome, alopecia | Toxic epidermal necrolysis, photoallergic skin reactions\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Adverse Reactions**\nADVERSE REACTIONS\nThe most frequent type of adverse reaction occurring with ibuprofen tablets is gastrointestinal . In controlled clinical trials the percentage of patients reporting one or more gastrointestinal complaints ranged from 4% to 16%.\nIn controlled studies when ibuprofen tablets were compared to aspirin and indomethacin in equally effective doses, the overall incidence of gastrointestinal complaints was about half that seen in either the aspirin- or indomethacin-treated patients.\nAdverse reactions observed during controlled clinical trials at an incidence greater than 1% are listed in the table. Those reactions listed in Column one encompass observations in approximately 3,000 patients. More than 500 of these patients were treated for periods of at least 54 weeks.\nStill other reactions occurring less frequently than 1 in 100 were reported in controlled clinical trials and from marketing experience. These reactions have been divided into two categories: Column two of the table lists reactions with therapy with ibuprofen tablets where the probability of a causal relationship exists: for the reactions in Column three, a causal relationship with ibuprofen tablets has not been established.\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+   "titles": [
+    "Ibuprofen (Tablet, Film Coated) - Adverse Reactions",
+    "Ibuprofen (Tablet, Film Coated) - Adverse Reactions"
+   ],
+   "seconds": 0.13
+  },
+  {
+   "q": "What adverse reactions does prednisone cause?",
+   "source": "Prednisone",
+   "must": [
+    "fluid retention"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Prednisone — Adverse Reactions**\nADVERSE REACTIONS\n(listed alphabetically, under each subsection)\nThe following adverse reactions have been reported with prednisone or other corticosteroids:\nAllergic Reactions\nanaphylactoid or hypersensitivity reactions, anaphylaxis, angioedema.\nCardiovascular System\nbradycardia, cardiac arrest, cardiac arrhythmias, cardiac enlargement, circulatory collapse, congestive heart failure, ECG changes caused by potassium deficiency, edema, fat embolism, hypertension or aggravation of hypertension, hypertrophic cardiomyopathy in premature infants, myocardial rupture following recent myocardial infarction (see WARNINGS : Cardio-Renal ), necrotizing angiitis, pulmonary edema, syncope, tachycardia, thromboembolism, thrombophlebitis, vasculitis.\nDermatologic\nacne, acneiform eruptions, allergic dermatitis, alopecia, angioedema, angioneurotic edema, atrophy and thinning of skin, dry scaly skin, ecchymoses and petechiae (bruising), erythema, facial edema, hirsutism, impaired wound healing, increased sweating, Karposi’s sarcoma (see PRECAUTIONS: General Precautions), lupus erythematosus-like lesions, perineal irritation, purpura, rash, striae, subcutaneous fat atrophy, suppression of reactions to skin tests, striae, telangiectasis, thin fragile skin, thinning scalp hair, urticaria.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5\n\n**Prednisone — Adverse Reactions**\nEndocrine\nAdrenal insufficiency-greatest potential caused by high potency glucocorticoids with long duration of action (associated symptoms include; arthralgias, buffalo hump, dizziness, life-threatening hypotension, nausea, severe tiredness or weakness), amenorrhea, postmenopausal bleeding or other menstrual irregularities, decreased carbohydrate and glucose tolerance, development of cushingoid state, diabetes mellitus (new onset or manifestations of latent), glycosuria, hyperglycemia, hypertrichosis, hyperthyroidism (see WARNINGS : Endocrine ), hypothyroidism, increased requirements for insulin or oral hypoglycemic agents in diabetics, lipids abnormal, moon face, negative nitrogen balance caused by protein catabolism, secondary adrenocortical and pituitary unresponsiveness (particularly in times of stress, as in trauma, surgery or illness) (see WARNINGS : Endocrine ), suppression of growth in pediatric patients.\nFluid and Electrolyte Disturbances\ncongestive heart failure in susceptible patients, fluid retention, hypokalemia, hypokalemic alkalosis, metabolic alkalosis, hypotension or shock-like reaction, potassium loss, sodium retention with resulting edema.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5\n\n**Prednisone — Adverse Reactions**\nGastrointestinal\nabdominal distention, abdominal pain, anorexia which may result in weight loss, constipation, diarrhea, elevation in serum liver enzyme levels (usually reversible upon discontinuation), gastric irritation, hepatomegaly, increased appetite and weight gain, nausea, oropharyngeal candidiasis, pancreatitis, peptic ulcer with possible perforation and hemorrhage, perforation of the small and large intestine (particularly in patients with inflammatory bowel disease), ulcerative esophagitis, vomiting.\nHematologic\nanemia, neutropenia (including febrile neutropenia).\nMetabolic\nnegative nitrogen balance due to protein catabolism.\nMusculoskeletal\narthralgias, aseptic necrosis of femoral and humeral heads, increase risk of fracture, loss of muscle mass, muscle weakness, myalgias, osteopenia, osteoporosis (see PRECAUTIONS : Musculoskeletal ), pathologic fracture of long bones, steroid myopathy, tendon rupture (particularly of the Achilles tendon), vertebral compression fractures.\nSource: Prednisone QPharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07fb8daa-2ceb-4564-b0d0-6cdf903da0b5",
+   "titles": [
+    "Prednisone (Tablet) - Adverse Reactions",
+    "Prednisone (Tablet) - Adverse Reactions",
+    "Prednisone (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.02
+  },
+  {
+   "q": "furosemide side effects",
+   "source": "Furosemide",
+   "must": [
+    "dizziness"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Furosemide — Adverse Reactions**\nADVERSE REACTIONS\nAdverse reactions are categorized below by organ system and listed by decreasing severity.\nGastrointestinal System Reactions\n• hepatic encephalopathy in patients with hepatocellular insufficiency • pancreatitis • jaundice (intrahepatic cholestatic jaundice) • increased liver enzymes • anorexia • oral and gastric irritation • cramping • diarrhea • constipation • nausea • vomiting\nSystemic Hypersensitivity Reactions\n• Severe anaphylactic or anaphylactoid reactions (e.g., with shock) • systemic vasculitis • interstitial nephritis • necrotizing angiitis\nCentral Nervous System Reactions\n• tinnitus and hearing loss • paresthesias • vertigo • dizziness • headache • blurred vision • xanthopsia\nHematologic Reactions\n• aplastic anemia • thrombocytopenia • agranulocytosis • hemolytic anemia • leukopenia • anemia • eosinophilia\nDermatologic-Hypersensitivity Reactions\n• toxic epidermal necrolysis • Stevens-Johnson Syndrome • erythema multiforme • drug rash with eosinophilia and systemic symptoms • acute generalized exanthematous pustulosis • exfoliative dermatitis • bullous pemphigoid • purpura • photosensitivity • rash • pruritis • urticaria\nCardiovascular Reaction\n• Orthostatic hypotension may occur and be aggravated by alcohol, barbiturates, or narcotics. • Increase in cholesterol and triglyceride serum levels\nSource: Furosemide Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=624ce0e6-0d48-8f57-e063-6394a90a650a\n\n**Furosemide — Adverse Reactions**\nOther Reactions\n• hyperglycemia • glycosuria • hyperuricemia • muscle spasm • weakness • restlessness • urinary bladder spasm • thrombophlebitis • fever\nWhenever adverse reactions are moderate or severe, furosemide dosage should be reduced or therapy withdrawn.\nTo report SUSPECTED ADVERSE REACTIONS, contact Ipca at 1-888-472-2651 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch.\nSource: Furosemide Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=624ce0e6-0d48-8f57-e063-6394a90a650a",
+   "titles": [
+    "Furosemide (Tablet) - Adverse Reactions",
+    "Furosemide (Tablet) - Adverse Reactions"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "q": "What are the side effects of clopidogrel?",
+   "source": "Clopidogrel",
+   "must": [
+    "bleed|hemorrhag"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Clopidogrel — Adverse Reactions**\nCURE\nIn CURE, clopidogrel use with aspirin was associated with an increase in major bleeding (primarily gastrointestinal and at puncture sites) compared to placebo with aspirin (see Table 1). The incidence of intracranial hemorrhage (0.1%) and fatal bleeding (0.2%) were the same in both groups. Other bleeding events that were reported more frequently in the clopidogrel group were epistaxis, hematuria, and bruise.\nThe overall incidence of bleeding is described in Table 1.\nTable 1: CURE Incidence of Bleeding Complications (% patients)\nEvent | Clopidogrel (+aspirin) (n=6,259) | Placebo (+ aspirin) (n=6,303)\nMajor bleeding* | 3.7 | 2.7\nLife-threatening bleeding | 2.2 | 1.8\nFatal | 0.2 | 0.2\n5 g/dL hemoglobin drop | 0.9 | 0.9\nRequiring surgical intervention | 0.7 | 0.7\nHemorrhagic strokes | 0.1 | 0.1\nRequiring inotropes | 0.5 | 0.5\nRequiring transfusion (≥4 units) | 1.2 | 1\nOther major bleeding | 1.6 | 1\nSignificantly disabling | 0.4 | 0.3\nIntraocular bleeding with significant loss of vision | 0.05 | 0.03\nSource: Clopidogrel Major Pharmaceuticals, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cd07a3c-9673-4aa0-b76a-d79df2399ee1",
+   "titles": [
+    "Clopidogrel (Tablet, Film Coated) - Adverse Reactions"
+   ],
+   "seconds": 0.06
+  },
+  {
+   "q": "What are the common side effects of montelukast?",
+   "source": "Montelukast",
+   "must": [
+    "headache"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Montelukast — Patient Information**\nSee \"What is the most important information I should know about montelukast sodium?\" Increase in certain white blood cells (eosinophils) and possible inflamed blood vessels throughout the body (systemic vasculitis).Rarely, this can happen in people with asthma who take montelukast sodium. This sometimes happens in people who also take a steroid medicine by mouth that is being stopped or the dose is being lowered. Tell your healthcare provider right away if you get one or more of these symptoms:\na feeling of pins and needles or numbness of arms or legs a flu-like illness\nrash severe inflammation (pain and swelling) of the sinuses (sinusitis)\nThe most common side effects of montelukast sodium include:\nupper respiratory infection fever headache sore throat\ncough stomach pain diarrhea earache or ear infection\nflu runny nose sinus infection\nThese are not all the possible side effects of montelukast sodium. Call your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088. How should I store montelukast sodium tablets and chewable tablets?\nSource: montelukast sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ee9f233-1406-4c70-a9b0-e7432bff165e\n\n**Montelukast — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following clinically significant adverse reactions are described elsewhere in the labeling: • Neuropsychiatric Events [see Warnings and Precautions ( 5.1)]\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in clinical practice. In the following description of clinical trials experience, adverse reactions are listed regardless of causality assessment.\nThe most common adverse reactions (incidence ≥5% and greater than placebo; listed in descending order of frequency) in controlled clinical trials were: upper respiratory infection, fever, headache, pharyngitis, cough, abdominal pain, diarrhea, otitis media, influenza, rhinorrhea, sinusitis, otitis.\nSource: montelukast sodium REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1ee9f233-1406-4c70-a9b0-e7432bff165e",
+   "titles": [
+    "Montelukast (Tablet, Film Coated) - Patient Information",
+    "Montelukast (Tablet, Film Coated) - Adverse Reactions"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "q": "What adverse reactions does pantoprazole cause?",
+   "source": "Pantoprazole",
+   "must": [
+    "headache"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Pantoprazole — Patient Information**\n• Skin rash which may have blistering, peeling or bleeding on any part of your skin (including your lips, eyes, mouth, nose, genitals, hands or feet). • You may also have fever, chills, body aches, shortness of breath, or enlarged lymph nodes. Stop taking pantoprazole sodium delayed-release tablets and call your doctor right away. These symptoms may be the first sign of a severe skin reaction. The most common side effects of pantoprazole sodium delayed-release tablets in adults include: headache, diarrhea, nausea, stomach-area (abdominal) pain, vomiting, gas, dizziness, and joint pain. The most common side effects of pantoprazole sodium delayed-release tablets in children include: upper respiratory infection, headache, fever, diarrhea, vomiting, rash, and stomach-area (abdominal) pain. These are not all the possible side effects of pantoprazole sodium delayed-release tablets. Call your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.\nSource: Pantoprazole Sodium Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03dea010-4bae-43ab-893e-9bbddb58062d",
+   "titles": [
+    "Pantoprazole (Tablet, Delayed Release) - Patient Information"
+   ],
+   "seconds": 0.06
+  },
+  {
+   "q": "azithromycin side effects",
+   "source": "Azithromycin",
+   "must": [
+    "diarrh"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "From the official label, word for word:\n\n**Azithromycin — Patient Information**\nwith low blood potassium\nDiarrhea.Tell your healthcare provider right away if you have watery diarrhea, diarrhea that does not go away, or bloody stools. You may experience cramping and a fever. This could happen as late as 2 or more months after you have finished your treatment with azithromycin tablets. Worsening of myasthenia gravis (a problem that causes muscle weakness).Certain antibiotics like azithromycin tablets may cause worsening of myasthenia gravis symptoms, including muscle weakness and breathing problems. Call your healthcare provider right away if you have any worsening muscle weakness or breathing problems.\nThe most common side effects of azithromycin tablets include:\nnausea stomach pain vomiting\nThese are not all the possible side effects of azithromycin tablets. Tell your healthcare provider about any side effect that bothers you or that does not go away.\nCall your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.\nSource: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6\n\n**Azithromycin — Adverse Reactions**\nNo other adverse reactions occurred in patients on the multiple-dose regimens of azithromycin with a frequency greater than 1%. Adverse reactions that occurred with a frequency of 1% or less included the following:\nCardiovascular:Palpitations, chest pain.\nGastrointestinal:Dyspepsia, flatulence, vomiting, melena, and cholestatic jaundice.\nGenitourinary:Monilia, vaginitis, and nephritis.\nNervous System:Dizziness, headache, vertigo, and somnolence.\nGeneral:Fatigue.\nAllergic:Rash, pruritus, photosensitivity, and angioedema.\nSingle 1-gram dose regimen:\nOverall, the most common adverse reactions in patients receiving a single-dose regimen of 1 gram of azithromycin were related to the gastrointestinal system and were more frequently reported than in patients receiving the multiple-dose regimen.\nAdverse reactions that occurred in patients on the single 1-gram dosing regimen of azithromycin with a frequency of 1% or greater included diarrhea/loose stools (7%), nausea (5%), abdominal pain (5%), vomiting (2%), dyspepsia (1%), and vaginitis (1%).\nSource: Azithromycin REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=333ffe63-aaeb-4dff-b595-1c11209189a6",
+   "titles": [
+    "Azithromycin (Tablet, Film Coated) - Patient Information",
+    "Azithromycin (Tablet, Film Coated) - Adverse Reactions"
+   ],
+   "seconds": 0.14
+  }
+ ]
+}

@@ -75,6 +75,11 @@ async function runTests() {
         });
         const dashData = await dashRes.json();
         assert(dashRes.status === 200 && dashData.patient_id === 1, "5. Get Patient Dashboard", `-> Upcoming: ${dashData.upcoming_appointments?.length}, Prescriptions: ${dashData.recent_prescriptions?.length}, Active Discharge: ${!!dashData.active_discharge}`);
+        const todayStr = new Date().toLocaleDateString("en-CA");
+        const notUpcoming = (dashData.upcoming_appointments || []).filter((a) =>
+            !["scheduled", "confirmed"].includes(a.status) || new Date(a.appointment_date).toLocaleDateString("en-CA") < todayStr
+        );
+        assert(notUpcoming.length === 0, "5b. Dashboard lists only future scheduled appointments", `-> Past or closed listed: ${notUpcoming.length}`);
 
         // 6. Patient Medical History
         const histRes = await fetch(`${BASE_URL}/api/patient/medical-history`, {
@@ -82,6 +87,8 @@ async function runTests() {
         });
         const histData = await histRes.json();
         assert(histRes.status === 200 && Array.isArray(histData.medical_history), "6. Get Patient Medical History", `-> History Count: ${histData.medical_history.length}, Symptoms Count: ${histData.symptoms?.length}`);
+        // Same symptom shape as the doctor dossier: the patient screen shows symptom_name (found on Android, DEC-091)
+        assert((histData.symptoms || []).every((s) => typeof s.symptom_name === "string" && s.symptom_name.trim()), "6b. Symptoms carry symptom_name like the doctor dossier", `-> ${JSON.stringify((histData.symptoms || [])[0] || {}).slice(0, 120)}`);
 
         // 7. Patient Prescriptions
         const rxRes = await fetch(`${BASE_URL}/api/patient/prescriptions`, {

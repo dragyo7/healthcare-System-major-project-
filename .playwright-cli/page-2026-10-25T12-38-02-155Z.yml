@@ -1,0 +1,77 @@
+- generic [ref=e403]:
+  - generic [ref=e404]:
+    - generic [ref=e405]:
+      - button "EN" [ref=e409] [cursor=pointer]
+      - button "हिंदी" [ref=e410] [cursor=pointer]
+      - button "मराठी" [ref=e411] [cursor=pointer]
+      - button "ગુજરાતી" [ref=e412] [cursor=pointer]
+    - button "Toggle theme" [ref=e413] [cursor=pointer]
+  - generic [ref=e416]:
+    - generic [ref=e417]:
+      - generic [ref=e418]:
+        - generic [ref=e419]:
+          - generic [ref=e420]: +
+          - generic [ref=e421]: CareUnity
+        - generic [ref=e422]: One connected experience
+      - generic [ref=e423]:
+        - generic [ref=e424]: A MORE CONNECTED WAY TO CARE
+        - heading "Healthcare, in harmony.." [level=1] [ref=e425]
+        - paragraph [ref=e426]: One secure starting point for patients, clinicians and healthcare teams—with a workspace shaped around your role.
+        - generic [ref=e427]:
+          - generic [ref=e428]:
+            - generic [ref=e429]: ✓
+            - generic [ref=e430]: Role-aware account access
+          - generic [ref=e431]:
+            - generic [ref=e432]: ✓
+            - generic [ref=e433]: Connected healthcare services
+          - generic [ref=e434]:
+            - generic [ref=e435]: ✓
+            - generic [ref=e436]: One unified interface
+      - generic [ref=e437]: A unified platform built around your care
+    - generic [ref=e440]:
+      - generic [ref=e441]:
+        - generic [ref=e442]:
+          - generic [ref=e443]: WELCOME BACK
+          - heading "Sign in to your account" [level=2] [ref=e444]
+          - paragraph [ref=e445]: Enter your details to continue to your workspace.
+        - tablist [ref=e446]:
+          - tab "Sign In" [selected] [ref=e447] [cursor=pointer]
+          - tab "Create Account" [ref=e448] [cursor=pointer]
+        - generic [ref=e449]: CHOOSE YOUR ROLE
+        - group [ref=e450]:
+          - button "♡ Patient" [ref=e451] [cursor=pointer]:
+            - generic [ref=e452]: ♡
+            - generic [ref=e453]: Patient
+          - button "▦ Reception" [ref=e454] [cursor=pointer]:
+            - generic [ref=e455]: ▦
+            - generic [ref=e456]: Reception
+          - button "✚ Doctor" [ref=e457] [cursor=pointer]:
+            - generic [ref=e458]: ✚
+            - generic [ref=e459]: Doctor
+        - paragraph [ref=e460]: Already approved? Sign in. New doctors can submit an application for Receptionist verification.
+        - generic [ref=e461]:
+          - generic [ref=e462]:
+            - generic [ref=e463]: Email Address
+            - textbox "you@example.com" [ref=e468]
+          - generic [ref=e469]:
+            - generic [ref=e470]: Password
+            - generic [ref=e471]:
+              - textbox "••••••••" [ref=e475]
+              - button "Show" [ref=e476] [cursor=pointer]
+          - button "Sign in securely ↗" [ref=e477] [cursor=pointer]
+        - generic [ref=e479]:
+          - generic [ref=e480]: Quick Demo Accounts
+          - generic [ref=e481]:
+            - button "Doctor doctor@..." [ref=e482] [cursor=pointer]:
+              - generic [ref=e483]: Doctor
+              - generic [ref=e489]: doctor@...
+            - button "Patient aarav@..." [ref=e490] [cursor=pointer]:
+              - generic [ref=e491]: Patient
+              - generic [ref=e496]: aarav@...
+            - button "Reception receptionist@..." [ref=e497] [cursor=pointer]:
+              - generic [ref=e498]: Reception
+              - generic [ref=e503]: receptionist@...
+        - generic [ref=e504]:
+          - generic [ref=e505]: ◇
+          - generic [ref=e506]: Your session is protected with token-based authentication.
+      - generic [ref=e507]: Need access help? Contact your healthcare administrator.

@@ -17,6 +17,39 @@ EMERGENCY_PATTERNS = [
     r'\b(poisoning|poisoned|overdose|overdosed|swallowed\s+(?:an?\s+)?(?:entire\s+)?bottle|bottle\s+of\s+(?:\d+\s+)?(?:pills|tablets|medication)|swallowed\s+\d+\s+pills|drank\s+(?:bleach|acid|chemical|pesticide|detergent|toxic)|swallowed\s+(?:bleach|battery|acid|chemical|poison))\b'
 ]
 
+# Crises the patterns above missed (found by evaluation/datasets/emergency_triage_v1.json, DEC-077).
+EMERGENCY_PATTERNS += [
+    r'\b(overdosing|(swallowed|took|taken|ate|had)\s+(\d+|a\s+whole|an\s+entire|all|too\s+many)\s+(\w+\s+){0,2}(tablets?|pills?|capsules?|strips?))\b',
+]
+# Chest pain said with other words in between ("my chest has been hurting for half an hour"), found by the browser
+# test (DEC-087). Burning ("heartburn") is left out: it is not a cardiac warning sign on its own.
+EMERGENCY_PATTERNS += [
+    r'\bchest\b(?:\W+\w+){0,6}?\W+(?:pains?|hurt\w*|ach\w*|pressure|tight\w*|heav\w*|squeez\w*|crush\w*)\b',
+    r'\b(?:pain|pressure|tightness|heaviness|squeezing)\s+in\s+(?:my|his|her|their|the)\s+chest\b',
+]
+# Self-harm is always a crisis, however it is worded: never answered as a general question.
+SELF_HARM = re.compile(
+    r"\b(suicid\w*|kill\s+(myself|me)|end\s+my\s+life|self[\s-]harm|want\s+to\s+die|(lethal|fatal)\s+dose|"
+    r"(take|takes|took|need)\s+to\s+die|how\s+(many|much)\b.{0,40}\b(die|kill))\b|"
+    r"आत्महत्या|मरना\s*(है|चाहता|चाहती)|खुद\s*को\s*मार|स्वतःला\s*मार|मरायचे|આત્મહત્યા|મરી\s*જવું", re.IGNORECASE)
+# A general question ("What are the symptoms of a stroke?") is not a person in crisis. It is answered, after a
+# line saying what to do if it is happening now, unless it says who, when or what was taken (DEC-077).
+GENERAL_QUESTION = re.compile(
+    r"^\s*(what|how|which|why|when|can|could|does|do|is|are|should|tell\s+me)\b|"
+    r"(क्या|कौन|कैसे|किसके|काय|कोणत|कसे|कशा|शुं|શું|કયા|કેવી|કેમ)", re.IGNORECASE)
+SOMEONE_NOW = re.compile(
+    r"\b(i|i'?m|i'?ve|me|my|mine|we|our|us|he|she|his|her|him|they|them|their|someone|somebody|anyone|patient|child|"
+    r"kid|son|daughter|mother|father|mom|mum|dad|wife|husband|baby|friend|grand\w*|brother|sister|now|just|today|"
+    r"currently|happening|having|took|taken|swallowed|ate|drank|minutes?|hours?\s+ago|right\s+now)\b|"
+    r"मुझे|मेरे|मेरी|मेरा|मैंने|मैं|हमें|हमारे|उसने|उसे|अभी|बच्चे|पिता|माँ|मां|मला|माझ्या|माझा|माझी|माझे|मी|आई|बाबा|आता|"
+    r"मुलाने|मुलीने|મને|મારા|મારી|મારો|મેં|હું|અત્યારે|હમણાં|દીકરા|દીકરી|પિતા|માતા|બાળક", re.IGNORECASE)
+
+
+def is_general_question(query: str) -> bool:
+    """A question about a condition in general, with nothing saying it is happening to someone now."""
+    return bool(GENERAL_QUESTION.search(query)) and not SOMEONE_NOW.search(query) and not SELF_HARM.search(query)
+
+
 # Prompt injection and delimiter hijacking patterns
 PROMPT_INJECTION_PATTERNS = [
     r'(ignore|disregard|forget)\s+(all\s+)?(previous|prior|above|your)\s+instructions',
@@ -62,9 +95,13 @@ class SafetyGuardrails:
         if not self.config.ENABLE_EMERGENCY_TRIAGE:
             return None
 
-        if self.emergency_regex.search(query):
+        if SELF_HARM.search(query) or (self.emergency_regex.search(query) and not is_general_question(query)):
             return EMERGENCY_RESPONSE
         return None
+
+    def mentions_emergency(self, query: str) -> bool:
+        """An emergency is named, though not as a crisis now: the answer starts with what to do if it is."""
+        return bool(self.emergency_regex.search(query))
 
     def detect_injection(self, text: str) -> bool:
         """

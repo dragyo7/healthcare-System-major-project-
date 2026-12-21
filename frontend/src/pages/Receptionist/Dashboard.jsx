@@ -1,19 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import {
-  Users,
-  Calendar,
-  Activity,
-  UserPlus,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowRight,
-  Shield,
-  Loader2,
-} from "lucide-react";
+import { formatDoctorName, formatDate } from "../../utils/formatters";
+import { Users, Calendar, Activity, UserPlus, Clock, AlertTriangle, ArrowRight, Loader2 } from "lucide-react";
 
 export default function ReceptionistDashboard() {
   const { t } = useLanguage();
@@ -187,10 +177,10 @@ export default function ReceptionistDashboard() {
                       {app.patient_name || `Patient #${app.patient_id}`}
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">
-                      Dr. {app.doctor_name || "Physician"}
+                      {formatDoctorName(app.doctor_name, "Physician")}
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">
-                      {app.appointment_date ? new Date(app.appointment_date).toLocaleDateString() : ""} {app.start_time || ""}
+                      {app.appointment_date ? formatDate(app.appointment_date) : ""} {app.start_time || ""}
                     </td>
                     <td className="py-2.5 px-3 text-muted-foreground">{app.reason || "General Checkup"}</td>
                     <td className="py-2.5 px-3">

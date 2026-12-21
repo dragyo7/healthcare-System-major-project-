@@ -1,0 +1,24 @@
+# Tests that need no MySQL, no corpus and no models. The full suites (tests/run_all_tests.js, rag_module/tests)
+# need local data that is not in git: see docs/REBUILD_DATA.md.
+name: tests
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: pip install pytest==8.* pydantic==2.*
+      - run: python -m pytest cds_module/test_label_answerer.py multilingual_module/tests/test_phonetic_names.py -q
+      - run: node tests/unit/test_rate_limiter.js
+      - run: node tests/unit/test_api_timeout.mjs
+      # The web app must build: a broken import or JSX error fails here, not in a hospital (DEC-087)
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend

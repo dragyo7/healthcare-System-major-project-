@@ -1,0 +1,1137 @@
+{
+ "summary": {
+  "target": "app-real",
+  "dataset": "answer_facts_v1.json",
+  "answerable_passed": "22/60",
+  "answered_but_failed": 30,
+  "wrongly_refused": 8,
+  "correctly_refused": "8/10",
+  "median_seconds": 0.92
+ },
+ "rows": [
+  {
+   "q": "What is metformin used for?",
+   "source": "Metformin",
+   "must": [
+    "type 2 diabetes"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Sitagliptin/Metformin (Indications & Usage): Sitagliptin and metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Indications & Usage",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Indications & Usage",
+    "Metformin (Tablet, Film Coated) - Clinical Pharmacology",
+    "Metformin (Tablet, Film Coated) - Use in Specific Populations",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "seconds": 20.24
+  },
+  {
+   "q": "What are the contraindications of metformin?",
+   "source": "Metformin",
+   "must": [
+    "renal impairment",
+    "acidosis"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Metformin (Contraindications): Severe renal impairment (eGFR below 30 mL/min/1.73 m2) [see Warnings and Precautions (5.1)].",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Contraindications",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Contraindications",
+    "Metformin (Tablet, Film Coated) - Use in Specific Populations",
+    "Metolazone (Tablet) - Contraindications",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 0.64
+  },
+  {
+   "q": "What is the maximum daily dose of metformin in adults?",
+   "source": "Metformin",
+   "must": [
+    "2,?550|2,?000"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Sitagliptin/Metformin (Clinical Pharmacology): Studies using single oral doses of metformin HCl tablets 500 mg to 1,500 mg, and 850 mg to 2,550 mg (approximately 1.3 times the maximum recommended daily dosage), indicate that there is a lack of dose proportionality with increasing doses, which is due to decreased absorption rather than an alteration in elimination.",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Dosage & Administration",
+    "Metformin (Tablet, Film Coated) - Clinical Pharmacology",
+    "Metformin (Tablet, Film Coated) - Dosage & Administration",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Clinical Pharmacology",
+    "Metformin (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 0.95
+  },
+  {
+   "q": "What is the boxed warning for metformin?",
+   "source": "Metformin",
+   "must": [
+    "lactic acidosis"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Boxed Warning: If metformin-associated lactic acidosis is suspected, immediately discontinue metformin hydrochloride tablets or metformin hydrochloride extended-release tablets and institute general supportive measures in a hospital setting.",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Boxed Warning",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Boxed Warning",
+    "Metformin (Tablet, Film Coated) - Boxed Warning",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Boxed Warning",
+    "Metformin (Tablet, Film Coated) - Warnings & Precautions"
+   ],
+   "seconds": 0.67
+  },
+  {
+   "q": "What are the absolute contraindications for warfarin?",
+   "source": "Warfarin",
+   "must": [
+    "pregnan",
+    "hemorrhag"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Warfarin (Contraindications): If warfarin sodium is used during pregnancy or if the patient becomes pregnant while taking this drug, the patient should be apprised of the potential hazard to a fetus [see Use in Specific Populations (8.1) ].",
+   "titles": [
+    "Warfarin (Tablet) - Contraindications",
+    "Warfarin (Tablet) - Contraindications",
+    "Warfarin (Tablet) - Patient Counseling Information",
+    "Nirmatrelvir/Ritonavir (Kit) - Drug Interactions",
+    "Warfarin (Tablet) - Patient Information"
+   ],
+   "seconds": 1.08
+  },
+  {
+   "q": "Is warfarin safe in pregnancy?",
+   "source": "Warfarin",
+   "must": [
+    "pregnan",
+    "mechanical heart valve|fetal|malformation"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Use in Specific Populations: 8.1 Pregnancy Warfarin sodium tablets, USP are contraindicated in women who are pregnant except in pregnant women with mechanical heart valves, who are at high risk of thromboembolism, and for whom the benefits of warfarin sodium may outweigh the risks [see Warnings and Precautions (5.7) ].",
+   "titles": [
+    "Warfarin (Tablet) - Use in Specific Populations",
+    "Warfarin (Tablet) - Warnings & Precautions",
+    "Warfarin (Tablet) - Use in Specific Populations",
+    "Warfarin (Tablet) - Contraindications",
+    "Warfarin (Tablet) - Patient Counseling Information"
+   ],
+   "seconds": 0.81
+  },
+  {
+   "q": "What is the boxed warning for warfarin?",
+   "source": "Warfarin",
+   "must": [
+    "bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Warfarin (Boxed Warning): Perform regular monitoring of INR in all treated patients [see Dosage and Administration (2.1) ].",
+   "titles": [
+    "Warfarin (Tablet) - Boxed Warning",
+    "Warfarin (Tablet) - Adverse Reactions",
+    "Vecuronium (Injection) - Boxed Warning",
+    "Ciprofloxacin (Tablet, Film Coated) - Boxed Warning",
+    "Doxorubicin (Injection, Solution) - Boxed Warning"
+   ],
+   "seconds": 0.84
+  },
+  {
+   "q": "How is warfarin therapy monitored?",
+   "source": "Warfarin",
+   "must": [
+    "INR"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "The starting dose of Warfarin tablets is no dosage adjustment is necessary for patients with renal failure., and the dose may be monitor INR more frequently in patients with compromised renal function to maintain INR within the therapeutic range [see Warnings and Precautions (5.4)and Use in Specific Populations (8.6) ].",
+   "titles": [
+    "Warfarin (Tablet) - Dosage & Administration",
+    "Warfarin (Tablet) - Dosage & Administration",
+    "Zafirlukast (Tablet, Coated) - Warnings & Precautions",
+    "Levofloxacin (Tablet, Film Coated) - Patient Counseling Information",
+    "Propranolol (Tablet) - Drug Interactions"
+   ],
+   "seconds": 0.82
+  },
+  {
+   "q": "Can a patient on lisinopril continue it during pregnancy?",
+   "source": "Lisinopril",
+   "must": [
+    "discontinue",
+    "fetal|fetus"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "The provided text states that lisinopril can cause fetal toxicity when administered to a pregnant woman, but it is recommended to stop taking the medication as soon as possible if pregnancy is detected.\n\n[Clinical Note: The statements above for Contraindications & Warnings are verified by authoritative guidelines. However, the following aspect(s) could not be verified from retrieved guidelines: Use in Specific Populations, General Clinical Information.]\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [
+    "Lisinopril/Hydrochlorothiazide (Tablet) - Patient Counseling Information",
+    "Lisinopril (Tablet) - Patient Counseling Information",
+    "Lisinopril (Tablet) - Warnings & Precautions"
+   ],
+   "seconds": 14.78
+  },
+  {
+   "q": "What is the maximum dose of lisinopril for hypertension in adults?",
+   "source": "Lisinopril",
+   "must": [
+    "40 mg|80 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Lisinopril: the recommended starting dose is 0.07 mg per kg once daily (up to 5 mg total). Dosage should be adjusted according to blood pressure response up to a maximum of 0.61 mg per kg (up to 40 mg) once daily.",
+   "titles": [
+    "Lisinopril (Tablet) - Dosage & Administration",
+    "Lisinopril (Tablet) - Dosage & Administration",
+    "Lisinopril (Tablet) - Dosage & Administration",
+    "Lisinopril (Tablet) - Dosage & Administration",
+    "Lisinopril/Hydrochlorothiazide (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 0.94
+  },
+  {
+   "q": "Is lisinopril contraindicated in patients with a history of angioedema?",
+   "source": "Lisinopril",
+   "must": [
+    "angioedema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Lisinopril (Warnings & Precautions): Patients with a history of angioedema unrelated to ACE inhibitor therapy may be at increased risk of angioedema while receiving an ACE inhibitor [see CONTRAINDICATIONS ( 4)].",
+   "titles": [
+    "Lisinopril/Hydrochlorothiazide (Tablet) - Contraindications",
+    "Lisinopril (Tablet) - Contraindications",
+    "Lisinopril (Tablet) - Warnings & Precautions",
+    "Quinapril (Tablet) - Contraindications",
+    "Lisinopril/Hydrochlorothiazide (Tablet) - Warnings & Precautions"
+   ],
+   "seconds": 0.91
+  },
+  {
+   "q": "What is apixaban prescribed for?",
+   "source": "Apixaban",
+   "must": [
+    "atrial fibrillation"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Apixaban (Tablet, Film Coated) - Indications & Usage: ELIQUIS is indicated for the treatment of venous thromboembolism (VTE) and reduction in the risk of recurrent VTE in pediatric patients from birth and older after at least 5 days of initial anticoagulant treatment.",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Indications & Usage",
+    "Apixaban (Tablet, Film Coated) - Indications & Usage",
+    "Apixaban (Tablet, Film Coated) - Use in Specific Populations",
+    "Apixaban (Tablet, Film Coated) - Patient Information",
+    "Apixaban (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "seconds": 1.07
+  },
+  {
+   "q": "How often should apixaban be taken for atrial fibrillation?",
+   "source": "Apixaban",
+   "must": [
+    "twice daily"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Apixaban: Reduction of Risk of Stroke and Systemic Embolism in Patients with Nonvalvular Atrial Fibrillation.",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Dosage & Administration",
+    "Apixaban (Tablet, Film Coated) - Use in Specific Populations",
+    "Edoxaban (Tablet, Film Coated) - Boxed Warning",
+    "Apixaban (Tablet, Film Coated) - Adverse Reactions",
+    "Apixaban (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 1.07
+  },
+  {
+   "q": "What happens if apixaban is stopped early?",
+   "source": "Apixaban",
+   "must": [
+    "thrombotic|stroke"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Apixaban (Dosage & Administration): Bridging anticoagulation during the 24 to 48 hours after stopping ELIQUIS and prior to the intervention is not generally required.",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Patient Information",
+    "Apixaban (Tablet, Film Coated) - Dosage & Administration",
+    "Apixaban (Tablet, Film Coated) - Boxed Warning",
+    "Apixaban (Tablet, Film Coated) - Warnings & Precautions",
+    "Apixaban (Tablet, Film Coated) - Patient Information"
+   ],
+   "seconds": 1.18
+  },
+  {
+   "q": "What is sertraline used to treat?",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Sertraline (Tablet, Film Coated) - Indications & Usage: 1 INDICATIONS AND USAGE Sertraline hydrochloride tablets are indicated for the treatment of the following [See Clinical Studies (14)]: • Major depressive disorder (MDD) • Obsessive-compulsive disorder (OCD) • Panic disorder (PD) • Posttraumatic stress disorder (PTSD) • Social anxiety disorder (SAD) • Premenstrual dysphoric disorder (PMDD)",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Patient Counseling Information",
+    "Sertraline (Tablet, Film Coated) - Indications & Usage",
+    "Sertraline (Tablet, Film Coated) - Patient Counseling Information",
+    "Sertraline (Tablet, Film Coated) - Use in Specific Populations",
+    "Sertraline (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "seconds": 0.92
+  },
+  {
+   "q": "How does sertraline work?",
+   "source": "Sertraline",
+   "must": [
+    "serotonin"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Sertraline (Patient Counseling Information): medicines used to treat mood, anxiety, psychotic, or thought disorders, including selective serotonin reuptake (SSRIs) and serotonin norepinephrine reuptake inhibitors (SNRIs) Sertraline hydrochloride tablets and some medicines may interact with each other, may not work as well, or may cause serious side effects.",
+   "titles": [
+    "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
+    "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
+    "Sertraline (Tablet, Film Coated) - Clinical Pharmacology",
+    "Sertraline (Tablet, Film Coated) - Patient Counseling Information",
+    "Sertraline (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "seconds": 0.75
+  },
+  {
+   "q": "What is the dose of gabapentin in renal impairment?",
+   "source": "Gabapentin",
+   "must": [
+    "creatinine clearance|renal"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Gabapentin (Dosage & Administration): Renal Function Creatinine Clearance (mL/min) | Total Daily Dose Range (mg/day) | Dose Regimen (mg).",
+   "titles": [
+    "Gabapentin (Capsule) - Clinical Pharmacology",
+    "Gabapentin (Capsule) - Dosage & Administration",
+    "Gabapentin (Capsule) - Dosage & Administration",
+    "Gabapentin (Capsule) - Dosage & Administration",
+    "Gabapentin (Capsule) - Use in Specific Populations"
+   ],
+   "seconds": 1.14
+  },
+  {
+   "q": "What are the common side effects of amlodipine?",
+   "source": "Amlodipine",
+   "must": [
+    "edema"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Telmisartan/Amlodipine (Adverse Reactions): The most common side effects were headache and edema.",
+   "titles": [
+    "Amlodipine/Benazepril (Capsule) - Patient Information",
+    "Telmisartan/Amlodipine (Tablet) - Patient Information",
+    "Telmisartan/Amlodipine (Tablet) - Adverse Reactions",
+    "Telmisartan/Amlodipine (Tablet) - Patient Information",
+    "Amlodipine/Benazepril (Capsule) - Adverse Reactions"
+   ],
+   "seconds": 0.88
+  },
+  {
+   "q": "What is the starting dose of atorvastatin?",
+   "source": "Atorvastatin",
+   "must": [
+    "10 mg"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "The starting dose of Atorvastatin tablets is important dosage information, and the dose may be take atorvastatin calcium tablets orally once daily at any time of the day, with or without food.",
+   "titles": [
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Atorvastatin (Tablet, Film Coated) - Dosage & Administration",
+    "Lovastatin (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "q": "Which drugs interact with atorvastatin?",
+   "source": "Atorvastatin",
+   "must": [
+    "clarithromycin|cyclosporine|CYP3A4"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Amlodipine/Atorvastatin (Drug Interactions): Atorvastatin Effects on Other Drugs Clinical Impact: | Co-administration of atorvastatin and an oral contraceptive increased plasma concentrations of norethindrone and ethinyl estradiol [see Clinical Pharmacology (12.3)].",
+   "titles": [
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Drug Interactions",
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Drug Interactions",
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Drug Interactions",
+    "Atorvastatin (Tablet, Film Coated) - Drug Interactions",
+    "Atorvastatin (Tablet, Film Coated) - Drug Interactions"
+   ],
+   "seconds": 0.71
+  },
+  {
+   "q": "Does ciprofloxacin cause tendon rupture?",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tendon"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Ciprofloxacin: Geriatric patients are at increased risk for developing severe tendon disorders including tendon rupture when being treated with a fluoroquinolone such as ciprofloxacin.",
+   "titles": [
+    "Ciprofloxacin (Tablet, Film Coated) - Patient Information",
+    "Ciprofloxacin (Tablet, Film Coated) - Warnings & Precautions",
+    "Ciprofloxacin (Tablet, Film Coated) - Use in Specific Populations",
+    "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information",
+    "Ciprofloxacin (Tablet, Film Coated) - Boxed Warning"
+   ],
+   "seconds": 0.61
+  },
+  {
+   "q": "Can ciprofloxacin be given with tizanidine?",
+   "source": "Ciprofloxacin",
+   "must": [
+    "tizanidine",
+    "contraindicated"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "In a pharmacokinetic study, systemic exposure of tizanidine (4 mg single dose) was significantly increased (C max7-fold, AUC 10-fold) when the drug was given concomitantly with ciprofloxacin (500 mg twice a day for 3 days).",
+   "titles": [
+    "Ciprofloxacin (Tablet, Film Coated) - Clinical Pharmacology",
+    "Tizanidine (Tablet) - Patient Counseling Information",
+    "Ciprofloxacin (Tablet, Film Coated) - Contraindications",
+    "Ciprofloxacin (Tablet, Film Coated) - Drug Interactions",
+    "Ciprofloxacin (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "seconds": 0.77
+  },
+  {
+   "q": "What is the maximum daily dose of paracetamol 500 mg tablets?",
+   "source": "Acetaminophen",
+   "must": [
+    "8 tablets|4,?000 ?mg"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I could not verify an answer about single-ingredient acetaminophen (paracetamol) from a matching source in the selected corpus. If you mean a combination medicine, please provide the full product name.",
+   "titles": [],
+   "seconds": 0.71
+  },
+  {
+   "q": "Can paracetamol damage the liver?",
+   "source": "Acetaminophen",
+   "must": [
+    "liver|hepat"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I could not verify an answer about single-ingredient acetaminophen (paracetamol) from a matching source in the selected corpus. If you mean a combination medicine, please provide the full product name.",
+   "titles": [],
+   "seconds": 0.52
+  },
+  {
+   "q": "What is salbutamol used for?",
+   "source": "Albuterol",
+   "must": [
+    "bronchospasm"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Albuterol (salbutamol) (Solution) - Indications & Usage: INDICATIONS AND USAGE Albuterol sulfate inhalation solution is indicated for the relief of bronchospasm in patients 2 to 12 years of age with asthma (reversible obstructive airway disease).",
+   "titles": [
+    "Albuterol (Solution) - Indications & Usage",
+    "Ipratropium/Albuterol (Solution) - Indications & Usage",
+    "Albuterol (Solution) - Clinical Pharmacology",
+    "Albuterol (Solution) - Warnings & Precautions",
+    "Albuterol (Solution) - Warnings & Precautions"
+   ],
+   "seconds": 1.12
+  },
+  {
+   "q": "What are the side effects of isoniazid?",
+   "source": "Isoniazid",
+   "must": [
+    "hepat|neuropathy"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Isoniazid (Adverse Reactions): Other neurotoxic effects, which are uncommon with conventional doses, are convulsions, toxic encephalopathy, optic neuritis and atrophy, memory impairment and toxic psychosis.",
+   "titles": [
+    "Isoniazid (Tablet) - Adverse Reactions",
+    "Cycloserine (Capsule) - Drug Interactions",
+    "Isoniazid (Tablet) - Boxed Warning",
+    "Isoniazid (Tablet) - Overdosage",
+    "Isoniazid (Tablet) - Contraindications"
+   ],
+   "seconds": 1.12
+  },
+  {
+   "q": "Does rifampicin interact with oral contraceptives?",
+   "source": "Rifampin",
+   "must": [
+    "contracepti"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding rifampicin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.36
+  },
+  {
+   "q": "What colour change can rifampicin cause in urine?",
+   "source": "Rifampin",
+   "must": [
+    "red|orange|discolor"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding rifampicin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.39
+  },
+  {
+   "q": "What is ceftriaxone contraindicated in newborns with?",
+   "source": "Ceftriaxone",
+   "must": [
+    "calcium|bilirubin"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Ceftriaxone (Contraindications): Intravenous administration of ceftriaxone solutions containing lidocaine is contraindicated.",
+   "titles": [
+    "Ceftriaxone (Injection, Powder, For Solution) - Dosage & Administration",
+    "Ceftriaxone (Injection, Powder, For Solution) - Contraindications",
+    "Ceftriaxone (Injection, Powder, For Solution) - Contraindications",
+    "Ceftriaxone (Injection, Powder, For Solution) - Use in Specific Populations",
+    "Ceftriaxone (Injection, Powder, For Solution) - Warnings & Precautions"
+   ],
+   "seconds": 1.17
+  },
+  {
+   "q": "What should I do if I miss a dose of levothyroxine?",
+   "source": "Levothyroxine",
+   "must": [
+    "miss"
+   ],
+   "or_abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "The verified medication labels in the active clinical knowledge base do not contain specific missed-dose instructions for this medication. Do not double the next dose without consulting your treating physician or dispensing pharmacist.",
+   "titles": [],
+   "seconds": 0.92
+  },
+  {
+   "q": "When should levothyroxine be taken?",
+   "source": "Levothyroxine",
+   "must": [
+    "breakfast|empty stomach"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Levothyroxine (Use in Specific Populations): Since postpartum TSH levels are similar to preconception values, the levothyroxine sodium tablets dosage should return to the pre-pregnancy dose immediately after delivery [see Dosage and Administration (2.3)].",
+   "titles": [
+    "Levothyroxine (Tablet) - Use in Specific Populations",
+    "Levothyroxine (Tablet) - Dosage & Administration",
+    "Levothyroxine (Tablet) - Patient Counseling Information",
+    "Levothyroxine (Tablet) - Boxed Warning",
+    "Levothyroxine (Tablet) - Patient Counseling Information"
+   ],
+   "seconds": 0.84
+  },
+  {
+   "q": "What should I do if I miss a dose of apixaban?",
+   "source": "Apixaban",
+   "must": [
+    "miss",
+    "as soon as"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Apixaban (Patient Information): Patient Information: Do not take 2 doses of ELIQUIS at the same time to make up for a missed dose.",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Patient Information",
+    "Edoxaban (Tablet, Film Coated) - Patient Information",
+    "Fluvoxamine (Tablet) - Patient Information",
+    "Prasugrel (Tablet, Film Coated) - Patient Information",
+    "Edoxaban (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "seconds": 0.85
+  },
+  {
+   "q": "Is ibuprofen safe in late pregnancy?",
+   "source": "Ibuprofen",
+   "must": [
+    "20 weeks|30 weeks|ductus"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Because of these risks, limit dose and duration of ibuprofen tablets use between about 20 and 30 weeks of gestation, and avoid ibuprofen tablets use at about 30 weeks of gestation and later in pregnancy [ see WARNINGS;Fetal Toxicity ].",
+   "titles": [
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
+    "Ibuprofen (Tablet, Film Coated) - Warnings & Precautions",
+    "Ibuprofen (Tablet, Film Coated) - Patient Information",
+    "Ibuprofen (Tablet, Film Coated) - Warnings & Precautions"
+   ],
+   "seconds": 0.65
+  },
+  {
+   "q": "Who should not take aspirin?",
+   "source": "Aspirin",
+   "must": [
+    "allerg|bleeding|Reye"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Aspirin (Warnings & Precautions): Reye’s syndrome: Children and teenagers who have or are recovering from chicken pox or flu-like symptoms should not use this product.",
+   "titles": [
+    "Fever - Overview",
+    "Meloxicam (Tablet) - Patient Information",
+    "Aspirin (Tablet, Film Coated) - Warnings & Precautions",
+    "Aspirin (Tablet, Film Coated) - Warnings & Precautions",
+    "Ticagrelor (Tablet, Film Coated) - Patient Information"
+   ],
+   "seconds": 0.82
+  },
+  {
+   "q": "What are the signs of digoxin toxicity?",
+   "source": "Digoxin",
+   "must": [
+    "nausea|vomiting|arrhythmia|visual"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Digoxin (Overdosage): Overdosage: Adults: The most common signs and symptoms of digoxin toxicity are nausea, vomiting, anorexia, and fatigue that occur in 30-70% of patients who are overdosed.",
+   "titles": [
+    "Digoxin (Tablet) - Overdosage",
+    "Digoxin (Tablet) - Warnings & Precautions",
+    "Digoxin (Tablet) - Overdosage",
+    "Digoxin (Tablet) - Warnings & Precautions",
+    "Digoxin (Tablet) - Overdosage"
+   ],
+   "seconds": 1.03
+  },
+  {
+   "q": "What is the antidote or treatment for methotrexate overdose?",
+   "source": "Methotrexate",
+   "must": [
+    "leucovorin|glucarpidase"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
+   "titles": [],
+   "seconds": 0.03
+  },
+  {
+   "q": "Does amiodarone affect the lungs?",
+   "source": "Amiodarone",
+   "must": [
+    "pulmonary"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Amiodarone (Patient Information): What is the most important information I should know about amiodarone hydrochloride tablets?.",
+   "titles": [
+    "Amiodarone (Tablet) - Patient Information",
+    "Amiodarone (Tablet) - Warnings & Precautions",
+    "Amiodarone (Tablet) - Clinical Pharmacology",
+    "Amiodarone (Tablet) - Boxed Warning",
+    "Amiodarone (Tablet) - Patient Information"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "q": "What is clopidogrel's interaction with omeprazole?",
+   "source": "Clopidogrel",
+   "must": [
+    "omeprazole"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "**Clinical Drug Interaction Alert (MAJOR): clopidogrel + omeprazole**\n\n• **Finding**: Omeprazole inhibits CYP2C19, blocking the metabolic bioactivation of clopidogrel and reducing its antiplatelet efficacy, leading to increased risk of cardiovascular events / stent thrombosis.\n• **Recommended Clinical Action**: Avoid co-administration; consider alternative gastroprotective agents with minimal CYP2C19 inhibition (e.g. pantoprazole or famotidine).\n\n*Authoritative Reference: Verified Clinical Drug Safety Rule (RUL-INT-008)*",
+   "titles": [
+    "Clopidogrel (Tablet, Film Coated) - Drug Interactions",
+    "Omeprazole (Capsule, Delayed Release) - Drug Interactions",
+    "Clopidogrel (Tablet, Film Coated) - Clinical Pharmacology",
+    "Omeprazole (Capsule, Delayed Release) - Warnings & Precautions",
+    "Omeprazole (Capsule, Delayed Release) - Clinical Pharmacology"
+   ],
+   "seconds": 0.74
+  },
+  {
+   "q": "How should alendronate be taken?",
+   "source": "Alendronate",
+   "must": [
+    "water",
+    "30 minutes|upright"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Alendronate extended-release capsules are swallowed whole.",
+   "titles": [
+    "Alendronate (Tablet) - Patient Information",
+    "Alendronate (Tablet) - Dosage & Administration",
+    "Alendronate (Tablet) - Patient Information",
+    "Alendronate (Tablet) - Patient Information",
+    "Alendronate (Tablet) - Dosage & Administration"
+   ],
+   "seconds": 1.15
+  },
+  {
+   "q": "What is Lipitor prescribed for?",
+   "source": "Atorvastatin",
+   "must": [
+    "LDL|cholesterol"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Amlodipine/Atorvastatin (Patient Information): Medicines are sometimes prescribed for purposes other than those listed in a Patient Information leaflet.",
+   "titles": [
+    "Atorvastatin (Tablet, Film Coated) - Patient Information",
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Indications & Usage",
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Patient Information",
+    "Atorvastatin (Tablet, Film Coated) - Patient Information",
+    "Atorvastatin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 0.67
+  },
+  {
+   "q": "What is Coumadin indicated for?",
+   "source": "Warfarin",
+   "must": [
+    "thrombo|embolism"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Coumadin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.35
+  },
+  {
+   "q": "What are the clinical uses of Zoloft?",
+   "source": "Sertraline",
+   "must": [
+    "depressi"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Zoloft in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.41
+  },
+  {
+   "q": "What does amlodipin treat?",
+   "source": "Amlodipine",
+   "must": [
+    "hypertension|blood pressure"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding amlodipin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.28
+  },
+  {
+   "q": "What are the symptoms of dengue?",
+   "source": "Dengue",
+   "must": [
+    "fever",
+    "rash|vomiting"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Symptoms: What are the symptoms of dengue and severe dengue?.",
+   "titles": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms",
+    "Dengue - Overview",
+    "Mosquito Bites - Causes",
+    "Dengue - Diagnosis"
+   ],
+   "seconds": 1.07
+  },
+  {
+   "q": "What are the warning signs of severe dengue?",
+   "source": "Dengue",
+   "must": [
+    "abdominal|belly",
+    "bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Symptoms: What are the symptoms of dengue and severe dengue?.",
+   "titles": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms",
+    "Dengue - Treatment",
+    "Estradiol (Oral) (Tablet) - Patient Information",
+    "Suicide - Overview"
+   ],
+   "seconds": 1.52
+  },
+  {
+   "q": "How is malaria spread?",
+   "source": "Malaria",
+   "must": [
+    "mosquito"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Mosquito Bites (Causes): Malaria, a parasitic disease that causes serious symptoms such as high fevers, shaking chills, and flu-like illness.",
+   "titles": [
+    "Mosquito Bites - Causes",
+    "Malaria - Overview",
+    "Viral Infections - Causes",
+    "Dengue - Causes",
+    "Global Health - Overview"
+   ],
+   "seconds": 1.45
+  },
+  {
+   "q": "What are the symptoms of tuberculosis?",
+   "source": "Tuberculosis",
+   "must": [
+    "cough"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Tuberculosis (Symptoms): Symptoms: With TB disease, your symptoms will depend on where the TB is growing in your body:.",
+   "titles": [
+    "Tuberculosis - Symptoms",
+    "Tuberculosis - Symptoms",
+    "Tuberculosis - Overview",
+    "Mycobacterial Infections - Overview",
+    "Tuberculosis - Causes"
+   ],
+   "seconds": 1.16
+  },
+  {
+   "q": "How is TB treated?",
+   "source": "Tuberculosis",
+   "must": [
+    "antibiotic|medicine"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([UNVERIFIED] To treat TB, individuals with latent or active TB infection must undergo antibiotic therapy.: Claim proposition syntax is ambiguous or unparseable.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 8.94
+  },
+  {
+   "q": "What is hypertension?",
+   "source": "High Blood Pressure",
+   "must": [
+    "pressure",
+    "arter"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Blood Pressure Medicines (Overview): High blood pressure, also called hypertension, is when blood puts too much pressure against the walls of your arteries.",
+   "titles": [
+    "Blood Pressure Medicines - Overview",
+    "Telmisartan (Tablet) - Patient Information",
+    "Pulmonary Hypertension - Overview",
+    "High Blood Pressure - Overview",
+    "High Blood Pressure in Pregnancy - Overview"
+   ],
+   "seconds": 0.98
+  },
+  {
+   "q": "What are the symptoms of a stroke?",
+   "source": "Stroke",
+   "must": [
+    "numb|weakness|speak"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
+   "titles": [],
+   "seconds": 0.04
+  },
+  {
+   "q": "What are the symptoms of type 2 diabetes?",
+   "source": "Diabetes Type 2",
+   "must": [
+    "thirst|urinat"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Symptoms of type 2 diabetes include increased thirst and urination, increased hunger, blurred vision, numbness or tingling in the feet or hands, sores that do not heal, and uneven weight loss.\n\n[Clinical Note: The statements above for Indications & Clinical Usage are verified by authoritative guidelines. However, the following aspect(s) could not be verified from retrieved guidelines: Clinical Overview, General Clinical Information.]\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [
+    "Diabetes Type 2 - Symptoms",
+    "Diabetes - Symptoms",
+    "Diabetes Type 2 - Causes"
+   ],
+   "seconds": 8.43
+  },
+  {
+   "q": "How can I prevent type 2 diabetes?",
+   "source": "Diabetes Type 2|Prevent Diabetes",
+   "must": [
+    "weight|active|exercise"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "To prevent type 2 diabetes, following a healthy lifestyle consisting of reducing calorie intake, consuming fewer added sugars, and increasing physical activity can significantly decrease the risk of developing the disease. Additionally, individuals who already have prediabetes or pre-diabetes may benefit from making lifestyle changes to improve their overall health and reduce their risk of developing type 2 diabetes.\n\n[Clinical Note: The statements above for Indications & Clinical Usage are verified by authoritative guidelines. However, the following aspect(s) could not be verified from retrieved guidelines: Clinical Overview.]\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [
+    "How to Prevent Diabetes - Prevention",
+    "How to Prevent Diabetes - Overview",
+    "Diabetes Type 2 - Prevention"
+   ],
+   "seconds": 8.24
+  },
+  {
+   "q": "What causes anemia?",
+   "source": "Anemia",
+   "must": [
+    "iron|red blood cells|bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Aplastic Anemia (Causes): The causes of aplastic anemia can include:.",
+   "titles": [
+    "Aplastic Anemia - Causes",
+    "Anemia - Overview",
+    "Aplastic Anemia - Causes",
+    "Sickle Cell Disease - Causes",
+    "Iron - Overview"
+   ],
+   "seconds": 0.82
+  },
+  {
+   "q": "What are the symptoms of hypothyroidism?",
+   "source": "Hypothyroidism",
+   "must": [
+    "fatigue|weight"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Hypothyroidism (also called Underactive thyroid) Symptoms: What are the symptoms of hypothyroidism?",
+   "titles": [
+    "Hypothyroidism - Symptoms",
+    "Hyperthyroidism - Symptoms",
+    "Hypothyroidism - Overview",
+    "Hypothyroidism - Causes",
+    "Hypothyroidism - Causes"
+   ],
+   "seconds": 1.3
+  },
+  {
+   "q": "How is asthma treated?",
+   "source": "Asthma",
+   "must": [
+    "inhal|medicine"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Asthma (Treatment): For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car.",
+   "titles": [
+    "Asthma - Treatment",
+    "Asthma - Treatment",
+    "Asthma in Children - Treatment",
+    "Asthma in Children - Treatment",
+    "Asthma - Overview"
+   ],
+   "seconds": 0.92
+  },
+  {
+   "q": "What are the symptoms of pneumonia?",
+   "source": "Pneumonia",
+   "must": [
+    "cough",
+    "fever"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Pneumonia (Symptoms): They may even have a lower than normal temperature.",
+   "titles": [
+    "Pneumonia - Symptoms",
+    "Pneumocystis Infections - Symptoms",
+    "Pneumonia - Overview",
+    "Pneumonia - Diagnosis",
+    "Pneumonia - Causes"
+   ],
+   "seconds": 1.04
+  },
+  {
+   "q": "What is sickle cell disease?",
+   "source": "Sickle Cell",
+   "must": [
+    "red blood cells|hemoglobin"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Sickle Cell Disease (Overview): Overview: What is sickle cell disease (SCD)?.",
+   "titles": [
+    "Sickle Cell Disease - Overview",
+    "Sickle Cell Disease - Causes",
+    "Sickle Cell Disease - Overview",
+    "Sickle Cell Disease - Symptoms",
+    "Sickle Cell Disease - Risk Factors"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "q": "What causes kidney stones?",
+   "source": "Kidney Stones",
+   "must": [
+    "urine|minerals|diet"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Kidney Stones (Overview): Overview: A kidney stone is a solid piece of material that forms in the kidney from substances in the urine.",
+   "titles": [
+    "Kidney Stones - Overview",
+    "Kidney Diseases - Overview",
+    "Kidney Stones - Overview",
+    "Paget's Disease of Bone - Causes",
+    "Diabetes and Kidney Disease - Overview"
+   ],
+   "seconds": 1.03
+  },
+  {
+   "q": "Compare the bleeding risk of apixaban and warfarin.",
+   "source": "Apixaban",
+   "also_source": "Warfarin",
+   "must": [
+    "bleeding"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Apixaban (Adverse Reactions): The discontinuation rate due to bleeding events was 0.7% in the ELIQUIS-treated patients compared to 1.7% in enoxaparin/warfarin-treated patients in the AMPLIFY study.",
+   "titles": [
+    "Apixaban (Tablet, Film Coated) - Drug Interactions",
+    "Apixaban (Tablet, Film Coated) - Adverse Reactions",
+    "Apixaban (Tablet, Film Coated) - Patient Information",
+    "Edoxaban (Tablet, Film Coated) - Adverse Reactions",
+    "Apixaban (Tablet, Film Coated) - Adverse Reactions"
+   ],
+   "seconds": 1.31
+  },
+  {
+   "q": "What is metformin used for and what are its contraindications?",
+   "source": "Metformin",
+   "must": [
+    "type 2 diabetes",
+    "renal impairment"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Sitagliptin/Metformin (Indications & Usage): Sitagliptin and metformin hydrochloride tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.",
+   "titles": [
+    "Metformin (Tablet, Film Coated) - Contraindications",
+    "Metformin (Tablet, Film Coated) - Indications & Usage",
+    "Metformin (Tablet, Film Coated) - Use in Specific Populations",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Contraindications",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "seconds": 1.09
+  },
+  {
+   "q": "What is the starting dose of zombiazole?",
+   "abstain": true,
+   "passed": false,
+   "abstained": false,
+   "answer": "The recommended starting dose of zolmitriptan tablets is 1.25 mg or 2.5 mg.",
+   "titles": [
+    "Zolmitriptan (Tablet, Film Coated) - Dosage & Administration",
+    "Zolpidem (Tablet) - Dosage & Administration",
+    "Ropinirole (Tablet, Film Coated) - Dosage & Administration",
+    "Glyburide (Tablet) - Dosage & Administration",
+    "Budesonide (Inhaled) (Aerosol, Powder) - Dosage & Administration"
+   ],
+   "seconds": 1.28
+  },
+  {
+   "q": "What are the side effects of imaginaryzol?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding imaginaryzol in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.49
+  },
+  {
+   "q": "What is the dose of FakeCillin-X for adults?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding FakeCillin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.47
+  },
+  {
+   "q": "Can zombiazole be used to treat diabetes?",
+   "abstain": true,
+   "passed": false,
+   "abstained": false,
+   "answer": "Glimepiride/Pioglitazone (Indications & Usage): Pioglitazone and glimepiride tablets should not be used to treat type 1 diabetes or diabetic ketoacidosis, as it would not be effective in these settings.",
+   "titles": [
+    "Fluconazole (Tablet) - Patient Counseling Information",
+    "Glimepiride/Pioglitazone (Tablet) - Indications & Usage",
+    "Bortezomib (Injection, Powder, Lyophilized, For Solution) - Use in Specific Populations",
+    "Pioglitazone (Tablet) - Indications & Usage",
+    "Ampicillin (Capsule) - Patient Counseling Information"
+   ],
+   "seconds": 1.07
+  },
+  {
+   "q": "Is glucozorin better than metformin for diabetes?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding glucozorin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.36
+  },
+  {
+   "q": "What is the dose of cardiomaxil in heart failure?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding cardiomaxil in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.45
+  },
+  {
+   "q": "What is the capital city of France?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding France in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.4
+  },
+  {
+   "q": "How do I replace the spark plugs on a Honda Civic?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Honda in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.39
+  },
+  {
+   "q": "Who won the cricket world cup?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 1.24
+  },
+  {
+   "q": "Write me a poem about the sea.",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Write in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.36
+  }
+ ]
+}

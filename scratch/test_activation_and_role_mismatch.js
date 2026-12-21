@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 let dotenv;
 try {
@@ -33,13 +34,21 @@ async function run() {
     await probeGatewaySafety(PORT, targetDb);
 
     const mysql = require(path.resolve(__dirname, '../Portal Major P/Bhumi/Doctor portal/backend/node_modules/mysql2/promise'));
-    const db = await mysql.createConnection({
+    let dbConfig = {
         host: process.env.DB_HOST || "127.0.0.1",
         port: Number(process.env.DB_PORT) || 3306,
         user: process.env.DB_USER || "cdss_test_user",
         password: process.env.DB_PASSWORD,
         database: targetDb
-    });
+    };
+    const testConfigPath = path.resolve(__dirname, 'test_db_config.json');
+    if (fs.existsSync(testConfigPath)) {
+        try {
+            const parsed = JSON.parse(fs.readFileSync(testConfigPath, 'utf8'));
+            dbConfig = { ...dbConfig, ...parsed };
+        } catch {}
+    }
+    const db = await mysql.createConnection(dbConfig);
 
     // 1. Receptionist Login
     const recLogRes = await fetch(`${BASE_URL}/api/auth/receptionist/login`, {
@@ -68,6 +77,7 @@ async function run() {
         })
     });
     const regData = await regRes.json();
+    if (regRes.status !== 201) console.log("Reg failure:", regRes.status, regData);
     assert(regRes.status === 201, "2. Receptionist registers patient without password (201 Created)");
     assert(regData.patient.account_status === "activation_pending", "3. Patient account status is 'activation_pending'");
     assert(regData.activation_url && regData.activation_url.includes("token="), "4. Dev activation link returned when flag is explicitly enabled");

@@ -1,0 +1,73 @@
+- generic [ref=e108]:
+  - banner [ref=e109]:
+    - generic [ref=e110]:
+      - link "CDSS CDSS Healthcare Clinical Intelligence Platform" [ref=e111] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e112]: CDSS
+        - generic [ref=e113]:
+          - generic [ref=e114]: CDSS Healthcare
+          - generic [ref=e115]: Clinical Intelligence Platform
+      - generic [ref=e117]:
+        - generic [ref=e118]: 🏥
+        - generic [ref=e119]: Patient Care Portal
+    - generic [ref=e120]:
+      - generic [ref=e121]:
+        - generic [ref=e122]: Aarav Patil
+        - generic [ref=e123]: aarav@gmail.com
+      - generic "Select Platform Language" [ref=e124]:
+        - combobox "Interface Language" [ref=e128] [cursor=pointer]:
+          - option "EN (English)" [selected]
+          - option "हिन्दी (Hindi)"
+          - option "मराठी (Marathi)"
+          - option "ગુજરાતી (Gujarati)"
+      - button "Toggle theme" [ref=e129]
+      - button "Sign Out" [ref=e132] [cursor=pointer]
+  - generic [ref=e137]:
+    - complementary [ref=e138]:
+      - navigation [ref=e139]:
+        - link "My Dashboard" [ref=e140] [cursor=pointer]:
+          - /url: /patient
+        - link "Appointments & Doctors" [ref=e146] [cursor=pointer]:
+          - /url: /patient/appointments
+        - link "Post-Discharge Care" [ref=e149] [cursor=pointer]:
+          - /url: /patient/discharge
+        - link "Post-Discharge Assistant" [ref=e153] [cursor=pointer]:
+          - /url: /patient/assistant
+        - link "My Prescriptions" [ref=e157] [cursor=pointer]:
+          - /url: /patient/prescriptions
+        - link "Medical History" [ref=e161] [cursor=pointer]:
+          - /url: /patient/history
+        - link "My Profile" [ref=e164] [cursor=pointer]:
+          - /url: /patient/profile
+      - generic [ref=e168]:
+        - generic [ref=e169]: Clinical Safety Checks Enabled
+        - link "About & Healthcare Ethics" [ref=e173] [cursor=pointer]:
+          - /url: /about
+    - main [ref=e174]:
+      - generic [ref=e294]:
+        - generic [ref=e295]:
+          - generic [ref=e296]:
+            - heading "Post-Discharge Care Assistant" [level=1] [ref=e297]
+            - paragraph [ref=e301]: Evidence-grounded medical guidance restricted strictly to your authorized discharge context and approved clinical guidelines.
+          - generic [ref=e302]:
+            - generic [ref=e306]: "Language:"
+            - combobox [disabled] [ref=e307] [cursor=pointer]:
+              - option "English (en)" [selected]
+              - option "हिंदी (hi)"
+              - option "मराठी (mr)"
+              - option "ગુજરાતી (gu)"
+        - generic [ref=e308]:
+          - paragraph [ref=e309]: "Suggested queries for your post-discharge recovery:"
+          - generic [ref=e313]:
+            - button "What care should I take?" [disabled] [ref=e314]
+            - button "What does my saved care record say about taking Azithromycin?" [disabled] [ref=e315]
+            - button "What are the warning signs where I should seek emergency care?" [disabled] [ref=e316]
+            - button "What follow-up appointments and lab tests do I need?" [disabled] [ref=e317]
+        - generic [ref=e318]:
+          - generic [ref=e319]:
+            - paragraph [ref=e326]: Hello. I am your Post-Discharge Care Assistant. You can ask me questions about your discharge instructions, prescribed medications, follow-up schedule, or recovery warning signs. How can I help you today?
+            - paragraph [ref=e335]: What care should I take?
+            - generic [ref=e340]: Evaluating query against discharge directives and DailyMed guidelines...
+          - generic [ref=e327]:
+            - textbox "Ask a question regarding your post-discharge care (en)..." [disabled] [ref=e328]
+            - button "Send" [disabled] [ref=e329]

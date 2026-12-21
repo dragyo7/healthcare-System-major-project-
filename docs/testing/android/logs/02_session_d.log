@@ -1,0 +1,6 @@
+[16:44:21] after force-stop + relaunch: /doctor
+[16:44:21] storage: {"ls":["theme","doctor","token","cdss_token","cdss_role","cdss_user","cdss_theme"],"idb":[]}
+[16:44:21] screenshot 01-authentication\07_session_after_kill_immediately_after_login.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.

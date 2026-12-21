@@ -18,6 +18,7 @@ const PDFDocument = require("pdfkit");
 const { sanitizePatientContext, forwardToFastAPICDS } = require("../services/cdsBridgeService");
 const { generatePrescriptionPdfStream } = require("../services/prescriptionPdfService");
 const { validateClinicHours, checkAppointmentConflict } = require("../utils/appointmentValidation");
+const { generateConsultationToken, checkConsultationJoinWindow } = require("../services/consultationService");
 
 /**
  * Helper: Resolve the authenticated user's actual patient record
@@ -91,7 +92,12 @@ const getPatientDashboard = async (req, res) => {
              JOIN doctors d ON a.doctor_id = d.doctor_id
              JOIN users u ON d.user_id = u.user_id
              WHERE a.patient_id = ?
-             ORDER BY a.appointment_date DESC, a.start_time ASC
+             AND a.status IN ('scheduled', 'confirmed')
+             AND (
+                 a.appointment_date > CURDATE()
+                 OR (a.appointment_date = CURDATE() AND a.start_time >= CURTIME())
+             )
+             ORDER BY a.appointment_date ASC, a.start_time ASC
              LIMIT 5`,
             [patientId]
         );
@@ -137,6 +143,9 @@ const getPatientDashboard = async (req, res) => {
     }
 };
 
+// Same symptom shape as the doctor dossier (doctorController): screens read symptom_name.
+const withSymptomName = (rows) => rows.map((s) => ({ ...s, symptom_name: s.symptoms || s.description || "Unspecified symptom" }));
+
 /**
  * GET /api/patient/medical-history
  * Authorized medical records, symptoms, and lab reports.
@@ -176,7 +185,7 @@ const getPatientMedicalHistory = async (req, res) => {
 
         return res.status(200).json({
             medical_history: medicalHistory,
-            symptoms: symptoms,
+            symptoms: withSymptomName(symptoms),
             reports: reports
         });
     } catch (error) {
@@ -451,7 +460,13 @@ const requestAppointment = async (req, res) => {
         ].sort();
 
         for (const lk of lockNames) {
-            await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            const [lockRows] = await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            if (!lockRows || !lockRows[0] || lockRows[0].lock_acquired !== 1) {
+                return res.status(409).json({
+                    message: "Unable to acquire scheduling lock due to concurrent booking activity. Please retry.",
+                    error: "LOCK_ACQUISITION_TIMEOUT"
+                });
+            }
         }
 
         await connection.beginTransaction();
@@ -595,7 +610,13 @@ const reschedulePatientAppointment = async (req, res) => {
         ].sort();
 
         for (const lk of lockNames) {
-            await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            const [lockRows] = await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            if (!lockRows || !lockRows[0] || lockRows[0].lock_acquired !== 1) {
+                return res.status(409).json({
+                    message: "Unable to acquire scheduling lock due to concurrent booking activity. Please retry.",
+                    error: "LOCK_ACQUISITION_TIMEOUT"
+                });
+            }
         }
 
         await connection.beginTransaction();
@@ -720,6 +741,66 @@ const cancelPatientAppointment = async (req, res) => {
 };
 
 /**
+ * POST /api/patient/appointments/:id/consultation/token
+ * Generates an appointment-scoped consultation token for verified patient owner.
+ */
+const getPatientConsultationToken = async (req, res) => {
+    try {
+        const userId = req.user.user_id;
+        const appointmentId = req.params.id || req.params.appointmentId;
+
+        const patient = await getAuthenticatedPatient(userId);
+        if (!patient) {
+            return res.status(404).json({ success: false, message: "Patient record not found" });
+        }
+        const patientId = patient.patient_id;
+
+        const [apptRows] = await db.execute(
+            `SELECT a.*, u.full_name as patient_name, doc_u.full_name as doctor_name
+             FROM appointments a
+             JOIN patients p ON a.patient_id = p.patient_id
+             JOIN users u ON p.user_id = u.user_id
+             JOIN doctors d ON a.doctor_id = d.doctor_id
+             JOIN users doc_u ON d.user_id = doc_u.user_id
+             WHERE a.appointment_id = ? AND a.patient_id = ?`,
+            [appointmentId, patientId]
+        );
+
+        if (apptRows.length === 0) {
+            return res.status(404).json({ success: false, message: "Appointment not found or not owned by patient." });
+        }
+
+        const appt = apptRows[0];
+        if (appt.status === "cancelled" || appt.status === "rejected") {
+            return res.status(400).json({ success: false, code: "APPOINTMENT_INACTIVE", message: "Cannot initiate consultation for a cancelled or rejected appointment." });
+        }
+
+        if (appt.status !== "confirmed" && appt.status !== "scheduled") {
+            return res.status(400).json({ success: false, code: "APPOINTMENT_NOT_CONFIRMED", message: `Cannot initiate consultation. Appointment must be confirmed (current status: ${appt.status}).` });
+        }
+
+        const windowCheck = checkConsultationJoinWindow(appt.appointment_date, appt.start_time, appt.end_time);
+        if (!windowCheck.valid) {
+            return res.status(400).json({ success: false, code: windowCheck.code, message: windowCheck.message });
+        }
+
+        const result = await generateConsultationToken({
+            appointmentId: appt.appointment_id,
+            doctorId: appt.doctor_id,
+            patientId: appt.patient_id,
+            role: "patient",
+            identity: `patient_${appt.patient_id}`,
+            displayName: appt.patient_name || "Patient"
+        });
+
+        return res.status(200).json(result);
+    } catch (error) {
+        console.error("Patient getPatientConsultationToken error:", error);
+        return res.status(500).json({ success: false, message: "Server error generating consultation token." });
+    }
+};
+
+/**
  * POST /api/patient/cds
  * Evaluates personal health question using authorized patient clinical context & discharge care instructions.
  */
@@ -800,7 +881,7 @@ const evaluatePatientCDS = async (req, res) => {
         const rawData = {
             patient: ownPatient,
             medical_history: medicalHistory,
-            symptoms: symptoms,
+            symptoms: withSymptomName(symptoms),
             medical_reports: reports,
             prescriptions: prescriptions,
             discharge: discharges.length > 0 ? discharges[0] : null
@@ -816,10 +897,22 @@ const evaluatePatientCDS = async (req, res) => {
             patient_context: sanitizedContext,
             candidate_medications: Array.isArray(candidate_medications) ? candidate_medications : [],
             language: language || "auto",
-            conversation_history: Array.isArray(req.body.conversation_history) ? req.body.conversation_history.slice(-6) : []
+            conversation_history: Array.isArray(req.body.conversation_history) ? req.body.conversation_history.slice(-6) : (Array.isArray(req.body.history) ? req.body.history.slice(-6) : []),
+            corpus_target: req.body.corpus_target || req.headers["x-cds-corpus-target"]
         });
 
-        return res.status(200).json(cdsResponse);
+        // 7. Sanitize citations for patient mode: strip internal chunk_id and relevance scores
+        const sanitizedCitations = (cdsResponse.citations || []).map(c => {
+            const { chunk_id, score, ...rest } = c;
+            return rest;
+        });
+        const patientResponse = {
+            ...cdsResponse,
+            citations: sanitizedCitations
+        };
+
+        res.setHeader("x-cds-effective-corpus", cdsResponse.corpus_target || "baseline");
+        return res.status(200).json(patientResponse);
     } catch (error) {
         console.error("Patient CDS Evaluation error:", error);
         const statusCode = error.statusCode || 500;
@@ -927,6 +1020,7 @@ module.exports = {
     requestAppointment,
     reschedulePatientAppointment,
     cancelPatientAppointment,
+    getPatientConsultationToken,
     evaluatePatientCDS,
     generatePatientPrescriptionPDF
 };

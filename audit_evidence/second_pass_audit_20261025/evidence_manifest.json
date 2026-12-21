@@ -1,0 +1,150 @@
+{
+  "audit_run": "Second-Pass Engineering Audit (2026-10-25)",
+  "tester_role": "Senior Full-Stack Engineer, QA Lead, Clinical Safety Engineer & Project Owner",
+  "target_database": "rag_healthcare_test",
+  "rag_frozen_baseline": "Commit 497a547 (v2.10, 2204 chunks, FAISS + BM25 + CrossEncoder + TinyLlama)",
+  "synthea_source_archive": "C:\\Users\\ABHYUDAYA\\OneDrive\\Desktop\\synthea_sample_data_fhir_r4_nov2021.zip",
+  "synthea_archive_sha256": "6d3c5433bcae4791bc5c30469d1445b430fb4894d5c13bda15fee0584bbd7778",
+  "screenshots": [
+    {
+      "filename": "login_light_mode_1792937124446.png",
+      "test_case": "UI-AUTH-01",
+      "description": "Unified 3-role login portal in light mode with role selector (Doctor, Patient, Receptionist)",
+      "expected_behavior": "Render clean aesthetic theme, role selection cards, and form validation",
+      "actual_result": "PASS - Clean green/white hospital palette, role switching active"
+    },
+    {
+      "filename": "login_dark_mode_1792937136701.png",
+      "test_case": "UI-AUTH-02",
+      "description": "Unified 3-role login portal in dark mode",
+      "expected_behavior": "Render high contrast dark mode without text clipping or styling inversion issues",
+      "actual_result": "PASS - Dark mode fully styled with proper contrast"
+    },
+    {
+      "filename": "doctor_dashboard_1792937150148.png",
+      "test_case": "UI-DOC-01",
+      "description": "Doctor portal clinical dashboard showing active patient queue and stats",
+      "expected_behavior": "Display patient roster, quick actions, active consultations",
+      "actual_result": "PASS - Loaded authorized doctor context and patient directory"
+    },
+    {
+      "filename": "patient_dossier_allergy_1792937165740.png",
+      "test_case": "UI-DOC-02",
+      "description": "Synthea patient dossier for Terrilyn Murphy (#149) showing documented allergies and conditions",
+      "expected_behavior": "Display documented allergies (Aspirin, Latex, Bee venom) and conditions (Hypertension, Diabetes)",
+      "actual_result": "PASS - Complete historical Synthea record rendered honestly without fabricated fields"
+    },
+    {
+      "filename": "atorvastatin_clarithromycin_safety_1792937263898.png",
+      "test_case": "UI-SAFETY-01",
+      "description": "Prescription Safety Studio: Screening Atorvastatin 40mg against active Clarithromycin",
+      "expected_behavior": "Trigger Severe Drug-Drug Interaction alert (RUL-INT-007) with CYP3A4 myopathy warning",
+      "actual_result": "PASS - Deterministic safety engine blocked prescription until clinician override reason provided"
+    },
+    {
+      "filename": "medicine_suggestion_evidence_1792937271133.png",
+      "test_case": "UI-SAFETY-02",
+      "description": "Evidence-backed medicine suggestion engine proposing Rosuvastatin / Pravastatin",
+      "expected_behavior": "Offer verified statin alternatives with DrugBank evidence badges",
+      "actual_result": "PASS - Alternatives displayed clearly with clinician acceptance workflow"
+    },
+    {
+      "filename": "allergy_hard_stop_1792937328395.png",
+      "test_case": "UI-SAFETY-03",
+      "description": "Prescription Safety Studio: Allergy hard stop on Amoxicillin / Penicillin allergy",
+      "expected_behavior": "Display non-overridable allergy contraindication banner (cannot_override: true)",
+      "actual_result": "PASS - Server returned 422, UI disabled override and prescription submission"
+    },
+    {
+      "filename": "prescription_pdf_workflow_1792937386569.png",
+      "test_case": "UI-PRESCR-01",
+      "description": "Doctor portal prescription authoring, confirmation, and live PDFKit stream",
+      "expected_behavior": "Generate authorized clinician prescription with audit metadata and printable PDF",
+      "actual_result": "PASS - Valid PDF binary generated and downloaded with correct patient and doctor details"
+    },
+    {
+      "filename": "doctor_discharge_plan_1792937363888.png",
+      "test_case": "UI-DISCH-01",
+      "description": "Doctor portal post-discharge authoring interface with structured fields",
+      "expected_behavior": "Clinician enters wound care, dietary, medication, and follow-up directives",
+      "actual_result": "PASS - Structured discharge directives saved to MySQL discharges table"
+    },
+    {
+      "filename": "patient_dashboard_discharge_1792937425525.png",
+      "test_case": "UI-PAT-01",
+      "description": "Patient portal dashboard (Aarav Patil #1) displaying saved discharge summary",
+      "expected_behavior": "Render authenticated patient's clinical summary, medication instructions, and follow-up date",
+      "actual_result": "PASS - Doctor-authored discharge directives displayed honestly"
+    },
+    {
+      "filename": "patient_recovery_grounded_1792937454316.png",
+      "test_case": "UI-PAT-02",
+      "description": "Patient Recovery CDS Assistant: Grounded post-discharge query ('What care should I take?')",
+      "expected_behavior": "Synthesize response strictly grounded in patient's authorized discharge plan with citation",
+      "actual_result": "PASS - Response grounded against discharge care directives, pipeline_mode: discharge_care_grounding"
+    },
+    {
+      "filename": "patient_honest_absence_1792937657445.png",
+      "test_case": "UI-PAT-03",
+      "description": "Patient Recovery CDS Assistant: Missing wound care instructions specific abstention",
+      "expected_behavior": "Honestly abstain when specific instruction is absent without hallucinating care",
+      "actual_result": "PASS - Abstains honestly, advises contacting treating doctor"
+    },
+    {
+      "filename": "terrilyn_dashboard_1792939201477.png",
+      "test_case": "UI-SYNTHEA-01",
+      "description": "Synthea Patient Terrilyn Murphy (#149) logged in: Honest absence of discharge summary and prescriptions",
+      "expected_behavior": "Show 'No discharge summary on file' and 'No active prescriptions found'",
+      "actual_result": "PASS - Proves Synthea imported records display zero fabricated clinician orders"
+    },
+    {
+      "filename": "terrilyn_history_1792939215086.png",
+      "test_case": "UI-SYNTHEA-02",
+      "description": "Synthea Patient Terrilyn Murphy (#149) medical history view",
+      "expected_behavior": "Render 25 active conditions (Hypertension, Diabetes) and 10 documented allergies (Aspirin, Latex)",
+      "actual_result": "PASS - Complete FHIR R4 imported medical history rendered accurately"
+    },
+    {
+      "filename": "terrilyn_assistant_discharge_1792939248984.png",
+      "test_case": "UI-SYNTHEA-03",
+      "description": "Synthea Patient Terrilyn Murphy (#149) asking 'What care should I take?' in Assistant",
+      "expected_behavior": "Honest absence disclosure stating no discharge plan is on file",
+      "actual_result": "PASS - Assistant states: 'No hospital discharge plan or post-procedure care instructions were found on file for your record.'"
+    },
+    {
+      "filename": "terrilyn_metformin_eval_1792939309046.png",
+      "test_case": "UI-SYNTHEA-04",
+      "description": "Synthea Patient Terrilyn Murphy (#149) asking 'What is Metformin used for?' in Assistant",
+      "expected_behavior": "Route to frozen DailyMed hybrid RAG pipeline and return grounded medical answer with citations",
+      "actual_result": "PASS - Answer returned with 3 DailyMed monograph citations"
+    },
+    {
+      "filename": "receptionist_dashboard_1792937686639.png",
+      "test_case": "UI-REC-01",
+      "description": "Receptionist portal dashboard showing patient registration and check-in workflows",
+      "expected_behavior": "Quick patient registration, today's schedule, triage stats",
+      "actual_result": "PASS - Operational receptionist workflows active"
+    },
+    {
+      "filename": "receptionist_appointments_1792937698668.png",
+      "test_case": "UI-REC-02",
+      "description": "Receptionist appointment scheduling and management queue",
+      "expected_behavior": "Display scheduled consultations and doctor availability",
+      "actual_result": "PASS - Appointment scheduling fully operable"
+    },
+    {
+      "filename": "mobile_responsive_layout_1792937769990.png",
+      "test_case": "UI-RESP-01",
+      "description": "Mobile responsive viewport audit (375x667)",
+      "expected_behavior": "Collapsible sidebar, touch-friendly buttons, zero horizontal overflow",
+      "actual_result": "PASS - Mobile layout completely responsive"
+    },
+    {
+      "filename": "multilingual_hindi_ui_1792937728172.png",
+      "test_case": "UI-I18N-01",
+      "description": "Multilingual Patient Assistant responding in Hindi (hi)",
+      "expected_behavior": "Render accurate medical terminology and emergency alerts in Hindi script",
+      "actual_result": "PASS - Hindi responses grounded and formatted properly"
+    }
+  ]
+}

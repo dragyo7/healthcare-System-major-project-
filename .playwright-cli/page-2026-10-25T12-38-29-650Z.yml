@@ -1,0 +1,75 @@
+- generic [ref=e508]:
+  - banner [ref=e509]:
+    - generic [ref=e510]:
+      - link "CDSS CDSS Healthcare Clinical Intelligence Platform" [ref=e511] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e512]: CDSS
+        - generic [ref=e513]:
+          - generic [ref=e514]: CDSS Healthcare
+          - generic [ref=e515]: Clinical Intelligence Platform
+      - generic [ref=e517]:
+        - generic [ref=e518]: 🏥
+        - generic [ref=e519]: Patient Care Portal
+    - generic [ref=e520]:
+      - generic [ref=e521]:
+        - generic [ref=e522]: Terrilyn Murphy
+        - generic [ref=e523]: synthea.terrilyn.murphy@demo.local
+      - generic "Select Platform Language" [ref=e524]:
+        - combobox "Interface Language" [ref=e528] [cursor=pointer]:
+          - option "EN (English)" [selected]
+          - option "हिन्दी (Hindi)"
+          - option "मराठी (Marathi)"
+          - option "ગુજરાતી (Gujarati)"
+      - button "Toggle theme" [ref=e529]
+      - button "Sign Out" [ref=e532] [cursor=pointer]
+  - generic [ref=e537]:
+    - complementary [ref=e538]:
+      - navigation [ref=e539]:
+        - link "My Dashboard" [ref=e540] [cursor=pointer]:
+          - /url: /patient
+        - link "Appointments & Doctors" [ref=e546] [cursor=pointer]:
+          - /url: /patient/appointments
+        - link "Post-Discharge Care" [ref=e549] [cursor=pointer]:
+          - /url: /patient/discharge
+        - link "Post-Discharge Assistant" [ref=e553] [cursor=pointer]:
+          - /url: /patient/assistant
+        - link "My Prescriptions" [ref=e557] [cursor=pointer]:
+          - /url: /patient/prescriptions
+        - link "Medical History" [ref=e561] [cursor=pointer]:
+          - /url: /patient/history
+        - link "My Profile" [ref=e564] [cursor=pointer]:
+          - /url: /patient/profile
+      - generic [ref=e568]:
+        - generic [ref=e569]: Clinical Safety Checks Enabled
+        - link "About & Healthcare Ethics" [ref=e573] [cursor=pointer]:
+          - /url: /about
+    - main [ref=e574]:
+      - generic [ref=e607]:
+        - generic [ref=e608]:
+          - generic [ref=e609]:
+            - heading "Post-Discharge Care Assistant" [level=1] [ref=e610]
+            - paragraph [ref=e614]: Evidence-grounded medical guidance restricted strictly to your authorized discharge context and approved clinical guidelines.
+          - generic [ref=e615]:
+            - generic [ref=e619]: "Language:"
+            - combobox [ref=e620] [cursor=pointer]:
+              - option "English (en)" [selected]
+              - option "हिंदी (hi)"
+              - option "मराठी (mr)"
+              - option "ગુજરાતી (gu)"
+        - generic [ref=e621]:
+          - paragraph [ref=e622]: "Suggested queries for your post-discharge recovery:"
+          - generic [ref=e626]:
+            - button "Do I have a discharge plan on record?" [ref=e627]
+            - button "Are medication instructions documented in my discharge plan?" [ref=e628]
+            - button "What are the warning signs where I should seek emergency care?" [ref=e629]
+            - button "What follow-up appointments and lab tests do I need?" [ref=e630]
+        - generic [ref=e631]:
+          - generic [ref=e632]:
+            - paragraph [ref=e639]: Hello. I am your Post-Discharge Care Assistant. You can ask me questions about your discharge instructions, prescribed medications, follow-up schedule, or recovery warning signs. How can I help you today?
+            - paragraph [ref=e648]: What care should I take?
+            - generic [ref=e658]:
+              - paragraph [ref=e659]: No hospital discharge summary or post-discharge care directives are documented in your electronic health record. Please consult your treating care team for post-discharge instructions.
+              - generic [ref=e660]: Unable to verify from your saved plan and approved evidence
+          - generic [ref=e640]:
+            - textbox "Ask a question regarding your post-discharge care (en)..." [ref=e641]
+            - button "Send" [disabled] [ref=e642]

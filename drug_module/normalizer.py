@@ -3,10 +3,12 @@ Drug Normalization Module.
 Provides robust clinical drug name normalization using RxNorm terminology mapping
 and multi-tier brand/salt/synonym resolution.
 """
+import difflib
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 # Attempt to load RxNormNormalizer from RAG module
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -18,6 +20,8 @@ try:
     _rxnorm_normalizer = RxNormNormalizer.get_instance()
 except Exception:
     _rxnorm_normalizer = None
+
+from drug_module.label_evidence import label_names, label_words
 
 # Comprehensive fallback synonym dictionary
 FALLBACK_SYNONYMS = {
@@ -54,7 +58,12 @@ FALLBACK_SYNONYMS = {
     "zithromax": "azithromycin",
     "biaxin": "clarithromycin",
     "pepcid": "famotidine",
-    "protonix": "pantoprazole"
+    "protonix": "pantoprazole",
+    "ecosprin": "aspirin",
+    "disprin": "aspirin",
+    "ecotrin": "aspirin",
+    "acetylsalicylic acid": "aspirin",
+    "aleve": "naproxen"
 }
 
 # Verified multi-ingredient combination drug products
@@ -85,7 +94,7 @@ KNOWN_CANONICAL_INGREDIENTS = {
     "carbamazepine", "digoxin", "furosemide", "atenolol", "losartan",
     "methotrexate", "clarithromycin", "azithromycin", "alcohol",
     "sulfamethoxazole", "trimethoprim", "fexofenadine", "pseudoephedrine",
-    "hydrocodone", "oxycodone", "carbidopa", "levodopa", "sitagliptin", "vildagliptin"
+    "hydrocodone", "oxycodone", "carbidopa", "levodopa", "sitagliptin", "vildagliptin", "insulin"
 }
 
 
@@ -99,6 +108,70 @@ def clean_drug_input(name: str) -> str:
     return cleaned
 
 
+# Standard (INN) drug-name endings: a word like this is a medicine even when we have no label for it.
+DRUG_LIKE = re.compile(
+    r"[a-z]{2}(azole|mycin|cillin|statin|pril|sartan|olol|dipine|floxacin|prazole|gliflozin|gliptin|glutide|"
+    r"tinib|ciclib|aban|oxetine|azepam|cycline|profen|parin|triptan|setron|[zr]idone|vudine|navir|tegravir)$")
+
+
+@lru_cache(maxsize=1)
+def _name_pattern() -> re.Pattern:
+    names = {*label_names(), *FALLBACK_SYNONYMS, *COMBINATION_DRUGS, *KNOWN_CANONICAL_INGREDIENTS}
+    return re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, names), key=len, reverse=True)) + r")(?![\w-])")
+
+
+@lru_cache(maxsize=1)
+def _generic_words() -> List[str]:
+    names = {*label_names().values(), *FALLBACK_SYNONYMS.values(), *KNOWN_CANONICAL_INGREDIENTS}
+    return sorted({w for n in names for w in re.findall(r"[a-z]{6,}", n)}
+                  - {"sodium", "potassium", "calcium", "acetate", "carbonate", "chloride", "sulfate", "bromide", "alcohol"})
+
+
+def closest_drug_name(word: str) -> Optional[str]:
+    """Probable intended generic name for a misspelt word. A guess: show it, never act on it silently."""
+    close = difflib.get_close_matches(word.lower(), _generic_words(), n=1, cutoff=0.88)
+    return close[0] if close and close[0] != word.lower() else None
+
+
+def find_medicines(text: str) -> Tuple[List[str], Dict[str, str], List[str]]:
+    """
+    Medicines named in free text: (recognised names, {misspelt word: probable name}, medicine-like words we have no data for).
+    """
+    q = re.sub(r"sulph", "sulf", text.lower())  # British spelling, used in India; labels use US spelling
+    found = list(dict.fromkeys(m.group(1) for m in _name_pattern().finditer(q)))
+    guesses, unknown = {}, []
+    for word in re.findall(r"[a-z]{6,}", _name_pattern().sub(" ", q)):
+        guess = closest_drug_name(word)
+        if guess:
+            guesses[word] = guess
+        elif DRUG_LIKE.search(word) and word not in unknown:
+            unknown.append(word)
+    return found, guesses, unknown
+
+
+def unknown_medicine_words(question: str) -> List[str]:
+    """Words used where a medicine name goes ("take zerodol with ...") that no source we hold contains."""
+    used = re.findall(r"\b(?:take|taking|give|giving|use|using|combine|mix|with|and|plus|on|is|of)\s+([a-z]{5,})", question.lower())
+    return [w for w in dict.fromkeys(used) if label_words() and w not in label_words()]
+
+
+def _ingredients_from_label_names(raw: str) -> List[str]:
+    """Ingredients of a medicine string, using the names on FDA labels."""
+    for text in (raw.lower(), re.sub(r"[-/+,]", " ", raw.lower())):
+        out = []
+        for m in _name_pattern().finditer(text):
+            name = m.group(1)
+            generic = label_names().get(name, FALLBACK_SYNONYMS.get(name, name))
+            parts = generic.split("/")
+            for part in [name] if name in parts else parts:
+                part = FALLBACK_SYNONYMS.get(part, part)
+                if part not in out:
+                    out.append(part)
+        if out:
+            return out
+    return []
+
+
 def get_drug_identity(name: str) -> dict:
     """
     Returns structured identity model for a given drug name:
@@ -106,7 +179,7 @@ def get_drug_identity(name: str) -> dict:
     - canonical_name: primary canonical or brand name
     - active_ingredients: list of canonical active chemical moieties
     - is_combination: bool
-    - status: 'IDENTIFIED' | 'UNRECOGNIZED'
+    - status: 'IDENTIFIED' | 'LABEL_ONLY' (real drug, no rules for it) | 'UNRECOGNIZED'
     - provenance: source of identification
     """
     if not name:
@@ -194,7 +267,19 @@ def get_drug_identity(name: str) -> dict:
             "provenance": "CANONICAL_NAME"
         }
 
-    # 6. Unrecognized / unindexed
+    # 6. Names on FDA labels (e.g. Viagra -> sildenafil, "warfarin sodium" -> warfarin)
+    ingredients = _ingredients_from_label_names(raw)
+    if ingredients:
+        return {
+            "raw_name": raw,
+            "canonical_name": " / ".join(ingredients),
+            "active_ingredients": ingredients,
+            "is_combination": len(ingredients) > 1,
+            "status": "IDENTIFIED" if set(ingredients) <= KNOWN_CANONICAL_INGREDIENTS else "LABEL_ONLY",
+            "provenance": "FDA_LABEL_NAME"
+        }
+
+    # 7. Unrecognized / unindexed
     return {
         "raw_name": raw,
         "canonical_name": cleaned if cleaned else raw.lower(),

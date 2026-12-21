@@ -1,0 +1,94 @@
+{
+ "topic": "Typhoid Fever",
+ "also_called": [
+  "Enteric fever",
+  "Typhoid",
+  "Paratyphoid fever"
+ ],
+ "publisher": "U.S. Centers for Disease Control and Prevention",
+ "license": "Public domain (U.S. Government work)",
+ "pages": [
+  {
+   "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-overview/index.html",
+   "page_title": "Clinical Overview of Typhoid Fever and Paratyphoid Fever",
+   "first_published": "May 15, 2024",
+   "last_updated": "December 16, 2026",
+   "last_reviewed": "December 16, 2026",
+   "retrieved": "2026-12-21",
+   "sections": [
+    {
+     "section": "Causes",
+     "heading": "Overview - Transmission",
+     "text": "Salmonella Typhi and Salmonella Paratyphi are transmitted commonly through the consumption of drinking water or food contaminated by feces from an ill person or carrier."
+    },
+    {
+     "section": "Risk Factors",
+     "heading": "Overview - Risk factors",
+     "text": "Risk for infection is greatest among people who\n• Travel to countries in Africa, Asia, or Latin America where the diseases are common\n• Visit rural areas of those countries\n• Visit family and friends in those countries\n• Are not vaccinated against typhoid fever\nMost people in the United States with typhoid fever (85%) and paratyphoid fever (80%) report international travel in the 30 days before their illness. Most (70%) of these people traveled to South Asia (e.g., India, Bangladesh, Pakistan)."
+    },
+    {
+     "section": "Overview",
+     "heading": "Overview - Incubation",
+     "text": "The incubation period for typhoid fever is typically 6 to 30 days, and 1 to 10 days for paratyphoid fever."
+    },
+    {
+     "section": "Overview",
+     "heading": "Trends - Extensively drug-resistant (XDR) typhoid fever",
+     "text": "• An outbreak of XDR typhoid fever began in Pakistan in 2016. Cases of XDR typhoid fever continue to occur, including among people in the United States. Commonly recommended antibiotics may not effectively treat these infections, limiting treatment options. Advise patients that they can take steps to prevent infection before and while traveling to Pakistan and neighboring countries.\n• Cases of XDR typhoid fever also have been reported in the United States among people without recent international travel ."
+    }
+   ],
+   "text_sha256": "a6e28c582aa74a88e0c462e08c7260fe8e27173605c6ef77d1be39fcfe6f9291"
+  },
+  {
+   "url": "https://www.cdc.gov/typhoid-fever/hcp/clinical-guidance/index.html",
+   "page_title": "Clinical Guidance for Typhoid Fever and Paratyphoid Fever",
+   "first_published": "May 15, 2024",
+   "last_updated": "December 16, 2026",
+   "last_reviewed": "December 16, 2026",
+   "retrieved": "2026-12-21",
+   "sections": [
+    {
+     "section": "Symptoms",
+     "heading": "Evaluation - Clinical features",
+     "text": "Typhoid fever and paratyphoid fever are systemic illnesses caused by Salmonella Typhi and Salmonella Paratyphi, respectively. Both diseases have an insidious onset characterized by some or all of the following symptoms:\n• Constipation or diarrhea\nA transient, maculopapular rash of rose spots may be present on the trunk.\nSevere cases may have encephalopathy, gastrointestinal bleeding, or intestinal perforation, which typically occur after 2–3 weeks of illness.\nFew clinical features reliably distinguish these illnesses from a variety of other infectious diseases."
+    },
+    {
+     "section": "Diagnosis",
+     "heading": "Evaluation - Diagnosis",
+     "text": "Blood culture is the mainstay of diagnosis. Bone marrow cultures have sensitivity of 80% in some studies and can remain positive despite antibiotic therapy. Stool and urine cultures are positive less frequently.\nUsually, multiple cultures are needed to identify the pathogen. Serologic tests, such as the Widal test, are not recommended because of the high rate of false positives.\nCDC offers testing for Salmonella Typhi and Salmonella Paratyphi . CDC accepts specimens for analysis only from state public health laboratories and other federal agencies. Private healthcare providers and institutions must submit specimens to their state public health laboratory for processing."
+    },
+    {
+     "section": "Prevention",
+     "heading": "Prevention - Vaccination",
+     "text": "The Advisory Committee on Immunization Practices (ACIP) recommends vaccination for people 2 years and older traveling to places where the diseases are endemic or an outbreak is occurring.\nTwo typhoid fever vaccines are available in the United States.\nAdditional resources"
+    },
+    {
+     "section": "Prevention",
+     "heading": "Prevention - Food and water safety",
+     "text": "Typhoid vaccines are not 100% effective. All travelers should follow recommended food and water precautions to prevent infections during travel.\nSafe eating and drinking habits also help protect travelers from other illnesses, including travelers' diarrhea , cholera , dysentery (severe diarrhea), and hepatitis A ."
+    },
+    {
+     "section": "Prevention",
+     "heading": "Prevention - Handwashing",
+     "text": "• Travelers should wash hands thoroughly with soap and water, especially after using the bathroom and before preparing food or eating.\n• Use hand sanitizer with at least 60% alcohol if soap and water are not available."
+    },
+    {
+     "section": "Treatment",
+     "heading": "Treatment - Antibiotic use",
+     "text": "Antibiotic use helps patients recover faster and lowers the risk of complications and death.\nHigh rates of antimicrobial resistance can limit treatment options. Antimicrobial susceptibility testing can help guide treatment decisions."
+    },
+    {
+     "section": "Treatment",
+     "heading": "Treatment - Empiric treatment",
+     "text": "While waiting for culture results, obtain a thorough travel history to inform empiric treatment.\n• Ceftriaxone resistance is now common among travelers returning from Iraq and Pakistan. It has been observed less frequently in travelers returning from neighboring countries, including India and Afghanistan. For patients who traveled to Iraq or Pakistan and patients who did not travel internationally: Uncomplicated illness may be treated empirically with azithromycin. Complicated illness may be treated empirically with a carbapenem.\n• Ceftriaxone and azithromycin remain appropriate empiric treatment options for patients returning from most countries other than Iraq and Pakistan.\n• Most typhoid fever and paratyphoid fever infections diagnosed in the United States are caused by strains that are not susceptible to fluoroquinolones. Do not use fluoroquinolones for empiric treatment."
+    },
+    {
+     "section": "Complications",
+     "heading": "Complications",
+     "text": "Without treatment, typhoid fever and paratyphoid fever can last for about a month. Before widespread antibiotic use, the case fatality rate for typhoid fever was higher than 10%. With appropriate treatment, the fatality rate of typhoid fever is lower than 1%. Paratyphoid fever is usually less severe and has a lower case fatality rate than typhoid fever.\nAbout 10% of inadequately treated patients experience relapse, with an illness that is often milder than the initial one. Relapse can happen 1–3 weeks after recovery from the initial illness.\nAbout 1%–4% of people with typhoid fever become chronic carriers and remain positive for Salmonella Typhi for more than one year.\nThis page was last updated on this date. Updates may include minor edits, image changes, or other modifications to page content.\nThe information on this page was last reviewed by subject matter experts to ensure accuracy."
+    }
+   ],
+   "text_sha256": "ec11fad804c5360ef79d64103322f70fec041d936fffc79008f55ab6f6d8b82a"
+  }
+ ]
+}

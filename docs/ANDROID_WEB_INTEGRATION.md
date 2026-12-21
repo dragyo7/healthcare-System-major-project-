@@ -1,8 +1,10 @@
-# MedAI Android & Web Application Integration Report
+# CDSS Healthcare Android & Web Application Integration Report
+
+> **Correction (2026-12-21).** `frontend/` is now the only web app; the three `Portal Major P` frontends below were removed (DEC-081). The app name is "CDSS Healthcare" (DEC-082). The Android package id stays `com.abhyudaya.medai`, because changing it would make it a different app on installed devices. Sections 3 onward describe the earlier two-surface layout and are kept as history.
 
 > **Authoritative Technical Document: Android Architecture, Parity Analysis & Build Verification**  
 > **Repository Root**: `E:\Major Project Code`  
-> **Capacitor Application Name**: `MedAI`  
+> **Capacitor Application Name**: `CDSS Healthcare`  
 > **Android Package Identifier**: `com.abhyudaya.medai`  
 > **Workspace Roots**: `frontend/` (prototype unified app) & `Portal Major P/` (active 3-role portal suite)  
 > **Date**: October 2026  
@@ -30,7 +32,7 @@
   ```json
   {
     "appId": "com.abhyudaya.medai",
-    "appName": "MedAI",
+    "appName": "CDSS Healthcare",
     "webDir": "dist"
   }
   ```
@@ -120,6 +122,20 @@ The repository contains two distinct web application surfaces:
 3. **Sensitive Artifacts**:
    * No `local.properties`, keystores, passwords, or machine-specific SDK paths are committed to Git.
    * `build/` and asset outputs remain strictly gitignored.
+4. **Release Signing (DEC-093)**:
+   * Create the release key once, outside the repo, and keep a backup: losing it means the app can never be updated.
+     ```powershell
+     keytool -genkeypair -v -keystore cdss-release.jks -alias cdss -keyalg RSA -keysize 2048 -validity 10000
+     ```
+   * Put `frontend/android/keystore.properties` (git-ignored) next to `settings.gradle`:
+     ```
+     storeFile=C:/path/outside/repo/cdss-release.jks
+     storePassword=...
+     keyAlias=cdss
+     keyPassword=...
+     ```
+   * `gradlew assembleRelease` then writes a signed `app-release.apk`; without the file it writes `app-release-unsigned.apk`.
+   * Build the web app with `VITE_API_BASE_URL=https://<your backend>` first: release builds refuse cleartext HTTP except to localhost.
 
 ---
 

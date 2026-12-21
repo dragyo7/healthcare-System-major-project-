@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useId } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import { Search, X, User, AlertCircle, Check, Loader2, ChevronDown } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
@@ -81,7 +81,7 @@ export default function PatientSearchSelector({
         const results = await doctorApi.getPatients(searchTerm.trim());
         setPatients(results);
         setHighlightedIndex(results.length > 0 ? 0 : -1);
-      } catch (err) {
+      } catch {
         // Fallback to local filter if network error
         const term = searchTerm.toLowerCase().trim();
         const local = allPatients.filter((p) => {

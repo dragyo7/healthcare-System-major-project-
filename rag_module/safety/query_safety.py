@@ -111,7 +111,8 @@ class QuerySafetyEngine:
         cleaned = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', cleaned).strip()
 
         # 3. Emergency triage check
-        if self.enable_emergency and self.emergency_regex.search(raw_query):
+        from rag_module.safety.guardrails import SafetyGuardrails  # one emergency rule for every path (DEC-077)
+        if self.enable_emergency and SafetyGuardrails().check_emergency(raw_query):
             return QuerySafetyAssessment(
                 risk_category=QueryRiskCategory.HIGH_RISK_EMERGENCY,
                 is_emergency=True,

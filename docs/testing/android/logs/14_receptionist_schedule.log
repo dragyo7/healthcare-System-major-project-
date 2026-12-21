@@ -1,0 +1,73 @@
+[17:51:44] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[17:51:45] after sign-out: /login
+[17:51:47] tap "Reception" -> BUTTON "▦ reception" at 743,1234
+[17:51:51] tap "" -> INPUT "you@example.com" at 540,1521
+[17:51:52] type "receptionist@gmail.com"
+[17:51:55] tap "" -> INPUT "••••••••" at 540,1773
+[17:51:56] type "receptionist123"
+[17:51:56] key 4
+[17:52:00] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[17:52:03] after receptionist sign-in: /receptionist
+[17:52:06] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[17:52:09] tap "Appointment Queue" -> A "appointment queue" at 336,669
+[17:52:10] saw "Schedule New Appointment" after 3 ms
+[17:52:12] tap "Schedule New Appointment" -> BUTTON "schedule new appointment" at 361,652
+[17:52:13] saw "Confirm Booking" after 4 ms
+[17:52:16] tap "" -> SELECT "android registered patient (#119) - 9000000001 android test " at 540,1012
+[17:52:19] native tap "Android Registered Patient (#119) - 9000000001" at 540,258
+[17:52:22] tap "" -> INPUT "2026-12-21" at 313,1381
+[17:52:25] native tap "22" at 445,1455
+[17:52:28] native tap "Set" at 802,1800
+[17:52:31] tap "" -> INPUT "e.g. follow-up consultation, routine bp check general consul" at 540,1570
+[17:52:33] type "Android schedule test mxxknicw"
+[17:52:33] key 4
+[17:52:34] booking form: ["119","23","2026-12-22","10:00:00","General ConsultationAndroid schedule test mxxknicw"]
+[17:52:35] screenshot 04-receptionist\06_schedule_form.png
+[17:52:37] tap "Confirm Booking" -> BUTTON "confirm booking" at 795,1744
+[17:52:41] after booking: #89 Android Registered Patient Dr E2E Reviewer 12/22/2026 at 10:00:00 General ConsultationAndroid schedule test mxxknicw SCHEDULED RescheduleCompletedCancel
+[17:52:41] screenshot 04-receptionist\07_scheduled.png
+[17:52:45] tap "" -> BUTTON "reschedule consultation slot reschedule" at 934,1234
+[17:52:45] saw "Reschedule Consultation" after 3 ms
+[17:52:48] tap "" -> INPUT "2026-12-22" at 540,1295
+[17:52:51] native tap "23" at 537,1455
+[17:52:54] native tap "Set" at 802,1800
+[17:52:58] tap "" -> SELECT "09:00 am 09:30 am 10:00 am 10:30 am 11:00 am 11:30 am 12:00 " at 540,1479
+[17:53:00] native tap "11:00 AM" at 540,672
+[17:53:02] screenshot 04-receptionist\08_reschedule_form.png
+[17:53:04] tap "" -> BUTTON "confirm reschedule" at 778,1629
+[17:53:08] after reschedule: #89 Android Registered Patient Dr E2E Reviewer 12/23/2026 at 11:00:00 General ConsultationAndroid schedule test mxxknicw SCHEDULED RescheduleCompletedCancel ::  Rahul Sharma 12/21/2027 at 14:11:00 Hypertension follow-up consultation SCHEDULED RescheduleCompletedCancel #83 E2E Patient 1797869221775 Dr.
+[17:53:09] screenshot 04-receptionist\09_rescheduled.png
+[17:53:11] tap "" -> BUTTON "cancel appointment cancel" at 966,1235
+[17:53:14] after cancel: #89 Android Registered Patient Dr E2E Reviewer 12/23/2026 at 11:00:00 General ConsultationAndroid schedule test mxxknicw CANCELLED No actions
+[17:53:15] screenshot 04-receptionist\10_cancelled.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments/89/reschedule'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments/89/status'. This content should also be served over HTTPS.

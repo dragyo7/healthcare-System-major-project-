@@ -89,6 +89,10 @@ class CDSEvaluateRequest(BaseModel):
         default_factory=list,
         description="Bounded prior turns [{'role': 'user'|'assistant', 'content': str}] for pronoun and context resolution."
     )
+    corpus_target: Optional[str] = Field(
+        "baseline",
+        description="Target evidence corpus: 'baseline' (frozen v2.10) or 'candidate' (verified v2.12 opt-in pilot)."
+    )
 
     @model_validator(mode="before")
     @classmethod
@@ -123,6 +127,7 @@ class CDSEvaluateRequest(BaseModel):
 class CDSCitation(BaseModel):
     """
     Authoritative evidence citation item matching the frozen RAG provenance format.
+    Enriched with candidate corpus provenance verification (official label, formulation, SPL version).
     """
     source_index: int
     title: str
@@ -132,6 +137,13 @@ class CDSCitation(BaseModel):
     chunk_id: str
     qtype: Optional[str] = None
     score: Optional[float] = None
+    text: Optional[str] = Field(default=None, description="Excerpt from the cited corpus passage.")
+    official_label: Optional[str] = Field(default=None, description="Verified official drug label name.")
+    formulation: Optional[str] = Field(default=None, description="Verified dosage formulation.")
+    spl_version: Optional[str] = Field(default=None, description="Verified DailyMed SPL version / status.")
+    section: Optional[str] = Field(default=None, description="Verified clinical monograph section.")
+    provenance_verified: Optional[bool] = Field(default=None, description="True if verified against candidate provenance manifest.")
+    provenance_status: Optional[str] = Field(default=None, description="Provenance audit status code.")
 
 
 class DrugInteractionAlert(BaseModel):
@@ -146,7 +158,9 @@ class DrugInteractionAlert(BaseModel):
     source_id: str
     source_url: str
     rule_id: str
-    provenance_status: str = "VERIFIED"
+    provenance_status: str = Field(default="VERIFIED", description="Whether the quoted source is real. Says nothing about clinical review.")
+    review_status: str = Field(default="NOT_CLINICIAN_REVIEWED", description="Whether a clinician has graded this rule.")
+    involved_medications: List[str] = Field(default_factory=list, description="The medicines, as entered, that contain the two drugs.")
 
 
 class CDSEvaluateResponse(BaseModel):
@@ -158,7 +172,7 @@ class CDSEvaluateResponse(BaseModel):
     answer: str
     verification_status: str = Field(
         ...,
-        description="Authoritative status: 'grounded', 'partially_grounded', 'withheld_verification_failure', 'abstained_policy', 'emergency_diverted', 'prompt_injection_blocked'."
+        description="Authoritative status: 'grounded', 'partially_grounded', 'withheld_verification_failure', 'abstained_policy', 'emergency_diverted', 'prompt_injection_blocked', 'label_text_unreviewed' (verbatim label text nobody has reviewed), 'no_rule_for_pair'."
     )
     is_grounded: bool = Field(..., description="Whether the answer passed post-generation grounding verification.")
     is_emergency: bool = Field(False, description="Whether an acute clinical emergency was detected and diverted.")
@@ -176,11 +190,12 @@ class CDSEvaluateResponse(BaseModel):
     language: str = Field("en", description="Output response language ('en', 'hi', 'mr').")
     detected_language: Optional[str] = Field(None, description="Automatically detected input query language.")
     canonical_query: Optional[str] = Field(None, description="Canonical English medical query used for RAG retrieval.")
+    corpus_target: Optional[str] = Field("baseline", description="Effective evidence corpus used: 'baseline' or 'candidate'.")
 
 
-# Auxiliary prescription screening models matching docs/API_SURFACE.md Section 3.2
+# Auxiliary prescription screening models matching docs/archive/phase_audits/API_SURFACE.md Section 3.2
 class PrescriptionScreenRequest(BaseModel):
-    allergies: List[str] = Field(default_factory=list, description="Documented patient allergies.")
+    allergies: Optional[List[str]] = Field(default=None, description="Allergies as recorded, in free text. None: never recorded.")
     active_conditions: List[str] = Field(default_factory=list, description="Active diagnosed conditions.")
     candidate_medications: List[Union[str, Dict[str, Any]]] = Field(..., min_length=1, description="Proposed newly prescribed medications.")
     active_medications: Optional[List[Union[str, Dict[str, Any]]]] = Field(
@@ -189,19 +204,32 @@ class PrescriptionScreenRequest(BaseModel):
     )
 
 
+class UncheckedPair(BaseModel):
+    """Two medicines with no rule. Not a finding and not a clearance: nobody has graded this pair."""
+    drug_pair: List[str]
+    involved_medications: List[str] = Field(default_factory=list)
+    label_quote: Optional[str] = Field(default=None, description="What an FDA label says about the pair, word for word. Not clinician reviewed.")
+    label_drug: Optional[str] = None
+    label_section: Optional[str] = None
+    label_url: Optional[str] = None
+
+
 class PrescriptionScreenResponse(BaseModel):
-    screen_status: str  # "safe", "warning", "critical", "no_matching_local_rule"
+    screen_status: str  # "critical", "needs_review", "warning", "no_matching_local_rule", "no_alerts" (nothing to compare). Never "safe".
     rule_coverage: str = Field(
         "FULL",
-        description="Coverage status: 'FULL' (all drugs indexed), 'PARTIAL' (some unindexed), 'NO_MATCHING_LOCAL_RULE' (unsupported pair)."
+        description="'FULL' (every drug known and every pair covered by a rule), 'PARTIAL' (some drug or pair is not), 'NO_MATCHING_LOCAL_RULE' (no drug known)."
     )
     interactions: List[DrugInteractionAlert] = Field(default_factory=list)
     contraindications: List[str] = Field(default_factory=list)
+    allergy_reviews: List[str] = Field(default_factory=list, description="Allergy text a person must confirm before saving.")
+    allergy_status: str = Field(default="not_recorded", description="'recorded', 'none_known' (recorded as no allergies) or 'not_recorded' (never asked).")
+    unchecked_pairs: List[UncheckedPair] = Field(default_factory=list, description="New-medicine pairs that no rule covers.")
     duplicate_ingredients: List[Dict[str, Any]] = Field(default_factory=list)
     candidate_alternatives: List[Dict[str, Any]] = Field(default_factory=list)
     evaluated_drugs: List[Dict[str, Any]] = Field(default_factory=list)
     unindexed_drugs: List[str] = Field(default_factory=list)
     recommendations: List[str] = Field(default_factory=list)
     clinical_disclaimer: str = Field(
-        default="Deterministic screening reflects verified DailyMed SPL rules in local CDSS database. This screening does not replace clinician evaluation and does not guarantee complete absence of unindexed interactions."
+        default="Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe."
     )

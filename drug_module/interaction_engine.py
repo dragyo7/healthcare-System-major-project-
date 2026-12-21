@@ -36,18 +36,21 @@ def screen_medications_detailed(
     - duplicate_ingredients: detected ingredient redundancies (e.g. Combiflam + Dolo)
     - evaluated_drugs: structured identities of all input medications
     - unindexed_drugs: drugs not present in verified dictionary
+    - unchecked_pairs: ingredient pairs with no rule. Nothing is known about them; that is not "safe".
     """
     results = []
     duplicate_ingredients = []
     evaluated_drugs = []
     unindexed_drugs = []
+    unchecked_pairs = []
 
     if not drugs:
         return {
             "interactions": [],
             "duplicate_ingredients": [],
             "evaluated_drugs": [],
-            "unindexed_drugs": []
+            "unindexed_drugs": [],
+            "unchecked_pairs": []
         }
 
     # Map input drugs to structured identities
@@ -60,7 +63,7 @@ def screen_medications_detailed(
         evaluated_drugs.append(ident)
         raw_name = ident.get("raw_name", str(d))
 
-        if ident.get("status") == "UNRECOGNIZED":
+        if ident.get("status") != "IDENTIFIED":
             unindexed_drugs.append(raw_name)
 
         for ing in ident.get("active_ingredients", []):
@@ -126,14 +129,21 @@ def screen_medications_detailed(
                     "source_id": matched_data.get("source_id", "DailyMed"),
                     "source_url": matched_data.get("source_url", ""),
                     "rule_id": matched_data.get("rule_id", ""),
-                    "provenance_status": matched_data.get("provenance_status", "VERIFIED")
+                    "provenance_status": matched_data.get("provenance_status", "VERIFIED"),
+                    "review_status": matched_data.get("review_status", "NOT_CLINICIAN_REVIEWED")
                 })
+            else:
+                sources_a, sources_b = ingredient_to_sources[ing_a], ingredient_to_sources[ing_b]
+                if sources_a == sources_b and len(sources_a) == 1:
+                    continue  # the two ingredients of one combination tablet
+                unchecked_pairs.append({"drug_pair": [ing_a, ing_b], "involved_medications": sources_a + sources_b})
 
     return {
         "interactions": results,
         "duplicate_ingredients": duplicate_ingredients,
         "evaluated_drugs": evaluated_drugs,
-        "unindexed_drugs": unindexed_drugs
+        "unindexed_drugs": unindexed_drugs,
+        "unchecked_pairs": unchecked_pairs
     }
 
 

@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
-import { Search, User, FileText, Pill, AlertTriangle, Sparkles, ArrowLeft, Calendar, Activity, ShieldCheck, Heart } from "lucide-react";
+import { Search, User, FileText, Pill, AlertTriangle, Sparkles, ArrowLeft, Activity } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDate } from "../../utils/formatters";
 
 export default function DoctorPatients() {
   const location = useLocation();
@@ -13,7 +14,6 @@ export default function DoctorPatients() {
   const [selectedPatientId, setSelectedPatientId] = useState(null);
   const [dossier, setDossier] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [dossierLoading, setDossierLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -59,7 +59,6 @@ export default function DoctorPatients() {
         setDossier(null);
         return;
       }
-      setDossierLoading(true);
       try {
         const details = await doctorApi.getPatientDetails(selectedPatientId);
         if (!isCancelled) {
@@ -68,10 +67,6 @@ export default function DoctorPatients() {
       } catch (err) {
         if (!isCancelled) {
           setError(`Failed to load patient dossier: ${err.message}`);
-        }
-      } finally {
-        if (!isCancelled) {
-          setDossierLoading(false);
         }
       }
     }
@@ -107,7 +102,6 @@ export default function DoctorPatients() {
     const symptoms = dossier.symptoms || [];
     const history = dossier.medical_history || [];
     const prescriptions = dossier.prescriptions || [];
-    const reports = dossier.reports || [];
     const discharge = dossier.discharge || null;
 
     return (
@@ -135,7 +129,7 @@ export default function DoctorPatients() {
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-0.5">
-                {patient.gender} • DOB: {patient.dob ? new Date(patient.dob).toLocaleDateString() : "—"} • Blood Group: <strong className="text-slate-800 dark:text-slate-200">{patient.blood_group || "—"}</strong>
+                {patient.gender} • DOB: {patient.dob ? formatDate(patient.dob) : "—"} • Blood Group: <strong className="text-slate-800 dark:text-slate-200">{patient.blood_group || "—"}</strong>
               </p>
             </div>
           </div>
@@ -209,7 +203,7 @@ export default function DoctorPatients() {
                     <div key={idx} className="p-2.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-xs">
                       <div className="font-bold text-amber-900 dark:text-amber-300">{s.symptom_name}</div>
                       <div className="text-[11px] text-amber-700 dark:text-amber-400">
-                        {t("Severity")}: {s.severity || "Moderate"} • {t("Started")}: {s.onset_date ? new Date(s.onset_date).toLocaleDateString() : "Recent"}
+                        {t("Severity")}: {s.severity || "Moderate"} • {t("Started")}: {s.onset_date ? formatDate(s.onset_date) : "Recent"}
                       </div>
                     </div>
                   ))}
@@ -217,22 +211,35 @@ export default function DoctorPatients() {
               )}
             </div>
 
-            {/* Medical History */}
+            {/* Allergies: the patient's recorded text; blank means never recorded, not "none" (DEC-075) */}
             <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4 text-rose-500" />
-                <span>{t("Allergies & Contraindications")}</span>
+                <span>{t("Allergies")}</span>
+              </h2>
+              {patient.allergies && patient.allergies.trim() ? (
+                <div className="p-2.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 text-xs font-bold text-rose-900 dark:text-rose-300">
+                  {patient.allergies}
+                </div>
+              ) : (
+                <p className="text-xs text-amber-700 dark:text-amber-400">{t("Allergies not recorded.")}</p>
+              )}
+            </div>
+
+            {/* Medical History */}
+            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                <FileText className="h-4 w-4 text-primary-600" />
+                <span>{t("Medical History")}</span>
               </h2>
               {history.length === 0 ? (
-                <p className="text-xs text-slate-400">{t("No known contraindications recorded.")}</p>
+                <p className="text-xs text-slate-400">{t("No medical history recorded.")}</p>
               ) : (
                 <div className="space-y-2">
                   {history.map((h, idx) => (
-                    <div key={idx} className="p-2.5 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 text-xs">
-                      <div className="font-bold text-rose-900 dark:text-rose-300">{h.condition_name || h.diagnosis}</div>
-                      <div className="text-[11px] text-rose-700 dark:text-rose-400">
-                        {h.notes || h.allergies || "Documented clinical condition"}
-                      </div>
+                    <div key={idx} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 text-xs">
+                      <div className="font-bold text-slate-800 dark:text-slate-200">{h.condition_name || h.diagnosis}</div>
+                      {h.notes && <div className="text-[11px] text-slate-600 dark:text-slate-400">{h.notes}</div>}
                     </div>
                   ))}
                 </div>
@@ -337,7 +344,7 @@ export default function DoctorPatients() {
               ) : (
                 <div className="p-4 rounded-xl border border-emerald-200/60 dark:border-emerald-900/40 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-3 text-xs">
                   <div className="flex justify-between font-bold text-emerald-900 dark:text-emerald-300">
-                    <span>{t("Discharged")}: {new Date(discharge.discharge_date).toLocaleDateString()}</span>
+                    <span>{t("Discharged")}: {formatDate(discharge.discharge_date)}</span>
                     <span>{t("Condition")}: {discharge.condition_at_discharge || "Stable"}</span>
                   </div>
                   <div>

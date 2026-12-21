@@ -1,0 +1,113 @@
+[18:06:05] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:06:06] after sign-out: /login
+[18:06:08] tap "Reception" -> BUTTON "▦ reception" at 743,1234
+[18:06:12] tap "" -> INPUT "you@example.com" at 540,1521
+[18:06:14] type "receptionist@gmail.com"
+[18:06:17] tap "" -> INPUT "••••••••" at 540,1773
+[18:06:19] type "receptionist123"
+[18:06:20] key 4
+[18:06:24] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:06:26] after receptionist sign-in: /receptionist
+[18:06:29] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:06:32] tap "Appointment Queue" -> A "appointment queue" at 336,669
+[18:06:33] saw "Schedule New Appointment" after 9 ms
+[18:06:36] tap "Schedule New Appointment" -> BUTTON "schedule new appointment" at 361,652
+[18:06:37] saw "Confirm Booking" after 6 ms
+[18:06:40] tap "" -> SELECT "android registered patient (#119) - 9000000001 android test " at 540,1012
+[18:06:43] native tap "Android Registered Patient (#119) - 9000000001" at 540,258
+[18:06:47] tap "" -> SELECT "dr e2e reviewer (general medicine) dr. rahul sharma (cardiol" at 540,1197
+[18:06:50] native tap "Dr. Rahul Sharma (Cardiology)" at 540,429
+[18:06:53] tap "" -> INPUT "2026-12-21" at 313,1381
+[18:06:57] native tap "22" at 445,1455
+[18:07:00] native tap "Set" at 802,1800
+[18:07:01] booking: ["119","1","2026-12-22","10:00:00","General Consultation"]
+[18:07:03] tap "Confirm Booking" -> BUTTON "confirm booking" at 795,1744
+[18:07:07] booking refused: the slot is already taken (double-booking guard); the care relationship exists from the earlier run
+[18:07:08] screenshot 04-receptionist\11_double_booking_refused.png
+[18:07:10] tap "Cancel" -> BUTTON "cancel" at 489,1851
+[18:07:15] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:07:16] after sign-out: /login
+[18:07:18] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[18:07:22] tap "" -> INPUT "you@example.com" at 540,1521
+[18:07:23] type "doctor@gmail.com"
+[18:07:26] tap "" -> INPUT "••••••••" at 540,1773
+[18:07:28] type "doctor123"
+[18:07:29] key 4
+[18:07:33] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:07:35] after doctor sign-in: /doctor
+[18:07:38] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:07:42] tap "Discharge Care" -> A "discharge care" at 336,953
+[18:07:47] tap "" -> SELECT "<img src=x onerror=alert(1)> (id: #88) aarav patil (id: #1) " at 646,700
+[18:07:51] native tap "Android Registered Patient (ID: #119)" at 540,771
+[18:07:56] tap "" -> INPUT "2026-12-21" at 540,1235
+[18:07:59] native tap "19" at 813,1350
+[18:08:02] native tap "Set" at 802,1800
+[18:08:06] tap "" -> INPUT "2026-12-21" at 540,1235
+[18:08:09] native tap "21" at 353,1455
+[18:08:12] native tap "Set" at 802,1800
+[18:08:15] tap "" -> INPUT "e.g., essential hypertension, acute bronchitis" at 540,1235
+[18:08:17] type "Android test admission diagnosis"
+[18:08:20] tap "" -> TEXTAREA "patient presented with elevated bp. stabilized on amlodipine" at 540,1266
+[18:08:22] type "Android test summary. Synthetic record."
+[18:08:25] tap "" -> TEXTAREA "maintain low sodium diet (<2g/day). avoid heavy lifting for " at 540,1468
+[18:08:27] type "Android test instructions. Rest for 3 days."
+[18:08:27] key 4
+[18:08:31] tap "" -> BUTTON "commit discharge directives" at 686,2243
+[18:08:34] submit without warning signs: {"valid":false,"message":"Please fill out this field.","focused":true,"onScreen":true}
+[18:08:34] screenshot 03-doctor\04a_discharge_warning_signs_required.png
+[18:08:38] tap "" -> TEXTAREA "severe chest tightness, sudden shortness of breath, systolic" at 540,2021
+[18:08:40] type "Android test red flags: chest pain, breathlessness"
+[18:08:41] key 4
+[18:08:42] screenshot 03-doctor\04_discharge_form.png
+[18:08:45] tap "" -> BUTTON "commit discharge directives" at 686,2243
+[18:08:49] discharge save:  Select Patient: <img src=x onerror=alert(1)> (ID: #88) Aarav Patil (ID: #1) Ananya Deshmukh (ID: #2) Android Registered Patient (ID: #119) Browser Audit Patient (ID: #87) E2E Patient 1796301879909 (ID: #7) E2E Patient 1796302013912 (ID: #13) E2E Patient 1797411167698 (ID: #18) E2E Patient 1797436833181 (ID: #26) E2E Patient 1797437428754 (ID: #31) E2E Patient 1797438313269 (ID: #36) E2E Patient 1797743602219 (ID: #42) E2E Patient 1797743617733 (ID: #47) E2E Patient 1797743714619 (ID: #48) E2E Patient 1797743728411 (ID: #49) E2E Patient 1797743728519 (ID: #50) E2E Patient 1797748787938 (ID: #57) E2E Patient 1797754977338 (ID: #62) E2E Patient 1797762461477 (ID: #69) E2E Patient 1797817261019 (ID: #75) E2E Patient 1797818047571 (ID: #81) E2E Patient 1797821280050 (ID: #86) E2E Patient 1797850273715 (ID: #93) E2E Patient 1797869045665 (ID: #100) E2E Patient 1797869221775 (ID: #108) E2E Patient 1797870431268 (ID: #116) Ramesh Kulkarni (ID: #11) Ramesh Kulkarni (ID: #73) Ramesh Kulkarni (ID: #16) Ramesh Kulkarni (ID: #79) Ramesh Kulkarni (ID: #24) Ramesh Kulkarni (ID: #84) Ramesh Kulkarni (ID: #29) Ramesh Kulkarni (ID: #55) Ramesh Kulkarni (ID: #34) Ramesh Kulkarni (ID: #91) Ramesh Kulkarni (ID: #39) Ramesh Kulkarni (ID: #98) Ramesh Kulkarni (ID: #45) Ramesh Kulkarni (ID: #106) Ramesh Kulkarni (ID: #60) Ramesh Kulkarni (ID: #114) Ramesh Kulkarni (ID: #5) Ramesh Kulkarni (ID: #67) Discharge care plan committed successfully to EHR (Episode #24).
+[18:08:50] screenshot 03-doctor\05_discharge_saved.png
+[18:08:53] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:08:53] after sign-out: /login
+[18:08:56] tap "Patient" -> BUTTON "♡ patient" at 337,1234
+[18:09:00] tap "" -> INPUT "you@example.com" at 540,1520
+[18:09:01] type "android.reg.mxxkg0ye@example.test"
+[18:09:05] tap "" -> INPUT "••••••••" at 540,1772
+[18:09:07] type "AndroidActivate#2026"
+[18:09:08] key 4
+[18:09:12] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:09:14] after patient sign-in: /patient
+[18:09:17] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:09:21] tap "Post-Discharge Care" -> A "post-discharge care" at 336,669
+[18:09:25] patient sees: Android test red flags: chest pain, breathlessness EPISODE PRIMARY DIAGNOSIS Android test admission diagnosis Discharge Status: discharged ADMISSION DATE 12/19/2026 DISCHARGE DATE 12/21/2026 FOLLOW-UP SCHEDULED A | Android test summary. Synthetic record. PATIENT HOME CARE INSTRUCTIONS (ACTIVITY, NUTRITION & RECOVERY) Android test instructions. Rest for 3 days.
+[18:09:25] screenshot 02-patient\11_new_patient_sees_discharge.png
+[18:09:28] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[18:09:29] after sign-out: /login
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 409 (Conflict)
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 409 (Conflict)
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/119/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/discharge'. This content should also be served over HTTPS.

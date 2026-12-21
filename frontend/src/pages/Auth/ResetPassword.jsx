@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Lock, CheckCircle, AlertTriangle, ArrowLeft } from "lucide-react";
 import AuthLayout from "../../components/layout/AuthLayout";

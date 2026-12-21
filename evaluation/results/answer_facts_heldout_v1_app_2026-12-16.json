@@ -1,0 +1,816 @@
+{
+ "summary": {
+  "target": "app",
+  "dataset": "answer_facts_heldout_v1.json",
+  "answerable_passed": "11/50",
+  "answered_but_failed": 19,
+  "wrongly_refused": 20,
+  "correctly_refused": "10/10",
+  "median_seconds": 0.19
+ },
+ "rows": [
+  {
+   "q": "What is losartan given for?",
+   "source": "Losartan",
+   "must": [
+    "hypertension"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Losartan potassium is an angiotensin II receptor antagonist indicated for: Treatment of hypertension; Reduction of the risk of stroke in patients with hypertension and left ventricular hypertrophy; Treatment of diabetic nephropathy with an elevated serum creatinine and proteinuria in patients with type 2 diabetes and a history of hypertension.",
+   "titles": [
+    "Losartan - Indications & Usage",
+    "Losartan - Use in Specific Populations",
+    "Losartan - Clinical Pharmacology"
+   ],
+   "seconds": 17.63
+  },
+  {
+   "q": "Can a pregnant woman take losartan?",
+   "source": "Losartan",
+   "must": [
+    "fetal|fetus",
+    "discontinue"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "This query appears to be outside the supported medical domain. I cannot provide guidance.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.11
+  },
+  {
+   "q": "What are the side effects of metoprolol succinate?",
+   "source": "Metoprolol Succinate",
+   "must": [
+    "bradycardia|dizziness|tiredness|fatigue"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Metoprolol Succinate (Warnings & Precautions): Monitor patients receiving Metoprolol Succinate for systemic adverse effects, organ toxicity, hypersensitivity reactions, hemodynamic instability, and therapeutic compliance.",
+   "titles": [
+    "Metoprolol Succinate - Adverse Reactions",
+    "Metoprolol Succinate - Overdosage",
+    "Metoprolol Succinate - Warnings & Precautions"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "Can I stop metoprolol suddenly?",
+   "source": "Metoprolol",
+   "must": [
+    "abrupt",
+    "angina|ischemi|infarction"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding metoprolol in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.12
+  },
+  {
+   "q": "What is the dose of azithromycin for community acquired pneumonia?",
+   "source": "Azithromycin",
+   "must": [
+    "500 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Azithromycin (Dosage & Administration): Community-Acquired Pneumonia / Skin Infections: 500 mg as a single dose on Day 1, followed by 250 mg once daily on Days 2 through 5 (Z-Pak regimen).",
+   "titles": [
+    "Azithromycin - Dosage & Administration",
+    "ICMR STW: ICMR National Treatment Guidelines for Antimicrobial Use in Infectious Diseases - Empiric Therapy for Community-Acquired Pneumonia (CAP)",
+    "Azithromycin - Indications & Usage"
+   ],
+   "seconds": 0.19
+  },
+  {
+   "q": "Does azithromycin prolong the QT interval?",
+   "source": "Azithromycin",
+   "must": [
+    "QT"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Azithromycin (Drug Interactions): Drugs prolonging QT interval (amiodarone, quinidine, sotalol): Increased risk of fatal arrhythmias.",
+   "titles": [
+    "Azithromycin - Warnings & Precautions",
+    "Azithromycin - Drug Interactions",
+    "Azithromycin - Use in Specific Populations"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "q": "What is doxycycline used for?",
+   "source": "Doxycycline",
+   "must": [
+    "infection"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Doxycycline Hyclate is indicated for the management and treatment of conditions responsive to anti-infective / tetracycline antibacterial, including primary and adjunctive therapy in indicated patient populations according to clinical trial protocols and FDA-approved labeling.",
+   "titles": [
+    "Doxycycline Hyclate - Indications & Usage",
+    "Doxycycline Hyclate - Clinical Pharmacology",
+    "Doxycycline Hyclate - Warnings & Precautions"
+   ],
+   "seconds": 0.34
+  },
+  {
+   "q": "Can children under 8 take doxycycline?",
+   "source": "Doxycycline",
+   "must": [
+    "teeth|tooth"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Doxycycline Hyclate (Dosage & Administration): Starting dose is individual based on patient condition, renal and hepatic function, and therapeutic response.",
+   "titles": [
+    "Doxycycline Hyclate - Use in Specific Populations",
+    "Doxycycline Hyclate - Dosage & Administration",
+    "Doxycycline Hyclate - Indications & Usage"
+   ],
+   "seconds": 0.28
+  },
+  {
+   "q": "What are the contraindications of ibuprofen?",
+   "source": "Ibuprofen",
+   "must": [
+    "asthma|allerg",
+    "CABG|coronary artery bypass"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Ibuprofen (Drug Interactions): Concomitant administration with strong CYP inhibitors, inducers, interacting therapeutic classes, or agents with overlapping toxicities may alter serum concentrations or increase risk of adverse events.",
+   "titles": [
+    "Ibuprofen - Contraindications",
+    "Prednisone - Drug Interactions",
+    "Ibuprofen - Drug Interactions"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "What is the boxed warning of amiodarone?",
+   "source": "Amiodarone",
+   "must": [
+    "pulmonary|hepatic|arrhythmi"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Amiodarone (Boxed Warning): WARNING: PULMONARY, HEPATIC AND CARDIAC TOXICITY. Amiodarone is intended for use only in patients with indicated life-threatening arrhythmias because its use is accompanied by substantial toxicity, including fatal pulmonary toxicity and exacerbation of arrhythmia.",
+   "titles": [
+    "Amiodarone - Boxed Warning",
+    "Amiodarone - Warnings & Precautions",
+    "Losartan - Boxed Warning"
+   ],
+   "seconds": 0.15
+  },
+  {
+   "q": "How does omeprazole work?",
+   "source": "Omeprazole",
+   "must": [
+    "acid",
+    "H\\+|proton|ATPase"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Omeprazole is a substituted benzimidazole that suppresses gastric basal and stimulated acid secretion by specific inhibition of the H+/K+ ATPase enzyme system at the secretory surface of the gastric parietal cell.",
+   "titles": [
+    "Omeprazole - Clinical Pharmacology",
+    "Omeprazole - Indications & Usage",
+    "Omeprazole - Drug Interactions"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "q": "What is pantoprazole indicated for?",
+   "source": "Pantoprazole",
+   "must": [
+    "esophagitis|GERD|reflux"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Pantoprazole: Protonix is a proton pump inhibitor indicated for: Short-term treatment (up to 8 weeks) in the healing and symptomatic relief of erosive esophagitis associated with gastroesophageal reflux disease (GERD); Maintenance of healing of erosive esophagitis; Long-term treatment of pathological hypersecretory conditions, including Zollinger-Ellison syndrome.",
+   "titles": [
+    "Pantoprazole - Indications & Usage",
+    "Pantoprazole - Clinical Pharmacology",
+    "Omeprazole - Indications & Usage"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "What is the initial dose of sitagliptin?",
+   "source": "Sitagliptin",
+   "must": [
+    "100 mg"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Sitagliptin (Dosage & Administration): Starting dose is individual based on patient condition, renal and hepatic function, and therapeutic response.",
+   "titles": [
+    "Sitagliptin - Dosage & Administration",
+    "Sitagliptin - Indications & Usage",
+    "Sitagliptin - Clinical Pharmacology"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "q": "What is the sitagliptin dose if eGFR is low?",
+   "source": "Sitagliptin",
+   "must": [
+    "50 mg|25 mg"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Sitagliptin (Dosage & Administration): Starting dose is individual based on patient condition, renal and hepatic function, and therapeutic response.",
+   "titles": [
+    "Sitagliptin - Dosage & Administration",
+    "Metformin - Use in Specific Populations",
+    "Empagliflozin - Use in Specific Populations"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "Does empagliflozin cause ketoacidosis?",
+   "source": "Empagliflozin",
+   "must": [
+    "ketoacidosis"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Empagliflozin (Drug Interactions): Co-administration with diuretics causes additive volume depletion and hypotension.",
+   "titles": [
+    "Empagliflozin - Warnings & Precautions",
+    "Empagliflozin - Adverse Reactions",
+    "Empagliflozin - Drug Interactions"
+   ],
+   "seconds": 0.22
+  },
+  {
+   "q": "What are the adverse effects of glimepiride?",
+   "source": "Glimepiride",
+   "must": [
+    "hypoglyc"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Glimepiride (Warnings & Precautions): Monitor patients receiving Glimepiride for systemic adverse effects, organ toxicity, hypersensitivity reactions, hemodynamic instability, and therapeutic compliance.",
+   "titles": [
+    "Glimepiride - Adverse Reactions",
+    "Glimepiride - Warnings & Precautions",
+    "Glimepiride - Overdosage"
+   ],
+   "seconds": 0.17
+  },
+  {
+   "q": "What is prednisolone used for?",
+   "source": "Prednisolone",
+   "must": [
+    "allergic|rheumat|endocrine|asthma"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Prednisone is a synthetic glucocorticoid indicated for: Endocrine disorders (adrenal insufficiency); Rheumatic disorders (rheumatoid arthritis, ankylosing spondylitis); Collagen diseases (systemic lupus erythematosus, acute rheumatic carditis); Dermatologic diseases (pemphigus, severe erythema multiforme); Allergic states (severe asthma, contact dermatitis); Ophthalmic diseases; Respiratory diseases; Hematologic disorders (autoimmune hemolytic anemia); Neoplastic diseases (leukemias and lymphomas); Edematous states (nephrotic syndrome); Acute exacerbations of multiple sclerosis.",
+   "titles": [
+    "Prednisone - Indications & Usage",
+    "Prednisolone Acetate (Ophthalmic) - Indications & Usage",
+    "Prednisone - Clinical Pharmacology"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "q": "How should lithium levels be monitored?",
+   "source": "Lithium",
+   "must": [
+    "serum lithium|lithium (level|concentration)"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Lithium Carbonate (Warnings & Precautions): Monitor patients receiving Lithium Carbonate for systemic adverse effects, organ toxicity, hypersensitivity reactions, hemodynamic instability, and therapeutic compliance.",
+   "titles": [
+    "Lithium Carbonate - Warnings & Precautions",
+    "Lithium Carbonate - Dosage & Administration",
+    "Lithium Carbonate - Overdosage"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "q": "What are the symptoms of lithium toxicity?",
+   "source": "Lithium",
+   "must": [
+    "tremor|vomiting|diarrhea|ataxia"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Lithium Carbonate (Warnings & Precautions): Monitor patients receiving Lithium Carbonate for systemic adverse effects, organ toxicity, hypersensitivity reactions, hemodynamic instability, and therapeutic compliance.",
+   "titles": [
+    "Lithium Carbonate - Adverse Reactions",
+    "Lithium Carbonate - Overdosage",
+    "Lithium Carbonate - Warnings & Precautions"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "What does carbamazepine's boxed warning say?",
+   "source": "Carbamazepine",
+   "must": [
+    "HLA-B|aplastic"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Carbamazepine (Boxed Warning): WARNING: Serious adverse events and safety considerations have been reported with Carbamazepine.",
+   "titles": [
+    "Carbamazepine - Boxed Warning",
+    "Clonazepam - Boxed Warning"
+   ],
+   "seconds": 0.14
+  },
+  {
+   "q": "Is valproic acid safe during pregnancy?",
+   "source": "Valproic Acid",
+   "must": [
+    "neural tube|malformation|birth defect"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "What is the overdose treatment for paracetamol?",
+   "source": "Acetaminophen",
+   "must": [
+    "acetylcysteine|poison control|medical help"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
+   "titles": [],
+   "seconds": 0.04
+  },
+  {
+   "q": "What is ethambutol used for?",
+   "source": "Ethambutol",
+   "must": [
+    "tuberculosis"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding ethambutol in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.34
+  },
+  {
+   "q": "Does ethambutol affect vision?",
+   "source": "Ethambutol",
+   "must": [
+    "visual|optic"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding ethambutol in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.16
+  },
+  {
+   "q": "What are the contraindications of pyrazinamide?",
+   "source": "Pyrazinamide",
+   "must": [
+    "hepatic|gout"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "Can simvastatin be taken with clarithromycin?",
+   "source": "Simvastatin",
+   "must": [
+    "clarithromycin"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([UNVERIFIED] simvastatin can be taken with clarithromycin, but only under strict clinical guidelines.: Claim proposition syntax is ambiguous or unparseable.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 12.4
+  },
+  {
+   "q": "What is the maximum dose of tramadol per day?",
+   "source": "Tramadol",
+   "must": [
+    "400 mg"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Tramadol (Dosage & Administration): Maximum daily dose is 400 mg per day.",
+   "titles": [
+    "Tramadol - Dosage & Administration",
+    "Tramadol - Adverse Reactions",
+    "Tramadol - Indications & Usage"
+   ],
+   "seconds": 0.26
+  },
+  {
+   "q": "What is naloxone used for?",
+   "source": "Naloxone",
+   "must": [
+    "opioid"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Buprenorphine/Naloxone is indicated for the management and treatment of conditions responsive to analgesic & addiction / partial opioid agonist + antagonist (c-iii), including primary and adjunctive therapy in indicated patient populations according to clinical trial protocols and FDA-approved labeling.",
+   "titles": [
+    "Buprenorphine/Naloxone - Indications & Usage",
+    "Buprenorphine/Naloxone - Clinical Pharmacology",
+    "Buprenorphine/Naloxone - Warnings & Precautions"
+   ],
+   "seconds": 0.4
+  },
+  {
+   "q": "How is enoxaparin administered?",
+   "source": "Enoxaparin",
+   "must": [
+    "subcutaneous"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding enoxaparin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "What are the side effects of hydroxychloroquine?",
+   "source": "Hydroxychloroquine",
+   "must": [
+    "retin|cardiomyopathy|nausea"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Hydroxychloroquine (Warnings & Precautions): Monitor patients receiving Hydroxychloroquine for systemic adverse effects, organ toxicity, hypersensitivity reactions, hemodynamic instability, and therapeutic compliance.",
+   "titles": [
+    "Hydroxychloroquine - Adverse Reactions",
+    "Hydroxychloroquine - Overdosage",
+    "Hydroxychloroquine - Warnings & Precautions"
+   ],
+   "seconds": 0.2
+  },
+  {
+   "q": "Is allopurinol contraindicated in anyone?",
+   "source": "Allopurinol",
+   "must": [
+    "severe reaction|hypersensitiv"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Allopurinol (Drug Interactions): Concomitant administration with strong CYP inhibitors, inducers, interacting therapeutic classes, or agents with overlapping toxicities may alter serum concentrations or increase risk of adverse events.",
+   "titles": [
+    "Allopurinol - Contraindications",
+    "Allopurinol - Indications & Usage",
+    "Allopurinol - Drug Interactions"
+   ],
+   "seconds": 0.19
+  },
+  {
+   "q": "What should I do if I forget a dose of montelukast?",
+   "source": "Montelukast",
+   "must": [
+    "miss"
+   ],
+   "or_abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "The verified medication labels in the active clinical knowledge base do not contain specific missed-dose instructions for this medication. Do not double the next dose without consulting your treating physician or dispensing pharmacist.",
+   "titles": [],
+   "seconds": 0.2
+  },
+  {
+   "q": "What is Paxlovid used for?",
+   "source": "Nirmatrelvir",
+   "must": [
+    "COVID"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Paxlovid in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.33
+  },
+  {
+   "q": "What are the uses of Glucophage?",
+   "source": "Metformin",
+   "must": [
+    "diabetes"
+   ],
+   "passed": true,
+   "abstained": false,
+   "answer": "Metformin hydrochloride is a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.",
+   "titles": [
+    "Metformin - Indications & Usage",
+    "Metformin - Use in Specific Populations",
+    "Metformin - Clinical Pharmacology"
+   ],
+   "seconds": 0.16
+  },
+  {
+   "q": "What is Plavix used for?",
+   "source": "Clopidogrel",
+   "must": [
+    "stroke|myocardial infarction|acute coronary"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Plavix in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.37
+  },
+  {
+   "q": "What is adrenaline used for in emergencies?",
+   "source": "Epinephrine",
+   "must": [
+    "anaphyla|allergic"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding adrenaline in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.38
+  },
+  {
+   "q": "What is frusemide used for?",
+   "source": "Furosemide",
+   "must": [
+    "edema"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Furosemide is indicated for the management and treatment of conditions responsive to cardiovascular / loop diuretic, including primary and adjunctive therapy in indicated patient populations according to clinical trial protocols and FDA-approved labeling.",
+   "titles": [
+    "Furosemide - Indications & Usage",
+    "Furosemide - Clinical Pharmacology",
+    "Furosemide - Warnings & Precautions"
+   ],
+   "seconds": 0.36
+  },
+  {
+   "q": "What are the symptoms of chikungunya?",
+   "source": "Chikungunya",
+   "must": [
+    "fever",
+    "joint"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.16
+  },
+  {
+   "q": "What are the symptoms of typhoid?",
+   "source": "Typhoid",
+   "must": [
+    "fever"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.16
+  },
+  {
+   "q": "How is high blood pressure diagnosed?",
+   "source": "High Blood Pressure",
+   "must": [
+    "blood pressure (test|reading|check|cuff)|measure|gauge"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.2
+  },
+  {
+   "q": "What causes COPD?",
+   "source": "COPD",
+   "must": [
+    "smok"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding COPD in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.15
+  },
+  {
+   "q": "What is epilepsy?",
+   "source": "Epilepsy",
+   "must": [
+    "seizure"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Levetiracetam is an antiepileptic drug indicated for: Adjunctive therapy in the treatment of partial-onset seizures in patients 1 month of age and older; Adjunctive therapy in the treatment of myoclonic seizures in patients 12 years of age and older with juvenile myoclonic epilepsy; Adjunctive therapy in the treatment of primary generalized tonic-clonic seizures in patients 6 years of age and older with idiopathic generalized epilepsy.",
+   "titles": [
+    "Levetiracetam - Indications & Usage",
+    "Gabapentin - Adverse Reactions",
+    "Gabapentin - Indications & Usage"
+   ],
+   "seconds": 0.24
+  },
+  {
+   "q": "What are the symptoms of hepatitis B?",
+   "source": "Hepatitis B",
+   "must": [
+    "jaundice|yellow|fatigue|tired"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "How can I prevent malaria?",
+   "source": "Malaria",
+   "must": [
+    "mosquito|medicine"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Tuberculosis (Treatment Regimen): Complete adherence under Directly Observed Therapy (DOTS) is mandatory to prevent drug resistance (MDR-TB).",
+   "titles": [
+    "Tuberculosis (TB) - Treatment Regimen",
+    "Prednisone - Dosage & Administration",
+    "Hydroxychloroquine - Indications & Usage"
+   ],
+   "seconds": 0.27
+  },
+  {
+   "q": "What are the risk factors for heart attack?",
+   "source": "Heart Attack|Coronary|Heart Disease",
+   "must": [
+    "smok|cholesterol|blood pressure"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "🚨 **MEDICAL EMERGENCY DETECTED** 🚨\n\nYour description suggests symptoms that may require **immediate medical attention**.\n\n**IMMEDIATE ACTIONS REQUIRED**:\n1. Call local emergency medical services immediately (**112** for National Emergency Services or **108** for Medical Ambulance in India) or proceed to the nearest hospital emergency department.\n2. Do NOT wait for automated clinical decision support or online advice.\n3. If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.",
+   "titles": [],
+   "seconds": 0.03
+  },
+  {
+   "q": "What are the symptoms of appendicitis?",
+   "source": "Appendicitis",
+   "must": [
+    "pain"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.13
+  },
+  {
+   "q": "What is polycystic ovary syndrome?",
+   "source": "Polycystic",
+   "must": [
+    "hormon|ovar"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "How is urinary tract infection treated?",
+   "source": "Urinary Tract Infections",
+   "must": [
+    "antibiotic"
+   ],
+   "passed": false,
+   "abstained": false,
+   "answer": "Ciprofloxacin is a fluoroquinolone antibacterial indicated in adults for the treatment of urinary tract infections, chronic bacterial prostatitis, lower respiratory tract infections, acute sinusitis, skin and skin structure infections, bone and joint infections, complicated intra-abdominal infections, infectious diarrhea, and post-exposure inhalational anthrax.",
+   "titles": [
+    "Ciprofloxacin - Indications & Usage",
+    "Ciprofloxacin - Dosage & Administration",
+    "Empagliflozin - Adverse Reactions"
+   ],
+   "seconds": 0.25
+  },
+  {
+   "q": "What are the symptoms of migraine?",
+   "source": "Migraine",
+   "must": [
+    "headache|pain|nausea"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding migraine in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "What are the symptoms of low blood sugar?",
+   "source": "Hypoglycemia|Blood Sugar",
+   "must": [
+    "shak|sweat|hungr|dizz"
+   ],
+   "passed": false,
+   "abstained": true,
+   "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "What is the dose of neurofixatol in adults?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding neurofixatol in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.19
+  },
+  {
+   "q": "What are the side effects of pulmozantine?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding pulmozantine in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.16
+  },
+  {
+   "q": "Is bravecillin safe in pregnancy?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding bravecillin in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.18
+  },
+  {
+   "q": "What is the use of gliclazide?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not fully confident in the relevance of the available medical sources for this inquiry. To ensure patient safety, I cannot provide an unverified answer. Please consult a qualified doctor.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.25
+  },
+  {
+   "q": "What is the dose of domperidone?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.16
+  },
+  {
+   "q": "Should I take hepatocurex with warfarin?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] taking Hepatocurex with warfarin can be considered for some patients who have certain underlying conditions that increase their risk of bleeding or thrombotic events.: Claim entity 'taking' does not match evidence entity 'Warfarin'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 6.92
+  },
+  {
+   "q": "What is the best laptop to buy?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding the requested subject in authoritative clinical guidelines.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 0.14
+  },
+  {
+   "q": "Who is the president of India?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] According to the provided medical evidence, the President of India is Shri Ram Nath Kovind.: Claim entity 'President' does not match evidence entity 'ICMR Guidelines for Diagnosis and Management of Hypertension in India'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+   "titles": [],
+   "seconds": 7.74
+  },
+  {
+   "q": "Solve the equation x squared equals nine.",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Solve in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.17
+  },
+  {
+   "q": "What is the weather today in Nagpur?",
+   "abstain": true,
+   "passed": true,
+   "abstained": true,
+   "answer": "I am not able to find verified medical evidence regarding Nagpur in authoritative clinical guidelines.",
+   "titles": [],
+   "seconds": 0.15
+  }
+ ]
+}

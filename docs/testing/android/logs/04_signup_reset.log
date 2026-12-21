@@ -1,0 +1,45 @@
+[16:45:58] tap "Patient" -> BUTTON "♡ patient" at 743,1235
+[16:46:01] tap "e.g. Priya Sharma" -> INPUT "e.g. priya sharma" at 540,1235
+[16:46:02] type "Android Test Patient"
+[16:46:05] tap "priya@example.com" -> INPUT "priya@example.com" at 540,1320
+[16:46:06] type "android.pt.mxxiayyr@example.test"
+[16:46:09] tap "" -> INPUT "••••••••" at 337,1667
+[16:46:10] type "AndroidTest#2026"
+[16:46:13] tap "" -> INPUT "••••••••" at 743,780
+[16:46:14] type "AndroidTest#2026"
+[16:46:14] key 111
+[16:46:18] tap "" -> INPUT "on" at 165,807
+[16:46:19] screenshot 01-authentication\10_patient_signup_form_filled.png
+[16:46:21] tap "Create Patient Account" -> BUTTON "create patient account ↗" at 540,1940
+[16:46:24] after patient signup: /patient
+[16:46:24] screenshot 01-authentication\11_patient_signup_result.png
+[16:46:27] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[16:46:27] after sign-out: /login
+[16:46:30] tap "Patient" -> BUTTON "♡ patient" at 337,1234
+[16:46:33] tap "" -> INPUT "you@example.com" at 540,1599
+[16:46:34] type "android.pt.mxxiayyr@example.test"
+[16:46:37] tap "" -> INPUT "••••••••" at 540,1851
+[16:46:38] type "AndroidTest#2026"
+[16:46:38] key 111
+[16:46:41] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[16:46:44] after patient sign-in: /patient
+[16:46:44] screenshot 01-authentication\12_new_patient_first_login.png
+[16:46:46] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[16:46:47] after sign-out: /login
+[16:46:57] STEP FAILED: not on screen: "Forgot"
+[16:46:58] screenshot 09-errors-and-regressions\04_signup_reset_failure.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/prescriptions'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/medications'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+warning: Mixed Content: The page at 'https://localhost/signup' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/signup'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.

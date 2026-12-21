@@ -48,11 +48,17 @@ In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningle
 ### Expanded Authoritative Corpus (2,204 Chunks)
 | Source Key | Authority / Agency | Verification Level | Document Count | Total Chunks | Valid Provenance |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `DailyMed` | US Food & Drug Administration (FDA) / NLM | **Official Tier-1** | 231 full SPLs | 2,176 | 100.0% (2,176/2,176) |
+| `DailyMed` | US Food & Drug Administration (FDA) / NLM | **Official Tier-1** | 231 drugs (not full SPLs: see note) | 2,176 | Not verified against labels |
 | `ICMR` | Indian Council of Medical Research | **Official Tier-1** | 8 guidelines | 8 | 100.0% (8/8) |
 | `MoHFW_STG` | Ministry of Health & Family Welfare (India) | **Official Tier-1** | 4 guidelines | 4 | 100.0% (4/4) |
 | `MedlinePlus` | National Library of Medicine (NIH) | **Official Tier-1** | 16 topics | 16 | 100.0% (16/16) |
 | **Total Expanded** | — | — | **259 Documents** | **2,204 Chunks** | **100.0% (0 Invalid)** |
+
+> **Correction (2026-12-20, DEC-076).** These 2,176 "DailyMed" chunks are not label text. Each is a one-paragraph
+> summary per label section (median 293 characters), written by `scratch/build_dailymed_200_dataset.py` from a
+> template with computed set IDs (see the docstring of `scripts/build_real_corpus.py`). The real label text is in
+> `data/corpus_real` (39,768 passages from 694 FDA labels and MedlinePlus topics), and medicine and topic questions
+> are answered from it (DEC-076). The frozen index above is kept for the questions that name neither.
 
 ---
 
@@ -78,3 +84,17 @@ class ProvenanceValidator:
 ### End-to-End Lineage Invariant
 Every production chunk satisfies the cryptographic invariant:
 $$\text{Source Document} \xrightarrow{\text{parse}} \text{Section} \xrightarrow{\text{chunk}} \text{Passage} \xrightarrow{\text{SHA-256}} \text{Hash} \xrightarrow{\text{BGE-small-en}} \mathbf{v} \in \mathbb{R}^{384} \xrightarrow{\text{FAISS}} \text{Index Position}$$
+
+---
+
+## 4. Cryptographic Integrity Hashes & Content Audit (Frozen RAG V2.10)
+
+| Artifact Path | Format | Role | SHA-256 Checksum |
+| :--- | :--- | :--- | :--- |
+| `data/indices/production/index_v2.bin` & `rag_module/data/faiss_index/index_v2.bin` | Binary | Dense FAISS Vector Index (2,204 x 384) | `70c7b0f4ec73effe49a9478aa2c3d3748753e7379f92fe0578b3d82932a1c35f` |
+| `data/indices/production/meta_v2.pkl` & `rag_module/data/faiss_index/meta_v2.pkl` | Pickle | Chunk Metadata & Clinical Taxonomies | `8e309931b87f8c944409839e4e44a39d3d213a992dd7bc3feeb6df7363e50d3e` |
+| `data/indices/production/bm25_index.pkl` & `rag_module/data/faiss_index/bm25_index.pkl` | Pickle | Sparse Lexical Retrieval Index | `26330911f65a40b17f5165f655a5a6cff83786bfc77cdb1a18843137394caeca` |
+
+* **Zero Orphan Vectors / Zero Duplicate Chunk IDs**: `ntotal = 2,204` (`DailyMed` 2,176, `MedlinePlus` 16, `ICMR` 8, `MoHFW` 4).
+* **Unit Preservation**: Preserves metric units (`mg`, `mcg`, `g`, `mL`, `mg/dL`, `mmol/L`), dosing frequencies (`once daily`, `twice daily`), boxed warnings, and hepatic/renal qualifiers.
+

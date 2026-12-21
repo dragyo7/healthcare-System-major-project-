@@ -1,0 +1,61 @@
+[18:02:25] tap "Doctor" -> BUTTON "✚ doctor" at 337,1234
+[18:02:29] tap "" -> INPUT "you@example.com" at 540,1521
+[18:02:30] type "doctor@gmail.com"
+[18:02:33] tap "" -> INPUT "••••••••" at 540,1773
+[18:02:36] type "doctor123"
+[18:02:36] key 4
+[18:02:40] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1940
+[18:02:43] after doctor sign-in: /doctor
+[18:02:46] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[18:02:49] tap "Discharge Care" -> A "discharge care" at 336,953
+[18:02:55] tap "" -> SELECT "<img src=x onerror=alert(1)> (id: #88) aarav patil (id: #1) " at 646,700
+[18:02:58] native tap "Android Registered Patient (ID: #119)" at 540,771
+[18:03:03] tap "" -> INPUT "2026-12-21" at 540,1235
+[18:03:07] native tap "19" at 813,1350
+[18:03:10] native tap "Set" at 802,1800
+[18:03:13] tap "" -> INPUT "2026-12-21" at 540,1235
+[18:03:16] native tap "21" at 353,1455
+[18:03:20] native tap "Set" at 802,1800
+[18:03:23] tap "" -> INPUT "e.g., essential hypertension, acute bronchitis" at 540,1235
+[18:03:25] type "Android test admission diagnosis"
+[18:03:28] tap "" -> TEXTAREA "patient presented with elevated bp. stabilized on amlodipine" at 540,1266
+[18:03:30] type "Android test summary. Synthetic record."
+[18:03:33] tap "" -> TEXTAREA "maintain low sodium diet (<2g/day). avoid heavy lifting for " at 540,1468
+[18:03:35] type "Android test instructions. Rest for 3 days."
+[18:03:36] key 4
+[18:03:37] form state: {"valid":true,"invalid":[],"dates":["2026-12-19","2026-12-21",""]}
+[18:03:40] tap "" -> BUTTON "commit discharge directives" at 686,2243
+[18:03:44] after submit: {"url":"/doctor/discharge","alerts":["patient_id, discharge_date, discharge_instructions, and warning_signs are required"]}
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/receptionist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/appointments'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/receptionist/appointments' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/receptionist/doctors'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/119/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/discharge'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 400 (Bad Request)
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/doctor/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/88/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients/119/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/discharge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/discharge'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 400 (Bad Request)

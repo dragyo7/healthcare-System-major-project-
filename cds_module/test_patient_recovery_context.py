@@ -53,3 +53,37 @@ def test_general_recovery_question_without_plan_reports_missing_record():
     assert response.citations == []
     assert "no hospital discharge" in response.answer.lower()
 
+
+
+def test_medicine_asked_about_is_checked_before_one_already_taken():
+    # "Can I take ibuprofen with my warfarin?" names warfarin too. The patient already takes
+    # warfarin with aspirin; the answer must be about ibuprofen + warfarin, the pair asked about.
+    from drug_module.data_loader import load_drugbank
+
+    context = PatientContext(
+        active_medications=[
+            {"medicine_name": "Warfarin", "dosage": "5 mg", "frequency": "once daily"},
+            {"medicine_name": "Aspirin", "dosage": "75 mg", "frequency": "once daily"},
+        ],
+        discharge_record=DischargeRecord(
+            has_discharge=True,
+            discharge_diagnosis="Atrial fibrillation",
+            discharge_instructions="Take Warfarin 5 mg and Aspirin 75 mg once daily.",
+        ),
+    )
+    query = "Can I take ibuprofen with my warfarin?"
+    orchestrator = CDSOrchestrator(rag_pipeline=object(), interaction_dict=load_drugbank())
+    response = orchestrator._resolve_discharge_care_query(
+        query_text=query,
+        patient_context=context,
+        effective_lang="en",
+        detected_lang="en",
+        canon_info={"original_query": query, "canonical_query": query, "was_canonicalized": False, "extracted_drugs": []},
+        detected_interactions=[],
+        safety_alerts=[],
+        active_verifier=orchestrator.citation_verifier,
+    )
+
+    assert response is not None
+    assert "Ibuprofen" in response.answer
+    assert "Aspirin" not in response.answer

@@ -6,6 +6,14 @@
 const http = require("http");
 const { verifyDestructiveTestSafety, probeGatewaySafety } = require("../tests/safety/databaseSafetyGuard");
 
+// A clinic day (Mon-Sat) 30+ days ahead: fixed dates in the past are now rejected by the booking rules.
+const futureClinicDate = () => {
+    const d = new Date(Date.now() + 30 * 86400000);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+
 const PORT = parseInt(process.env.TEST_EXPRESS_PORT || process.env.EXPRESS_PORT || "5001");
 
 function httpRequest(options, postData) {
@@ -151,7 +159,7 @@ async function runTests() {
     }, {
         patient_id: newPatientId,
         doctor_id: 1,
-        appointment_date: "2026-11-20",
+        appointment_date: futureClinicDate(),
         start_time: "11:00:00",
         reason: "Initial cardiovascular consultation"
     });

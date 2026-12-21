@@ -47,6 +47,22 @@ export const authApi = {
     };
   },
 
+  loginPharmacist: async (email, password) => {
+    const data = await resilientFetch("/auth/pharmacist/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    });
+    const pharmData = data.pharmacist || {};
+    return { token: data.token, user: { ...pharmData, role: "pharmacist", name: pharmData.name } };
+  },
+
+  signupPharmacist: async (pharmacistData) => {
+    return await resilientFetch("/auth/pharmacist/signup", {
+      method: "POST",
+      body: JSON.stringify(pharmacistData),
+    });
+  },
+
   signupPatient: async (patientData) => {
     return await resilientFetch("/auth/patient/signup", {
       method: "POST",
@@ -100,5 +116,54 @@ export const authApi = {
       method: "POST",
       body: JSON.stringify({ token, new_password }),
     });
+  },
+
+  supabaseLogin: async (supabase_access_token) => {
+    const data = await resilientFetch("/auth/supabase/login", {
+      method: "POST",
+      body: JSON.stringify({ supabase_access_token }),
+    });
+    return {
+      token: data.token,
+      user: {
+        ...data.patient,
+        role: "patient",
+        name: data.patient?.name || data.patient?.full_name,
+      },
+    };
+  },
+
+  getSupabaseLinkStatus: async () => {
+    return await resilientFetch("/auth/supabase/link", {
+      method: "GET",
+    });
+  },
+
+  linkSupabaseGoogle: async (supabase_access_token) => {
+    return await resilientFetch("/auth/supabase/link", {
+      method: "POST",
+      body: JSON.stringify({ supabase_access_token }),
+    });
+  },
+
+  unlinkSupabaseGoogle: async () => {
+    return await resilientFetch("/auth/supabase/link", {
+      method: "DELETE",
+    });
+  },
+
+  activatePatientWithGoogle: async ({ token, supabase_access_token }) => {
+    const data = await resilientFetch("/auth/patient/activate-google", {
+      method: "POST",
+      body: JSON.stringify({ token, supabase_access_token }),
+    });
+    return {
+      token: data.token,
+      user: {
+        ...data.patient,
+        role: "patient",
+        name: data.patient?.name || data.patient?.full_name,
+      },
+    };
   },
 };

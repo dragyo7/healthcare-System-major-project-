@@ -1,21 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { patientApi } from "../../api/patientApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import {
-  Pill,
-  Calendar,
-  User,
-  Clock,
-  AlertTriangle,
-  Loader2,
-  ChevronDown,
-  ChevronUp,
-  FileText,
-  Printer,
-  Download,
-  Sparkles,
-  ShieldCheck,
-} from "lucide-react";
+import { formatDoctorName } from "../../utils/formatters";
+import { Pill, Calendar, User, AlertTriangle, Loader2, ChevronDown, ChevronUp, Printer, Download } from "lucide-react";
 
 export default function PatientPrescriptions() {
   const { t } = useLanguage();
@@ -140,7 +127,7 @@ export default function PatientPrescriptions() {
                       <p className="text-xs text-muted-foreground flex items-center gap-3">
                         <span className="flex items-center gap-1">
                           <User className="w-3.5 h-3.5 text-primary" />
-                          Dr. {rx.doctor_name || "Treating Physician"}
+                          {formatDoctorName(rx.doctor_name, "Treating Physician")}
                         </span>
                         <span className="flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5 text-primary" />

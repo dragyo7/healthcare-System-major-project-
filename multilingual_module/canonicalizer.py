@@ -15,7 +15,8 @@ Core Invariants:
 import os
 import re
 import difflib
-from typing import Dict, Any, List, Set, Optional
+from functools import lru_cache
+from typing import Dict, Any, List, Set, Optional, Tuple
 from multilingual_module.detector import detect_language
 
 
@@ -97,17 +98,20 @@ def transliterate_token(token: str) -> str:
     return "".join(chars)
 
 
-def match_corpus_drug_phonetically(token: str) -> Optional[str]:
+def match_corpus_drug_phonetically(token: str, names: Optional[List[str]] = None) -> Optional[str]:
     """
-    Attempts to match an Indic or Latin transliterated token to the authoritative 199-drug DailyMed corpus.
+    Attempts to match an Indic or Latin transliterated token to a known medicine or topic name:
+    `names` (the corpus the app answers from) or, without it, the old 199-drug list.
     Uses phonetic rule substitutions (ph->f, v->w, em->am) and fuzzy string similarity.
     """
+    known = names or CORPUS_DRUGS
+    known_set = set(known)
     t_clean = re.sub(r"^[\s,.!?।;:\"'()\[\]{}]+|[\s,.!?।;:\"'()\[\]{}]+$", "", token).lower()
     if not t_clean or len(t_clean) < 3:
         return None
 
     # Direct match
-    if t_clean in CORPUS_DRUGS_SET:
+    if t_clean in known_set:
         return t_clean
 
     trans = transliterate_token(t_clean)
@@ -133,13 +137,55 @@ def match_corpus_drug_phonetically(token: str) -> Optional[str]:
         variants.append("i" + candidate[2:])
 
     for var in variants:
-        if var in CORPUS_DRUGS_SET:
+        if var in known_set:
             return var
-        matches = difflib.get_close_matches(var, CORPUS_DRUGS, n=1, cutoff=0.72)
+        matches = difflib.get_close_matches(var, known, n=1, cutoff=0.72)
         if matches:
             return matches[0]
 
     return None
+
+
+def phonetic_key(word: str) -> str:
+    """Consonant skeleton that English spelling and Indian-script spelling share:
+    apixaban and एपिक्साबैन both give "pksbn", doxycycline and डॉक्सीसाइक्लिन both give "dksskln"."""
+    w = word.lower() if word.isascii() else transliterate_token(word).lower()
+    w = re.sub(r"c(?=[eiy])", "s", w)
+    for a, b in (("ph", "f"), ("x", "ks"), ("c", "k"), ("q", "k"), ("w", "v"), ("z", "j"), ("g", "j"), ("h", "")):
+        w = w.replace(a, b)
+    w = re.sub(r"[aeiouy\W\d_]", "", w)
+    return re.sub(r"(.)\1+", r"\1", w)
+
+
+@lru_cache(maxsize=4)
+def _names_by_key(names: Tuple[str, ...]) -> Dict[str, List[str]]:
+    index: Dict[str, List[str]] = {}
+    for name in names:
+        index.setdefault(phonetic_key(name), []).append(name)
+    return index
+
+
+def match_known_name(token: str, names: Tuple[str, ...]) -> Optional[str]:
+    """A medicine or topic name written in an Indian script, or None. Never guesses from a short or weak match."""
+    key, spoken = phonetic_key(token), transliterate_token(token).lower()
+    index = _names_by_key(names)
+    keys = [key] if key in index else (difflib.get_close_matches(key, list(index), n=3, cutoff=0.85) if len(key) >= 5 else [])
+    if len(key) < 3 or not keys:
+        return None
+    best = max((n for k in keys for n in index[k]), key=lambda n: difflib.SequenceMatcher(None, spoken, n).ratio())
+    # A short skeleton fits many words, so it must also sound alike
+    return best if len(key) >= 5 or difflib.SequenceMatcher(None, spoken, best).ratio() >= 0.5 else None
+
+
+def indic_word_forms(token: str) -> List[str]:
+    """The word, then without its case ending, then its oblique stem ("विषबाधे" -> "विषबाधा")."""
+    forms = [token]
+    stem = next((token[:-len(s)] for s in CASE_SUFFIXES if token.endswith(s) and len(token) - len(s) >= 3), None)
+    if stem:
+        forms.append(stem)
+    if forms[-1].endswith("े"):
+        forms.append(forms[-1][:-1] + "ा")
+    return forms
 
 
 # -----------------------------------------------------------------------------
@@ -148,7 +194,7 @@ def match_corpus_drug_phonetically(token: str) -> Optional[str]:
 CLINICAL_INTENT_MAP = {
     # Conditions & Inflected Case Forms
     "मधुमेहासाठी": "for diabetes mellitus", "मधुमेहावर": "for diabetes mellitus",
-    "मधुमेहाचा": "of diabetes mellitus", "मधुमेहाचे": "of diabetes mellitus", "मधुमेहाची": "of diabetes mellitus",
+    "मधुमेहाचा": "diabetes mellitus", "मधुमेहाचे": "diabetes mellitus", "मधुमेहाची": "diabetes mellitus",
     "मधुमेह": "diabetes mellitus", "डायबिटीज": "diabetes mellitus", "ડાયાબિટીસ": "diabetes mellitus",
     "ડાયાબિટીસ માટે": "for diabetes mellitus", "ડાયાબિટીસવાળા": "with diabetes mellitus",
     "प्रौढांसाठी": "for adults", "प्रौढांकरिता": "for adults", "वयस्कों के लिए": "for adults",
@@ -427,8 +473,37 @@ CLINICAL_INTENT_MAP = {
     "नहीं लेना चाहिए": "do not take", "नही लेना चाहिए": "do not take",
     "नाही घ्यावे": "do not take", "नाही घ्यावी": "do not take",
     "बंध": "discontinue", "बंद": "discontinue",
-    "बिना": "without", "शिवाय": "without", "વિના": "without"
+    "बिना": "without", "शिवाय": "without", "વિના": "without",
+
+    # Everyday question words missing before DEC-076 (found by answer_facts_multilingual_v1)
+    "सुरक्षित": "safe", "સલામત": "safe", "सुरक्षित आहे का": "is it safe",
+    "गर्भावस्था में": "in pregnancy", "गरोदरपणात": "in pregnancy", "गरोदरपणी": "in pregnancy",
+    "ગર્ભાવસ્થામાં": "in pregnancy", "गर्भवती": "pregnant", "गरोदर": "pregnant", "ગર્ભવતી": "pregnant", "સગર્ભા": "pregnant",
+    "स्तनपान": "breastfeeding", "સ્તનપાન": "breastfeeding",
+    "लक्षण": "symptoms", "लक्षणे": "symptoms", "લક્ષણ": "symptoms", "લક્ષણો": "symptoms",
+    "इलाज": "treatment", "उपचार": "treatment", "સારવાર": "treatment",
+    "फैलता": "spread", "फैलती": "spread", "पसरतो": "spread", "पसरते": "spread", "ફેલાય": "spread",
+    "कारण": "causes", "कारणे": "causes", "કારણ": "causes", "કારણો": "causes",
+    "बचाव": "prevention", "रोकथाम": "prevention", "प्रतिबंध": "prevention", "નિવારણ": "prevention",
+    "ओवरडोज": "overdose", "ओव्हरडोस": "overdose", "ઓવરડોઝ": "overdose",
+    "विषाक्तता": "toxicity", "विषबाधा": "toxicity", "ઝેરી અસર": "toxicity",
+    "लीवर": "liver", "લીવર": "liver", "યકૃત": "liver",
+    "बच्चे": "children", "बच्चों": "children", "मुले": "children", "मुलांना": "children", "બાળકો": "children",
+    "टेंडन": "tendon", "ટેન્ડન": "tendon", "फट": "rupture", "फाटू": "rupture", "ફાટી": "rupture",
+    "अंतराल": "interval", "अंतर": "interval", "અંતરાલ": "interval",
+    "टीबी": "tuberculosis", "ટીબી": "tuberculosis", "क्षयरोग": "tuberculosis", "દમ": "asthma", "दम्यावर": "asthma",
+    "राजधानी": "capital", "રાજધાની": "capital", "मौसम": "weather", "हवामान": "weather", "હવામાન": "weather",
+    "बढ़ता": "increase", "वाढते": "increase", "વધે": "increase", "किसके लिए है": "what is it used for",
+    "साल से छोटे": "years under", "वर्षांखालील": "years under", "વર્ષથી નાના": "years under",
+    "घेऊ शकतात का": "can take", "घेऊ शकतात": "can take", "લઈ શકે": "can take", "ટાઇપ 2": "type 2",
 }
+
+# Case endings joined to the word ("डेंग्यूची" = of dengue, "ગર્ભાવસ્થામાં" = in pregnancy).
+# Tried longest first, only when the whole word matches nothing.
+CASE_SUFFIXES = sorted([
+    "मध्ये", "मुळे", "साठी", "ांखालील", "ाचा", "ाची", "ाचे", "ाला", "चा", "ची", "चे", "ला", "ना", "ने", "ात", "त",
+    "માં", "થી", "નાં", "નું", "ની", "નો", "ના", "ને",
+], key=len, reverse=True)
 
 
 def extract_dosage_tokens(text: str) -> List[str]:
@@ -437,7 +512,7 @@ def extract_dosage_tokens(text: str) -> List[str]:
     return pattern.findall(text)
 
 
-def canonicalize_medical_query(raw_query: str, forced_lang: str = None) -> Dict[str, Any]:
+def canonicalize_medical_query(raw_query: str, forced_lang: str = None, known_names: Optional[List[str]] = None) -> Dict[str, Any]:
     """
     Transforms Hindi, Marathi, Gujarati, or English medical queries into canonical English
     representations for the retrieval engine without dropping unmatched tokens or fabricating canned queries.
@@ -498,13 +573,16 @@ def canonicalize_medical_query(raw_query: str, forced_lang: str = None) -> Dict[
             }
 
     # Multilingual Normalization Pipeline
-    working_text = raw
+    # A leading क्या / શું only marks a yes/no question ("क्या X से Y होता है?" = "does X cause Y?"), not "what is"
+    working_text = re.sub(r"^\s*(?:क्या|શું)\s+", "", raw)
     extracted_drugs: List[str] = []
 
     # 1. Map known multi-word clinical phrases & intentions (with punctuation & boundary protection)
     for indic_phrase, english_equiv in sorted(CLINICAL_INTENT_MAP.items(), key=lambda x: -len(x[0])):
         # Match only at word boundaries (whitespace or punctuation)
-        pattern = re.compile(rf"(?<![^\s\.,\?!।\(\)]){re.escape(indic_phrase)}(?![^\s\.,\?!।\(\)])", re.IGNORECASE)
+        # A phrase of two or more words may carry a case ending on its last word ("ઝેરી અસરના" = "of toxic effect")
+        ending = "(?:" + "|".join(map(re.escape, CASE_SUFFIXES)) + ")?" if " " in indic_phrase else ""
+        pattern = re.compile(rf"(?<![^\s\.,\?!।\(\)]){re.escape(indic_phrase)}{ending}(?![^\s\.,\?!।\(\)])", re.IGNORECASE)
         if pattern.search(working_text):
             working_text = pattern.sub(f" {english_equiv} ", working_text)
 
@@ -514,8 +592,17 @@ def canonicalize_medical_query(raw_query: str, forced_lang: str = None) -> Dict[
 
     for tok in tokens:
         clean_tok = re.sub(r"^[\s,.!?।;:\"'()\[\]{}]+|[\s,.!?।;:\"'()\[\]{}]+$", "", tok)
-        # Check if this token matches a corpus drug
-        matched_drug = match_corpus_drug_phonetically(clean_tok)
+        matched_drug = None
+        if known_names is None:
+            matched_drug = match_corpus_drug_phonetically(clean_tok)
+        elif clean_tok and not re.search(r"[a-zA-Z0-9]", clean_tok):
+            # Indian-script word: a question word in any of its forms, else a known name. Latin words are left as typed.
+            forms = indic_word_forms(clean_tok)
+            intent = next((CLINICAL_INTENT_MAP[f] for f in forms if f in CLINICAL_INTENT_MAP), None)
+            if intent:
+                processed_tokens.append(intent)
+                continue
+            matched_drug = next(filter(None, (match_known_name(f, tuple(known_names)) for f in forms)), None)
         if matched_drug:
             if matched_drug not in extracted_drugs:
                 extracted_drugs.append(matched_drug)
@@ -540,7 +627,7 @@ def canonicalize_medical_query(raw_query: str, forced_lang: str = None) -> Dict[
         rest = what_match.group(1).strip()
         q_word = what_match.group(2).strip()
         tokens_rest = rest.split()
-        if tokens_rest and tokens_rest[0].lower() in CORPUS_DRUGS_SET:
+        if tokens_rest and tokens_rest[0].lower() in (set(known_names) if known_names else CORPUS_DRUGS_SET):
             drug = tokens_rest[0]
             postpositions = {"medicine", "medicines", "tablet", "tablets", "ke", "ki", "ka", "che", "chi", "chya", "na", "ni", "nu"}
             other = " ".join([t for t in tokens_rest[1:] if t.lower() not in postpositions])

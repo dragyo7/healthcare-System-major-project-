@@ -12,35 +12,38 @@
 
 This project is a **Modular Clinical Decision Support (CDS) System** designed to assist healthcare professionals and patients with:
 1. **Evidence-Grounded Medical Intelligence (RAG)**: Multi-source, citation-backed answers with strict fail-closed safety.
-2. **Medication Safety & Interaction Engine (`drug_module`)**: Multi-drug interaction screening and adverse effect lookups based on verified clinical guidelines (DrugBank, SIDER).
-3. **Prescription Parsing & Extraction (`prescription_module`)**: Free-text clinical prescription extraction (drug, dose, route, frequency, duration).
-4. **Clinical Web Portal (`frontend`)**: React + Vite interface with role-based navigation, clinical dashboard, drug checker, and an interactive CDS Assistant.
+2. **Medication Safety & Interaction Engine (`drug_module`)**: Multi-drug interaction screening from 8 curated rules plus quotes from both drugs' DailyMed labels, and allergy-class matching.
+3. **Prescription OCR & Extraction (Express backend)**: Offline Tesseract.js OCR and regex extraction (drug, dose, route, frequency, duration), always confirmed by a clinician.
+4. **Clinical Web App "CDSS Healthcare" (`frontend`)**: React + Vite app for all three roles (doctor, receptionist, patient), with the doctor CDS assistant and the patient post-discharge assistant.
 
 ---
 
 ## 2. Project Architecture & Module Locations
 
 ```text
-                                  FRONTEND
+                          FRONTEND "CDSS Healthcare"
                       (React + Vite on port 5173)
                                      │
                                      ▼
-                               API / GATEWAY
-                      (FastAPI /api on port 8000)
+                     EXPRESS EHR GATEWAY (port 5000)
+        (JWT, RBAC, MySQL, OCR, PDFs; strips PII before CDS calls)
                                      │
+                                     ▼
+                       FASTAPI CDS GATEWAY (port 8000)
+                         cds_module orchestrator
           ┌──────────────────────────┼──────────────────────────┐
           ▼                          ▼                          ▼
-     rag_module                 drug_module            prescription_module
-(Evidence RAG v2.10)        (Drug Safety Engine)       (Prescription Parser)
-   • FAISS (2,204 chunks)      • 8 Interaction Rules       • Entity Extraction
-   • BM25 Lexical Search       • 20 SIDER Drug Profiles    • Regex Rule Engine
-   • RRF Fusion (k=60)         • Severity Classification   • Structured Dosing
+     rag_module                 drug_module            label answerer
+(Evidence RAG v2.10)        (Drug Safety Engine)     (cds_module, DEC-076)
+   • FAISS (2,204 chunks)      • 8 Interaction Rules       • Quotes DailyMed /
+   • BM25 Lexical Search       • Label pair quotes           MedlinePlus text
+   • RRF Fusion (k=60)         • Allergy classes           • data/corpus_real
    • Cross-Encoder Rerank
    • Verifier (Fail-Closed)
           └──────────────────────────┬──────────────────────────┘
                                      ▼
                                CLINICAL DATA
-                (data/ — FAISS indices, DailyMed, Rules)
+          (data/ — FAISS indices, corpus_real labels, rules)
 ```
 
 ### Module Layout
@@ -52,19 +55,15 @@ This project is a **Modular Clinical Decision Support (CDS) System** designed to
   * Reranking: `rag_module/reranking/cross_encoder_reranker.py` (`cross-encoder/ms-marco-MiniLM-L-6-v2`)
   * Safety: `rag_module/safety/` (`guardrails.py`, `evidence_policy.py`, `grounding_verifier.py`)
   * Generation: `rag_module/generation/generator_v2.py` (`TinyLlama-1.1B-Chat-v1.0`)
-* **`drug_module/`**: Medication safety and interaction engine.
-  * Entry point: `drug_module/api.py` (FastAPI app on port 8001 or integrated via gateway)
-  * Data loader: `drug_module/data_loader.py` (loads verified DrugBank and SIDER rules from `data/rules/medication_interactions/`)
-  * Interaction engine: `drug_module/interaction_engine.py`
-  * Side effect engine: `drug_module/side_effect_engine.py`
-* **`prescription_module/`**: Prescription information extraction engine.
-  * Entry point: `prescription_module/api.py` (FastAPI app on port 8002)
-  * Extraction: `prescription_module/extractor.py` and `regex_rules.py`
-* **`frontend/`**: Patient & Doctor clinical portal.
-  * Entry point: `frontend/src/App.jsx` and `AppRoutes.jsx`
-  * API integration client: `frontend/src/api/ragApi.js`
-  * CDS Assistant component: `frontend/src/pages/Common/CDSAssistant.jsx`
-  * Drug checker component: `frontend/src/pages/Patient/DrugChecker.jsx`
+* **`drug_module/`**: Medication safety and interaction engine, used through `cds_module` (no API of its own).
+  * Data loader: `drug_module/data_loader.py` (rules from `data/rules/medication_interactions/`)
+  * Interaction engine: `drug_module/interaction_engine.py`; allergy classes: `drug_module/allergy.py`; label pair quotes: `drug_module/label_evidence.py`
+* **Prescription OCR and extraction** run in the Express backend (`Portal Major P/Bhumi/Doctor portal/backend`). The old Python `prescription_module/` was removed (DEC-081).
+* **`frontend/`**: the one web app, "CDSS Healthcare", for all three roles.
+  * Entry point: `frontend/src/main.jsx`, routes in `frontend/src/routes/AppRoutes.jsx`
+  * Doctor CDS assistant: `frontend/src/pages/Doctor/CDS.jsx`
+  * Patient assistant: `frontend/src/pages/Patient/Assistant.jsx`
+  * Every file under `frontend/src` is reachable from `main.jsx` (DEC-080).
 * **`data/`**: Production vector indices, metadata, and clinical interaction rules.
   * `data/faiss_index/` & `rag_module/data/faiss_index/`: Production FAISS index (`index_v2.bin`, `meta_v2.pkl`) with 2,204 chunks.
   * `data/rules/medication_interactions/`: Verified drug-drug interaction and adverse effect JSON rules.
@@ -75,6 +74,12 @@ This project is a **Modular Clinical Decision Support (CDS) System** designed to
 ## 3. What is FROZEN (DO NOT MODIFY)
 
 The RAG backend evaluation state is **HARD FROZEN** at commit `497a547`.
+
+> **Correction (2026-12-20).** The frozen safety and generation files have changed since `497a547`: commits
+> `4453c81`, `b805e7f` and `19e213f` edited `rag_module/safety/` and `rag_module/generation/generator_v2.py`.
+> The working baseline is the current `rag_module/`, not `497a547`. Since DEC-076, questions that name a medicine
+> or health topic are answered by quoting `data/corpus_real` (`cds_module/label_answerer.py`); the frozen pipeline
+> answers the rest.
 
 **DO NOT MODIFY OR REDESIGN:**
 * FAISS index structure (`2,204` production chunks)
@@ -98,8 +103,8 @@ The RAG backend evaluation state is **HARD FROZEN** at commit `497a547`.
 * **Phase 1 (CDS Gateway & Security Boundary)**: **COMPLETE & VERIFIED** (`/cds/evaluate`, `/cds/screen-prescription`, 9/9 pass).
 * **Phase 2 (Doctor Portal E2E Integration)**: **COMPLETE & VERIFIED** (Express Bridge 7/7 pass, Portal Responsibilities 25/25 pass, Doctor E2E 26/26 pass, Browser E2E verified).
 * **Phase 3 (Multilingual Foundation)**: **COMPLETE & VERIFIED** (en, hi, mr, 16/16 pass).
-* **Phase 4 (Secure Receptionist Integration)**: **COMPLETE & VERIFIED** (Ketki Receptionist UI adapted on port 5174, Express routes verified, 9/9 pass).
-* **Phase 5 (Patient Self-Service Portal)**: **COMPLETE & VERIFIED** (Patient UI on port 5175, Express endpoints verified, 14/14 pass).
+* **Phase 4 (Secure Receptionist Integration)**: **COMPLETE & VERIFIED** (receptionist UI first built on port 5174, now part of the web app on 5173 (DEC-081), Express routes verified, 9/9 pass).
+* **Phase 5 (Patient Self-Service Portal)**: **COMPLETE & VERIFIED** (patient UI first built on port 5175, now part of the web app on 5173 (DEC-081), Express endpoints verified, 14/14 pass).
 * **Phase 6 (Post-Discharge Care & Follow-Up)**: **COMPLETE & VERIFIED** (Discharges migration 002, Doctor discharge creation, Patient discharge viewing, Restricted educational CDS).
 * **Phase 7 (Prescription Image OCR Pipeline)**: **COMPLETE & VERIFIED** (OCR jobs migration 003, Multer magic-byte validation, offline Tesseract.js, Regex entity extraction, Clinician review invariant, 12/12 pass).
 * **Phase 8 (Full-System Multi-Role Synthetic Journey)**: **COMPLETE & VERIFIED** (End-to-end multi-role lifecycle, negative security matrix, 20/20 pass).
@@ -151,55 +156,58 @@ Automatically verifies, starts, and health-checks MySQL (3306), FastAPI CDS Gate
 
 ## 6. How to Test (Full Regression Suite)
 
-1. **RAG Core Regression (190 passed, 2 skipped, 0 failed)**:
+The Node suites below, and eight more, run together against MySQL `rag_healthcare_test`, a test backend on 5001 and the gateway on 8000:
+```powershell
+$env:ALLOW_DESTRUCTIVE_DATABASE_TESTS="true"; $env:DB_NAME="rag_healthcare_test"; $env:DB_USER="cdss_test_user"; $env:TEST_EXPRESS_PORT="5001"; node tests/run_all_tests.js
+```
+Last run 2026-12-21: 17/17 suites passed (the knowledge suite needs `OPERATOR_SECRET` set to the test backend's value; since DEC-090 the test backend also needs `OPERATOR_SECRET_EXPIRES_AT` within 7 days, and `KNOWLEDGE_DATA_ROOT` set to the same scratch copy enables the disk-level checks). Per-assertion counts for the Node suites were not re-counted on that date.
+
+1. **RAG Core Regression (193 passed, 2 skipped, 2026-12-21)**:
    ```powershell
    python -m pytest rag_module/tests/ -q
    ```
-2. **CDS Gateway Suite (9/9 passed)**:
+2. **CDS Gateway Suite (136 passed, 2026-12-21)**:
    ```powershell
    python -m pytest cds_module/ -v
    ```
-3. **Express -> FastAPI Bridge Suite (7/7 passed)**:
+3. **Express -> FastAPI Bridge Suite**:
    ```powershell
    node scratch/test_phase3_express_bridge.js
    ```
-4. **Portal CDS Responsibilities Suite (25/25 passed)**:
+4. **Portal CDS Responsibilities Suite**:
    ```powershell
    node scratch/test_portal_cds_responsibilities.js
    ```
-5. **Doctor Portal Automated E2E Suite (26/26 passed)**:
+5. **Doctor Portal Automated E2E Suite**:
    ```powershell
    node scratch/test_doctor_portal_e2e.js
    ```
-6. **Multilingual Foundation Suite (16/16 passed)**:
+6. **Multilingual Foundation Suite (41 passed, 2026-12-21)**:
    ```powershell
    python -m pytest multilingual_module/tests/ -v
    ```
-7. **Receptionist Endpoints Suite (9/9 passed)**:
+7. **Receptionist Endpoints Suite**:
    ```powershell
    node scratch/test_receptionist_endpoints.js
    ```
-8. **Patient & Discharge Care Suite (14/14 passed)**:
+8. **Patient & Discharge Care Suite**:
    ```powershell
    node scratch/test_patient_and_discharge.js
    ```
-9. **Prescription OCR Pipeline Suite (12/12 passed)**:
+9. **Prescription OCR Pipeline Suite**:
    ```powershell
    node scratch/test_prescription_ocr_pipeline.js
    ```
-10. **Full-System Multi-Role Synthetic Journey (20/20 passed)**:
+10. **Full-System Multi-Role Synthetic Journey**:
     ```powershell
     node scratch/test_full_system_multi_role_e2e.js
     ```
-11. **Account Activation & RBAC Suite (12/12 passed)**:
+11. **Account Activation & RBAC Suite**:
     ```powershell
     node scratch/test_activation_and_role_mismatch.js
     ```
-12. **Frontend Production Build Checks (0 errors across all 4 frontends)**:
+12. **Frontend Production Build Check**:
     ```powershell
-    cd "Portal Major P/Bhumi/Doctor portal/frontend"; npm run build
-    cd "Portal Major P/Ketki/receptionist_frontend"; npm run build
-    cd "Portal Major P/patient_frontend"; npm run build
     cd "frontend"; npm run build
     ```
 

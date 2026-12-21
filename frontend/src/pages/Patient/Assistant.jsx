@@ -1,28 +1,27 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import ReactMarkdown from "react-markdown";
 import { patientApi } from "../../api/patientApi";
-import {
-  Bot,
-  User,
-  Send,
-  Loader2,
-  AlertTriangle,
-  ShieldCheck,
-  ShieldAlert,
-  BookOpen,
-  Globe,
-  Sparkles,
-  Info,
-  CheckCircle2,
-  AlertOctagon,
-} from "lucide-react";
+import { Bot, User, Send, Loader2, AlertTriangle, ShieldAlert, BookOpen, Globe, Sparkles, CheckCircle2, AlertOctagon, Database } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 
+// The gateway words allergy alerts for clinicians; say the same thing plainly to the patient.
+// Both formats from drug_module/allergy.py start "documented allergy to '<allergy>', matching proposed drug '<medicine>'".
+function patientAllergyText(alert, t) {
+  const m = alert.match(/allergy to '([^']+)', matching proposed drug '([^']+)'/);
+  if (!m) return alert.replace(/^ALLERGY CONTRAINDICATION:\s*/, "");
+  return t("Your medical record lists an allergy to {allergy}, and {medicine} matches it.").replace("{allergy}", m[1]).replace("{medicine}", m[2]);
+}
+
 export default function PatientAssistant() {
-  const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
-  const [language, setLanguage] = useState(globalLanguage || "en");
+  const { language: globalLanguage, t } = useLanguage();
+  const [language, setLanguage] = useState(globalLanguage && globalLanguage !== "en" ? globalLanguage : "auto");
+  const [corpusTarget, setCorpusTarget] = useState(() => {
+    // Corpus choice is a developer option; production always uses the default index.
+    return (import.meta.env.DEV && window.localStorage.getItem("cds_corpus_target")) || "baseline";
+  });
 
   useEffect(() => {
-    if (globalLanguage) {
+    if (globalLanguage && globalLanguage !== "en") {
       setLanguage(globalLanguage);
     }
   }, [globalLanguage]);
@@ -39,6 +38,15 @@ export default function PatientAssistant() {
   const [careContext, setCareContext] = useState({ discharge: null, medications: [] });
   const activeRequestRef = useRef(0);
   const mountedRef = useRef(true);
+  const listRef = useRef(null);
+
+  // Keep the newest message in view; on a phone the reply otherwise lands below the fold (DEC-091)
+  useEffect(() => {
+    // Align the start of the newest message (where an allergy warning sits) with the top of the list
+    const list = listRef.current;
+    const last = list && list.lastElementChild;
+    if (last) list.scrollTop += last.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  }, [messages]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -124,6 +132,7 @@ export default function PatientAssistant() {
         clinicalQuery: textToSend,
         language,
         conversationHistory,
+        corpusTarget,
       });
 
       if (!mountedRef.current || requestId !== activeRequestRef.current) return;
@@ -135,17 +144,23 @@ export default function PatientAssistant() {
         "validation_error",
       ].includes(response.verification_status);
       const isSavedDischargeResponse = response.pipeline_mode === "discharge_care_grounding";
-      const patientFacingAnswer = withheld && !isSavedDischargeResponse
-        ? "I could not verify an answer from your saved care plan and approved evidence. I will not substitute general advice for missing personal instructions. Please ask about a specific documented medicine, warning sign, or follow-up item, or contact your treating care team."
-        : response.answer;
+      
+      // Preserve backend's specific answer if provided, even when withheld/abstained
+      let patientFacingAnswer = response.answer;
+      if (!patientFacingAnswer || (typeof patientFacingAnswer === "string" && !patientFacingAnswer.trim())) {
+        patientFacingAnswer = withheld && !isSavedDischargeResponse
+          ? "I could not verify an answer from your saved care plan and approved evidence. I will not substitute general advice for missing personal instructions. Please ask about a specific documented medicine, warning sign, or follow-up item, or contact your treating care team."
+          : "No answer could be generated.";
+      }
 
       const botMessage = {
         role: "bot",
         content: patientFacingAnswer,
         status: response.verification_status,
-        citations: response.citations || [],
+        citations: withheld ? [] : (response.citations || []),
         safety_alerts: response.safety_alerts || [],
         drug_interactions: response.drug_interactions || [],
+        abstention_reason: response.abstention_reason || null,
         is_emergency: response.is_emergency,
         language: response.language || language,
       };
@@ -164,7 +179,7 @@ export default function PatientAssistant() {
         userMsg = "Connection to the hospital EHR gateway failed (service offline or ports unreachable). Please verify the backend service is running.";
         errStatus = "transport_offline";
       } else if (isTimeout) {
-        userMsg = "The clinical reasoning engine request timed out (>60s). Please retry your question.";
+        userMsg = "The clinical reasoning engine request timed out. Please retry your question.";
         errStatus = "gateway_timeout";
       } else if (isAuth) {
         userMsg = "Your clinical session has expired. Please sign in again to review post-discharge care instructions.";
@@ -205,21 +220,45 @@ export default function PatientAssistant() {
           </p>
         </div>
 
-        {/* Language Selection */}
-        <div className="flex items-center gap-2 bg-card border border-border px-3 py-1.5 rounded-lg shadow-sm">
-          <Globe className="w-4 h-4 text-primary" />
-          <span className="text-xs font-semibold text-muted-foreground">Language:</span>
-          <select
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-            disabled={evaluating}
-            className="text-xs font-bold text-foreground bg-transparent focus:outline-none cursor-pointer"
-          >
-            <option value="en">English (en)</option>
-            <option value="hi">हिंदी (hi)</option>
-            <option value="mr">मराठी (mr)</option>
-            <option value="gu">ગુજરાતી (gu)</option>
-          </select>
+        {/* Knowledge Base & Language Selection */}
+        <div className="flex flex-wrap items-center gap-2">
+          {import.meta.env.DEV && (
+          <div className="flex items-center gap-2 bg-card border border-border px-3 py-1.5 rounded-lg shadow-sm">
+            <Database className="w-4 h-4 text-primary" />
+            <span className="text-xs font-semibold text-muted-foreground">Knowledge Base:</span>
+            <select
+              value={corpusTarget}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCorpusTarget(val);
+                localStorage.setItem("cds_corpus_target", val);
+              }}
+              disabled={evaluating}
+              className="text-xs font-bold text-foreground bg-transparent focus:outline-none cursor-pointer"
+              title="Select evidence knowledge base"
+            >
+              <option value="baseline">Frozen Baseline (2,204 chunks)</option>
+              <option value="candidate">Candidate v2.12 (548 chunks)</option>
+            </select>
+          </div>
+          )}
+
+          <div className="flex items-center gap-2 bg-card border border-border px-3 py-1.5 rounded-lg shadow-sm">
+            <Globe className="w-4 h-4 text-primary" />
+            <span className="text-xs font-semibold text-muted-foreground">Language:</span>
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              disabled={evaluating}
+              className="text-xs font-bold text-foreground bg-transparent focus:outline-none cursor-pointer"
+            >
+              <option value="auto">Auto detect</option>
+              <option value="en">English (en)</option>
+              <option value="hi">हिंदी (hi)</option>
+              <option value="mr">मराठी (mr)</option>
+              <option value="gu">ગુજરાતી (gu)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -245,7 +284,7 @@ export default function PatientAssistant() {
 
       {/* Chat Messages Frame */}
       <div className="rounded-xl border border-border bg-card p-4 sm:p-6 shadow-sm min-h-[460px] flex flex-col justify-between space-y-4">
-        <div className="space-y-4 overflow-y-auto max-h-[520px] pr-2">
+        <div ref={listRef} className="space-y-4 overflow-y-auto max-h-[520px] pr-2">
           {messages.map((msg, idx) => {
             const isUser = msg.role === "user";
             return (
@@ -266,7 +305,25 @@ export default function PatientAssistant() {
                       : "bg-muted/50 border border-border/80 text-foreground rounded-tl-none shadow-sm space-y-3"
                   }`}
                 >
-                  <p className="whitespace-pre-wrap">{msg.content}</p>
+                  {/* Allergy contraindication from the patient's record, shown before the quoted text (found on Android, DEC-091) */}
+                  {!isUser && (msg.safety_alerts || []).filter((a) => a.startsWith("ALLERGY CONTRAINDICATION")).map((a, aIdx) => (
+                    <div key={`allergy-${aIdx}`} role="alert" className="p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-1">
+                      <p className="font-bold flex items-center gap-1.5">
+                        <AlertOctagon className="w-4 h-4 text-rose-600" />
+                        {t("Allergy warning from your medical record")}
+                      </p>
+                      <p>{patientAllergyText(a, t)}</p>
+                      <p className="font-semibold">{t("Talk to your doctor or pharmacist before taking this medicine.")}</p>
+                    </div>
+                  ))}
+
+                  {isUser ? (
+                    <p className="whitespace-pre-wrap">{msg.content}</p>
+                  ) : (
+                    <div className="prose prose-sm dark:prose-invert max-w-none leading-relaxed">
+                      <ReactMarkdown>{msg.content || ""}</ReactMarkdown>
+                    </div>
+                  )}
                   {(msg.is_network_error || msg.is_technical_error || msg.failed_query) && msg.failed_query && (
                     <div className="pt-2">
                       <button
@@ -302,6 +359,16 @@ export default function PatientAssistant() {
                           <AlertOctagon className="w-3.5 h-3.5" />
                           Emergency Intercept Escalation
                         </span>
+                      ) : msg.status === "abstained_policy" ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 font-semibold">
+                          <ShieldAlert className="w-3.5 h-3.5" />
+                          Evidence Gap: Unsupported Medical Entity / Topic
+                        </span>
+                      ) : msg.status === "withheld_verification_failure" ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 font-semibold">
+                          <ShieldAlert className="w-3.5 h-3.5" />
+                          Evidence Gap: Unable to Verify Against Clinical Guidelines
+                        </span>
                       ) : msg.is_technical_error || msg.status?.includes("transport") || msg.status?.includes("timeout") || msg.status === "technical_error" ? (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-600 border border-rose-500/20 font-semibold">
                           <AlertTriangle className="w-3.5 h-3.5" />
@@ -313,6 +380,17 @@ export default function PatientAssistant() {
                           Unable to verify from your saved plan and approved evidence
                         </span>
                       )}
+                    </div>
+                  )}
+
+                  {/* Evidence Gap Note */}
+                  {!isUser && msg.abstention_reason && (
+                    <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 text-xs space-y-1">
+                      <p className="font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                        <ShieldAlert className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <span>Evidence Gap Note:</span>
+                      </p>
+                      <p className="text-muted-foreground">{msg.abstention_reason}</p>
                     </div>
                   )}
 
@@ -329,14 +407,19 @@ export default function PatientAssistant() {
                     </div>
                   )}
 
-                  {/* Drug Interactions */}
+                  {/* Saved Medication Record Alerts (Active EHR Prescriptions) */}
                   {!isUser && msg.drug_interactions && msg.drug_interactions.length > 0 && (
-                    <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs space-y-2">
-                      <p className="font-bold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
-                        <AlertTriangle className="w-4 h-4 text-amber-600" />
-                        Medication Safety Alerts ({msg.drug_interactions.length})
+                    <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs space-y-2">
+                      <div className="flex items-center justify-between">
+                        <p className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                          Saved Medication Record Alert (Active EHR Prescriptions) ({msg.drug_interactions.length})
+                        </p>
+                      </div>
+                      <p className="text-[11px] text-amber-700/90 dark:text-amber-400/90 italic bg-amber-500/10 p-1.5 rounded border border-amber-500/20">
+                        Notice: This advisory is based on active medications in your saved medical profile, not an answer to your submitted question.
                       </p>
-                      <div className="space-y-1.5">
+                      <div className="space-y-1.5 pt-1">
                         {msg.drug_interactions.map((di, dIdx) => {
                           const pairLabel = Array.isArray(di.drug_pair)
                             ? di.drug_pair.join(" + ")
@@ -347,7 +430,11 @@ export default function PatientAssistant() {
                               <span className="ml-2 px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-500/20 text-amber-700 uppercase">
                                 {di.severity}
                               </span>
-                              <p className="text-muted-foreground mt-0.5">{di.description || di.effect || di.clinical_consequence}</p>
+                              {/* The API sends explanation (DrugInteractionAlert); older payloads used description */}
+                              <p className="text-muted-foreground mt-0.5">{di.explanation || di.description || di.effect || di.clinical_consequence}</p>
+                              {di.review_status !== "CLINICIAN_REVIEWED" && (
+                                <p className="mt-0.5 text-[10px] text-muted-foreground italic">Not yet reviewed by a doctor. Ask your doctor before changing any medicine.</p>
+                              )}
                             </div>
                           );
                         })}

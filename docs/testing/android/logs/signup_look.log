@@ -1,0 +1,13 @@
+[16:45:37] tap "Create Account" -> A "create account" at 733,1235
+[16:45:41] tap "Patient" -> BUTTON "♡ patient" at 743,1234
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/doctor' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/doctor/patients' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/doctor/patients'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/prescriptions'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/prescriptions' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/medications'. This content should also be served over HTTPS.
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)
+error: Failed to load resource: the server responded with a status of 401 (Unauthorized)

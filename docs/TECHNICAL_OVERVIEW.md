@@ -83,7 +83,7 @@ The platform operates through five decoupled, specialized subsystems that divide
 - **Allergy Contraindication Gate**: Compares candidate drugs against the patient's documented allergy list (e.g., `Penicillin`). If a conflict exists, the Express gateway intercepts the request and rejects it with HTTP 422.
 
 ### 2. Frozen Evidence-Grounded Medical RAG Pipeline (`rag_module`)
-- **Knowledge Base**: 2,204 pre-indexed knowledge chunks (`meta_v2.pkl`, `index_v2.bin`) derived from official FDA DailyMed Structured Product Labels (98.7%), MedlinePlus summaries, and ICMR treatment guidelines.
+- **Knowledge Base**: 2,204 pre-indexed knowledge chunks (`meta_v2.pkl`, `index_v2.bin`). **Correction (2026-12-20):** the 2,176 chunks labelled DailyMed are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Questions that name a medicine or health topic are now answered by quoting real FDA labels and MedlinePlus pages in `data/corpus_real` (39,768 passages, 694 labels; DEC-076); this index answers the rest.
 - **Hybrid Retrieval**:
   - *Dense Semantic*: `BAAI/bge-small-en` (384-dimensional vector embeddings in FAISS).
   - *Sparse Lexical*: Rank-BM25 with token-level clinical matching ($k_1=1.5, b=0.75$).
@@ -509,7 +509,7 @@ npm run dev
 
 ## 9. Automated Test Suites & Empirical Verification
 
-All test suites have been verified with 100% pass rates across empirical runs:
+Last full run 2026-12-20: 16/16 MySQL integration suites on `rag_healthcare_test`, and the Python suites below (see `DECISIONS.md` DEC-076 for the commands and counts). Answer accuracy is measured separately by `evaluation/run_answer_facts.py`, and is not 100%:
 
 ```powershell
 # 1. Master Healthcare CDS Test Suite (All 14 integration & security suites)

@@ -181,3 +181,47 @@ def localize_cds_response(cds_response: Dict[str, Any], target_lang: str) -> Dic
         res["safety_alerts"] = localized_alerts + res.get("safety_alerts", [])
 
     return res
+
+
+# Label section names, so a reader can tell a warning from a dose without reading English (DEC-076).
+LABEL_SECTIONS = {
+    "Boxed Warning": {"hi": "सबसे गंभीर चेतावनी", "mr": "सर्वात गंभीर इशारा", "gu": "સૌથી ગંભીર ચેતવણી"},
+    "Contraindications": {"hi": "किसे नहीं लेनी चाहिए", "mr": "कोणी घेऊ नये", "gu": "કોણે ન લેવી"},
+    "Warnings & Precautions": {"hi": "चेतावनियाँ और सावधानियाँ", "mr": "इशारे आणि खबरदारी", "gu": "ચેતવણીઓ અને સાવચેતીઓ"},
+    "Adverse Reactions": {"hi": "दुष्प्रभाव", "mr": "दुष्परिणाम", "gu": "આડઅસરો"},
+    "Dosage & Administration": {"hi": "खुराक और लेने का तरीका", "mr": "डोस आणि घेण्याची पद्धत", "gu": "ડોઝ અને લેવાની રીત"},
+    "Use in Specific Populations": {"hi": "गर्भावस्था, स्तनपान, बच्चे और बुज़ुर्ग", "mr": "गरोदरपणा, स्तनपान, मुले आणि वृद्ध", "gu": "ગર્ભાવસ્થા, સ્તનપાન, બાળકો અને વૃદ્ધો"},
+    "Drug Interactions": {"hi": "दूसरी दवाओं के साथ", "mr": "इतर औषधांसोबत", "gu": "બીજી દવાઓ સાથે"},
+    "Overdosage": {"hi": "ज़्यादा मात्रा लेने पर", "mr": "जास्त डोस घेतल्यास", "gu": "વધુ માત્રા લેવાથી"},
+    "Indications & Usage": {"hi": "किसलिए दी जाती है", "mr": "कशासाठी दिले जाते", "gu": "શેના માટે અપાય છે"},
+    "Patient Information": {"hi": "मरीज़ों के लिए जानकारी", "mr": "रुग्णांसाठी माहिती", "gu": "દર્દીઓ માટે માહિતી"},
+    "Patient Counseling Information": {"hi": "मरीज़ को क्या बताएँ", "mr": "रुग्णाला काय सांगावे", "gu": "દર્દીને શું કહેવું"},
+    "Clinical Pharmacology": {"hi": "दवा कैसे काम करती है", "mr": "औषध कसे काम करते", "gu": "દવા કેવી રીતે કામ કરે છે"},
+    "Storage & Handling": {"hi": "रखने का तरीका", "mr": "साठवण", "gu": "સંગ્રહ"},
+    "How Supplied & Storage": {"hi": "रखने का तरीका", "mr": "साठवण", "gu": "સંગ્રહ"},
+    "Overview": {"hi": "परिचय", "mr": "ओळख", "gu": "પરિચય"},
+    "Symptoms": {"hi": "लक्षण", "mr": "लक्षणे", "gu": "લક્ષણો"},
+    "Treatment": {"hi": "इलाज", "mr": "उपचार", "gu": "સારવાર"},
+    "Diagnosis": {"hi": "जाँच और निदान", "mr": "तपासणी आणि निदान", "gu": "તપાસ અને નિદાન"},
+    "Prevention": {"hi": "बचाव", "mr": "प्रतिबंध", "gu": "નિવારણ"},
+    "Causes": {"hi": "कारण", "mr": "कारणे", "gu": "કારણો"},
+    "Risk Factors": {"hi": "जोखिम", "mr": "धोके", "gu": "જોખમો"},
+    "Complications": {"hi": "जटिलताएँ", "mr": "गुंतागुंत", "gu": "ગૂંચવણો"},
+}
+
+
+def render_label_answer(quotes: List[Dict[str, Any]], lang: str, mode: str) -> str:
+    """Label passages, unchanged, inside a frame in the reader's language."""
+    lang = normalize_language_code(lang)
+    all_labels = all(c.get("drug_name") for c in quotes)
+    parts = [get_localized_safety_alert("label_quote_intro" if all_labels else "source_quote_intro", lang)]
+    for c in quotes:
+        name = c.get("drug_name") or c.get("topic_name") or c["title"]
+        section = LABEL_SECTIONS.get(c["section"], {}).get(lang, "")
+        heading = f"{name} — {c['section']}" + (f" ({section})" if section else "")
+        source = get_localized_safety_alert("label_source", lang, label=f"{c['official_label']}, {c['url']}")
+        parts.append(f"**{heading}**\n{c['raw_passage']}\n{source}")
+    text = "\n\n".join(parts)
+    if mode == "patient":
+        text += get_localized_safety_alert("patient_educational_disclaimer", lang)
+    return text

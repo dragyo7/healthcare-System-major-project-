@@ -31,7 +31,7 @@ The platform is structured into three cooperating tiers designed with clear sepa
 ```text
                                ┌────────────────────────────────────────────────┐
                                │           UNIFIED CLINICAL FRONTEND            │
-                               │        React 19 + Vite (Port 5173/5174/5175)   │
+                               │        React 19 + Vite (Port 5173)             │
                                └───────────────────────┬────────────────────────┘
                                                        │ Authenticated REST / JWT
                                                        ▼

@@ -1,0 +1,821 @@
+# Drugs to look for on DailyMed. Names only: all text comes from the labels.
+# Sources: the previous catalogue, the WHO Model List of Essential Medicines, common additions.
+# "Name = other name" adds the name used in India.
+Abacavir
+Abacavir/Dolutegravir/Lamivudine
+Abacavir/Lamivudine
+Abiraterone
+Acamprosate Calcium
+Acarbose
+Acenocoumarol
+Acetaminophen = paracetamol
+Acetazolamide
+Acetic Acid
+Acetylcysteine
+Acetylsalicylic Acid/Atorvastatin/Ramipril
+Acetylsalicylic Acid/Simvastatin/Ramipril/Atenolol/Hydrochlorothiazide
+Aclidinium
+Acyclovir = aciclovir
+Adalimumab
+Adenosine
+Afatinib
+Albendazole
+Albuterol = salbutamol
+Alendronate
+Alfuzosin
+Allopurinol
+Alogliptin
+Alprazolam
+Alprostadil
+Alteplase
+Amantadine
+Amidotrizoate
+Amikacin
+Amiloride
+Amiodarone
+Amitriptyline
+Amlodipine
+Amlodipine/Atorvastatin
+Amlodipine/Benazepril
+Amoxicillin
+Amoxicillin/Clavulanate = co-amoxiclav
+Amphotericin B
+Ampicillin
+Anastrozole
+Anidulafungin
+Ansuvimab
+Apixaban
+Aprepitant
+Aripiprazole
+Arpraziquantel
+Arsenic Trioxide
+Artemether
+Artemether/Lumefantrine
+Artesunate
+Artesunate/Amodiaquine
+Artesunate/Mefloquine
+Artesunate/Pyronaridine
+Ascorbic Acid = vitamin C
+Asparaginase
+Aspirin = acetylsalicylic acid
+Atazanavir/Ritonavir
+Atenolol
+Atezolizumab
+Atoltivimab/Maftivimab/Odesivimab
+Atomoxetine
+Atorvastatin
+Atorvastatin/Perindopril/Amlodipine
+Atracurium
+Atropine
+Azathioprine
+Azelastine
+Azithromycin
+Aztreonam
+Baclofen
+Barium Sulfate
+Beclometasone/Formoterol
+Beclomethasone = beclometasone
+Bedaquiline
+Bempedoic Acid
+Benazepril
+Bendamustine
+Benznidazole
+Benzonatate
+Benzoyl Peroxide
+Benztropine
+Benzyl Benzoate
+Beractant
+Betamethasone
+Bevacizumab
+Bicalutamide
+Bictegravir/Emtricitabine/Tenofovir
+Biperiden
+Bisacodyl
+Bisoprolol
+Bivalirudin
+Bleomycin
+Blinatumomab
+Bortezomib
+Brimonidine
+Bromocriptine
+Budesonide (Inhaled)
+Budesonide/Formoterol
+Budesonide/Salmeterol
+Bumetanide
+Bupivacaine
+Buprenorphine
+Buprenorphine/Naloxone
+Bupropion
+Buspirone
+Cabergoline
+Caffeine Citrate
+Calamine
+Calcipotriol
+Calcitriol
+Calcium Gluconate
+Canagliflozin
+Candesartan
+Capecitabine
+Captopril
+Carbachol
+Carbamazepine
+Carbetocin
+Carbidopa/Levodopa
+Carbimazole
+Carboplatin
+Carisoprodol
+Carvedilol
+Caspofungin
+Cefaclor
+Cefadroxil
+Cefazolin
+Cefdinir
+Cefepime
+Cefiderocol
+Cefixime
+Cefotaxime
+Cefpodoxime
+Ceftazidime
+Ceftazidime/Avibactam
+Ceftolozane/Tazobactam
+Ceftriaxone
+Cefuroxime
+Cefuroxime Axetil
+Celecoxib
+Cemiplimab
+Cephalexin = cefalexin
+Certolizumab Pegol
+Cetirizine
+Chlorambucil
+Chloramphenicol
+Chlorhexidine
+Chloroquine
+Chlorothiazide
+Chloroxylenol
+Chlorpheniramine = chlorphenamine
+Chlorpromazine
+Chlortetracycline
+Chlorthalidone = chlortalidone
+Cholecalciferol = vitamin D3
+Ciclesonide
+Cilostazol
+Ciprofloxacin
+Cisplatin
+Citalopram
+Cladribine
+Clarithromycin
+Clindamycin (Oral)
+Clobetasol Propionate
+Clofazimine
+Clomiphene = clomifene
+Clomipramine
+Clonazepam
+Clonidine
+Clopidogrel
+Clotrimazole
+Cloxacillin
+Clozapine
+Coal Tar
+Codeine
+Colchicine
+Colesevelam
+Colistimethate
+Cyanocobalamin = vitamin B12
+Cyclizine
+Cyclobenzaprine
+Cyclopentolate
+Cyclophosphamide
+Cycloserine
+Cyclosporine = ciclosporin
+Cyproheptadine
+Cytarabine = cytosine arabinoside
+Cytisine
+Dabigatran
+Dacarbazine
+Daclatasvir
+Daclatasvir/Sofosbuvir
+Dactinomycin
+Dalteparin
+Dantrolene
+Dapagliflozin
+Dapsone
+Daptomycin
+Darbepoetin Alfa
+Darunavir
+Dasatinib
+Daunorubicin
+Deferasirox
+Deferiprone
+Deferoxamine
+Deflazacort
+Delamanid
+Denosumab
+Desipramine
+Desloratadine
+Desmopressin
+Desvenlafaxine
+Dexamethasone
+Dexlansoprazole
+Dexmedetomidine
+Dextran 70
+Dextroamphetamine/Amphetamine
+Dextromethorphan
+Diazepam
+Diazoxide
+Diclofenac Sodium
+Dicloxacillin
+Dicyclomine = dicycloverine
+Diethylcarbamazine
+Digoxin
+Dihydroartemisinin/Piperaquine
+Diloxanide
+Diltiazem
+Dimercaprol
+Dinoprostone
+Diphenhydramine
+Divalproex Sodium = sodium valproate
+Dobutamine
+Docetaxel
+Docusate Sodium
+Dolasetron
+Dolutegravir
+Dolutegravir/Lamivudine/Tenofovir
+Donepezil
+Dopamine
+Dorzolamide/Timolol
+Doxazosin
+Doxepin
+Doxorubicin
+Doxycycline
+Doxycycline Hyclate
+Dulaglutide
+Duloxetine
+Dutasteride
+Edoxaban
+Efavirenz
+Efavirenz/Emtricitabine/Tenofovir
+Efavirenz/Lamivudine/Tenofovir
+Eflornithine
+Eletriptan
+Elexacaftor/Tezacaftor/Ivacaftor
+Emicizumab
+Empagliflozin
+Emtricitabine/Tenofovir
+Enalapril
+Enoxaparin
+Entacapone
+Entecavir
+Enzalutamide
+Ephedrine
+Epinephrine = adrenaline
+Eplerenone
+Epoetin Alfa
+Epoetin Beta
+Epoetin Theta
+Ergocalciferol = vitamin D2
+Ergometrine
+Erlotinib
+Ertapenem
+Ertugliflozin
+Erythromycin
+Escitalopram
+Esmolol
+Esomeprazole
+Estradiol (Oral)
+Eszopiclone
+Etanercept
+Ethambutol
+Ethambutol/Isoniazid/Rifampicin
+Ethanol
+Ethinylestradiol/Etonogestrel
+Ethionamide
+Ethosuximide
+Etodolac
+Etoposide
+Everolimus
+Ezetimibe
+Ezetimibe/Simvastatin
+Famciclovir
+Famotidine
+Febuxostat
+Felodipine
+Fenofibrate
+Fentanyl
+Ferrous Salt/Folic Acid
+Ferrous Sulfate
+Fexinidazole
+Fexofenadine
+Filgrastim
+Finasteride
+Flucloxacillin
+Fluconazole
+Flucytosine
+Fludarabine
+Fludrocortisone
+Flumazenil
+Fluorescein
+Fluorouracil
+Fluoxetine
+Fluphenazine
+Flutamide
+Fluticasone
+Fluticasone Furoate/Vilanterol
+Fluticasone Propionate (Inhaled)
+Fluticasone Propionate (Nasal)
+Fluticasone/Formoterol
+Fluticasone/Salmeterol
+Fluvastatin
+Fluvoxamine
+Folic Acid
+Fomepizole
+Fondaparinux
+Fosfomycin
+Fosinopril
+Furazolidone
+Furosemide = frusemide
+Gabapentin
+Galantamine
+Gefitinib
+Gemcitabine
+Gemfibrozil
+Gentamicin
+Glatiramer Acetate
+Glecaprevir/Pibrentasvir
+Gliclazide
+Glimepiride
+Glimepiride/Pioglitazone
+Glipizide
+Glucagon
+Glucose
+Glucose/Sodium Chloride
+Glutaral
+Glyburide = glibenclamide
+Glycerol
+Glycopyrrolate
+Golimumab
+Goserelin
+Granisetron
+Griseofulvin
+Guaifenesin
+Haloperidol
+Haloperidol Decanoate
+Heparin Sodium
+Homatropine
+Hydralazine
+Hydrochlorothiazide
+Hydrocodone/Acetaminophen
+Hydrocortisone (Oral)
+Hydromorphone
+Hydroxocobalamin
+Hydroxychloroquine
+Hydroxyurea = hydroxycarbamide
+Hydroxyzine
+Hyoscyamine
+Hypochlorous Acid
+Ibandronate
+Ibrutinib
+Ibuprofen
+Icosapent Ethyl
+Ifosfamide
+Imatinib
+Imipenem/Cilastatin
+Imipramine
+Indapamide
+Indomethacin = indometacin
+Infliximab
+Insulin Aspart
+Insulin Degludec
+Insulin Detemir
+Insulin Glargine
+Insulin Glulisine
+Insulin Human (Regular) = soluble insulin; insulin soluble; regular insulin
+Insulin Lispro
+Iohexol
+Ipratropium Bromide
+Ipratropium/Albuterol
+Irbesartan
+Irinotecan
+Isoflurane
+Isoniazid
+Isoniazid/Pyridoxine/Sulfamethoxazole/Trimethoprim
+Isoniazid/Rifapentine
+Isosorbide Dinitrate
+Isosorbide Mononitrate
+Itraconazole
+Ivabradine
+Ivacaftor
+Ivermectin
+Kanamycin
+Ketamine
+Ketoconazole
+Ketorolac (Oral)
+Ketotifen
+Labetalol
+Lacosamide
+Lactulose
+Lamivudine
+Lamivudine/Tenofovir
+Lamivudine/Zidovudine
+Lamotrigine
+Lansoprazole
+Latanoprost
+Ledipasvir/Sofosbuvir
+Leflunomide
+Lenalidomide
+Letrozole
+Leucovorin = calcium folinate; folinic acid
+Leuprolide
+Levalbuterol = levosalbutamol
+Levamisole
+Levetiracetam
+Levocetirizine
+Levodopa/Benserazide
+Levofloxacin
+Levonorgestrel
+Levonorgestrel/Ethinyl Estradiol
+Levothyroxine = thyroxine
+Lidocaine = lignocaine
+Lidocaine/Epinephrine
+Linaclotide
+Linagliptin
+Linezolid
+Liothyronine
+Liraglutide
+Lisdexamfetamine
+Lisinopril
+Lisinopril/Amlodipine
+Lisinopril/Hydrochlorothiazide
+Lithium Carbonate
+Loperamide
+Lopinavir/Ritonavir
+Loratadine
+Lorazepam
+Losartan
+Losartan/Hydrochlorothiazide
+Lovastatin
+Lurasidone
+Magnesium Sulfate
+Mannitol
+Mebendazole
+Medroxyprogesterone
+Medroxyprogesterone Acetate
+Mefloquine
+Meglumine Antimoniate
+Meglumine Iotroxate
+Melarsoprol
+Meloxicam
+Melphalan
+Memantine
+Meperidine = pethidine
+Mercaptopurine
+Meropenem
+Meropenem/Vaborbactam
+Mesalamine = mesalazine
+Mesna
+Metaxalone
+Metformin
+Methadone
+Methimazole
+Methocarbamol
+Methotrexate (Oral)
+Methyldopa
+Methylene Blue = methylthioninium chloride; methylthioninium
+Methylergonovine = methylergometrine
+Methylphenidate
+Methylprednisolone
+Meticillin
+Metoclopramide
+Metolazone
+Metoprolol
+Metoprolol Succinate
+Metoprolol Tartrate
+Metronidazole (Oral)
+Micafungin
+Miconazole
+Midazolam
+Miglitol
+Milrinone
+Miltefosine
+Minocycline
+Mirabegron
+Mirtazapine
+Misoprostol
+Mometasone
+Mometasone/Formoterol
+Montelukast
+Morphine
+Morphine Sulfate
+Moxidectin
+Moxifloxacin
+Mupirocin (Topical)
+Mycophenolate Mofetil
+Nabumetone
+Nadroparin
+Nafcillin
+Nalbuphine
+Naloxone
+Naltrexone
+Naproxen
+Natamycin
+Nateglinide
+Nebivolol
+Neostigmine
+Netilmicin
+Nevirapine
+Niacin
+Nicardipine
+Niclosamide
+Nicotinamide
+Nifedipine
+Nifurtimox
+Nilotinib
+Nilutamide
+Nimodipine
+Nirmatrelvir/Ritonavir
+Nitazoxanide
+Nitrofurantoin
+Nitroglycerin = glyceryl trinitrate
+Nitrous Oxide
+Nivolumab
+Norepinephrine = noradrenaline
+Norethindrone = norethisterone
+Norethindrone/Ethinyl Estradiol
+Norethisterone Enantate
+Nortriptyline
+Nystatin (Oral)
+Octreotide
+Ofloxacin
+Olanzapine
+Olmesartan
+Olopatadine
+Omeprazole
+Ondansetron
+Oseltamivir
+Oxacillin
+Oxaliplatin
+Oxamniquine
+Oxcarbazepine
+Oxybutynin
+Oxycodone
+Oxycodone/Acetaminophen
+Oxytetracycline
+Oxytocin
+P-Aminosalicylate Sodium
+Paclitaxel
+Paliperidone
+Palonosetron
+Pantoprazole
+Paromomycin
+Paroxetine
+Pegaspargase
+Pegfilgrastim
+Pembrolizumab
+Penicillamine
+Penicillin G Benzathine = benzathine benzylpenicillin
+Penicillin G Potassium = benzylpenicillin
+Penicillin G Procaine
+Penicillin V Potassium = phenoxymethylpenicillin; phenoxymethyl penicillin
+Pentamidine
+Pentoxifylline
+Perindopril
+Perindopril/Amlodipine/Indapamide
+Permethrin
+Phenazopyridine
+Phenobarbital = phenobarbitone
+Phenytoin
+Phytonadione = vitamin K
+Pilocarpine
+Pioglitazone
+Piperacillin/Tazobactam
+Piroxicam
+Pitavastatin
+Plazomicin
+Podophyllotoxin
+Podophyllum Resin
+Polyethylene Glycol 3350
+Polygeline
+Polymyxin B
+Porcatant Alfa
+Potassium Chloride
+Potassium Ferric Hexacyanoferrate
+Potassium Iodide
+Potassium Permanganate
+Povidone Iodine
+Pramipexole
+Prasugrel
+Pravastatin
+Praziquantel
+Prazosin
+Precipitated Sulfur
+Prednisolone
+Prednisolone Acetate (Ophthalmic)
+Prednisone
+Pregabalin
+Pretomanid
+Primaquine
+Primidone
+Probenecid
+Procarbazine
+Prochlorperazine
+Progesterone (Micronized)
+Promethazine
+Propanol
+Propofol
+Propranolol
+Propylthiouracil
+Protamine Sulfate
+Protionamide
+Prucalopride
+Pseudoephedrine
+Pyrantel
+Pyrazinamide
+Pyridostigmine
+Pyridoxine = vitamin B6
+Pyrimethamine
+Quetiapine
+Quinapril
+Quinine
+Rabeprazole
+Raloxifene
+Raltegravir
+Ramipril
+Ranitidine
+Ranolazine
+Rasagiline
+Rasburicase
+Ravidasvir
+Realgar-Indigo Naturalis Formulation
+Repaglinide
+Retinol
+Ribavirin
+Riboflavin
+Rifabutin
+Rifampin = rifampicin
+Rifampin/Isoniazid
+Rifampin/Isoniazid/Pyrazinamide
+Rifapentine
+Rifaximin
+Riluzole
+Rimegepant
+Risedronate
+Risperidone
+Ritonavir
+Rituximab
+Rivaroxaban
+Rivastigmine
+Rizatriptan
+Rocuronium
+Roflumilast
+Ropinirole
+Rosuvastatin
+Sacubitril/Valsartan
+Salicylic Acid
+Saxagliptin
+Scopolamine = hyoscine
+Selegiline
+Selenium Sulfide
+Semaglutide (Oral)
+Semaglutide (SubQ)
+Senna
+Sertraline
+Sevoflurane
+Sildenafil
+Silodosin
+Silver Diamine Fluoride
+Silver Sulfadiazine
+Simethicone
+Simvastatin
+Sitagliptin
+Sitagliptin/Metformin
+Sodium Bicarbonate
+Sodium Calcium Edetate
+Sodium Chloride
+Sodium Nitrite
+Sodium Nitroprusside
+Sodium Stibogluconate
+Sodium Thiosulfate
+Sofosbuvir
+Sofosbuvir/Velpatasvir
+Solifenacin
+Spectinomycin
+Spironolactone
+Streptokinase
+Streptomycin
+Succimer
+Succinylcholine = suxamethonium
+Sucralfate
+Sulfadiazine
+Sulfadoxine/Pyrimethamine
+Sulfasalazine
+Sulindac
+Sumatriptan
+Suramin Sodium
+Tacalcitol
+Tacrolimus
+Tadalafil
+Tamoxifen
+Tamsulosin
+Tapentadol
+Tedizolid
+Telmisartan
+Telmisartan/Amlodipine
+Telmisartan/Hydrochlorothiazide
+Tenofovir Disoproxil Fumarate
+Terazosin
+Terbinafine (Oral)
+Terbutaline
+Teriparatide
+Terizidone
+Testosterone (Topical)
+Tetracaine
+Tetracycline
+Thalidomide
+Theophylline
+Thiamine = vitamin B1
+Thioguanine
+Ticagrelor
+Tigecycline
+Timolol (Ophthalmic)
+Tinidazole
+Tiotropium
+Tiotropium Bromide
+Tirzepatide
+Tizanidine
+Tobramycin
+Tofacitinib
+Tolterodine
+Tolvaptan
+Topiramate
+Torsemide = torasemide
+Tramadol
+Tranexamic Acid
+Trastuzumab
+Trazodone
+Tretinoin
+Triamcinolone Acetonide (Topical)
+Triamterene/Hydrochlorothiazide
+Triclabendazole
+Trihexyphenidyl
+Trimethoprim
+Trimethoprim/Sulfamethoxazole = co-trimoxazole
+Triptorelin
+Tropicamide
+Tropisetron
+Ulipristal
+Umeclidinium
+Urea
+Ursodiol
+Ustekinumab
+Valacyclovir = valaciclovir
+Valganciclovir
+Valproic Acid
+Valsartan
+Valsartan/Amlodipine/Hydrochlorothiazide
+Vancomycin
+Vardenafil
+Varenicline
+Vasopressin
+Vecuronium
+Venlafaxine
+Verapamil
+Vilazodone
+Vinblastine
+Vincristine
+Vinorelbine
+Voriconazole
+Vortioxetine
+Warfarin
+Xylometazoline
+Zafirlukast
+Zanubrutinib
+Zidovudine
+Zinc Sulfate
+Ziprasidone
+Zoledronic Acid
+Zolmitriptan
+Zolpidem
+Zonisamide
+Zuclopenthixol Decanoate
+# Added 2026-12-21 from the gap audit against India's NLEM 2022 (medicines with a US label).
+Mefenamic Acid
+Pralidoxime
+Clobazam
+Aminosalicylic Acid = para-aminosalicylic acid
+Temozolomide
+Tenecteplase
+Proparacaine
+Gadobenate Dimeglumine
+Diatrizoate Meglumine = meglumine diatrizoate
+Mifepristone
+Nicotine
+Phenylephrine
+Chorionic Gonadotropin = human chorionic gonadotropin
+Tuberculin Purified Protein Derivative = tuberculin
+Rabies Immune Globulin = anti-rabies immunoglobulin
+Tetanus Immune Globulin = anti-tetanus immunoglobulin
+Immune Globulin = human normal immunoglobulin
+Dextrose
+Carboxymethylcellulose = carboxymethyl cellulose
+Hypromellose = hydroxypropyl methylcellulose
+Activated Charcoal
+Dextran 40

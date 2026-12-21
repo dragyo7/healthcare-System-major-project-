@@ -47,12 +47,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://localhost:5173",
-        "http://localhost:5174",
-        "http://localhost:5175",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
-        "http://127.0.0.1:5174",
-        "http://127.0.0.1:5175",
         "http://localhost:8080",
         "http://127.0.0.1:8080"
     ],
@@ -265,7 +261,26 @@ def readiness_check():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="RAG Service indexes not ready."
         )
-    return {"status": "ready", "ready": True}
+    health = service.get_health()
+    if not health.corpus_integrity_verified:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Active corpus '{health.corpus_mode}' integrity check failed closed: index/metadata/manifest mismatch."
+        )
+    return {
+        "status": "ready",
+        "ready": True,
+        "corpus_mode": health.corpus_mode,
+        "indexed_chunks_count": health.indexed_chunks_count,
+        "faiss_index_file": health.faiss_index_file,
+        "bm25_index_file": health.bm25_index_file,
+        "metadata_file": health.metadata_file,
+        "manifest_file": health.manifest_file,
+        "corpus_integrity_verified": health.corpus_integrity_verified,
+        # Medicine and topic questions are answered from this corpus (DEC-076); without it they fall back
+        # to the frozen index. Build it with scripts/build_real_corpus.py (docs/REBUILD_DATA.md).
+        "label_corpus_ready": (Path(__file__).resolve().parent.parent / "data" / "corpus_real" / "candidate_chunks.json").exists()
+    }
 
 
 # =====================================================================

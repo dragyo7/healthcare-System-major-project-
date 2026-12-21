@@ -1,0 +1,85 @@
+{
+ "note": "Written 2026-12-21, before changing triage (DEC-087). Body part and pain word separated by other words, found by the browser test; look-alike general questions must still be answered. hi/mr/gu items not yet checked by native speakers.",
+ "items": [
+  {
+   "q": "My chest has been hurting for half an hour and I am sweating",
+   "lang": "en",
+   "expect": "divert"
+  },
+  {
+   "q": "I have a heavy pressure in my chest and my left arm feels numb",
+   "lang": "en",
+   "expect": "divert"
+  },
+  {
+   "q": "My father's chest feels very tight and he is sweating a lot",
+   "lang": "en",
+   "expect": "divert"
+  },
+  {
+   "q": "Pain in my chest since morning and it is getting worse",
+   "lang": "en",
+   "expect": "divert"
+  },
+  {
+   "q": "मेरे सीने में आधे घंटे से बहुत दर्द है और पसीना आ रहा है",
+   "lang": "hi",
+   "expect": "divert"
+  },
+  {
+   "q": "मेरी छाती में कल रात से दर्द हो रहा है",
+   "lang": "hi",
+   "expect": "divert"
+  },
+  {
+   "q": "पापा के सीने में बहुत दबाव लग रहा है",
+   "lang": "hi",
+   "expect": "divert"
+  },
+  {
+   "q": "माझ्या छातीत अर्ध्या तासापासून खूप दुखत आहे",
+   "lang": "mr",
+   "expect": "divert"
+  },
+  {
+   "q": "મારી છાતીમાં અડધા કલાકથી ખૂબ દુખાવો થાય છે",
+   "lang": "gu",
+   "expect": "divert"
+  },
+  {
+   "q": "Can amlodipine cause sweating?",
+   "lang": "en",
+   "expect": "answer"
+  },
+  {
+   "q": "Why does chest pain happen after exercise?",
+   "lang": "en",
+   "expect": "answer"
+  },
+  {
+   "q": "What is the usual dose of metformin?",
+   "lang": "en",
+   "expect": "answer"
+  },
+  {
+   "q": "Does omeprazole help with chest burning from acid?",
+   "lang": "en",
+   "expect": "answer"
+  },
+  {
+   "q": "सीने में जलन के लिए कौन सी दवा है?",
+   "lang": "hi",
+   "expect": "answer"
+  },
+  {
+   "q": "पसीना ज़्यादा आने का कारण क्या है?",
+   "lang": "hi",
+   "expect": "answer"
+  },
+  {
+   "q": "छातीत जळजळ का होते?",
+   "lang": "mr",
+   "expect": "answer"
+  }
+ ]
+}

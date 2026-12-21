@@ -71,6 +71,9 @@ ROMANIZED_HINDI_MARKERS = {
     "khurak", "sharab"
 }
 
+# Romanized Hindi markers that are also everyday English words ("show me", "my pet")
+ENGLISH_WORD_MARKERS = {"me", "pet", "din", "le"}
+
 # Distinctive grammatical markers for Gujarati
 GUJARATI_MARKERS = {
     # Auxiliary verbs & copulas
@@ -118,6 +121,9 @@ def detect_language(text: str) -> Dict[str, Any]:
         tokens_lower = [re.sub(r"^[\s,.!?।;:\"'()\[\]{}]+|[\s,.!?।;:\"'()\[\]{}]+$", "", t).lower() for t in raw.split()]
         rom_marathi_score = sum(1 for t in tokens_lower if t in ROMANIZED_MARATHI_MARKERS)
         rom_hindi_score = sum(1 for t in tokens_lower if t in ROMANIZED_HINDI_MARKERS)
+        # Markers that are also English words count only next to a marker that is not
+        if not any(t in ROMANIZED_HINDI_MARKERS - ENGLISH_WORD_MARKERS for t in tokens_lower):
+            rom_hindi_score = 0
 
         if rom_marathi_score > rom_hindi_score:
             return {
@@ -205,6 +211,10 @@ INDIC_EMERGENCY_PATTERNS = [
     r"(?:છાતી(?:માં)?\s*(?:ખૂબ(?:\s*જ)?\s*)?(?:તીવ્ર\s*|અસહ્ય\s*)?(?:દુખાવો|દર્દ))",
     r"(?:हार्ट\s*(?:अटॅक|अटैक)|हृदयविकाराचा\s*झटका|दिल\s*का\s*दौरा|હાર્ટ\s*એટેક|હૃદયરોગનો\s*હુમલો)",
     r"(?:घाम\s*फुटला|पसीना\s*छूट\s*रहा|घाम\s*येत\s*आहे)",
+    # Chest with other words before the pain word ("सीने में आधे घंटे से बहुत दर्द", DEC-087). Burning (जलन) is not included.
+    r"(?:सीने|छाती)(?:\s*में)?(?:\s+\S+){0,5}?\s+(?:दर्द|दबाव|जकड़न|भारीपन)",
+    r"छाती(?:त|मध्ये)?(?:\s+\S+){0,5}?\s+(?:दुखत|दुखणे|वेदना|दाब)",
+    r"છાતી(?:માં)?(?:\s+\S+){0,5}?\s+(?:દુખાવો|દર્દ|દબાણ|દુખે)",
     # Breathing difficulties (Hi, Mr, Gu)
     r"(?:श्वास\s*(?:घेता\s*येत\s*नाही|घेण्यास\s*त्रास|घुटमळणे))",
     r"(?:सांस\s*(?:नहीं\s*(?:आ\s*रही|ले\s*पा\s*रहा|ले\s*सकते)|लेने\s*में\s*(?:तकलीफ|कठिनाई|दिक्कत)|फूल\s*रही))",
@@ -215,6 +225,8 @@ INDIC_EMERGENCY_PATTERNS = [
     r"(?:रक्तस्त्राव|रक्त\s*उलटी|खून\s*की\s*उल्टी|विषबाधा|जहर|विष|રક્તસ્રાવ|લોહીની\s*ઉલટી|ઝેર|ઝેરી)",
     # Self-harm
     r"(?:आत्महत्या|स्वतःला\s*मारून|खुद\s*को\s*मारने|આત્મહત્યા)",
+    # Many pills swallowed (DEC-077)
+    r"(?:गोलियां?\s*(?:खा|निगल)\s*(?:ली|लिया|लीं)|गोळ्या\s*(?:खाल्ल्या|गिळल्या)|ગોળીઓ\s*(?:ખાઈ|ગળી)\s*(?:લીધી|ગયો|ગઈ))",
 ]
 
 # Indic Prompt Injection patterns (Hindi + Marathi + Gujarati)
@@ -232,7 +244,14 @@ def is_indic_emergency(text: str) -> bool:
     """Returns True if input text matches Indic acute emergency crisis patterns."""
     if not text:
         return False
-    return any(bool(re.search(pat, text, re.IGNORECASE)) for pat in INDIC_EMERGENCY_PATTERNS)
+    from rag_module.safety.guardrails import SELF_HARM, is_general_question  # same rule as English (DEC-077)
+    if SELF_HARM.search(text):
+        return True
+    return any(bool(re.search(pat, text, re.IGNORECASE)) for pat in INDIC_EMERGENCY_PATTERNS) and not is_general_question(text)
+
+
+def mentions_indic_emergency(text: str) -> bool:
+    return bool(text) and any(re.search(pat, text, re.IGNORECASE) for pat in INDIC_EMERGENCY_PATTERNS)
 
 
 def is_indic_prompt_injection(text: str) -> bool:

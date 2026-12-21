@@ -117,8 +117,8 @@ The final 4th-Year Major Project consists of three role-specific portals coordin
 
 | Layer | Component | Technology / Library | Version | File Location |
 |---|---|---|---|---|
-| **Frontend** | Doctor UI | React, Vite | React 19.2.8, Vite 8.3.0 | `Doctor portal/frontend/` |
-| **Styling** | UI CSS | Vanilla CSS | Custom | `frontend/src/App.css`, `index.css` |
+| **Frontend** | Web app, all roles | React, Vite | React 19.2.8, Vite 8.3.0 | `frontend/` |
+| **Styling** | UI CSS | Tailwind CSS 4 | Custom | `frontend/src/index.css` |
 | **Backend** | API Server | Node.js, Express | Express 5.2.1 | `Doctor portal/backend/src/app.js` |
 | **Database** | Relational Store | MySQL 8.0, mysql2 pool | mysql2 3.24.4 | `backend/src/config/db.js` |
 | **Auth** | Password & JWT | bcrypt, jsonwebtoken | bcrypt 6.0.0, jwt 9.0.3 | `backend/src/middleware/authMiddleware.js` |

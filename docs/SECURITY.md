@@ -13,7 +13,7 @@ The system processes sensitive electronic health records and provides clinical d
 
 ```text
  Zone 1: Untrusted Ingress (Browser Clients)
-         Doctor (5173), Receptionist (5174), Patient (5175)
+         Web app (5173): Doctor, Receptionist and Patient roles
                            │
                            ▼ HTTPS / Bearer JWT (Strict CORS)
  Zone 2: Policy Enforcement Boundary (Express Gateway :5000)

@@ -1,0 +1,7 @@
+◇ injected env (7) from Portal Major P\Bhumi\Doctor portal\backend\.env
+=== VERIFYING PRIMARY DATABASE UNTOUCHED & TEST DB ISOLATION ===
+[VERIFICATION 1] Restricted test user access to 'rag_healthcare' denied: YES (CONFIRMED)
+[VERIFICATION 2] Primary database 'rag_healthcare' contains 15 tables.
+[VERIFICATION 3] Primary database row counts: users=176, patients=160, prescriptions=65
+[VERIFICATION 4] Test database 'rag_healthcare_test' contains 15 tables, users=83, prescriptions=19
+=== VERIFICATION COMPLETE ===

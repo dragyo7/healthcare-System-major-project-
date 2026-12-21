@@ -1,0 +1,133 @@
+- generic [ref=e108]:
+  - banner [ref=e109]:
+    - generic [ref=e110]:
+      - link "CDSS CDSS Healthcare Clinical Intelligence Platform" [ref=e111] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e112]: CDSS
+        - generic [ref=e113]:
+          - generic [ref=e114]: CDSS Healthcare
+          - generic [ref=e115]: Clinical Intelligence Platform
+      - generic [ref=e117]:
+        - generic [ref=e118]: 🏥
+        - generic [ref=e119]: Patient Care Portal
+    - generic [ref=e120]:
+      - generic [ref=e121]:
+        - generic [ref=e122]: Aarav Patil
+        - generic [ref=e123]: aarav@gmail.com
+      - generic "Select Platform Language" [ref=e124]:
+        - combobox "Interface Language" [ref=e128] [cursor=pointer]:
+          - option "EN (English)" [selected]
+          - option "हिन्दी (Hindi)"
+          - option "मराठी (Marathi)"
+          - option "ગુજરાતી (Gujarati)"
+      - button "Toggle theme" [ref=e129]
+      - button "Sign Out" [ref=e132] [cursor=pointer]
+  - generic [ref=e137]:
+    - complementary [ref=e138]:
+      - navigation [ref=e139]:
+        - link "My Dashboard" [ref=e140] [cursor=pointer]:
+          - /url: /patient
+        - link "Appointments & Doctors" [ref=e146] [cursor=pointer]:
+          - /url: /patient/appointments
+        - link "Post-Discharge Care" [ref=e149] [cursor=pointer]:
+          - /url: /patient/discharge
+        - link "Post-Discharge Assistant" [ref=e153] [cursor=pointer]:
+          - /url: /patient/assistant
+        - link "My Prescriptions" [ref=e157] [cursor=pointer]:
+          - /url: /patient/prescriptions
+        - link "Medical History" [ref=e161] [cursor=pointer]:
+          - /url: /patient/history
+        - link "My Profile" [ref=e164] [cursor=pointer]:
+          - /url: /patient/profile
+      - generic [ref=e168]:
+        - generic [ref=e169]: Clinical Safety Checks Enabled
+        - link "About & Healthcare Ethics" [ref=e173] [cursor=pointer]:
+          - /url: /about
+    - main [ref=e174]:
+      - generic [ref=e175]:
+        - generic [ref=e176]:
+          - generic [ref=e177]:
+            - heading "Welcome, Aarav Patil" [level=1] [ref=e178]
+            - paragraph [ref=e179]: Personal Health Overview & Post-Discharge Care Summary
+          - link "Ask Post-Discharge Assistant" [ref=e180] [cursor=pointer]:
+            - /url: /patient/assistant
+        - generic [ref=e187]:
+          - paragraph [ref=e188]: Medical Advisory & Emergency Notice
+          - paragraph [ref=e189]: If you experience severe chest tightness, sudden shortness of breath, severe dizziness, or confusion, immediately dial 108 / 112 or proceed to the nearest emergency room.
+        - generic [ref=e190]:
+          - generic [ref=e191]:
+            - heading "Active Discharge Episode Follow-up" [level=3] [ref=e192]
+            - generic [ref=e196]: Discharged on 10/24/2026
+          - paragraph [ref=e197]:
+            - strong [ref=e198]: "Diagnosis:"
+            - text: Acute Decompensated Heart Failure (Stabilized)
+          - generic [ref=e199]:
+            - paragraph [ref=e200]: "Primary Care Instructions:"
+            - paragraph [ref=e201]: "Strict low-sodium diet (<2g/day). Monitor daily morning weight. Directive Code: AUDIT-1792866779799"
+          - paragraph [ref=e202]: "Follow-up Scheduled: 10/31/2026 (Follow-up in cardiology clinic in 7 business days with repeat BMP.)"
+          - link "View Full Discharge Directives & Warning Signs" [ref=e206] [cursor=pointer]:
+            - /url: /patient/discharge
+        - generic [ref=e209]:
+          - generic [ref=e210]:
+            - generic [ref=e211]:
+              - heading "Upcoming Clinical Appointments" [level=3] [ref=e212]
+              - link "Browse Doctors & Book →" [ref=e215] [cursor=pointer]:
+                - /url: /patient/appointments
+            - generic [ref=e216]:
+              - generic [ref=e217]:
+                - generic [ref=e218]:
+                  - paragraph [ref=e219]: Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e220]: Cardiology
+                  - paragraph [ref=e221]: 11/20/2028 at 14:30:00
+                - generic [ref=e225]: cancelled
+              - generic [ref=e226]:
+                - generic [ref=e227]:
+                  - paragraph [ref=e228]: Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e229]: Cardiology
+                  - paragraph [ref=e230]: 6/27/2027 at 11:00:00
+                - generic [ref=e234]: pending
+              - generic [ref=e235]:
+                - generic [ref=e236]:
+                  - paragraph [ref=e237]: Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e238]: Cardiology
+                  - paragraph [ref=e239]: 6/26/2027 at 11:00:00
+                - generic [ref=e243]: pending
+              - generic [ref=e244]:
+                - generic [ref=e245]:
+                  - paragraph [ref=e246]: Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e247]: Cardiology
+                  - paragraph [ref=e248]: 6/23/2027 at 11:00:00
+                - generic [ref=e252]: pending
+              - generic [ref=e253]:
+                - generic [ref=e254]:
+                  - paragraph [ref=e255]: Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e256]: Cardiology
+                  - paragraph [ref=e257]: 6/16/2027 at 10:00:00
+                - generic [ref=e261]: pending
+          - generic [ref=e262]:
+            - generic [ref=e263]:
+              - heading "Active Medication & Prescriptions" [level=3] [ref=e264]
+              - link "View All (3)" [ref=e268] [cursor=pointer]:
+                - /url: /patient/prescriptions
+            - generic [ref=e269]:
+              - generic [ref=e270]:
+                - generic [ref=e271]:
+                  - paragraph [ref=e272]: Community-acquired pneumonia
+                  - paragraph [ref=e273]: Prescribed by Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e274]: "Date: 10/25/2026"
+                - link "View Rx details" [ref=e275] [cursor=pointer]:
+                  - /url: /patient/prescriptions
+              - generic [ref=e278]:
+                - generic [ref=e279]:
+                  - paragraph [ref=e280]: Atherosclerotic Heart Disease
+                  - paragraph [ref=e281]: Prescribed by Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e282]: "Date: 10/25/2026"
+                - link "View Rx details" [ref=e283] [cursor=pointer]:
+                  - /url: /patient/prescriptions
+              - generic [ref=e286]:
+                - generic [ref=e287]:
+                  - paragraph [ref=e288]: Essential Hypertension & Dyslipidemia (Post-OCR Review)
+                  - paragraph [ref=e289]: Prescribed by Dr. Dr. Rahul Sharma
+                  - paragraph [ref=e290]: "Date: 10/25/2026"
+                - link "View Rx details" [ref=e291] [cursor=pointer]:
+                  - /url: /patient/prescriptions

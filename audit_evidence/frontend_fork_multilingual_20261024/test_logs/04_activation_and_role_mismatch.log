@@ -1,0 +1,24 @@
+◇ injected env (6) from Portal Major P\Bhumi\Doctor portal\backend\.env
+=== COMPREHENSIVE SECURITY VERIFICATION: ACTIVATIONS & RBAC ===
+[PASS] 1. Receptionist login succeeds with 200 
+[PASS] 2. Receptionist registers patient without password (201 Created) 
+[PASS] 3. Patient account status is 'activation_pending' 
+[PASS] 4. Dev activation link returned when flag is explicitly enabled 
+[PASS] 4b. Fail-closed: link exposure is IMPOSSIBLE when NODE_ENV === 'production' even if flag is true 
+[PASS] 4c. Fail-closed: link exposure is IMPOSSIBLE by default when flag is omitted 
+[PASS] 4d. Fail-closed: link exposure is IMPOSSIBLE when flag is explicitly 'false' 
+[PASS] 5. Unactivated patient login rejected with 403 Msg: Account activation pending. Please set your password using your activation link.
+[PASS] 6. Invalid activation token rejected with 400 Msg: Invalid activation token
+[PASS] 7. Expired activation token rejected with 400 Msg: Activation token has expired. Please contact reception.
+[PASS] 8. Password < 8 characters rejected with 400 
+[PASS] 9. Successful activation returns 200 OK Msg: Account activated successfully. You may now sign in with your password.
+[PASS] 10. Reused activation token rejected with 400 Msg: Activation token has already been used. Please log in.
+[PASS] 11. Login with new password succeeds with 200 and JWT token 
+[PASS] 12. Concurrent double redemption prevented: exactly 1 succeeds (200) and 1 fails (400) Statuses: [200, 400]
+[PASS] 13. Patient credentials to Doctor login rejected with 401 
+[PASS] 14. Doctor credentials to Patient login rejected with 401 
+[PASS] 15. Receptionist credentials to Doctor login rejected with 401 
+[PASS] 16. Doctor credentials to Receptionist login rejected with 401 
+[PASS] 17. Patient credentials to Receptionist login rejected with 401 
+
+Results: 20 passed, 0 failed.

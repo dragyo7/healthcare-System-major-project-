@@ -1,0 +1,25 @@
+# Device
+ro.product.model=sdk_gphone64_x86_64
+ro.build.version.release=15
+ro.build.version.sdk=35
+ro.product.cpu.abi=x86_64
+ro.build.fingerprint=google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys
+screen: Physical size: 1080x2400 / Physical density: 420
+ram: MemTotal:        2532432 kB
+webview: versionName=159.0.8154.107
+
+# App
+lastUpdateTime=2026-12-22 00:00:23
+pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+versionCode=1 minSdk=24 targetSdk=36
+versionName=1.0
+
+# Requested and granted permissions
+    requested permissions:
+      android.permission.INTERNET
+      com.abhyudaya.medai.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.INTERNET: granted=true
+      com.abhyudaya.medai.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+android.permission.INTERNET: granted=true
+com.abhyudaya.medai.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true

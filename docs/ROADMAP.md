@@ -195,3 +195,19 @@
   * Strict date range (`1900-01-01` to current date) and sanitized emergency contact field validation in patient registration.
   * Production bundle compilation verified: Vite 8 + React 19 (1.03s, 0 errors).
   * Root `README.md` and research manuscript (`Complete_Healthcare_CDS_Research_Paper_Final_v2.10.docx` & `.pdf`) synchronized with empirical findings.
+
+---
+
+## Future Directions (deferred; recorded 2026-12-21, not started)
+
+The current goal is a text knowledge base that a hospital, clinic or pharmacy can run and extend. These come after it and need design work first:
+
+1. **Extensible knowledge layer: first version done (DEC-086).** Names, medicines and source pages are added without code changes (`docs/CLINIC_KNOWLEDGE_GUIDE.md`); typhoid and four other diseases now come from CDC pages. Still open: an Indian official source for medicines with no US label (CDSCO / National Formulary of India), and an admin screen instead of command-line steps.
+2. **Graph storage beside the vector index.** Today all knowledge is stored as text passages in a vector index (FAISS + BM25). Higher-complexity data (images, reports, patient histories and the links between them) will need a graph store that connects records, so a query can follow relations instead of only matching similar text. Design later; the text layer and its ingestion path come first.
+3. **Imaging.** X-ray and other images answerable through queries. Needs a validated model, a de-identification path and clinician review; no design yet.
+4. **Wider OCR.** Lab reports and discharge papers, beyond today's prescription OCR.
+5. **Richer patient record.** Structured vitals, labs and history that the CDS checks can use.
+
+Order of work: the text layer first (item 1), then graph storage and other data types.
+
+The architecture notes for items 2 to 5 are in `docs/FUTURE_ARCHITECTURE.md`.

@@ -1,7 +1,7 @@
 /**
  * frontend/src/api/client.js
  *
- * Explicit, secure HTTP client for CareUnity CDSS.
+ * Explicit, secure HTTP client for CDSS Healthcare.
  *
  * Strictly adheres to DEC-002, DEC-003, and Environment Isolation Invariants:
  * - Uses ONLY the explicitly configured API base URL for the active environment.
@@ -83,12 +83,18 @@ export async function resilientFetch(endpoint, options = {}) {
       const text = await res.text().catch(() => "");
       try {
         data = JSON.parse(text);
-      } catch (_) {
+      } catch {
         data = { message: text || `HTTP ${res.status}` };
       }
     }
 
     if (!res.ok) {
+      // A signed-in request refused with 401 means the session token expired or is invalid.
+      // AuthProvider listens and signs out, so protected routes send the user back to login.
+      // Sign-in calls under /auth/ return 401 for a wrong password and are left alone (DEC-088).
+      if (res.status === 401 && fetchOptions.headers.Authorization && !path.startsWith("/auth/")) {
+        window.dispatchEvent(new Event("cdss:session-expired"));
+      }
       const err = new Error(data?.message || `Request failed with HTTP status ${res.status}`);
       err.status = res.status;
       err.data = data;
@@ -104,7 +110,7 @@ export async function resilientFetch(endpoint, options = {}) {
 
     // Classify error precisely without any silent port-switching
     if (error.name === "AbortError") {
-      const timeoutErr = new Error("Gateway request timed out after 60 seconds. The clinical inference engine is taking longer than usual.");
+      const timeoutErr = new Error(`Gateway request timed out after ${Math.round(timeoutMs / 1000)} seconds. The clinical inference engine is taking longer than usual.`);
       timeoutErr.status = 504;
       timeoutErr.isTimeout = true;
       throw timeoutErr;

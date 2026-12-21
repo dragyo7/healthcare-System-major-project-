@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 import { Activity } from "lucide-react";
 
@@ -22,7 +21,7 @@ export default function AuthLayout({ children, title, subtitle }) {
             <Activity className="h-6 w-6 animate-pulse" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            MedAI Platform
+            CDSS Healthcare
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Intelligent Health Solutions

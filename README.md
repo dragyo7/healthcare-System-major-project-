@@ -15,15 +15,16 @@ Final-year major project, Computer Engineering, 2026. A research prototype, not 
 
 | Who | Workflow |
 |---|---|
-| **Doctor** | Screens prescriptions for drug–drug interactions and allergies before saving, sees citation-backed evidence from FDA DailyMed monographs, writes prescriptions and discharge summaries |
+| **Doctor** | Screens prescriptions for drug–drug interactions and allergies before saving, sees citation-backed evidence quoted from FDA DailyMed labels, writes prescriptions and discharge summaries |
 | **Patient** | Reviews active prescriptions and follow-up instructions in their own language, and asks recovery questions answered only from their doctor's care plan |
 | **Front desk** | Registers patients, books appointments and issues single-use account activation links, with no access to clinical records |
 
 ## How it works
 
-- **Deterministic drug safety:** curated DrugBank interaction rules and SIDER drug profiles, evaluated in memory in under 15 ms. Allergy conflicts are rejected before a prescription can be saved.
-- **Fail-closed RAG:** 2,204 indexed chunks from DailyMed, MedlinePlus and ICMR guidelines. Retrieval combines dense embeddings (`bge-small-en`, FAISS) with BM25 through reciprocal rank fusion, then a cross-encoder reranks. A local TinyLlama model drafts the answer, and a grounding verifier withholds any answer whose claims aren't backed by the retrieved sources.
-- **Safety guards:** red-flag symptoms are routed straight to emergency numbers (108 / 112), and prompt-injection attempts are rejected.
+- **Deterministic drug safety:** 8 interaction rules, each quoting its DailyMed label passage, and 20 SIDER drug profiles, evaluated in memory. The rules are not yet clinician-reviewed, and the app says so. Medicine pairs with no rule are reported as unchecked, never as safe. Allergy conflicts are rejected before a prescription can be saved.
+- **Label quotes:** a question that names a medicine or health topic is answered by quoting its own FDA label or MedlinePlus page word for word (`data/corpus_real`: 40,368 passages from 711 FDA labels for 708 medicines, 1,014 MedlinePlus topics and 5 CDC clinical pages in `data/knowledge_sources/`), in any of the four languages. An unknown name is refused. Clinics add names, medicines and source pages without code changes: see `docs/CLINIC_KNOWLEDGE_GUIDE.md`.
+- **Fail-closed RAG for everything else:** 2,204 indexed chunks (the 2,176 marked DailyMed are template summaries, not label text; see [data provenance](docs/DATA_PROVENANCE.md)). Retrieval combines dense embeddings (`bge-small-en`, FAISS) with BM25 through reciprocal rank fusion, then a cross-encoder reranks. A local TinyLlama model drafts the answer, and a grounding verifier withholds any answer whose claims aren't backed by the retrieved sources.
+- **Safety guards:** anyone describing self-harm or an emergency happening now is routed straight to emergency numbers (108 / 112). General questions about an emergency are answered, with a call-108/112 line first. Prompt-injection attempts are rejected.
 - **Multilingual:** clinical entities (drug, dose, frequency) are extracted and kept exact while the rest of the text is translated, so medical terms aren't mistranslated.
 - **Prescription OCR:** offline Tesseract.js reads prescription photos; results stay drafts until a doctor confirms them.
 - **Security:** role-based access on every route, per-user scoping against object-level access attacks, MySQL advisory locks so duplicate submissions create one record, and 48-hour single-use activation tokens.
@@ -38,8 +39,8 @@ Express EHR & security gateway  (5000) ── MySQL 8
 FastAPI CDS gateway  (8000)
    ├── drug_module           deterministic interaction + allergy engine
    ├── rag_module            hybrid retrieval, reranker, grounding verifier
-   ├── multilingual_module   entity-preserving translation
-   └── prescription_module   OCR parsing and review
+   └── multilingual_module   entity-preserving translation
+(prescription OCR and extraction run in the Express backend)
 ```
 
 ## Run it
@@ -68,7 +69,8 @@ The project ships integration and security suites: route authorisation and objec
 ## Limitations
 
 - Research prototype: no clinical trials or regulatory clearance; it supports, never replaces, a clinician.
-- The deterministic engine covers 8 high-severity interaction rules and 20 drug profiles; other drugs fall back to RAG or a safe refusal.
+- The deterministic engine covers 8 interaction rules and 20 drug profiles; other pairs are reported as unchecked.
+- Answer accuracy is measured by `evaluation/run_answer_facts.py` and is not 100%; the question sets were written by the developers, not clinicians, and the Hindi, Marathi and Gujarati text has not been checked by native speakers.
 - Long generated answers take 25–30 s on CPU; drug screening itself is instant.
 
 ## Documentation

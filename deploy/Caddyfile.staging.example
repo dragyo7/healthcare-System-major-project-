@@ -1,0 +1,24 @@
+# Caddy HTTPS Reverse Proxy Configuration for Private Synthetic Staging
+# Terminates TLS on 443 and forwards all browser traffic to Express (127.0.0.1:5000).
+# FastAPI (127.0.0.1:8000) and MySQL (127.0.0.1:3306) remain strictly private.
+#
+# Replace staging.cdss.internal (or your private Tailscale/VPN/staging hostname) before running.
+
+staging.cdss.internal {
+    # For private internal CA / self-signed synthetic staging, uncomment:
+    # tls internal
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Express serves both production frontend/dist (SERVE_FRONTEND_DIST=true) and /api/*
+    reverse_proxy 127.0.0.1:5000 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-For {remote_host}
+    }
+}

@@ -1,8 +1,31 @@
 {
   "provenance": {
     "source": "National Library of Medicine DailyMed (FDA Structured Product Labeling)",
-    "verification_status": "VERIFIED",
-    "updated_at": "2026-09-15T00:00:00Z"
+    "verification_status": "NOT_CLINICIAN_REVIEWED",
+    "updated_at": "2026-12-16T00:00:00Z",
+    "note": "Summarised terms, not quotations: wording and frequency may differ from the label. Compare with the label listed for each drug.",
+    "labels": {
+      "lisinopril": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f",
+      "losartan": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58",
+      "metformin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+      "amlodipine": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884",
+      "atorvastatin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
+      "warfarin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae",
+      "aspirin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37",
+      "ibuprofen": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+      "amoxicillin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519",
+      "ciprofloxacin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36",
+      "clopidogrel": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cd07a3c-9673-4aa0-b76a-d79df2399ee1",
+      "methotrexate": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e",
+      "digoxin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5500ee2a-077d-486c-b56d-36e0c5e5c31d",
+      "omeprazole": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=205652e1-7fbc-4b6a-bbd6-2fd346d812df",
+      "paracetamol": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84bc5bd7-6ef0-476b-807b-72e9b095a440",
+      "carbamazepine": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8cc7288c-4a7e-417c-9ceb-0e0f8aeeacb3",
+      "apixaban": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a60552-374d-4b8b-a8ce-ceae252ea5ba",
+      "furosemide": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=624ce0e6-0d48-8f57-e063-6394a90a650a",
+      "atenolol": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61b4b109-50c2-ab28-e063-6294a90aa8b9",
+      "levofloxacin": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca"
+    }
   },
   "side_effects": {
     "lisinopril": [

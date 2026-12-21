@@ -1,4 +1,3 @@
-import React from "react";
 import { Activity } from "lucide-react";
 
 export default function Logo({ className = "" }) {
@@ -8,7 +7,7 @@ export default function Logo({ className = "" }) {
         <Activity className="h-5 w-5" />
       </div>
       <span className="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
-        MedAI
+        CDSS Healthcare
       </span>
     </div>
   );

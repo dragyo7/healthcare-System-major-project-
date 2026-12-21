@@ -4,13 +4,13 @@
   Launches and verifies actual dependency readiness for all services in either Demo or Production mode.
 
 .PARAMETER Mode
-  "Demo" (default): Runs against isolated test database 'rag_healthcare_test' on port 5001.
-  "Production": Runs against primary database 'rag_healthcare' on port 5000.
+  "Production" (default): Runs against primary database 'rag_healthcare' on port 5000.
+  "Demo": Runs against isolated test database 'rag_healthcare_test' on port 5001.
 #>
 
 param(
     [ValidateSet("Demo", "Production")]
-    [string]$Mode = "Demo"
+    [string]$Mode = "Production"
 )
 
 $ErrorActionPreference = "Continue"
@@ -27,6 +27,7 @@ $FrontendPort = 5173
 
 if ($Mode -eq "Demo") {
     $ExpressPort = 5001
+    $FrontendPort = 5176
     $TargetDb = "rag_healthcare_test"
 } else {
     $ExpressPort = 5000
@@ -101,60 +102,75 @@ if (Test-PortOpen $MysqlPort) {
 
 # 2. Check / Launch FastAPI CDS Gateway & Frozen RAG V2.10 (Port 8000)
 Write-Host "`n[2/4] Verifying FastAPI CDS Gateway & Frozen RAG Engine (Port $FastApiPort)..." -ForegroundColor Yellow
-$fastApiHealth = Test-HttpEndpoint "http://127.0.0.1:$FastApiPort/health"
-if ($fastApiHealth -and $fastApiHealth.status -eq "healthy") {
-    Write-Host "  -> FastAPI CDS Gateway is verified healthy on port $FastApiPort (Index ready: $($fastApiHealth.index_ready))." -ForegroundColor Green
+$fastApiReady = Test-HttpEndpoint "http://127.0.0.1:$FastApiPort/ready"
+if ($fastApiReady.ready -eq $true -and $fastApiReady.corpus_integrity_verified -eq $true) {
+    Write-Host "  -> FastAPI CDS Gateway is ready on port $FastApiPort." -ForegroundColor Green
 } else {
-    Write-Host "  -> Launching FastAPI CDS Gateway (rag_module.api:app)..." -ForegroundColor Gray
-    Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; python -m uvicorn rag_module.api:app --host 127.0.0.1 --port $FastApiPort" -WindowStyle Minimized
+    if (Test-PortOpen $FastApiPort) {
+        $identity = Test-HttpEndpoint "http://127.0.0.1:$FastApiPort/openapi.json"
+        if ($identity.info.title -ne "Healthcare Medical RAG Intelligence API") {
+            throw "Port $FastApiPort is occupied by another service. Free it or move that service before starting CDS."
+        }
+    } else {
+        $pythonPath = Join-Path $RepoRoot ".venv\Scripts\python.exe"
+        if (-not (Test-Path -LiteralPath $pythonPath)) {
+            $pythonPath = (Get-Command python -CommandType Application -ErrorAction Stop).Source
+        }
+        Write-Host "  -> Launching FastAPI CDS Gateway (rag_module.api:app)..." -ForegroundColor Gray
+        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; & `"$pythonPath`" -m uvicorn rag_module.api:app --host 127.0.0.1 --port $FastApiPort" -WindowStyle Hidden
+    }
     $ready = $false
-    for ($i = 0; $i -lt 15; $i++) {
+    for ($i = 0; $i -lt 45; $i++) {
         Start-Sleep -Seconds 1
-        $h = Test-HttpEndpoint "http://127.0.0.1:$FastApiPort/health"
-        if ($h -and $h.status -eq "healthy") { $ready = $true; break }
+        $h = Test-HttpEndpoint "http://127.0.0.1:$FastApiPort/ready"
+        if ($h.ready -eq $true -and $h.corpus_integrity_verified -eq $true) { $ready = $true; break }
     }
     if ($ready) {
         Write-Host "  -> FastAPI CDS Gateway online and verified healthy on port $FastApiPort." -ForegroundColor Green
     } else {
-        Write-Host "  [WARN] FastAPI Gateway took longer than expected. Check Python environment." -ForegroundColor Yellow
+        throw "FastAPI CDS Gateway did not report a ready, integrity-verified corpus on port $FastApiPort."
     }
 }
 
 # 3. Check / Launch Express EHR Backend (Port 5001 in Demo, Port 5000 in Production)
 Write-Host "`n[3/4] Verifying Express EHR Clinical Backend (Port $ExpressPort, Database: $TargetDb)..." -ForegroundColor Yellow
 $expressHealth = Test-HttpEndpoint "http://127.0.0.1:$ExpressPort/api/health"
-if ($expressHealth -and $expressHealth.status -eq "healthy") {
+if ($expressHealth -and $expressHealth.status -eq "healthy" -and $expressHealth.services.database_name -eq $TargetDb) {
     Write-Host "  -> Express EHR Backend is verified healthy on port $ExpressPort (DB: $($expressHealth.services.database_name))." -ForegroundColor Green
 } else {
+    if (Test-PortOpen $ExpressPort) {
+        throw "Express port $ExpressPort is occupied and did not verify the intended database ($TargetDb)."
+    }
     if ($Mode -eq "Demo") {
         Write-Host "  -> Launching isolated test Express EHR Backend on port $ExpressPort..." -ForegroundColor Gray
-        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; node scripts/start_test_backend.js" -WindowStyle Minimized
+        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; `$env:TEST_EXPRESS_PORT='$ExpressPort'; node scripts/start_test_backend.js" -WindowStyle Hidden
     } else {
         $backendDir = Join-Path $RepoRoot "Portal Major P\Bhumi\Doctor portal\backend"
         Write-Host "  -> Launching production Express EHR Backend on port $ExpressPort..." -ForegroundColor Gray
-        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$backendDir`"; node server.js" -WindowStyle Minimized
+        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "Remove-Item Env:DB_NAME,Env:DB_USER,Env:DB_PASSWORD,Env:DB_HOST,Env:DB_PORT,Env:PORT,Env:TEST_EXPRESS_PORT,Env:EXPRESS_PORT,Env:ALLOW_DESTRUCTIVE_DATABASE_TESTS -ErrorAction SilentlyContinue; cd `"$backendDir`"; node server.js" -WindowStyle Minimized
     }
     $ready = $false
     for ($i = 0; $i -lt 12; $i++) {
         Start-Sleep -Seconds 1
         $h = Test-HttpEndpoint "http://127.0.0.1:$ExpressPort/api/health"
-        if ($h -and $h.status -eq "healthy") { $ready = $true; break }
+        if ($h -and $h.status -eq "healthy" -and $h.services.database_name -eq $TargetDb) { $ready = $true; break }
     }
     if ($ready) {
         Write-Host "  -> Express EHR Backend online and verified healthy on port $ExpressPort." -ForegroundColor Green
     } else {
-        Write-Host "  [WARN] Express Backend took longer than expected to initialize. Check database connectivity." -ForegroundColor Yellow
+        throw "Express did not verify the intended database ($TargetDb) on port $ExpressPort."
     }
 }
 
 # 4. Check / Launch Unified Frontend (Port 5173)
 Write-Host "`n[4/4] Verifying Unified CDSS Frontend (Port $FrontendPort)..." -ForegroundColor Yellow
 if (Test-PortOpen $FrontendPort) {
-    Write-Host "  -> Unified CDSS Frontend is active on port $FrontendPort." -ForegroundColor Green
+    Write-Host "  -> Reusing frontend on $FrontendPort. Confirm it calls Express on port $ExpressPort." -ForegroundColor Yellow
 } else {
     $frontendDir = Join-Path $RepoRoot "frontend"
     Write-Host "  -> Launching Vite Dev Server for Unified Frontend..." -ForegroundColor Gray
-    Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$frontendDir`"; npm run dev" -WindowStyle Minimized
+    $frontendApi = "http://127.0.0.1:$ExpressPort"
+    Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$frontendDir`"; `$env:VITE_API_BASE_URL='$frontendApi'; `$env:VITE_API_URL='$frontendApi'; npm.cmd run dev -- --host 127.0.0.1 --port $FrontendPort --strictPort" -WindowStyle Hidden
     $ready = $false
     for ($i = 0; $i -lt 10; $i++) {
         Start-Sleep -Seconds 1
@@ -163,7 +179,7 @@ if (Test-PortOpen $FrontendPort) {
     if ($ready) {
         Write-Host "  -> Unified Frontend online on port $FrontendPort." -ForegroundColor Green
     } else {
-        Write-Host "  [WARN] Frontend server took longer than expected." -ForegroundColor Yellow
+        throw "Frontend did not start on port $FrontendPort."
     }
 }
 
@@ -171,13 +187,14 @@ Write-Host "`n==================================================================
 Write-Host "                  CDSS PLATFORM OPERATIONAL SUMMARY                       " -ForegroundColor Cyan
 Write-Host "==========================================================================" -ForegroundColor Cyan
 Write-Host "  OPERATING MODE          : $Mode" -ForegroundColor Green
-Write-Host "  PRIMARY APPLICATION URL : http://localhost:$FrontendPort" -ForegroundColor Green
+Write-Host "  PRIMARY APPLICATION URL : http://127.0.0.1:$FrontendPort" -ForegroundColor Green
 Write-Host "  EXPRESS EHR API GATEWAY : http://127.0.0.1:$ExpressPort/api" -ForegroundColor White
 Write-Host "  FASTAPI CDS INTERACTIVE : http://127.0.0.1:$FastApiPort/docs" -ForegroundColor White
 Write-Host "  MYSQL EHR DATABASE      : localhost:$MysqlPort ($TargetDb)" -ForegroundColor White
 Write-Host "--------------------------------------------------------------------------" -ForegroundColor Gray
-Write-Host "  VERIFIED DEMO CREDENTIALS (Demo Mode):" -ForegroundColor Cyan
-Write-Host "  1. CLINICIAN (Doctor)   : doctor@gmail.com       | password: Doctor@123" -ForegroundColor White
-Write-Host "  2. FRONT DESK (Admin)   : receptionist@gmail.com | password: Reception@123" -ForegroundColor White
-Write-Host "  3. PATIENT (Care)       : aarav@gmail.com        | password: Patient@123" -ForegroundColor White
+Write-Host "  SEEDED CLINICAL PORTAL ACCOUNTS:" -ForegroundColor Cyan
+Write-Host "  1. CLINICIAN (Doctor)   : doctor@gmail.com" -ForegroundColor White
+Write-Host "  2. FRONT DESK (Admin)   : receptionist@gmail.com" -ForegroundColor White
+Write-Host "  3. PATIENT (Care)       : aarav@gmail.com" -ForegroundColor White
+Write-Host "  4. SYNTHEA COHORT       : synthea.*@demo.local (Imported FHIR R4 Patients)" -ForegroundColor White
 Write-Host "==========================================================================`n" -ForegroundColor Cyan

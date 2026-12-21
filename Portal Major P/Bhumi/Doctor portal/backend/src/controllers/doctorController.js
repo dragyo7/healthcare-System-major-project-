@@ -20,89 +20,12 @@ const {
     extractCandidateFields
 } = require("../services/prescriptionOcrService");
 const { generatePrescriptionPdfStream } = require("../services/prescriptionPdfService");
+const {
+    validateClinicHours,
+    checkAppointmentConflict
+} = require("../utils/appointmentValidation");
+const { generateConsultationToken, checkConsultationJoinWindow } = require("../services/consultationService");
 const crypto = require("crypto");
-
-// Allergy class and brand mapping for clinical safety boundary
-const ALLERGY_CLASS_MAP = {
-    penicillin: ["penicillin", "amoxicillin", "ampicillin", "augmentin", "amoxicillin-clavulanate", "piperacillin", "cloxacillin", "methicillin"],
-    sulfa: ["sulfa", "sulfamethoxazole", "bactrim", "septra", "sulfasalazine", "sulfadiazine"],
-    sulfonamide: ["sulfa", "sulfamethoxazole", "bactrim", "septra", "sulfasalazine", "sulfadiazine"],
-    aspirin: ["aspirin", "acetylsalicylic acid", "ecosprin", "disprin", "ibuprofen", "naproxen", "nsaid"],
-    nsaid: ["aspirin", "ibuprofen", "naproxen", "diclofenac", "meloxicam", "indomethacin", "celecoxib", "ketorolac"],
-    statin: ["atorvastatin", "simvastatin", "rosuvastatin", "pravastatin", "lovastatin", "fluvastatin"],
-    macrolide: ["erythromycin", "clarithromycin", "azithromycin"]
-};
-
-const CANONICAL_BRAND_MAP = {
-    lipitor: "atorvastatin",
-    zocor: "simvastatin",
-    crestor: "rosuvastatin",
-    biaxin: "clarithromycin",
-    zithromax: "azithromycin",
-    keflex: "cephalexin",
-    augmentin: "amoxicillin",
-    amoxil: "amoxicillin",
-    tylenol: "acetaminophen",
-    panadol: "acetaminophen",
-    paracetamol: "acetaminophen",
-    advil: "ibuprofen",
-    motrin: "ibuprofen",
-    aleve: "naproxen",
-    plavix: "clopidogrel",
-    coumadin: "warfarin",
-    glucophage: "metformin",
-    lasix: "furosemide"
-};
-
-function getCanonicalDrugAliases(name) {
-    if (!name) return [];
-    const raw = String(name).toLowerCase().trim();
-    const cleaned = raw.replace(/\b\d+(\.\d+)?\s*(mg|mcg|g|ml|tab|tablet|cap|capsule)?\b/gi, "").trim();
-    const tokens = cleaned.split(/[\s,\-_/]+/).filter(t => t.length > 2);
-    const aliases = new Set([raw, cleaned, ...tokens]);
-    for (const token of Array.from(aliases)) {
-        if (CANONICAL_BRAND_MAP[token]) {
-            aliases.add(CANONICAL_BRAND_MAP[token]);
-        }
-    }
-    return Array.from(aliases);
-}
-
-function checkAllergyContraindication(candidateDrugName, documentedAllergy) {
-    if (!candidateDrugName || !documentedAllergy) return false;
-    const drug = candidateDrugName.toLowerCase().trim();
-    const allergy = documentedAllergy.toLowerCase().trim();
-    if (!allergy || allergy === "none" || allergy === "nil" || allergy === "no") return false;
-
-    // 1. Direct equality
-    if (drug === allergy) return true;
-
-    // 2. Class-based cross sensitivity matching
-    for (const [classKey, members] of Object.entries(ALLERGY_CLASS_MAP)) {
-        const allergyMatchesClass = allergy === classKey || members.includes(allergy);
-        const drugMatchesClass = drug === classKey || members.some(m => drug.includes(m) || m.includes(drug));
-        if (allergyMatchesClass && drugMatchesClass) {
-            return true;
-        }
-    }
-
-    // 3. Normalized token / word boundary match (prevent short substring false positives like "ice" in "clarithromycin")
-    if (allergy.length >= 4) {
-        const drugTokens = drug.split(/[\s,\-_/]+/);
-        const allergyTokens = allergy.split(/[\s,\-_/]+/);
-        for (const aTok of allergyTokens) {
-            if (aTok.length >= 4) {
-                for (const dTok of drugTokens) {
-                    if (dTok === aTok || (dTok.length >= 4 && (dTok.startsWith(aTok) || aTok.startsWith(dTok)))) {
-                        return true;
-                    }
-                }
-            }
-        }
-    }
-
-    return false;
-}
 
 function computePrescriptionPayloadHash(patient_id, diagnosis, notes, medicines) {
     const normalizedMedicines = (medicines || []).map(m => ({
@@ -641,6 +564,19 @@ async function executePrescriptionSafetyGateAndPersist({
     source = "direct",
     ocrJobId = null
 }) {
+    // A prescription without a dose or frequency cannot be followed; nothing fills them in for the doctor
+    const incomplete = (medicines || []).filter(m => !String(m.medicine_name || "").trim() ||
+        !String(m.dosage || "").trim() || !String(m.frequency || "").trim());
+    if (!Array.isArray(medicines) || medicines.length === 0 || incomplete.length > 0) {
+        return {
+            status: 400,
+            data: {
+                message: "Every medicine needs a name, a dose and a frequency.",
+                incomplete_medicines: incomplete.map(m => m.medicine_name || "(no name)")
+            }
+        };
+    }
+
     const connection = await db.getConnection();
     let lockName = null;
     let lockAcquired = false;
@@ -782,22 +718,14 @@ async function executePrescriptionSafetyGateAndPersist({
             `SELECT allergies FROM patients WHERE patient_id = ?`,
             [patientId]
         );
-        const allergiesStr = patientAllergyRows[0]?.allergies || "";
-        const patientAllergies = allergiesStr
-            ? allergiesStr.split(",").map(a => a.trim().toLowerCase()).filter(a => a && a !== "none" && a !== "nil")
-            : [];
+        // Sent as recorded; Python decides what it means. null = never recorded, which is not "no allergies".
+        const recordedAllergies = patientAllergyRows[0]?.allergies;
+        const patientAllergies = recordedAllergies ? [recordedAllergies] : null;
 
-        const contraindications = [];
-        for (const med of medicines) {
-            const medName = (med.medicine_name || "").toLowerCase().trim();
-            for (const allergy of patientAllergies) {
-                if (checkAllergyContraindication(medName, allergy)) {
-                    contraindications.push(
-                        `ALLERGY CONTRAINDICATION: Patient has documented allergy to '${allergy}', matching candidate drug '${med.medicine_name}'.`
-                    );
-                }
-            }
-        }
+        // Allergy matching lives in one place: drug_module/allergy.py, reached through the screening call below.
+        // If that call fails, nothing is saved (invariant 2).
+        let contraindications = [];
+        let allergyReviews = [];
 
         // Server-Side Safety Revalidation: Screen candidate medicines against patient's active prescriptions for severe DDIs
         let severeInteractions = [];
@@ -823,21 +751,15 @@ async function executePrescriptionSafetyGateAndPersist({
                     active_medications: activeMeds
                 });
 
-                if (Array.isArray(screenRes.contraindications)) {
-                    for (const c of screenRes.contraindications) {
-                        if (!contraindications.includes(c)) contraindications.push(c);
-                    }
-                }
+                contraindications = screenRes.contraindications || [];
+                allergyReviews = screenRes.allergy_reviews || [];
 
-                // Filter for major/critical interactions that involve at least one candidate medication being prescribed (with canonical alias expansion)
-                const candidateAliases = candidateMedNames.flatMap(n => getCanonicalDrugAliases(n));
-                const major = (screenRes.interactions || []).filter(i => {
-                    if (!["major", "critical", "high"].includes(String(i.severity).toLowerCase())) {
-                        return false;
-                    }
-                    const pair = (i.drug_pair || []).map(p => String(p).toLowerCase().trim());
-                    return pair.some(d => candidateAliases.some(c => c === d || c.includes(d) || d.includes(c)));
-                });
+                // Major/critical interactions that involve at least one medicine being prescribed now
+                const candidateNames = new Set(candidateMedNames.map(n => n.trim()));
+                const major = (screenRes.interactions || []).filter(i =>
+                    ["major", "critical", "high"].includes(String(i.severity).toLowerCase()) &&
+                    (i.involved_medications || []).some(m => candidateNames.has(m))
+                );
                 if (major.length > 0) {
                     severeInteractions = major;
                 }
@@ -871,19 +793,24 @@ async function executePrescriptionSafetyGateAndPersist({
             };
         }
 
-        // STRICT SAFETY INVARIANT 3: Severe DDIs require documented clinician override reason
-        if (severeInteractions.length > 0) {
-            const hasValidDdiOverride = safetyOverride === true &&
+        // STRICT SAFETY INVARIANT 3: Severe DDIs and allergies nobody could interpret require a documented clinician reason
+        if (severeInteractions.length > 0 || allergyReviews.length > 0) {
+            const hasValidOverride = safetyOverride === true &&
                 typeof safetyOverrideReason === "string" &&
                 safetyOverrideReason.trim().length >= 5;
 
-            if (!hasValidDdiOverride) {
+            if (!hasValidOverride) {
                 return {
                     status: 422,
                     data: {
-                        message: "Prescription rejected by clinical safety boundary due to severe drug interaction.",
-                        rule_id: severeInteractions[0]?.rule_id || "SEVERE_DDI_RULE",
+                        message: severeInteractions.length > 0
+                            ? "Prescription rejected by clinical safety boundary due to severe drug interaction."
+                            : `Prescription not saved: a documented allergy needs review first. ${allergyReviews.join(" ")}`,
+                        rule_id: severeInteractions.length > 0
+                            ? severeInteractions[0].rule_id || "SEVERE_DDI_RULE"
+                            : "ALLERGY_REVIEW_RULE",
                         severe_interactions: severeInteractions,
+                        allergy_reviews: allergyReviews,
                         safety_override_required: true,
                         requires_clinician_reason: true
                     }
@@ -1104,8 +1031,31 @@ const getPatientPrescriptions = async (req, res) => {
             [patientId]
         );
 
+        const rxMap = new Map();
+        for (const row of prescriptions) {
+            if (!rxMap.has(row.prescription_id)) {
+                rxMap.set(row.prescription_id, {
+                    prescription_id: row.prescription_id,
+                    diagnosis: row.diagnosis,
+                    prescription_date: row.prescription_date,
+                    created_at: row.prescription_date,
+                    notes: row.notes,
+                    medicines: []
+                });
+            }
+            if (row.medicine_name) {
+                rxMap.get(row.prescription_id).medicines.push({
+                    medicine_name: row.medicine_name,
+                    dosage: row.dosage,
+                    frequency: row.frequency,
+                    duration: row.duration,
+                    instructions: row.instructions
+                });
+            }
+        }
+
         res.status(200).json({
-            prescriptions: prescriptions
+            prescriptions: Array.from(rxMap.values())
         });
 
     } catch (error) {
@@ -1117,6 +1067,8 @@ const getPatientPrescriptions = async (req, res) => {
     }
 };
 const createAppointment = async (req, res) => {
+    let connection;
+    let lockNames = [];
     try {
         const userId = req.user.user_id;
 
@@ -1134,6 +1086,12 @@ const createAppointment = async (req, res) => {
             });
         }
 
+        // Validate clinic operating hours (09:00 - 17:00, Mon-Sat, Sunday closed, 15-120 mins)
+        const hoursCheck = validateClinicHours(appointment_date, start_time, end_time);
+        if (!hoursCheck.valid) {
+            return res.status(400).json({ message: hoursCheck.message });
+        }
+
         // Find doctor
         const doctor = await getDoctorByUserId(userId);
         if (!doctor) {
@@ -1144,20 +1102,6 @@ const createAppointment = async (req, res) => {
 
         const doctorId = doctor.doctor_id;
 
-        // Check that the patient exists
-        const [patients] = await db.execute(
-            `SELECT patient_id
-             FROM patients
-             WHERE patient_id = ?`,
-            [patient_id]
-        );
-
-        if (patients.length === 0) {
-            return res.status(404).json({
-                message: "Patient not found"
-            });
-        }
-
         // Check whether doctor has authorization for this patient
         const authorized = await isDoctorAuthorizedForPatient(doctorId, patient_id);
         if (!authorized) {
@@ -1166,41 +1110,59 @@ const createAppointment = async (req, res) => {
             });
         }
 
-        // Compute effective end time
-        let effectiveEndTime = end_time;
-        if (!effectiveEndTime) {
-            const [sh, sm] = start_time.split(":").map(Number);
-            const totalMins = (sh || 0) * 60 + (sm || 0) + 30;
-            const eh = Math.floor(totalMins / 60) % 24;
-            const em = totalMins % 60;
-            effectiveEndTime = `${String(eh).padStart(2, "0")}:${String(em).padStart(2, "0")}:00`;
+        connection = await db.getConnection();
+
+        // Concurrency serialization locks on both doctor and patient schedules
+        lockNames = [
+            `appt_doc_${doctorId}_${appointment_date}`,
+            `appt_pat_${patient_id}_${appointment_date}`
+        ].sort();
+
+        for (const lk of lockNames) {
+            const [lockRows] = await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            if (!lockRows || !lockRows[0] || lockRows[0].lock_acquired !== 1) {
+                return res.status(409).json({
+                    message: "Unable to acquire scheduling lock due to concurrent booking activity. Please retry.",
+                    error: "LOCK_ACQUISITION_TIMEOUT"
+                });
+            }
         }
 
-        // Interval overlap check for doctor and patient
-        const [conflictAppointments] = await db.execute(
-            `SELECT appointment_id, doctor_id, patient_id
-             FROM appointments
-             WHERE appointment_date = ?
-               AND status IN ('pending', 'scheduled', 'confirmed')
-               AND (doctor_id = ? OR patient_id = ?)
-               AND (start_time < ? AND COALESCE(end_time, ADDTIME(start_time, '00:30:00')) > ?)`,
-            [appointment_date, doctorId, patient_id, effectiveEndTime, start_time]
+        await connection.beginTransaction();
+
+        // Check that the patient exists
+        const [patients] = await connection.execute(
+            `SELECT patient_id FROM patients WHERE patient_id = ?`,
+            [patient_id]
         );
 
-        if (conflictAppointments.length > 0) {
-            const conflict = conflictAppointments[0];
-            const isDoc = conflict.doctor_id === doctorId;
-            return res.status(409).json({
-                message: isDoc
-                    ? "Appointment time conflict: Doctor already has an overlapping appointment in this interval."
-                    : "Appointment time conflict: Patient already has an overlapping appointment in this interval.",
-                error: "APPOINTMENT_CONFLICT",
-                conflicting_appointment_id: conflict.appointment_id
+        if (patients.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({
+                message: "Patient not found"
             });
         }
 
-        // Create appointment
-        const [result] = await db.execute(
+        // Interval overlap check using shared validation engine
+        const conflictCheck = await checkAppointmentConflict(connection, {
+            doctorId,
+            patientId: patient_id,
+            appointmentDate: appointment_date,
+            startTime: hoursCheck.startTime,
+            endTime: hoursCheck.endTime
+        });
+
+        if (conflictCheck.conflict) {
+            await connection.rollback();
+            return res.status(409).json({
+                message: conflictCheck.message,
+                error: "APPOINTMENT_CONFLICT",
+                conflicting_appointment_id: conflictCheck.conflictingAppointmentId
+            });
+        }
+
+        // Create appointment with status 'scheduled'
+        const [result] = await connection.execute(
             `INSERT INTO appointments
              (doctor_id, patient_id, appointment_date, start_time, end_time, reason, status)
              VALUES (?, ?, ?, ?, ?, ?, 'scheduled')`,
@@ -1208,11 +1170,13 @@ const createAppointment = async (req, res) => {
                 doctorId,
                 patient_id,
                 appointment_date,
-                start_time,
-                end_time || null,
+                hoursCheck.startTime,
+                hoursCheck.endTime,
                 reason || null
             ]
         );
+
+        await connection.commit();
 
         res.status(201).json({
             message: "Appointment created successfully",
@@ -1220,11 +1184,25 @@ const createAppointment = async (req, res) => {
         });
 
     } catch (error) {
+        if (connection) {
+            try { await connection.rollback(); } catch (_) {}
+        }
         console.error("Create appointment error:", error);
-
+        if (error.code === 'ER_LOCK_DEADLOCK') {
+            return res.status(409).json({ message: "Scheduling conflict detected due to concurrent booking attempt." });
+        }
         res.status(500).json({
             message: "Server error"
         });
+    } finally {
+        if (connection) {
+            if (lockNames && lockNames.length > 0) {
+                for (const lk of lockNames) {
+                    try { await connection.execute("SELECT RELEASE_LOCK(?)", [lk]); } catch (_) {}
+                }
+            }
+            connection.release();
+        }
     }
 };
 const updateAppointmentStatus = async (req, res) => {
@@ -1878,9 +1856,11 @@ const evaluateDoctorCDS = async (req, res) => {
             patient_context: sanitizedContext,
             candidate_medications: Array.isArray(candidate_medications) ? candidate_medications : [],
             language: language || "auto",
-            conversation_history: Array.isArray(req.body.conversation_history) ? req.body.conversation_history.slice(-6) : []
+            conversation_history: Array.isArray(req.body.conversation_history) ? req.body.conversation_history.slice(-6) : (Array.isArray(req.body.history) ? req.body.history.slice(-6) : []),
+            corpus_target: req.body.corpus_target || req.headers["x-cds-corpus-target"]
         });
 
+        res.setHeader("x-cds-effective-corpus", cdsResponse.corpus_target || "baseline");
         return res.status(200).json(cdsResponse);
     } catch (error) {
         console.error("Doctor CDS Evaluation error:", error);
@@ -1907,7 +1887,7 @@ const screenPrescriptionSafety = async (req, res) => {
             });
         }
 
-        let allergies = [];
+        let allergies = null;  // null = never recorded
         let activeConditions = [];
         let allMedicationsToScreen = [...candidate_medications];
 
@@ -1928,10 +1908,7 @@ const screenPrescriptionSafety = async (req, res) => {
                 [patient_id]
             );
             if (patientRows.length > 0 && patientRows[0].allergies) {
-                allergies = patientRows[0].allergies
-                    .split(",")
-                    .map(a => a.trim())
-                    .filter(a => a && a.toLowerCase() !== "none" && a.toLowerCase() !== "nil");
+                allergies = [patientRows[0].allergies];
             }
 
             // Fetch patient active medical conditions
@@ -1986,6 +1963,13 @@ const screenPrescriptionSafety = async (req, res) => {
                 clinical_consequence: "Immediate clinician review required due to documented allergy",
                 rule_id: "ALLERGY_RULE"
             })),
+            ...(screenResponse.allergy_reviews || []).map(c => ({
+                drugs: [],
+                severity: "moderate",
+                description: c,
+                clinical_consequence: "Confirm the allergy with the patient before prescribing",
+                rule_id: "ALLERGY_REVIEW_RULE"
+            })),
             ...(screenResponse.duplicate_ingredients || []).map(d => ({
                 drugs: d.source_medications,
                 severity: d.severity,
@@ -1997,9 +1981,12 @@ const screenPrescriptionSafety = async (req, res) => {
 
         return res.status(200).json({
             screen_status: screenResponse.screen_status,
-            rule_coverage: screenResponse.rule_coverage || "FULL",
+            rule_coverage: screenResponse.rule_coverage,
             interactions: screenResponse.interactions || [],
             contraindications: screenResponse.contraindications || [],
+            allergy_reviews: screenResponse.allergy_reviews || [],
+            allergy_status: screenResponse.allergy_status,
+            unchecked_pairs: screenResponse.unchecked_pairs || [],
             duplicate_ingredients: screenResponse.duplicate_ingredients || [],
             candidate_alternatives: screenResponse.candidate_alternatives || [],
             evaluated_drugs: screenResponse.evaluated_drugs || [],
@@ -2007,7 +1994,7 @@ const screenPrescriptionSafety = async (req, res) => {
             recommendations: screenResponse.recommendations || [],
             candidate_medications: candidate_medications,
             existing_active_medications: activeMedsList,
-            clinical_disclaimer: screenResponse.clinical_disclaimer || "Deterministic screening reflects verified DailyMed SPL rules in local CDSS database.",
+            clinical_disclaimer: screenResponse.clinical_disclaimer || "Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe.",
             safety_findings: safetyFindings
         });
     } catch (error) {
@@ -2050,6 +2037,18 @@ const createOrUpdateDischarge = async (req, res) => {
             return res.status(400).json({
                 message: "patient_id, discharge_date, discharge_instructions, and warning_signs are required"
             });
+        }
+
+        // "YYYY-MM-DD" strings compare in date order. Browser test (DEC-087): a discharge before its admission was saved.
+        const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(new Date(d + "T00:00:00Z")) && new Date(d + "T00:00:00Z").toISOString().startsWith(d);
+        if ([admission_date, discharge_date, follow_up_date].some((d) => d && !isDay(d))) {
+            return res.status(400).json({ message: "Dates must be real calendar dates (YYYY-MM-DD)." });
+        }
+        if (admission_date && discharge_date < admission_date) {
+            return res.status(400).json({ message: "Discharge date cannot be before the admission date." });
+        }
+        if (follow_up_date && follow_up_date < discharge_date) {
+            return res.status(400).json({ message: "Follow-up date cannot be before the discharge date." });
         }
 
         // Verify doctor authorization for this patient
@@ -2387,7 +2386,81 @@ const confirmPrescriptionOcrJob = async (req, res) => {
 
     } catch (err) {
         console.error("Confirm OCR prescription error:", err);
-        return res.status(500).json({ message: "Server error confirming prescription: " + err.message });
+        return res.status(500).json({ message: "Server error confirming prescription." });
+    }
+};
+
+const getDoctorConsultationToken = async (req, res) => {
+    try {
+        const userId = req.user.user_id;
+        const appointmentId = req.params.appointmentId || req.params.id;
+
+        // Resolve doctor_id
+        const [docRows] = await db.execute("SELECT doctor_id FROM doctors WHERE user_id = ?", [userId]);
+        if (docRows.length === 0) {
+            return res.status(403).json({ success: false, message: "Doctor profile not found." });
+        }
+        const doctorId = docRows[0].doctor_id;
+
+        // Find appointment
+        const [apptRows] = await db.execute(
+            `SELECT a.*, u.full_name as patient_name, doc_u.full_name as doctor_name
+             FROM appointments a
+             JOIN patients p ON a.patient_id = p.patient_id
+             JOIN users u ON p.user_id = u.user_id
+             JOIN doctors d ON a.doctor_id = d.doctor_id
+             JOIN users doc_u ON d.user_id = doc_u.user_id
+             WHERE a.appointment_id = ? AND a.doctor_id = ?`,
+            [appointmentId, doctorId]
+        );
+
+        if (apptRows.length === 0) {
+            return res.status(404).json({ success: false, message: "Appointment not found or not owned by doctor." });
+        }
+
+        const appt = apptRows[0];
+        if (appt.status === "cancelled" || appt.status === "rejected") {
+            return res.status(400).json({ success: false, code: "APPOINTMENT_INACTIVE", message: "Cannot initiate consultation for a cancelled or rejected appointment." });
+        }
+
+        if (appt.status !== "confirmed" && appt.status !== "scheduled") {
+            return res.status(400).json({ success: false, code: "APPOINTMENT_NOT_CONFIRMED", message: `Cannot initiate consultation. Appointment must be confirmed (current status: ${appt.status}).` });
+        }
+
+        const windowCheck = checkConsultationJoinWindow(appt.appointment_date, appt.start_time, appt.end_time);
+        if (!windowCheck.valid) {
+            return res.status(400).json({ success: false, code: windowCheck.code, message: windowCheck.message });
+        }
+
+        const result = await generateConsultationToken({
+            appointmentId: appt.appointment_id,
+            doctorId: appt.doctor_id,
+            patientId: appt.patient_id,
+            role: "doctor",
+            identity: `doctor_${appt.doctor_id}`,
+            displayName: appt.doctor_name || "Doctor"
+        });
+
+        // Update consultation status if room is established
+        if (result.room_name) {
+            try {
+                await db.execute(
+                    `UPDATE appointments 
+                     SET consultation_room_id = ?, 
+                         consultation_status = CASE WHEN consultation_status = 'not_started' THEN 'in_progress' ELSE consultation_status END,
+                         consultation_started_at = CASE WHEN consultation_started_at IS NULL THEN NOW() ELSE consultation_started_at END
+                     WHERE appointment_id = ?`,
+                    [result.room_name, appointmentId]
+                );
+            } catch (dbErr) {
+                // Non-fatal if schema differs
+            }
+        }
+
+        return res.status(200).json(result);
+    } catch (error) {
+        console.error("Error in getDoctorConsultationToken:", error);
+        return res.status(500).json({ success: false, message: "Server error generating consultation token." });
     }
 };
 
@@ -2417,4 +2490,5 @@ module.exports = {
     getPrescriptionOcrJob,
     confirmPrescriptionOcrJob,
     executePrescriptionSafetyGateAndPersist,
+    getDoctorConsultationToken,
 };

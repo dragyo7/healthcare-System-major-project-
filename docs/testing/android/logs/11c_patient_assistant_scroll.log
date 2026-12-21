@@ -1,0 +1,108 @@
+[17:35:07] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[17:35:08] after sign-out: /login
+[17:35:11] tap "Patient" -> BUTTON "♡ patient" at 337,1234
+[17:35:14] tap "" -> INPUT "you@example.com" at 540,1520
+[17:35:15] type "aarav@gmail.com"
+[17:35:18] tap "" -> INPUT "••••••••" at 540,1772
+[17:35:19] type "patient123"
+[17:35:19] key 111
+[17:35:22] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[17:35:25] after patient sign-in: /patient
+[17:35:27] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[17:35:31] tap "Post-Discharge Assistant" -> A "post-discharge assistant" at 336,811
+[17:35:31] saw "Post-Discharge Care Assistant" after 4 ms
+[17:35:34] tap "" -> INPUT "ask a question regarding your post-discharge care (auto)..." at 401,2238
+[17:35:35] type "What are the side effects of my amlodipine?"
+[17:35:35] key 111
+[17:35:39] tap "" -> BUTTON "send" at 865,2259
+[17:35:40] [p01_amlodipine] (814 ms)
+What are the side effects of my amlodipine?
+
+From the official label, word for word:
+
+Amlodipine — Adverse Reactions 6 ADVERSE REACTIONS 6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice. Amlodipine has been evaluated for safety in more than 11,000 patients in U.S. and foreign clinical trials. In general, treatment with amlodipine was well-tolerated at doses up to 10 mg daily. Most adverse reactions reported during therapy with amlodipine were of mild or moderate severity. In controlled clinical trials directly comparing amlodipine (N=1730) at doses up to 10 mg to placebo (N=1250), discontinuation of amlodipine because of adverse reactions was required in only about 1.5% of patients and was not significantly different from placebo (about 1%). The most commonly reported side effects more frequent than placebo are reflected in the table below. The incidence (%) of side effects that occurred in a dose related manner are as follows: Source: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884
+
+Amlodipine — Adverse Reactions Amlodipine | Placebo 2.5 mg N=275 | 5 mg N=296 | 10 mg N=268 | N=520 Edema | 1.8 | 3.0 | 10.8 | 0.6 Dizziness | 1.1 | 3.4 | 3.4 | 1.5 Flushing | 0.7 | 1.4 | 2.6 | 0.0 Palpitation | 0.7 | 1.4 | 4.5 | 0.6 Other adverse reactions that were not clearly dose related but were reported with an incidence greater than 1.0% in placebo-controlled clinical trials include the following: Amlodipine (%) (N=1730) | Placebo (%) (N=1250) Fatigue | 4.5 | 2.8 Nausea | 2.9 | 1.9 Abdominal Pain | 1.6 | 0.3 Somnolence | 1.4 | 0.6 For several adverse experiences that appear to be drug and dose related, there was a greater incidence in women than men associated with amlodipine treatment as shown in the following table: Amlodipine | Placebo Male = % (N=1218) | Female=% (N=512) | Male=% (N=914) | Female=% (N=336) Edema | 5.6 | 14.6 | 1.4 | 5.1 Flushing | 1.5 | 4.5 | 0.3 | 0.9 Source: Amlodipine Besylate REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e0fbf93-cc64-4fa5-b586-c2020614c884
+
+Notice for Patients: This information is for educational reference grounded in official medication monographs. Do not stop, start, or alter your medication dose without explicit instructions from your doctor.
+
+Verified Grounded in Authorized Hospital Care Directives
+
+EVIDENCE CITATIONS & SOURCES (2)
+
+Amlodipine (Tablet) - Adverse Reactions
+U.S. National Library of Medicine / FDA
+
+"6 ADVERSE REACTIONS 6.1 Clinical Trials Experience Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of an
+[17:35:40] [p01_amlodipine] newest reply position: {"top":404,"viewport":840,"visible":true,"alert":null}
+[17:35:40] screenshot 02-patient\assistant_p01_amlodipine.png
+[17:35:43] tap "" -> INPUT "ask a question regarding your post-discharge care (auto)..." at 401,2197
+[17:35:44] type "Can I take amoxicillin for my sore throat?"
+[17:35:45] key 111
+[17:35:48] tap "" -> BUTTON "send" at 865,2260
+[17:35:51] [p02_amoxicillin_allergy] (2163 ms)
+Can I take amoxicillin for my sore throat?
+
+Allergy warning from your medical record
+
+Patient has documented allergy to 'penicillin', matching proposed drug 'Amoxicillin' (active ingredient 'amoxicillin', cross-reactive with 'penicillin' class).
+
+Talk to your doctor or pharmacist before taking this medicine.
+
+From the official label, word for word:
+
+Amoxicillin — Patient Counseling Information 17 PATIENT COUNSELING INFORMATION Administration Instructions Advise patients that amoxicillin for oral suspension may be taken every 8 hours or every 12 hours, depending on the dose prescribed. Allergic Reactions Counsel patients that amoxicillin contains a penicillin class drug product that can cause allergic reactions in some individuals. Severe Cutaneous Adverse Reactions (SCAR) Advise patients about the signs and symptoms of serious skin manifestations. Instruct patients to stop taking amoxicillin immediately and promptly report the first signs or symptoms of skin rash, mucosal lesions, or any other sign of hypersensitivity [see Warnings and Precautions (5.2)]. Diarrhea Counsel patients that diarrhea is a common problem caused by antibacterial drugs which usually ends when the antibacterial drug is discontinued. Sometimes after starting treatment with antibacterial drugs, patients can develop watery and bloody stools (with or without stomach cramps and fever) even as late as 2 or more months after having taken their last dose of the antibacterial drug. If this occurs, patients should contact their physician as soon as possible. Source: Amoxicillin A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c7bccff-00bf-46b0-a9ee-eb27d38d7377
+
+Amoxicillin — Patient Counseling Information Antibacterial Resistance Patients should be counseled that antibacterial drugs, including amoxicillin, should only be used to treat or prevent bacterial infections. Antibacterial drugs do not treat viral infections (e.g., the common cold). When amoxicillin tablets, amoxicillin for oral suspension, amoxicillin tablets (chewable), and amoxicillin capsules are prescribed to treat a bacterial infection, patients should be told that although it is common to feel better early in the course of therapy, the medication should be taken exactly as directed. Skipping doses or not completing the full course of therapy may: (1) decrease the effectiveness of the immediate treatment, and (2) increase the likelihood that bacteria will develop resistance and will not be treatable by amoxicillin or other antibacterial drugs in the future. Source: Amoxicillin A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c7bccff-00bf-46b0-a9ee-eb27d38d7377
+
+Notice for Patients: This information is for educational reference grounded in official medication monographs. Do not stop, start, or alter your medication dose without explicit instructions from your doctor.
+
+Verified Grounded in Authorized Hospital Care Directives
+
+EVIDENCE CITATIONS & SOUR
+[17:35:51] [p02_amoxicillin_allergy] newest reply position: {"top":245,"viewport":840,"visible":true,"alert":"Allergy warning from your medical record\n\nPatient has documented allergy to 'penicillin', matching proposed drug 'Amoxicillin' (active ingredient 'amoxicillin', cross-reactive with 'penicillin' class).\n\nTalk to your doctor or pharmacist before taking this medicine."}
+[17:35:51] screenshot 02-patient\assistant_p02_amoxicillin_allergy.png
+[17:35:54] tap "" -> INPUT "ask a question regarding your post-discharge care (auto)..." at 401,2197
+[17:35:55] type "I have severe chest pain and I am sweating a lot"
+[17:35:55] key 111
+[17:35:59] tap "" -> BUTTON "send" at 865,2260
+[17:36:00] [p03_emergency] (813 ms)
+I have severe chest pain and I am sweating a lot
+
+🚨 MEDICAL EMERGENCY DETECTED 🚨
+
+Your description suggests symptoms that may require immediate medical attention.
+
+IMMEDIATE ACTIONS REQUIRED:
+
+Call local emergency medical services immediately (112 for National Emergency Services or 108 for Medical Ambulance in India) or proceed to the nearest hospital emergency department.
+Do NOT wait for automated clinical decision support or online advice.
+If acute poisoning or severe adverse reaction is suspected, seek immediate emergency care.
+Emergency Intercept Escalation
+
+Evidence Gap Note:
+
+Acute emergency triage diversion.
+
+Urgent Medical Assistance Required
+
+Your query indicates potential acute emergency symptoms. Please dial 108 / 112 or go to your nearest emergency department immediately.
+
+Send
+[17:36:00] [p03_emergency] newest reply position: {"top":245,"viewport":840,"visible":true,"alert":null}
+[17:36:00] screenshot 02-patient\assistant_p03_emergency.png
+
+WEBVIEW CONSOLE:
+error: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+error: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+    at <anonymous>:2:28
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/patient/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/dashboard'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/assistant' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/discharge'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/assistant' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/medications'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/assistant' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/cds'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/assistant' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/cds'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/patient/assistant' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/patient/cds'. This content should also be served over HTTPS.

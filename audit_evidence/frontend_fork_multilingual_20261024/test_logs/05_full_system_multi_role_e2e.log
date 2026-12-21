@@ -1,0 +1,40 @@
+===================================================================
+    FULL PLATFORM MULTI-ROLE END-TO-END JOURNEY VERIFICATION       
+===================================================================
+
+--- STEP 1: RECEPTIONIST WORKFLOW ---
+[PASS] 1.1 Receptionist logs in successfully 
+[PASS] 1.2 Receptionist registers patient -> Patient ID: 80
+[PASS] 1.3 Receptionist schedules appointment with Dr. Rahul Sharma -> Appt ID: 39
+
+--- STEP 2: DOCTOR WORKFLOW & CDS ---
+[PASS] 2.1 Doctor logs in successfully 
+[PASS] 2.2 Doctor runs clinical CDS evaluation -> Verification: withheld_verification_failure, Citations: 0
+
+--- STEP 3: PRESCRIPTION OCR & CLINICIAN CONFIRMATION ---
+[PASS] 3.1 Doctor uploads prescription image and extracts OCR candidates -> Job ID: 16
+[PASS] 3.2 OCR output placed in pending_review state (zero silent confirmation) 
+[PASS] 3.3 Doctor explicitly confirms OCR candidates -> Creates Authoritative Prescription -> Rx ID: 25
+
+--- STEP 4: DISCHARGE CARE EPISODE MANAGEMENT ---
+[PASS] 4.1 Doctor creates post-discharge care episode and warning signs -> Discharge ID: 11
+
+--- STEP 5: PATIENT SELF-SERVICE PORTAL ---
+[PASS] 5.1 Newly registered patient logs into Patient Portal 
+[PASS] 5.2 Patient retrieves personal dashboard -> Active Discharge: true
+[PASS] 5.3 Patient views newly confirmed prescription from doctor OCR workflow -> Diagnosis: Essential Hypertension (Stage 1)
+[PASS] 5.4 Patient views personalized discharge instructions and warning signs 
+[INFO] Patient querying Post-Discharge Health Assistant...
+[PASS] 5.5 Patient Assistant responds in Restricted Patient Mode -> Status: verified_grounded, Citations: 1
+
+--- STEP 6: CROSS-ROLE NEGATIVE SECURITY MATRIX ---
+[PASS] 6.1 BOLA: Patient cannot pass another patient's ID to CDS (403) 
+[PASS] 6.2 Role boundary: Receptionist blocked from Doctor CDS (403) 
+[PASS] 6.3 Role boundary: Receptionist blocked from Patient CDS (403) 
+[PASS] 6.4 Role boundary: Receptionist blocked from confirming prescriptions (403) 
+[PASS] 6.5 Role boundary: Patient blocked from Doctor profile/management (403) 
+[PASS] 6.6 Unauthenticated request to patient dashboard strictly blocked (401) 
+
+===================================================================
+TOTAL E2E VERIFICATIONS: 20 | PASSED: 20 | FAILED: 0
+===================================================================

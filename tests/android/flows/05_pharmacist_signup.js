@@ -1,0 +1,28 @@
+const fs = require("fs");
+const path = require("path");
+const { login } = require("./common");
+const stamp = Date.now().toString(36);
+module.exports = async (a) => {
+    const email = `android.pharm.${stamp}@example.test`, pw = "AndroidPharm#2026";
+    await a.tap("Create Account", { css: "button,a" });
+    await a.tap("Pharmacist", { css: "button,[role=button],label" });
+    await a.sleep(600);
+    a.note(`pharmacist signup text: ${(await a.text()).match(/Create (your|a)[^\n]*\n[^\n]*/)?.[0]}`);
+    await a.field("e.g. Priya Sharma", "Android Test Pharmacist", { css: "input" });
+    await a.field("priya@example.com", email, { css: "input" });
+    a._lastField = "password";
+    await a.field("", pw, { css: "input[type=password]", index: 0 });
+    await a.field("", pw, { css: "input[type=password]", index: 1 });
+    a._lastField = "";
+    await a.hideKeyboard();
+    if (!(await a.js("return document.querySelector('input[type=checkbox]').checked"))) await a.tap("", { css: "input[type=checkbox]" });
+    a.note(`subtitle: ${await a.js("return document.querySelector('h2').nextElementSibling.innerText")}`);
+    await a.tap("Register as Pharmacist", { css: "button[type=submit]" });
+    await a.sleep(3000);
+    a.note(`after pharmacist signup: ${await a.url()} :: ${(await a.text()).replace(/\s+/g, " ").match(/[^.]*(pending|approv|review)[^.]*\./i)?.[0]}`);
+    await a.shot("05-pharmacist/01_pharmacist_signup_pending");
+    await login(a, "pharmacist", [email, pw, "Pharmacist"]);
+    a.note(`pending pharmacist sign-in: ${await a.url()} :: ${(await a.text()).replace(/\s+/g, " ").match(/[^.]*(pending|approv)[^.]*\./i)?.[0]}`);
+    await a.shot("05-pharmacist/02_pending_pharmacist_cannot_sign_in");
+    fs.writeFileSync(path.resolve(__dirname, "../../../docs/testing/android/logs/.pharmacist_account"), JSON.stringify({ email }));
+};

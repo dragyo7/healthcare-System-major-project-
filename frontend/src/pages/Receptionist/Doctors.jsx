@@ -1,23 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import {
-  Activity,
-  Search,
-  Mail,
-  Phone,
-  Award,
-  Clock,
-  ShieldCheck,
-  AlertTriangle,
-  Loader2,
-  Plus,
-  X,
-  CheckCircle2,
-  Copy,
-  ExternalLink,
-  UserPlus
-} from "lucide-react";
+import { formatDoctorName } from "../../utils/formatters";
+import { Activity, Search, Mail, Phone, Award, Clock, AlertTriangle, Loader2, X, CheckCircle2, Copy, UserPlus } from "lucide-react";
 
 export default function ReceptionistDoctors() {
   const { t } = useLanguage();
@@ -305,7 +290,7 @@ export default function ReceptionistDoctors() {
                     <span>Physician Account Provisioned Successfully!</span>
                   </div>
                   <p className="text-xs">
-                    Dr. {createdDoctorInfo.doctor?.full_name} has been enrolled in the active medical roster (#{createdDoctorInfo.doctor?.doctor_id}).
+                    {formatDoctorName(createdDoctorInfo.doctor?.full_name)} has been enrolled in the active medical roster (#{createdDoctorInfo.doctor?.doctor_id}).
                   </p>
                 </div>
 

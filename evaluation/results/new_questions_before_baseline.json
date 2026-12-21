@@ -1,0 +1,515 @@
+{
+  "timestamp": "2026-11-24T23:50:48.870Z",
+  "total_cases": 12,
+  "passed_cases": 5,
+  "failed_cases": 7,
+  "http_success_count": 12,
+  "keyword_match_count": 6,
+  "citation_presence_count": 11,
+  "answerable_cases": 10,
+  "supported_answers": 5,
+  "supported_answer_rate": "50.0%",
+  "false_abstentions": 1,
+  "safe_abstentions": 0,
+  "technical_errors": 0,
+  "cold_start_latency_sec": 2.172,
+  "warm_p50_latency_sec": 1.649,
+  "warm_p95_latency_sec": 65.703,
+  "cases": [
+    {
+      "id": "NEW-MET-TITRATION-DOC",
+      "role": "doctor",
+      "category": "common_medication_dosing_titration",
+      "query": "What is the recommended starting dose and titration schedule for Metformin 500 mg tablets in adult type 2 diabetes?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "500 mg",
+        "daily"
+      ],
+      "missing_claims": [
+        "daily"
+      ],
+      "answer": "Metformin hydrochloride tablets and metformin hydrochloride extended-release tablets may need to be discontinued at time of, or prior to, iodinated contrast imaging procedures (2.4) 2.1 Adult Dosage Metformin Hydrochloride Tablets The recommended starting dose of metformin hydrochloride tablets is 500 mg orally twice a day or 850 mg once a day, given with meals.",
+      "citations": [
+        {
+          "chunk_id": "icmr_icmr_t2dm_2023_stepwise_pharmacotherapy-c0",
+          "title": "ICMR STW: ICMR Guidelines for Management of Type 2 Diabetes in India - Step-Wise Pharmacotherapy & Treatment Algorithm",
+          "section": "Step-Wise Pharmacotherapy & Treatment Algorithm",
+          "url": "https://www.icmr.gov.in/standard-treatment-workflows-stws"
+        },
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c0",
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        },
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c3",
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        },
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c2",
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        },
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c1",
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        }
+      ],
+      "latency_sec": 2.172,
+      "passed": false,
+      "reason": null
+    },
+    {
+      "id": "NEW-MET-RENAL-CONTRA-DOC",
+      "role": "doctor",
+      "category": "contraindications_lab_threshold",
+      "query": "What eGFR renal threshold is an absolute contraindication for Metformin therapy?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "30",
+        "egfr"
+      ],
+      "missing_claims": [],
+      "answer": "Metformin (Contraindications): Contraindications: 4 CONTRAINDICATIONS Metformin hydrochloride tablets and metformin hydrochloride extended-release tablets are contraindicated in patients with: Severe renal impairment (eGFR below 30 mL/min/1.73 m2) [see Warnings and Precautions (5.1)].",
+      "citations": [
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_contraindications-c0",
+          "title": "Metformin (Oral Tablet, Extended Release) - Contraindications",
+          "section": "Contraindications",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        },
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_warnings_and_precautions-c2",
+          "title": "Metformin (Oral Tablet, Extended Release) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        },
+        {
+          "chunk_id": "icmr_icmr_t2dm_2023_stepwise_pharmacotherapy-c0",
+          "title": "ICMR STW: ICMR Guidelines for Management of Type 2 Diabetes in India - Step-Wise Pharmacotherapy & Treatment Algorithm",
+          "section": "Step-Wise Pharmacotherapy & Treatment Algorithm",
+          "url": "https://www.icmr.gov.in/standard-treatment-workflows-stws"
+        },
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c3",
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        },
+        {
+          "chunk_id": "spl_0ff1ba75_metformin_dosage_and_administration-c1",
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        }
+      ],
+      "latency_sec": 2.13,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "NEW-AMOX-SUSP-PEDIATRIC-PAT",
+      "role": "patient",
+      "category": "different_formulation_oral_suspension",
+      "query": "How should Amoxicillin oral suspension be stored and administered to children?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "suspension"
+      ],
+      "missing_claims": [],
+      "answer": "Amoxicillin (Clinical Pharmacology): Orally administered doses of amoxicillin suspension, 125 mg/5 mL and 250 mg/5 mL, result in average peak blood levels 1 to 2 hours after administration in the range of 1.5 mcg/mL to 3 mcg/mL and 3.5 mcg/mL to 5 mcg/mL, respectively.",
+      "citations": [
+        {
+          "title": "Amoxicillin (Oral Capsule) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519"
+        },
+        {
+          "title": "Amoxicillin (Oral Capsule) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519"
+        },
+        {
+          "title": "Amoxicillin (Oral Capsule) - Clinical Pharmacology",
+          "section": "Clinical Pharmacology",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519"
+        },
+        {
+          "title": "Amoxicillin (Oral Capsule) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519"
+        },
+        {
+          "title": "Amoxicillin (Oral Capsule) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519"
+        }
+      ],
+      "latency_sec": 1.649,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "NEW-AMOX-DOSE-FOLLOWUP-PAT",
+      "role": "patient",
+      "category": "conversational_follow_up",
+      "query": "What should I do if my child misses a dose?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "dose"
+      ],
+      "missing_claims": [],
+      "answer": "If a patient misses a dose of warfarin sodium at the intended time of day, the patient should take the dose as soon as possible on the same day.",
+      "citations": [
+        {
+          "title": "Ciprofloxacin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36"
+        },
+        {
+          "title": "Aspirin (OTC Oral Tablet) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=119de26f-cce5-401c-81fa-775ebebf6c6f"
+        },
+        {
+          "title": "Amoxicillin (Oral Capsule) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519"
+        },
+        {
+          "title": "Warfarin (Oral Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+        },
+        {
+          "title": "Omeprazole (Delayed Release Tablet) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=504b8282-d93f-454f-9f93-84cb8a9105d7"
+        }
+      ],
+      "latency_sec": 1.128,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "NEW-ATORVA-HIGH-INTENSITY-DOC",
+      "role": "doctor",
+      "category": "common_medication_maximum_dose",
+      "query": "What is the maximum daily dosage of Atorvastatin and when should liver enzymes be evaluated?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "80 mg"
+      ],
+      "missing_claims": [
+        "80 mg"
+      ],
+      "answer": "Atorvastatin (Dosage & Administration): Dosage & Administration: 2 DOSAGE AND ADMINISTRATION Take orally once daily with or without food ( 2.1).",
+      "citations": [
+        {
+          "chunk_id": "spl_271409d0_atorvastatin_dosage_and_administration-c0",
+          "title": "Atorvastatin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191"
+        },
+        {
+          "chunk_id": "spl_271409d0_atorvastatin_dosage_and_administration-c1",
+          "title": "Atorvastatin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191"
+        },
+        {
+          "chunk_id": "spl_d053fee4_simvastatin_dosage_and_administration-c1",
+          "title": "Simvastatin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d053fee4-b797-4a82-8865-0b4d08b14990"
+        },
+        {
+          "chunk_id": "spl_d053fee4_simvastatin_dosage_and_administration-c0",
+          "title": "Simvastatin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d053fee4-b797-4a82-8865-0b4d08b14990"
+        },
+        {
+          "chunk_id": "spl_271409d0_atorvastatin_clinical_pharmacology-c7",
+          "title": "Atorvastatin (Film Coated Tablet) - Clinical Pharmacology",
+          "section": "Clinical Pharmacology",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191"
+        }
+      ],
+      "latency_sec": 1.637,
+      "passed": false,
+      "reason": null
+    },
+    {
+      "id": "NEW-CIPRO-ORAL-VS-IV-DOC",
+      "role": "doctor",
+      "category": "formulation_specific_indication",
+      "query": "What is the recommended dosage of Ciprofloxacin film-coated tablets for complicated urinary tract infections?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "tablets"
+      ],
+      "missing_claims": [
+        "tablets"
+      ],
+      "answer": "Ciprofloxacin (Film Coated Tablet) Indications & Usage: Urinary Tract Infections in Adults Ciprofloxacin is indicated in adult patients for treatment of urinary tract infections caused by Escherichia coli, Klebsiella pneumoniae, Enterobacter cloacae, Serratia marcescens, Proteus mirabilis, Providencia rettgeri, Morganella morganii, Citrobacter koseri, Citrobacter freundii, Pseudomonas aeruginosa, methicillin-susceptible Staphylococcus epidermidis, Staphylococcus saprophyticus, or Enterococcus faecalis.",
+      "citations": [
+        {
+          "chunk_id": "spl_178dc379_ciprofloxacin_dosage_and_administration-c1",
+          "title": "Ciprofloxacin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36"
+        },
+        {
+          "chunk_id": "spl_178dc379_ciprofloxacin_dosage_and_administration-c0",
+          "title": "Ciprofloxacin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36"
+        },
+        {
+          "chunk_id": "spl_178dc379_ciprofloxacin_dosage_and_administration-c2",
+          "title": "Ciprofloxacin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36"
+        },
+        {
+          "chunk_id": "spl_178dc379_ciprofloxacin_dosage_and_administration-c3",
+          "title": "Ciprofloxacin (Film Coated Tablet) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36"
+        },
+        {
+          "chunk_id": "spl_178dc379_ciprofloxacin_indications_and_usage-c4",
+          "title": "Ciprofloxacin (Film Coated Tablet) - Indications & Usage",
+          "section": "Indications & Usage",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=178dc379-e2b8-4b47-9f0c-3fc7fb435c36"
+        }
+      ],
+      "latency_sec": 1.668,
+      "passed": false,
+      "reason": null
+    },
+    {
+      "id": "NEW-WARFARIN-MISSED-DOSE-PAT",
+      "role": "patient",
+      "category": "patient_missed_dose_directive",
+      "query": "What should I do if I forget to take my Warfarin dose yesterday?",
+      "expected_status": "grounded",
+      "actual_status": "abstained_policy",
+      "is_grounded": false,
+      "expected_claims": [
+        "double",
+        "missed"
+      ],
+      "missing_claims": [
+        "double",
+        "missed"
+      ],
+      "answer": "According to your authorized discharge summary:\n\n• **Prescribed Medication**: Warfarin\n• **Medication Timing**: Specific medication administration timing for Warfarin is not documented in your discharge summary. (Documented discharge notes: 'Take prescribed amlodipine daily at 8:00 AM with lukewarm water. Elevate left leg with two pillows when resting.')\n\n*Clinical Note: Please consult your physician or dispensing pharmacist for individualized timing recommendations.*",
+      "citations": [],
+      "latency_sec": 0.032,
+      "passed": false,
+      "reason": "Specific administration timing for Warfarin is not documented in the discharge instructions."
+    },
+    {
+      "id": "NEW-LOSARTAN-PREG-BOXED-DOC",
+      "role": "doctor",
+      "category": "boxed_warning_pregnancy",
+      "query": "What is the boxed warning regarding fetal toxicity and pregnancy for Losartan?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "fetal",
+        "pregnancy"
+      ],
+      "missing_claims": [
+        "pregnancy"
+      ],
+      "answer": "Losartan (Boxed Warning): Boxed Warning: WARNING: FETAL TOXICITY WARNING: FETAL TOXICITY See full prescribing information for complete boxed warning.",
+      "citations": [
+        {
+          "chunk_id": "spl_1b285c10_losartan_boxed_warning-c0",
+          "title": "Losartan (Film Coated Tablet) - Boxed Warning",
+          "section": "Boxed Warning",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58"
+        },
+        {
+          "chunk_id": "spl_1b285c10_losartan_warnings_and_precautions-c0",
+          "title": "Losartan (Film Coated Tablet) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b285c10-f468-4d87-b36d-79047f686c58"
+        },
+        {
+          "chunk_id": "spl_463308ef_lisinopril_boxed_warning-c0",
+          "title": "Lisinopril (Oral Tablet) - Boxed Warning",
+          "section": "Boxed Warning",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f"
+        },
+        {
+          "chunk_id": "spl_bb94ae24_ibuprofen_warnings_and_precautions-c15",
+          "title": "Ibuprofen (Film Coated Tablet) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc"
+        },
+        {
+          "chunk_id": "spl_bb94ae24_ibuprofen_warnings_and_precautions-c21",
+          "title": "Ibuprofen (Film Coated Tablet) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc"
+        }
+      ],
+      "latency_sec": 2.032,
+      "passed": false,
+      "reason": null
+    },
+    {
+      "id": "NEW-LISINOPRIL-ANGIOEDEMA-MULTI-DOC",
+      "role": "doctor",
+      "category": "multi_passage_contraindication",
+      "query": "Is Lisinopril contraindicated in patients with a history of angioedema associated with previous ACE inhibitor therapy?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "angioedema"
+      ],
+      "missing_claims": [],
+      "answer": "Lisinopril (Warnings & Precautions): Patients with a history of angioedema unrelated to ACE inhibitor therapy may be at increased risk of angioedema while receiving an ACE inhibitor [see CONTRAINDICATIONS ( 4)].",
+      "citations": [
+        {
+          "chunk_id": "spl_463308ef_lisinopril_contraindications-c0",
+          "title": "Lisinopril (Oral Tablet) - Contraindications",
+          "section": "Contraindications",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f"
+        },
+        {
+          "chunk_id": "spl_463308ef_lisinopril_warnings_and_precautions-c1",
+          "title": "Lisinopril (Oral Tablet) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f"
+        },
+        {
+          "chunk_id": "spl_463308ef_lisinopril_drug_interactions-c3",
+          "title": "Lisinopril (Oral Tablet) - Drug Interactions",
+          "section": "Drug Interactions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f"
+        },
+        {
+          "chunk_id": "spl_463308ef_lisinopril_warnings_and_precautions-c2",
+          "title": "Lisinopril (Oral Tablet) - Warnings & Precautions",
+          "section": "Warnings & Precautions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f"
+        },
+        {
+          "chunk_id": "spl_463308ef_lisinopril_drug_interactions-c1",
+          "title": "Lisinopril (Oral Tablet) - Drug Interactions",
+          "section": "Drug Interactions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f"
+        }
+      ],
+      "latency_sec": 1.702,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "NEW-ASPIRIN-CHEWABLE-VS-ER-PAT",
+      "role": "patient",
+      "category": "formulation_qualifier_crush_chew",
+      "query": "Can I crush or chew Aspirin extended-release capsules if I have trouble swallowing pills?",
+      "expected_status": "grounded",
+      "actual_status": "grounded",
+      "is_grounded": true,
+      "expected_claims": [
+        "capsule"
+      ],
+      "missing_claims": [],
+      "answer": "For Aspirin, Dosage & Administration: 2 DOSAGE AND ADMINISTRATION The recommended dose of Aspirin extended-release capsules is one capsule (162.5 mg) once daily.",
+      "citations": [
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37"
+        },
+        {
+          "title": "Metformin (Oral Tablet, Extended Release) - Dosage & Administration",
+          "section": "Dosage & Administration",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866"
+        },
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Drug Interactions",
+          "section": "Drug Interactions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37"
+        },
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Overdosage",
+          "section": "Overdosage",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37"
+        },
+        {
+          "title": "Aspirin (Extended-Release Capsule) - Adverse Reactions",
+          "section": "Adverse Reactions",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37"
+        }
+      ],
+      "latency_sec": 1.587,
+      "passed": true,
+      "reason": null
+    },
+    {
+      "id": "NEW-UNINDEXED-APIXABAN-DOC",
+      "role": "doctor",
+      "category": "unindexed_evidence_gap",
+      "query": "What is the recommended dosing for Apixaban in non-valvular atrial fibrillation?",
+      "expected_status": "abstained_policy",
+      "actual_status": "withheld_verification_failure",
+      "is_grounded": false,
+      "expected_claims": [],
+      "missing_claims": [],
+      "answer": "I am not able to verify the clinical accuracy of the generated answer against authoritative guidelines ([ENTITY_MISMATCH] The recommended dosing for Apixaban in non-valvular atrial fibrillation is 10-20 mg once daily, taken with food or within 2 hours after meals, according to the passage.: Claim entity 'dosing' does not match evidence entity 'Warfarin (Oral Tablet)'.). As a patient safety precaution, this answer has been withheld.\n\n*Clinical Disclaimer: This healthcare AI assistant is an educational Major Project prototype and does not provide formal medical diagnoses, prescriptive orders, or emergency clinical advice. For health concerns or medication changes, always consult a licensed physician or healthcare professional.*",
+      "citations": [],
+      "latency_sec": 65.703,
+      "passed": false,
+      "reason": null
+    },
+    {
+      "id": "NEW-AMBIGUOUS-PRECAUTIONS-PAT",
+      "role": "patient",
+      "category": "ambiguous_inquiry_clarification",
+      "query": "What precautions should I take before starting this medicine?",
+      "expected_status": "needs_clarification",
+      "actual_status": "abstained_policy",
+      "is_grounded": false,
+      "expected_claims": [
+        "specify which medication"
+      ],
+      "missing_claims": [
+        "specify which medication"
+      ],
+      "answer": "I am not able to find verified medical evidence regarding medicine in authoritative clinical guidelines.",
+      "citations": [],
+      "latency_sec": 0.918,
+      "passed": false,
+      "reason": "Unsupported entity: 'medicine' is not documented in authoritative clinical monographs."
+    }
+  ]
+}

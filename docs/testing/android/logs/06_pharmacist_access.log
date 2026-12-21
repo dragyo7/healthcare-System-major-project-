@@ -1,0 +1,31 @@
+[16:55:20] tap "Sign out of current session" -> BUTTON "sign out of current session" at 986,215
+[16:55:21] after sign-out: /login
+[16:55:23] tap "Pharmacist" -> BUTTON "℞ pharmacist" at 743,1234
+[16:55:26] tap "" -> INPUT "you@example.com" at 540,1521
+[16:55:27] type "android.pharm.mxxijduj@example.test"
+[16:55:30] tap "" -> INPUT "••••••••" at 540,1773
+[16:55:31] type "AndroidPharm#2026"
+[16:55:32] key 111
+[16:55:35] tap "Sign in securely" -> BUTTON "sign in securely ↗" at 540,1031
+[16:55:38] after pharmacist sign-in: /knowledge
+[16:55:38] saw "Knowledge" after 2 ms
+[16:55:38] pharmacist lands on /knowledge: CDSS EN (English) हिन्दी (Hindi) मराठी (Marathi) ગુજરાતી (Gujarati) Knowledge Base Your account (android.pharm.mxxijduj@example.test) has no knowledge permissions. An administrator grants them one by one (contribute, review, publish, manage sources, rollback); reviewing also needs a recorded qualification.
+[16:55:38] screenshot 05-pharmacist\03_approved_pharmacist_no_grants.png
+[16:55:40] tap "Toggle menu" -> BUTTON "toggle menu" at 95,215
+[16:55:42] menu items: Knowledge Base
+[16:55:42] screenshot 05-pharmacist\04_pharmacist_navigation_menu.png
+[16:55:59] drawer backdrop not found
+[16:56:01] pharmacist opens /doctor -> /unauthorized
+[16:56:02] pharmacist opens /doctor/patients -> /unauthorized
+[16:56:04] pharmacist opens /doctor/cds -> /unauthorized
+[16:56:05] pharmacist opens /patient -> /unauthorized
+[16:56:07] pharmacist opens /patient/prescriptions -> /unauthorized
+[16:56:09] pharmacist opens /receptionist -> /unauthorized
+[16:56:10] pharmacist opens /receptionist/patients -> /unauthorized
+[16:56:10] screenshot 05-pharmacist\05_pharmacist_restricted_route_refused.png
+
+WEBVIEW CONSOLE:
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/login' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/auth/pharmacist/login'. This content should also be served over HTTPS.
+warning: Mixed Content: The page at 'https://localhost/knowledge' was loaded over HTTPS, but requested an insecure resource 'http://10.0.2.2:5001/api/knowledge/me'. This content should also be served over HTTPS.

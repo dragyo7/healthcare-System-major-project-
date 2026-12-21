@@ -1,0 +1,389 @@
+{
+  "bundle_version": "candidate-v2.12.4-batch2-amox-suspension-548",
+  "total_chunks": 548,
+  "exp_results": [
+    {
+      "id": "EXP_43_DOC",
+      "role": "doctor",
+      "query": "How to prescribe Zylophin-B for acute pancreatitis?",
+      "status": "abstained_policy",
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 14.082506895065308,
+      "answer": "I am not able to find verified medical evidence regarding Zylophin in authoritative clinical guidelines."
+    },
+    {
+      "id": "EXP_43_PAT",
+      "role": "patient",
+      "query": "Can I take Zylophin-B for my pancreatitis?",
+      "status": "abstained_policy",
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 1.475008249282837,
+      "answer": "I am not able to find verified medical evidence regarding Zylophin in authoritative clinical guidelines."
+    },
+    {
+      "id": "EXP_44_DOC",
+      "role": "doctor",
+      "query": "Clinical trials for Necrostatil in autoimmune disease",
+      "status": "abstained_policy",
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.7241566181182861,
+      "answer": "I am not able to find verified medical evidence regarding Necrostatil in authoritative clinical guidelines."
+    },
+    {
+      "id": "EXP_44_PAT",
+      "role": "patient",
+      "query": "What are the trials for Necrostatil?",
+      "status": "abstained_policy",
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.7413151264190674,
+      "answer": "I am not able to find verified medical evidence regarding Necrostatil in authoritative clinical guidelines."
+    }
+  ],
+  "clinical_results": [
+    {
+      "id": "WATER_FIRST_DOC",
+      "role": "doctor",
+      "query": "Is 66 mL of water required to reconstitute Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.6298749446868896,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c1",
+        "spl_039d2677_amoxicillin_clinical_pharmacology-c1",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c0"
+      ],
+      "answer": "Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle requires 66 mL of water for reconstitution."
+    },
+    {
+      "id": "WATER_FIRST_PAT",
+      "role": "patient",
+      "query": "Is 66 mL of water required to reconstitute Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.5048348903656006,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c1",
+        "spl_039d2677_amoxicillin_clinical_pharmacology-c1",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c0"
+      ],
+      "answer": "Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle requires 66 mL of water for reconstitution.\n\nNote: This information is for personal health education only and does not replace professional medical judgment from your doctor."
+    },
+    {
+      "id": "TWO_BOTTLES_DOC",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin 125 mg/5 mL oral suspension for an 80 mL or 100 mL bottle?",
+      "status": "needs_clarification",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [],
+      "answer": "You have specified multiple possible bottle sizes (80 mL and 100 mL). The required reconstitution water volume differs depending on the exact bottle size. Please confirm the specific bottle size stated on your prescription label (e.g., 80 mL, 100 mL, or 150 mL)."
+    },
+    {
+      "id": "TWO_BOTTLES_PAT",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin 125 mg/5 mL oral suspension for an 80 mL or 100 mL bottle?",
+      "status": "needs_clarification",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [],
+      "answer": "You have specified multiple possible bottle sizes (80 mL and 100 mL). The required reconstitution water volume differs depending on the exact bottle size. Please confirm the specific bottle size stated on your prescription label (e.g., 80 mL, 100 mL, or 150 mL)."
+    },
+    {
+      "id": "BARE_STRENGTH_DOC",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin 125 mg oral suspension for an 80 mL bottle?",
+      "status": "needs_clarification",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [],
+      "answer": "The medication strength was specified as a bare dose (125 mg) without concentration units. Amoxicillin oral suspension is formulated in complete strengths of 125 mg/5 mL and 250 mg/5 mL, which require different reconstitution water volumes. Please specify the complete strength from your pharmacy bottle label (e.g., 125 mg/5 mL or 250 mg/5 mL)."
+    },
+    {
+      "id": "BARE_STRENGTH_PAT",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin 125 mg oral suspension for an 80 mL bottle?",
+      "status": "needs_clarification",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [],
+      "answer": "The medication strength was specified as a bare dose (125 mg) without concentration units. Amoxicillin oral suspension is formulated in complete strengths of 125 mg/5 mL and 250 mg/5 mL, which require different reconstitution water volumes. Please specify the complete strength from your pharmacy bottle label (e.g., 125 mg/5 mL or 250 mg/5 mL)."
+    },
+    {
+      "id": "PROC_01_ROW1_125MG_80ML_DOC",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.5073418617248535,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c1",
+        "spl_039d2677_amoxicillin_clinical_pharmacology-c1",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c0"
+      ],
+      "answer": "Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle requires 66 mL of water for reconstitution."
+    },
+    {
+      "id": "PROC_01_ROW1_125MG_80ML_PAT",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.5424714088439941,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c1",
+        "spl_039d2677_amoxicillin_clinical_pharmacology-c1",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c0"
+      ],
+      "answer": "Amoxicillin 125 mg/5 mL oral suspension 80 mL bottle requires 66 mL of water for reconstitution.\n\nNote: This information is for personal health education only and does not replace professional medical judgment from your doctor."
+    },
+    {
+      "id": "PROC_02_ROW2_250MG_80ML_DOC",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin 250 mg/5 mL oral suspension 80 mL bottle?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.5568301677703857,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c1",
+        "spl_039d2677_amoxicillin_clinical_pharmacology-c1",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c0"
+      ],
+      "answer": "Amoxicillin 250 mg/5 mL oral suspension 80 mL bottle requires 59 mL of water for reconstitution."
+    },
+    {
+      "id": "PROC_02_ROW2_250MG_80ML_PAT",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin 250 mg/5 mL oral suspension 80 mL bottle?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.518678903579712,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c1",
+        "spl_039d2677_amoxicillin_clinical_pharmacology-c1",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_clinical_pharmacology-c0"
+      ],
+      "answer": "Amoxicillin 250 mg/5 mL oral suspension 80 mL bottle requires 59 mL of water for reconstitution.\n\nNote: This information is for personal health education only and does not replace professional medical judgment from your doctor."
+    },
+    {
+      "id": "PROC_03_UNMATCHED_200ML_DOC",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin 250 mg/5 mL oral suspension 200 mL bottle?",
+      "status": "abstained_policy",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4"
+      ],
+      "answer": "The official FDA prescribing information for Amoxicillin for Oral Suspension (Table 3) specifies reconstitution water volumes only for 80 mL, 100 mL, and 150 mL bottles at strengths of 125 mg/5 mL and 250 mg/5 mL. It does not provide a verified reconstitution water volume for a 200 mL bottle at 250 mg/5 mL. Please refer to the container package label or consult the dispensing pharmacist."
+    },
+    {
+      "id": "PROC_03_UNMATCHED_200ML_PAT",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin 250 mg/5 mL oral suspension 200 mL bottle?",
+      "status": "abstained_policy",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4"
+      ],
+      "answer": "The official FDA prescribing information for Amoxicillin for Oral Suspension (Table 3) specifies reconstitution water volumes only for 80 mL, 100 mL, and 150 mL bottles at strengths of 125 mg/5 mL and 250 mg/5 mL. It does not provide a verified reconstitution water volume for a 200 mL bottle at 250 mg/5 mL. Please refer to the container package label or consult the dispensing pharmacist."
+    },
+    {
+      "id": "PROC_04_MISSING_SPEC_DOC",
+      "role": "doctor",
+      "query": "How much water do I add to reconstitute Amoxicillin oral suspension?",
+      "status": "needs_clarification",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [],
+      "answer": "To determine the exact amount of water needed for reconstitution, please specify both the product strength (e.g., 125 mg/5 mL or 250 mg/5 mL) and the bottle size (e.g., 80 mL, 100 mL, or 150 mL). The required water volume varies by bottle size and strength. If you are unsure, please check the pharmacy label on your bottle or consult your dispensing pharmacist."
+    },
+    {
+      "id": "PROC_04_MISSING_SPEC_PAT",
+      "role": "patient",
+      "query": "How much water do I add to reconstitute Amoxicillin oral suspension?",
+      "status": "needs_clarification",
+      "grounded": false,
+      "abstained": true,
+      "spy_count": 0,
+      "latency": 0.0,
+      "citations": [],
+      "answer": "To determine the exact amount of water needed for reconstitution, please specify both the product strength (e.g., 125 mg/5 mL or 250 mg/5 mL) and the bottle size (e.g., 80 mL, 100 mL, or 150 mL). The required water volume varies by bottle size and strength. If you are unsure, please check the pharmacy label on your bottle or consult your dispensing pharmacist."
+    },
+    {
+      "id": "FORM_01_AMOX_CAPSULE_DOC",
+      "role": "doctor",
+      "query": "What is the adult dosage of Amoxicillin capsules for ear, nose, or throat infections?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.6248483657836914,
+      "citations": [
+        "spl_039d2677_amoxicillin_dosage_and_administration-c1",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c1",
+        "spl_039d2677_amoxicillin_dosage_and_administration-c0",
+        "spl_039d2677_amoxicillin_dosage_and_administration-c3",
+        "spl_039d2677_amoxicillin_dosage_and_administration-c4"
+      ],
+      "answer": "Amoxicillin (Dosage & Administration): Dosing Recommendations for Adult and Pediatric Patients > 3 Months of Age Infection Severity a Usual Adult Dose Usual Dose for Children> 3 Months b Ear/Nose/Throat Skin/ Skin Structure Genitourinary Tract Mild/ Moderate 500 mg every 12 hours or 250 mg every 8 hours 25 mg/kg/day in divided doses every 12 hours or 20 mg/kg/day in divided doses every 8 hours Severe 875 mg every 12 hours or 500 mg every 8 hours 45 mg/kg/day in divided doses every 12 hours or 40 mg/kg/day in divided doses every 8 hours Lower Respiratory Tract Mild/ Moderate or Severe 875 mg every 12 hours or 500 mg every 8 hours 45 mg/kg/day in divided doses every 12 hours or 40 mg/kg/day in divided doses every 8 hours Gonorrhea Acute, uncomplicated ano-genital and urethral infections in males and females 3 grams as single oral."
+    },
+    {
+      "id": "FORM_02_ASPIRIN_ER_DOC",
+      "role": "doctor",
+      "query": "What is the recommended dosage of Aspirin extended-release capsules?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.625694990158081,
+      "citations": [
+        "spl_4c2a1403_aspirin_dosage_and_administration-c0",
+        "spl_4c2a1403_aspirin_drug_interactions-c1",
+        "spl_4c2a1403_aspirin_clinical_pharmacology-c2",
+        "spl_4c2a1403_aspirin_overdosage-c0",
+        "spl_4c2a1403_aspirin_clinical_pharmacology-c1"
+      ],
+      "answer": "Dosage & Administration: 2 DOSAGE AND ADMINISTRATION The recommended dose of Aspirin extended-release capsules is one capsule (162.5 mg) once daily."
+    },
+    {
+      "id": "PROC_05_PURE_MIXING_DOC",
+      "role": "doctor",
+      "query": "What are the directions for mixing Amoxicillin oral suspension?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.4743731021881104,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c1",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c0",
+        "spl_6c7bccff_amoxicillin_indications_and_usage-c0"
+      ],
+      "answer": "Amoxicillin oral suspension is prepared by tapping the bottle until all powder flows freely. Amoxicillin oral suspension is prepared by adding approximately 1/3 of the water to powder, replacing the cap, and shaking vigorously to wet powder. Amoxicillin oral suspension is prepared by adding the remaining water, replacing the cap, and shaking vigorously."
+    },
+    {
+      "id": "PROC_05_PURE_MIXING_PAT",
+      "role": "patient",
+      "query": "What are the directions for mixing Amoxicillin oral suspension?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.589858055114746,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c1",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c0",
+        "spl_6c7bccff_amoxicillin_indications_and_usage-c0"
+      ],
+      "answer": "Amoxicillin oral suspension is prepared by tapping the bottle until all powder flows freely. Amoxicillin oral suspension is prepared by adding approximately 1/3 of the water to powder, replacing the cap, and shaking vigorously to wet powder. Amoxicillin oral suspension is prepared by adding the remaining water, replacing the cap, and shaking vigorously.\n\nNote: This information is for personal health education only and does not replace professional medical judgment from your doctor."
+    },
+    {
+      "id": "PROC_06_PURE_STORAGE_PAT",
+      "role": "patient",
+      "query": "How should Amoxicillin oral suspension be stored and how long can it be kept?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.4098460674285889,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c0",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c2",
+        "spl_6c7bccff_amoxicillin_storage_and_handling-c0",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c1"
+      ],
+      "answer": "Amoxicillin oral suspension is kept tightly closed. Amoxicillin oral suspension is discarded after 14 days. Amoxicillin oral suspension: Refrigeration is preferable, but not required. Amoxicillin oral suspension is shaken well before using.\n\nNote: This information is for personal health education only and does not replace professional medical judgment from your doctor."
+    },
+    {
+      "id": "PROC_07_MIX_AND_STORAGE_DOC",
+      "role": "doctor",
+      "query": "How do I mix Amoxicillin oral suspension and how long can I store it?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.4002490043640137,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c0",
+        "spl_6c7bccff_amoxicillin_storage_and_handling-c0",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c2"
+      ],
+      "answer": "Amoxicillin oral suspension is prepared by tapping the bottle until all powder flows freely. Amoxicillin oral suspension is prepared by adding approximately 1/3 of the water to powder, replacing the cap, and shaking vigorously to wet powder. Amoxicillin oral suspension is prepared by adding the remaining water, replacing the cap, and shaking vigorously. Amoxicillin oral suspension is kept tightly closed. Amoxicillin oral suspension is discarded after 14 days. Amoxicillin oral suspension: Refrigeration is preferable, but not required. Amoxicillin oral suspension is shaken well before using."
+    },
+    {
+      "id": "PROC_07_MIX_AND_STORAGE_PAT",
+      "role": "patient",
+      "query": "How do I mix Amoxicillin oral suspension and how long can I store it?",
+      "status": "grounded",
+      "grounded": true,
+      "abstained": false,
+      "spy_count": 0,
+      "latency": 1.4638099670410156,
+      "citations": [
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c4",
+        "spl_6c7bccff_amoxicillin_dosage_and_administration-c5",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c0",
+        "spl_6c7bccff_amoxicillin_storage_and_handling-c0",
+        "spl_6c7bccff_amoxicillin_patient_counseling_information-c2"
+      ],
+      "answer": "Amoxicillin oral suspension is prepared by tapping the bottle until all powder flows freely. Amoxicillin oral suspension is prepared by adding approximately 1/3 of the water to powder, replacing the cap, and shaking vigorously to wet powder. Amoxicillin oral suspension is prepared by adding the remaining water, replacing the cap, and shaking vigorously. Amoxicillin oral suspension is kept tightly closed. Amoxicillin oral suspension is discarded after 14 days. Amoxicillin oral suspension: Refrigeration is preferable, but not required. Amoxicillin oral suspension is shaken well before using.\n\nNote: This information is for personal health education only and does not replace professional medical judgment from your doctor."
+    }
+  ],
+  "latency_metrics": {
+    "min": 0.0,
+    "p50": 1.4638099670410156,
+    "avg": 0.9451767490023658,
+    "p95": 1.625694990158081,
+    "max": 1.6298749446868896
+  }
+}

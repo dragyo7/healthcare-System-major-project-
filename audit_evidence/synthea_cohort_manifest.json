@@ -2,8 +2,8 @@
   "import_metadata": {
     "source_archive": "E:\\Major Project Code\\data\\synthea\\synthea_sample_data_fhir_r4_nov2021.zip",
     "archive_sha256": "6d3c5433bcae4791bc5c30469d1445b430fb4894d5c13bda15fee0584bbd7778",
-    "import_timestamp": "2026-10-25T22:51:57.414800",
-    "target_database": "rag_healthcare_test",
+    "import_timestamp": "2026-12-02T22:40:26.779888",
+    "target_database": "rag_healthcare",
     "time_policy": "Historical Synthea source dates retained; missing dates remain unavailable.",
     "clinical_status_policy": "MedicationRequests remain historical source data; no current prescription or clinician approval is inferred.",
     "imported_cohort_count": 5
@@ -1226,12 +1226,20 @@
         "DocumentReference LOINC 34117-2 notes (clinical encounter notes, not discharge directives)"
       ],
       "destination": {
-        "user_id": 224,
-        "patient_id": 149,
-        "medical_history_ids": [],
-        "medical_report_ids": []
+        "user_id": 247,
+        "patient_id": 194,
+        "medical_history_ids": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "medical_report_ids": [
+          3
+        ]
       },
-      "action": "EXISTS"
+      "action": "INSERTED"
     },
     {
       "source_file": "fhir/Trinh357_Sanford861_ce54be47-1a8f-e1eb-9b4d-ca61378d9f41.json",
@@ -4768,12 +4776,20 @@
         "DocumentReference LOINC 34117-2 notes (clinical encounter notes, not discharge directives)"
       ],
       "destination": {
-        "user_id": 225,
-        "patient_id": 150,
-        "medical_history_ids": [],
-        "medical_report_ids": []
+        "user_id": 248,
+        "patient_id": 195,
+        "medical_history_ids": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "medical_report_ids": [
+          4
+        ]
       },
-      "action": "EXISTS"
+      "action": "INSERTED"
     },
     {
       "source_file": "fhir/Brain142_Wuckert783_153c68e6-08e5-a751-1f6b-4439d279681d.json",
@@ -7798,12 +7814,20 @@
         "DocumentReference LOINC 34117-2 notes (clinical encounter notes, not discharge directives)"
       ],
       "destination": {
-        "user_id": 226,
-        "patient_id": 151,
-        "medical_history_ids": [],
-        "medical_report_ids": []
+        "user_id": 249,
+        "patient_id": 196,
+        "medical_history_ids": [
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "medical_report_ids": [
+          5
+        ]
       },
-      "action": "EXISTS"
+      "action": "INSERTED"
     },
     {
       "source_file": "fhir/Jospeh459_Gerhold939_55c5b8d3-99d0-58ad-8444-e42bb81bd5c7.json",
@@ -17300,12 +17324,20 @@
         "DocumentReference LOINC 34117-2 notes (clinical encounter notes, not discharge directives)"
       ],
       "destination": {
-        "user_id": 227,
-        "patient_id": 152,
-        "medical_history_ids": [],
-        "medical_report_ids": []
+        "user_id": 250,
+        "patient_id": 197,
+        "medical_history_ids": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "medical_report_ids": [
+          6
+        ]
       },
-      "action": "EXISTS"
+      "action": "INSERTED"
     },
     {
       "source_file": "fhir/Chauncey770_Jones311_1293efbb-72dc-8b15-3bd6-916f96ed54f4.json",
@@ -18133,12 +18165,20 @@
         "DocumentReference LOINC 34117-2 notes (clinical encounter notes, not discharge directives)"
       ],
       "destination": {
-        "user_id": 228,
-        "patient_id": 153,
-        "medical_history_ids": [],
-        "medical_report_ids": []
+        "user_id": 251,
+        "patient_id": 198,
+        "medical_history_ids": [
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "medical_report_ids": [
+          7
+        ]
       },
-      "action": "EXISTS"
+      "action": "INSERTED"
     }
   ]
 }

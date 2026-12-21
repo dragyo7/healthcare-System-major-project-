@@ -8,11 +8,13 @@
       "finding": "Severe, synergistic risk of major gastrointestinal and intracranial bleeding due to combined antiplatelet inhibition and vitamin K anticoagulant activity.",
       "clinical_action": "Avoid concomitant use unless strictly indicated under specialist cardiovascular care; monitor serial INR and hemoglobin closely.",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Warfarin_Drug_Interactions",
-      "source_section": "Drug Interactions / Boxed Warning",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9369d7b4-3677-4b68-b807-797746408226",
+      "source_document_id": "DailyMed_4c2a1403-3862-1efd-0a91-444989222b37",
+      "source_section": "Aspirin label - Drug Interactions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c2a1403-3862-1efd-0a91-444989222b37",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "Anticoagulant and antiplatelets: Increased risk of bleeding",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     },
     {
       "rule_id": "RUL-INT-002",
@@ -22,11 +24,13 @@
       "finding": "Significantly increased risk of severe gastrointestinal bleeding, peptic ulceration, and systemic hemorrhage.",
       "clinical_action": "Avoid NSAIDs in anticoagulated patients. Use non-NSAID analgesics (e.g. paracetamol at therapeutic doses) for pain relief.",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Ibuprofen_Drug_Interactions",
-      "source_section": "Drug Interactions",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7823f03b-18a8-48b6-9bb2-16a7f0521e33",
+      "source_document_id": "DailyMed_bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+      "source_section": "Ibuprofen label - Drug Interactions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "The effects of warfarin and NSAIDs on GI bleeding are synergistic, such that the users of both drugs together have a risk of serious GI bleeding higher than users of either drug alone.",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     },
     {
       "rule_id": "RUL-INT-003",
@@ -36,11 +40,13 @@
       "finding": "NSAIDs blunt the antihypertensive effect of ACE inhibitors and increase the risk of acute renal failure and hyperkalemia through decreased renal prostaglandin synthesis.",
       "clinical_action": "Monitor blood pressure and renal function (serum creatinine and potassium) if co-prescribed; ensure patient is well-hydrated.",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Lisinopril_Drug_Interactions",
-      "source_section": "Drug Interactions",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b2c1256-42d4-4a4b-8e2a-0a8870fb381b",
+      "source_document_id": "DailyMed_463308ef-16cb-41d8-8d29-6aae2c5a7b0f",
+      "source_section": "Lisinopril label - Drug Interactions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=463308ef-16cb-41d8-8d29-6aae2c5a7b0f",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "In patients who are elderly, volume-depleted (including those on diuretic therapy), or with compromised renal function, coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure.",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     },
     {
       "rule_id": "RUL-INT-004",
@@ -50,11 +56,13 @@
       "finding": "Amoxicillin reduces renal tubular excretion of methotrexate, causing elevated serum methotrexate concentrations and severe bone marrow suppression and GI toxicity.",
       "clinical_action": "Avoid concomitant administration. If required, closely monitor methotrexate serum levels, complete blood count, and renal function.",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Amoxicillin_Drug_Interactions",
-      "source_section": "Drug Interactions",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=060d40e4-b778-43d9-9596-f9478f773411",
+      "source_document_id": "DailyMed_6f14ced9-c16b-905a-e053-2a91aa0a031e",
+      "source_section": "Methotrexate (Oral) label - Drug Interactions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f14ced9-c16b-905a-e053-2a91aa0a031e",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "If coadministration cannot be avoided, monitor closely for methotrexate adverse reactions when coadministered with: • Oral antibiotics (including neomycin) • Oral or intravenous penicillin or sulfonamide antibiotics",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     },
     {
       "rule_id": "RUL-INT-005",
@@ -64,11 +72,13 @@
       "finding": "Alcohol significantly potentiates the effect of metformin on lactate metabolism and increases the risk of life-threatening lactic acidosis.",
       "clinical_action": "Warn patients against excessive acute or chronic alcohol consumption while taking metformin.",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Metformin_Boxed_Warning",
-      "source_section": "Boxed Warning / Drug Interactions",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=060d40e4-b778-43d9-9596-f9478f773489",
+      "source_document_id": "DailyMed_0ff1ba75-3c86-4baf-a6b1-1bb883839866",
+      "source_section": "Metformin label - Drug Interactions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ff1ba75-3c86-4baf-a6b1-1bb883839866",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "Alcohol is known to potentiate the effect of metformin on lactate metabolism.",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     },
     {
       "rule_id": "RUL-INT-006",
@@ -76,13 +86,15 @@
       "drug_b": "alcohol",
       "severity": "major",
       "finding": "Chronic alcohol consumption induces hepatic CYP2E1 and depletes glutathione, substantially increasing the risk of acute acetaminophen-induced severe hepatotoxicity.",
-      "clinical_action": "Advise patients who consume 3 or more alcoholic drinks per day to avoid paracetamol or limit dose to < 2000 mg/day under clinical supervision.",
+      "clinical_action": "The label warns of severe liver damage with 3 or more alcoholic drinks every day while using this product. Advise patients who drink this much to ask a doctor before use.",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Acetaminophen_Boxed_Warning",
-      "source_section": "Boxed Warning / Warnings and Precautions",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4b2c1256-42d4-4a4b-8e2a-0a8870fb3899",
+      "source_document_id": "DailyMed_84bc5bd7-6ef0-476b-807b-72e9b095a440",
+      "source_section": "Acetaminophen label - Warnings & Precautions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84bc5bd7-6ef0-476b-807b-72e9b095a440",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "Severe liver damage may occur if you take • more than 4,000 mg of acetaminophen in 24 hours which is the maximum daily amount • with other drugs containing acetaminophen • 3 or more alcoholic drinks every day while using this product",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     },
     {
       "rule_id": "RUL-INT-007",
@@ -90,13 +102,15 @@
       "drug_b": "clarithromycin",
       "severity": "major",
       "finding": "Strong CYP3A4 inhibitors (clarithromycin, itraconazole) markedly increase serum atorvastatin concentrations, substantially increasing the risk of myopathy and fatal rhabdomyolysis.",
-      "clinical_action": "Avoid co-administration or temporarily suspend atorvastatin during the short course of clarithromycin therapy.",
+      "clinical_action": "Do not exceed atorvastatin 20 mg daily while taking clarithromycin. Monitor for signs and symptoms of myopathy.",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Atorvastatin_Drug_Interactions",
-      "source_section": "Drug Interactions",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7823f03b-18a8-48b6-9bb2-16a7f0521e29",
+      "source_document_id": "DailyMed_271409d0-5500-4ed0-8730-5a93226a2191",
+      "source_section": "Atorvastatin label - Drug Interactions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=271409d0-5500-4ed0-8730-5a93226a2191",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "In patients taking clarithromycin or itraconazole, do not exceed atorvastatin calcium 20 mg",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     },
     {
       "rule_id": "RUL-INT-008",
@@ -106,11 +120,13 @@
       "finding": "Omeprazole inhibits CYP2C19, blocking the metabolic bioactivation of clopidogrel and reducing its antiplatelet efficacy, leading to increased risk of cardiovascular events / stent thrombosis.",
       "clinical_action": "Avoid co-administration; consider alternative gastroprotective agents with minimal CYP2C19 inhibition (e.g. pantoprazole or famotidine).",
       "source_id": "DailyMed",
-      "source_document_id": "DailyMed_Omeprazole_Drug_Interactions",
-      "source_section": "Drug Interactions",
-      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=81829a2b-3841-4820-94d3-7d84a1e948ca",
+      "source_document_id": "DailyMed_4cd07a3c-9673-4aa0-b76a-d79df2399ee1",
+      "source_section": "Clopidogrel label - Drug Interactions",
+      "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4cd07a3c-9673-4aa0-b76a-d79df2399ee1",
       "provenance_status": "VERIFIED",
-      "review_status": "APPROVED_CLINICAL_RULE"
+      "review_status": "NOT_CLINICIAN_REVIEWED",
+      "verbatim_passage": "Avoid concomitant use of clopidogrel with omeprazole or esomeprazole. In clinical studies, omeprazole was shown to reduce significantly the antiplatelet activity of clopidogrel when given concomitantly or 12 hours apart.",
+      "severity_basis": "Assigned by this project. The quoted label does not state a severity grade."
     }
   ]
 }

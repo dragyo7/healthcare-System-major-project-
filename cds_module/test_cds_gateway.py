@@ -13,7 +13,11 @@ from cds_module.models import (
     PatientContext,
     PrescriptionScreenRequest
 )
-from cds_module.orchestrator import CDSOrchestrator, get_cds_orchestrator
+from cds_module.orchestrator import (
+    CDSOrchestrator,
+    _asks_for_standalone_acetaminophen,
+    get_cds_orchestrator,
+)
 
 
 @pytest.fixture(scope="module")
@@ -24,6 +28,45 @@ def client():
 @pytest.fixture(scope="module")
 def orchestrator():
     return get_cds_orchestrator()
+
+
+@pytest.mark.parametrize("mode", ["doctor", "patient"])
+@pytest.mark.parametrize("ingredient", ["acetaminophen", "paracetamol"])
+def test_standalone_question_does_not_inherit_combination_label(client, mode, ingredient):
+    response = client.post("/cds/evaluate", json={
+        "clinical_query": f"What is {ingredient}?",
+        "mode": mode,
+        "corpus_target": "baseline",
+    })
+    assert response.status_code == 200
+    result = response.json()
+    # DEC-076: quoted from a single-ingredient acetaminophen label, never from a combination product's label
+    assert result["citations"] and all("/" not in c["title"] for c in result["citations"])
+    assert all(c["title"].startswith("Acetaminophen") for c in result["citations"])
+
+
+@pytest.mark.parametrize("query", [
+    "What is oxycodone/acetaminophen?",
+    "What is hydrocodone with paracetamol?",
+    "What is Percocet with acetaminophen?",
+])
+def test_explicit_combination_is_not_a_standalone_lookup(query):
+    assert not _asks_for_standalone_acetaminophen(query)
+
+
+def test_grounded_metformin_answer_includes_supporting_passage(client):
+    response = client.post("/cds/evaluate", json={
+        "clinical_query": "What is metformin?",
+        "mode": "doctor",
+        "corpus_target": "baseline",
+    })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["is_grounded"] is True
+    assert any(
+        "improve glycemic control" in (citation.get("text") or "").lower()
+        for citation in result["citations"]
+    )
 
 
 class TestCDSGatewayOrchestration:
@@ -166,3 +209,55 @@ class TestCDSGatewayOrchestration:
         # Empty body
         res = client.post("/cds/evaluate", json={})
         assert res.status_code in [400, 422]
+
+    def test_10_ddi_query_isolation_from_unrelated_patient_meds(self, client):
+        """Verify patient active-med DDI alerts do not overwrite an unrelated queried drug interaction."""
+        payload = {
+            "clinical_query": "What are the interactions between lisinopril and potassium chloride?",
+            "mode": "doctor",
+            "patient_context": {
+                "active_medications": ["Atorvastatin 20mg", "Clarithromycin 500mg", "Metformin 500mg"],
+                "allergies": ["Penicillin"],
+                "diagnoses": ["Hyperlipidemia"]
+            }
+        }
+        res = client.post("/cds/evaluate", json=payload)
+        assert res.status_code == 200
+        data = res.json()
+        # DEC-073: no reviewed rule covers this pair, so the label is quoted and not presented as verified
+        assert data["verification_status"] == "label_text_unreviewed"
+        assert data["citations"] and data["citations"][0]["text"] in data["answer"]
+        assert "lisinopril" in data["answer"].lower() or "hyperkalemia" in data["answer"].lower() or "potassium" in data["answer"].lower()
+        assert "atorvastatin + clarithromycin" not in data["answer"].lower()
+        assert any(
+            sorted(d["drug_pair"]) == ["atorvastatin", "clarithromycin"]
+            for d in data.get("drug_interactions", [])
+        )
+
+    def test_11_missed_dose_abstains_fail_closed_when_missing(self, client):
+        """Verify missed-dose queries abstain cleanly instead of returning a starting dose."""
+        payload = {
+            "clinical_query": "What should I do if I miss a dose of atorvastatin?",
+            "mode": "patient",
+            "corpus_target": "baseline"
+        }
+        res = client.post("/cds/evaluate", json=payload)
+        assert res.status_code == 200
+        data = res.json()
+        # DEC-076: the label's own missed-dose sentence is quoted; never a starting dose
+        assert "starting dose" not in data["answer"].lower()
+        assert "if you miss a dose" in data["answer"].lower()
+        assert all(c["title"].startswith("Atorvastatin") for c in data["citations"])
+
+    def test_12_tuberculosis_symptoms_grounded_extract(self, client):
+        """Verify disease symptom queries retrieve Symptom sections over Overview when present."""
+        payload = {
+            "clinical_query": "What are the clinical symptoms of tuberculosis?",
+            "mode": "doctor",
+            "corpus_target": "baseline"
+        }
+        res = client.post("/cds/evaluate", json=payload)
+        assert res.status_code == 200
+        data = res.json()
+        assert data["is_grounded"] is True
+        assert "cough" in data["answer"].lower() or "fever" in data["answer"].lower()

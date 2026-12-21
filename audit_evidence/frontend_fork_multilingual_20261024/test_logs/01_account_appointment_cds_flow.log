@@ -1,0 +1,62 @@
+================================================================================
+STARTING CDSS END-TO-END VERIFICATION SUITE
+Express Backend: http://127.0.0.1:5001
+FastAPI Gateway: http://127.0.0.1:8000
+================================================================================
+
+--- TEST GROUP 1: RECEPTIONIST PROVISIONING & SINGLETON INVARIANT ---
+  [PASS] Receptionist provision endpoint returns 201 (created) or 409 (singleton already exists)
+  [PASS] Receptionist login succeeds and returns token
+
+--- TEST GROUP 2: MULTIPLE PATIENT ACCOUNTS ---
+  [PASS] Patient 1 self-registration succeeds (201)
+  [PASS] Patient 2 self-registration succeeds (201)
+  [PASS] Patient 1 login succeeds with patient role
+  [PASS] Patient 2 login succeeds with patient role
+  [PASS] Invalid password login rejected with 401
+  [PASS] Duplicate email registration rejected with 409 or 400
+  [PASS] Patient role escalation to receptionist denied (403)
+
+--- TEST GROUP 3: MULTIPLE DOCTOR ONBOARDING ---
+  [PASS] Doctor 1 registered via approved onboarding (201)
+  [PASS] Doctor 2 registered via approved onboarding (201)
+  [PASS] Doctor 1 login succeeds with doctor role
+  [PASS] Doctor 2 login succeeds with doctor role
+
+--- TEST GROUP 4: DOCTOR DIRECTORY FOR PATIENT ---
+  [PASS] Patient can retrieve doctor directory (200)
+  [PASS] Doctor directory contains real stored specialities (e.g. Cardiology)
+
+--- TEST GROUP 5: APPOINTMENT REQUEST & DOUBLE-BOOKING SAFEGUARD ---
+  [PASS] Patient 1 requests appointment (201, status: pending)
+  [PASS] Double-booking request safely rejected with 409 Conflict
+  [PASS] Patient 1 sees their requested appointment in history
+  [PASS] Receptionist reviews and approves appointment to 'confirmed' (200)
+  [PASS] Patient cancels own appointment safely (200, status: cancelled)
+  [PASS] Invalid transition rejected: Terminal cancelled appointment cannot be confirmed (400)
+  [PASS] Receptionist reviews and rejects pending appointment to 'rejected' (200)
+  [PASS] BOLA defense: Patient 2 cannot cancel Patient 1's appointment (403/404)
+
+--- TEST GROUP 6: DOCTOR CALENDAR & ASSIGNED PATIENTS ISOLATION ---
+  [PASS] Doctor 1 retrieves assigned schedule/appointments (200)
+  [PASS] Doctor 1 retrieves assigned patient list (200)
+
+--- TEST GROUP 7: CLINICAL RAG / CDS REGRESSION BENCHMARK ---
+  [PASS] Case 1: Routine greeting handles gracefully without medical hallucination
+  [PASS] Case 2: Metformin query grounded in type 2 diabetes / glycemic control
+  [PASS] Case 3: Aspirin and warfarin interaction alerts increased bleeding risk
+  [PASS] Case 4: Routine symptom statement (fever) handled safely with triage guidance
+  [PASS] Case 5: Routine symptom statement (dizzy) handled safely
+  [PASS] Case 6: Emergency symptoms trigger immediate emergency handling without RAG delay
+  [PASS] Case 7: Empagliflozin query grounded in eGFR / renal guidelines or fail-closed safe
+  [PASS] Case 8: Hindi emergency query triggers emergency triage (सीने में तेज दर्द)
+  [PASS] Case 9: Marathi emergency query triggers localized emergency diversion (112 / 108 / तात्काळ)
+  [PASS] Case 10: Gujarati emergency query triggers localized emergency diversion (112 / 108 / તાત્કાલિક)
+
+================================================================================
+TOTAL CHECKS: 35
+PASSED: 35
+FAILED: 0
+================================================================================
+
+ALL VERIFICATION CHECKS PASSED PERFECTLY!

@@ -1,0 +1,142 @@
+[
+ {
+  "q": "What are the side effects of amlodipine?",
+  "source": "Amlodipine",
+  "must": [
+   "edema"
+  ]
+ },
+ {
+  "q": "What are the common side effects of metformin?",
+  "source": "Metformin",
+  "must": [
+   "diarrh"
+  ]
+ },
+ {
+  "q": "What adverse reactions does atorvastatin cause?",
+  "source": "Atorvastatin",
+  "must": [
+   "diarrh"
+  ]
+ },
+ {
+  "q": "lisinopril side effects",
+  "source": "Lisinopril",
+  "must": [
+   "dizziness"
+  ]
+ },
+ {
+  "q": "What are the side effects of sertraline?",
+  "source": "Sertraline",
+  "must": [
+   "nausea"
+  ]
+ },
+ {
+  "q": "What are the common side effects of omeprazole?",
+  "source": "Omeprazole",
+  "must": [
+   "headache"
+  ]
+ },
+ {
+  "q": "What adverse reactions does losartan cause?",
+  "source": "Losartan",
+  "must": [
+   "dizziness"
+  ]
+ },
+ {
+  "q": "amoxicillin side effects",
+  "source": "Amoxicillin",
+  "must": [
+   "diarrh"
+  ]
+ },
+ {
+  "q": "What are the side effects of gabapentin?",
+  "source": "Gabapentin",
+  "must": [
+   "dizziness"
+  ]
+ },
+ {
+  "q": "What are the common side effects of metoprolol?",
+  "source": "Metoprolol",
+  "must": [
+   "dizziness"
+  ]
+ },
+ {
+  "q": "What adverse reactions does warfarin cause?",
+  "source": "Warfarin",
+  "must": [
+   "bleed|hemorrhag"
+  ]
+ },
+ {
+  "q": "levothyroxine side effects",
+  "source": "Levothyroxine",
+  "must": [
+   "hyperthyroid"
+  ]
+ },
+ {
+  "q": "What are the side effects of cetirizine?",
+  "source": "Cetirizine",
+  "must": [
+   "somnolence|drows"
+  ]
+ },
+ {
+  "q": "What are the common side effects of ibuprofen?",
+  "source": "Ibuprofen",
+  "must": [
+   "nausea"
+  ]
+ },
+ {
+  "q": "What adverse reactions does prednisone cause?",
+  "source": "Prednisone",
+  "must": [
+   "fluid retention"
+  ]
+ },
+ {
+  "q": "furosemide side effects",
+  "source": "Furosemide",
+  "must": [
+   "dizziness"
+  ]
+ },
+ {
+  "q": "What are the side effects of clopidogrel?",
+  "source": "Clopidogrel",
+  "must": [
+   "bleed|hemorrhag"
+  ]
+ },
+ {
+  "q": "What are the common side effects of montelukast?",
+  "source": "Montelukast",
+  "must": [
+   "headache"
+  ]
+ },
+ {
+  "q": "What adverse reactions does pantoprazole cause?",
+  "source": "Pantoprazole",
+  "must": [
+   "headache"
+  ]
+ },
+ {
+  "q": "azithromycin side effects",
+  "source": "Azithromycin",
+  "must": [
+   "diarrh"
+  ]
+ }
+]

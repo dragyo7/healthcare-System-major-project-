@@ -1,19 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { patientApi } from "../../api/patientApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import {
-  FileText,
-  AlertOctagon,
-  Calendar,
-  Clock,
-  User,
-  Bot,
-  AlertTriangle,
-  Loader2,
-  CheckCircle2,
-  ShieldAlert,
-} from "lucide-react";
+import { FileText, AlertOctagon, Bot, AlertTriangle, Loader2 } from "lucide-react";
+import { formatDate, formatDoctorName } from "../../utils/formatters";
 
 export default function PatientDischarge() {
   const { t } = useLanguage();
@@ -76,7 +66,7 @@ export default function PatientDischarge() {
             {t("Post-Discharge Care & Recovery")}
           </h1>
           <p className="text-sm text-muted-foreground">
-            {t("Treating Physician")}: {t("Dr.")} {discharge.doctor_name || t("Specialist")} ({discharge.specialization || t("Clinical Care")})
+            {t("Treating Physician")}: {formatDoctorName(discharge.doctor_name, t("Specialist"))} ({discharge.specialization || t("Clinical Care")})
           </p>
         </div>
         <Link
@@ -118,19 +108,19 @@ export default function PatientDischarge() {
           <div>
             <p className="text-muted-foreground font-semibold uppercase text-[11px]">{t("Admission Date")}</p>
             <p className="font-bold text-foreground mt-0.5">
-              {discharge.admission_date ? new Date(discharge.admission_date).toLocaleDateString() : "N/A"}
+              {discharge.admission_date ? formatDate(discharge.admission_date) : "N/A"}
             </p>
           </div>
           <div>
             <p className="text-muted-foreground font-semibold uppercase text-[11px]">{t("Discharge Date")}</p>
             <p className="font-bold text-foreground mt-0.5">
-              {discharge.discharge_date ? new Date(discharge.discharge_date).toLocaleDateString() : "N/A"}
+              {discharge.discharge_date ? formatDate(discharge.discharge_date) : "N/A"}
             </p>
           </div>
           <div>
             <p className="text-muted-foreground font-semibold uppercase text-[11px]">{t("Follow-up Scheduled")}</p>
             <p className="font-bold text-foreground mt-0.5">
-              {discharge.follow_up_date ? new Date(discharge.follow_up_date).toLocaleDateString() : "As directed"}
+              {discharge.follow_up_date ? formatDate(discharge.follow_up_date) : "As directed"}
             </p>
           </div>
         </div>

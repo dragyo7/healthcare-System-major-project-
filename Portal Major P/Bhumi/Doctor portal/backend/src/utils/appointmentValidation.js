@@ -64,8 +64,17 @@ function validateClinicHours(appointmentDate, startTime, endTime = null) {
 
     // Verify day of the week (Sunday is closed)
     const dateObj = new Date(appointmentDate + "T00:00:00");
-    if (isNaN(dateObj.getTime())) {
+    const [y, m, d] = appointmentDate.split("-").map(Number);
+    // JS rolls "2026-02-30" over to 2 March; MySQL rejects it, so it must fail here as a 400, not a 500.
+    if (isNaN(dateObj.getTime()) || dateObj.getFullYear() !== y || dateObj.getMonth() !== m - 1 || dateObj.getDate() !== d) {
         return { valid: false, message: "Invalid appointment calendar date." };
+    }
+
+    // Same-day bookings stay allowed (walk-ins); earlier days are not.
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (dateObj < today) {
+        return { valid: false, message: "Appointment date cannot be in the past." };
     }
 
     if (dateObj.getDay() === 0) {

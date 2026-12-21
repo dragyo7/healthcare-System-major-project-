@@ -1,24 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import {
-  Lock,
-  Mail,
-  Eye,
-  EyeOff,
-  Globe,
-  Sun,
-  Moon,
-  CheckCircle2,
-  AlertCircle,
-  KeyRound,
-  ShieldCheck,
-  Stethoscope,
-  User,
-  ClipboardList
-} from "lucide-react";
+import { Lock, Mail, Globe, Sun, Moon, CheckCircle2, AlertCircle, ShieldCheck, Stethoscope, User, ClipboardList } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { useTheme } from "../../contexts/ThemeContext";
+import { isSupabaseConfigured, startGoogleOAuth } from "../../lib/supabase";
+import { APP_CONFIG } from "../../config/appConfig";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -36,6 +23,11 @@ export default function Login() {
   const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
+    // Set by AuthContext when a request is refused because the session expired
+    if (sessionStorage.getItem("cdss_session_expired")) {
+      sessionStorage.removeItem("cdss_session_expired");
+      setError(t("Your session has expired. Please sign in again."));
+    }
     const params = new URLSearchParams(location.search);
     if (params.get("registered") === "true") {
       setSuccessMessage("Account registered successfully! Please sign in with your credentials.");
@@ -48,7 +40,7 @@ export default function Login() {
     } else if (params.get("pending_approval") === "true") {
       setSuccessMessage("Staff registration received. Your account is pending administrative verification before privileged access is granted.");
       const regRole = params.get("role");
-      if (regRole === "doctor" || regRole === "receptionist") {
+      if (regRole === "doctor" || regRole === "receptionist" || regRole === "pharmacist") {
         setRole(regRole);
       }
       setEmail("");
@@ -63,6 +55,7 @@ export default function Login() {
 
 
   const handleQuickLogin = async (selectedRole) => {
+    if (!import.meta.env.DEV) return;
     setRole(selectedRole);
     setError("");
     let demoEmail = "doctor@gmail.com";
@@ -81,15 +74,25 @@ export default function Login() {
       const { data } = await signIn(demoEmail, demoPass, selectedRole);
       const userRole = data?.user?.role || selectedRole;
       if (userRole === "doctor") {
-        navigate("/doctor");
+        navigate("/doctor", { replace: true });
       } else if (userRole === "receptionist") {
-        navigate("/receptionist");
+        navigate("/receptionist", { replace: true });
       } else {
-        navigate("/patient");
+        navigate("/patient", { replace: true });
       }
     } catch (err) {
       setError(err?.message || t("Authentication failed. Please check credentials."));
     } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGooglePatientLogin = async () => {
+    setError("");
+    setIsLoading(true);
+    const { error: oauthErr } = await startGoogleOAuth({ mode: "login" });
+    if (oauthErr) {
+      setError(oauthErr.message || t("Unable to start Google sign-in."));
       setIsLoading(false);
     }
   };
@@ -109,11 +112,13 @@ export default function Login() {
       const userRole = data?.user?.role || role;
 
       if (userRole === "doctor") {
-        navigate("/doctor");
+        navigate("/doctor", { replace: true });
+      } else if (userRole === "pharmacist") {
+        navigate("/knowledge", { replace: true });
       } else if (userRole === "receptionist") {
-        navigate("/receptionist");
+        navigate("/receptionist", { replace: true });
       } else {
-        navigate("/patient");
+        navigate("/patient", { replace: true });
       }
     } catch (err) {
       setError(err?.message || t("Authentication failed. Please check credentials."));
@@ -186,7 +191,7 @@ export default function Login() {
 
       {/* Main 2-Column Auth Layout */}
       <div className="max-w-[1380px] w-full mx-auto my-auto auth-layout-grid">
-        {/* Left Welcome Panel (Fork CareUnity Design) */}
+        {/* Left Welcome Panel (brand panel) */}
         <section className="welcome-panel-emerald">
           <header className="flex items-center justify-between gap-4 relative z-10">
             <div className="flex items-center gap-2.5">
@@ -194,7 +199,7 @@ export default function Login() {
                 +
               </span>
               <span className="font-extrabold text-lg tracking-tight text-white font-['Manrope']">
-                {t("CareUnity")}
+                CDSS Healthcare
               </span>
             </div>
             <span className="text-xs text-emerald-100/80 font-medium">
@@ -249,7 +254,7 @@ export default function Login() {
           </div>
         </section>
 
-        {/* Right Form Panel (Fork CareUnity Card) */}
+        {/* Right Form Panel (sign-in card) */}
         <section className="flex flex-col items-center justify-center p-2 sm:p-4">
           <div className="form-card-glass">
             <div className="mb-5 text-left">
@@ -290,7 +295,7 @@ export default function Login() {
             </div>
 
             {/* Role Switch Grid */}
-            <div className="grid grid-cols-3 gap-2 mb-2" role="group">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2" role="group">
               <button
                 type="button"
                 onClick={() => handleRoleChange("patient")}
@@ -317,6 +322,15 @@ export default function Login() {
                 <span className="role-card-symbol">✚</span>
                 <span className="text-xs font-bold">{t("Doctor")}</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => handleRoleChange("pharmacist")}
+                className={`role-card-btn ${role === "pharmacist" ? "selected" : ""}`}
+              >
+                <span className="role-card-symbol">℞</span>
+                <span className="text-xs font-bold">{t("Pharmacist")}</span>
+              </button>
             </div>
 
             {/* Role Switch Contextual Help */}
@@ -325,6 +339,8 @@ export default function Login() {
                 ? t("Sign in as a patient, or create a patient account.")
                 : role === "doctor"
                 ? t("Already approved? Sign in. New doctors can submit an application for Receptionist verification.")
+                : role === "pharmacist"
+                ? t("Pharmacists review medicine knowledge. Access needs staff approval and a knowledge permission.")
                 : t("Sign in with the existing Receptionist account. Receptionist access must be provisioned by an administrator.")}
             </p>
 
@@ -384,6 +400,11 @@ export default function Login() {
                     {showPassword ? t("Hide") : t("Show")}
                   </button>
                 </div>
+                <div className="mt-1.5 text-right">
+                  <Link to="/forgot-password" className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
+                    {t("Forgot password?")}
+                  </Link>
+                </div>
               </div>
 
               <button
@@ -401,7 +422,32 @@ export default function Login() {
               </button>
             </form>
 
-            {/* Verified Synthetic Demo Accounts Grid */}
+            {APP_CONFIG.enableGoogleOAuth && role === "patient" && isSupabaseConfigured && (
+              <div className="mt-4">
+                <div className="relative flex py-2 items-center">
+                  <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
+                  <span className="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {t("Or")}
+                  </span>
+                  <div className="flex-grow border-t border-slate-200 dark:border-slate-700" />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleGooglePatientLogin}
+                  disabled={isLoading}
+                  className="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                  <span>{t("Continue with Google (Patient)")}</span>
+                </button>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400 text-center mt-1.5">
+                  {t("Available only for linked or invited Patient accounts.")}
+                </p>
+              </div>
+            )}
+
+            {/* Verified Synthetic Demo Accounts Grid (DEV ONLY — Stripped from production/staging builds) */}
+            {import.meta.env.DEV && (
             <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
               <div className="text-[10px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase text-center mb-2">
                 {t("Quick Demo Accounts")}
@@ -447,6 +493,7 @@ export default function Login() {
                 </button>
               </div>
             </div>
+            )}
 
             {/* Token Security Footnote */}
             {/* Token Security Footnote */}

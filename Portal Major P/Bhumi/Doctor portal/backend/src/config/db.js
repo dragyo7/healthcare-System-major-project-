@@ -20,7 +20,10 @@ const db = mysql.createPool({
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    // DATE columns (appointment, birth, discharge dates) stay "YYYY-MM-DD". As Date objects they became local
+    // midnight, sent as the previous day in UTC ("2026-12-22" -> "2026-12-21T18:30:00Z" in India).
+    dateStrings: ["DATE"]
 });
 
 module.exports = db.promise();

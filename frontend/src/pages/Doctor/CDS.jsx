@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Sparkles, User, AlertTriangle, ShieldCheck, Pill, ArrowRight, Send, CheckCircle2, AlertOctagon, BookOpen, Globe2 } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import { Sparkles, User, AlertTriangle, ShieldCheck, Pill, ArrowRight, Send, AlertOctagon, BookOpen, Globe2, Database } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { APP_CONFIG } from "../../config/appConfig";
 
 export default function DoctorCDS() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { language: globalLanguage, setLanguage: setGlobalLanguage } = useLanguage();
+  const { language: globalLanguage } = useLanguage();
 
   const [patients, setPatients] = useState([]);
   const [selectedPatientId, setSelectedPatientId] = useState(1);
@@ -15,6 +17,10 @@ export default function DoctorCDS() {
   const [clinicalQuery, setClinicalQuery] = useState("");
   const [candidateMeds, setCandidateMeds] = useState("");
   const [language, setLanguage] = useState(globalLanguage && globalLanguage !== "en" ? globalLanguage : "auto");
+  const [corpusTarget, setCorpusTarget] = useState(() => {
+    // Corpus choice is a developer option; production always uses the default index.
+    return (import.meta.env.DEV && window.localStorage.getItem("cds_corpus_target")) || "baseline";
+  });
 
   useEffect(() => {
     if (globalLanguage && globalLanguage !== "en") {
@@ -33,11 +39,15 @@ export default function DoctorCDS() {
       query: "What is the recommended starting dose of Metformin for adults with type 2 diabetes?",
       meds: "Metformin"
     },
-    {
-      label: "Lisinopril + Potassium Interaction",
-      query: "What is the clinical interaction between Lisinopril and Potassium Chloride supplements?",
-      meds: "Lisinopril, Potassium Chloride"
-    },
+    ...(!APP_CONFIG.isDemoMode
+      ? [
+          {
+            label: "Lisinopril + Potassium Interaction",
+            query: "What is the clinical interaction between Lisinopril and Potassium Chloride supplements?",
+            meds: "Lisinopril, Potassium Chloride"
+          }
+        ]
+      : []),
     {
       label: "Atorvastatin Contraindications",
       query: "What are the contraindications and warnings for Atorvastatin?",
@@ -66,6 +76,8 @@ export default function DoctorCDS() {
         }
       } catch (err) {
         console.error("Failed to load patients for CDS:", err);
+        // Without a patient there is no allergy or medicine screening, so say so (found offline on Android, DEC-091)
+        setError("Could not load your patient list, so answers will not be checked against a patient's allergies or medicines. Check the connection and reopen this screen.");
       }
     }
     init();
@@ -134,6 +146,7 @@ export default function DoctorCDS() {
         clinicalQuery: clinicalQuery.trim(),
         candidateMedications: candidateList,
         language,
+        corpusTarget,
       });
 
       // Strict Invariant: Ignore stale in-flight response if patient switched or newer request fired
@@ -208,7 +221,23 @@ export default function DoctorCDS() {
                 Quick Clinical Benchmarks
               </span>
               <div className="flex items-center gap-2">
-                <Globe2 className="h-3.5 w-3.5 text-slate-400" />
+                {import.meta.env.DEV && (<>
+                <Database className="h-3.5 w-3.5 text-slate-400" />
+                <select
+                  value={corpusTarget}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setCorpusTarget(val);
+                    localStorage.setItem("cds_corpus_target", val);
+                  }}
+                  className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-300 cursor-pointer"
+                  title="Select evidence knowledge base"
+                >
+                  <option value="baseline">Frozen Baseline (2,204 chunks)</option>
+                  <option value="candidate">Candidate v2.12 (548 chunks)</option>
+                </select>
+                </>)}
+                <Globe2 className="h-3.5 w-3.5 text-slate-400 ml-1" />
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
@@ -265,8 +294,15 @@ export default function DoctorCDS() {
               </div>
 
               {error && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs">
-                  {error}
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs flex items-center justify-between">
+                  <span>{error}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleEvaluate()}
+                    className="ml-3 px-3 py-1 bg-rose-500 hover:bg-rose-600 text-white font-semibold rounded-lg text-xs transition cursor-pointer"
+                  >
+                    Retry ↺
+                  </button>
                 </div>
               )}
 
@@ -329,44 +365,79 @@ export default function DoctorCDS() {
                 </div>
               )}
 
+              {/* Allergy contraindications lead the result: the quoted answer below can be about something else (found on Android, DEC-091) */}
+              {(response.safety_alerts || []).filter((a) => a.startsWith("ALLERGY CONTRAINDICATION")).map((a, idx) => (
+                <div key={`allergy-${idx}`} role="alert" className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 flex items-start gap-3">
+                  <AlertOctagon className="h-5 w-5 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-bold text-sm">Allergy Contraindication</h3>
+                    <p className="text-xs mt-1">{a.replace(/^ALLERGY CONTRAINDICATION:\s*/, "")}</p>
+                  </div>
+                </div>
+              ))}
+
               {/* Synthesized Clinical Answer */}
               <div className="space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Grounded Clinical Assessment
+                  {response.is_grounded ? "Grounded Clinical Assessment" : "Answer (not verified as grounded)"}
                 </h3>
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-wrap font-sans">
-                  {response.answer || response.withheld_explanation || "No answer generated by policy."}
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed prose prose-sm dark:prose-invert max-w-none font-sans">
+                  <ReactMarkdown>
+                    {response.answer || response.withheld_explanation || "No answer generated by policy."}
+                  </ReactMarkdown>
                 </div>
               </div>
 
-              {/* Drug-Drug Safety Findings */}
-              {response.safety_findings && response.safety_findings.length > 0 && (
-                <div className="space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-rose-500 flex items-center gap-1.5">
-                    <AlertTriangle className="h-4 w-4" />
-                    <span>Deterministic Drug Safety Alerts ({response.safety_findings.length})</span>
+              {/* Patient Medication Record & Deterministic Drug Interaction Alerts (Separate from Grounded Answer) */}
+              {((response.drug_interactions && response.drug_interactions.length > 0) ||
+                (response.safety_alerts && response.safety_alerts.length > 0)) && (
+                <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 space-y-2.5">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                    <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                    <span>
+                      Saved Medication Record & Safety Alerts (
+                      {(response.drug_interactions?.length || 0) + (response.safety_alerts?.length || 0)})
+                    </span>
                   </h3>
+                  <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 italic bg-amber-500/10 px-2.5 py-1.5 rounded-lg border border-amber-500/20">
+                    Notice: These deterministic alerts reflect interactions or contraindications across the patient&apos;s saved EHR medications and candidate list, evaluated separately from the grounded monograph answer above.
+                  </p>
                   <div className="space-y-2">
-                    {response.safety_findings.map((f, idx) => (
+                    {(response.drug_interactions || []).map((f, idx) => (
                       <div
-                        key={idx}
+                        key={`ddi-${idx}`}
                         className={`p-3.5 rounded-xl border text-xs ${
-                          f.severity === "high" || f.severity === "severe"
-                            ? "bg-rose-50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900 text-rose-900 dark:text-rose-200"
-                            : "bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200"
+                          f.severity === "high" || f.severity === "severe" || f.severity === "major"
+                            ? "bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900 text-rose-900 dark:text-rose-200"
+                            : "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200"
                         }`}
                       >
-                        <div className="font-bold flex items-center justify-between">
+                        <div className="font-bold flex items-center justify-between gap-2">
                           <span>
-                            {f.drugs
-                              ? (Array.isArray(f.drugs) ? f.drugs.join(" ⇄ ") : f.drugs)
-                              : (Array.isArray(f.drug_pair) ? f.drug_pair.join(" ⇄ ") : (f.rule_id || "Drug Interaction"))}
+                            {Array.isArray(f.drug_pair) ? f.drug_pair.join(" ⇄ ") : (f.rule_id || "Drug Interaction")}
+                            {f.rule_id ? ` (${f.rule_id})` : ""}
                           </span>
                           <span className="uppercase text-[10px] px-2 py-0.5 rounded font-black">
                             {f.severity}
                           </span>
                         </div>
-                        <p className="mt-1 text-[11px] opacity-90">{f.description || f.clinical_consequence}</p>
+                        {f.explanation && <p className="mt-1 text-[11px] opacity-90">{f.explanation}</p>}
+                        {f.clinical_action && (
+                          <p className="mt-1 text-[11px] font-medium opacity-95">
+                            Action: {f.clinical_action}
+                          </p>
+                        )}
+                        {f.review_status !== "CLINICIAN_REVIEWED" && (
+                          <p className="mt-1 text-[11px] opacity-90">Severity and advice not clinician reviewed.</p>
+                        )}
+                      </div>
+                    ))}
+                    {(response.safety_alerts || []).map((alertText, idx) => (
+                      <div
+                        key={`alert-${idx}`}
+                        className="p-3 rounded-xl border bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200 text-xs"
+                      >
+                        {alertText}
                       </div>
                     ))}
                   </div>
@@ -399,7 +470,7 @@ export default function DoctorCDS() {
                           ) : (
                             <span>{c.title || c.source_name || c.source || `Evidence Reference #${idx + 1}`}</span>
                           )}
-                          <span>Score: {typeof c.score === "number" ? c.score.toFixed(3) : "Verified"}</span>
+                          <span>{c.provenance_status === "unreviewed_label_text" ? "Not clinician reviewed" : `Score: ${typeof c.score === "number" ? c.score.toFixed(3) : "Verified"}`}</span>
                         </div>
                         {c.publisher && (
                           <div className="text-[10px] text-slate-400 mt-0.5">Publisher: {c.publisher}</div>
@@ -457,6 +528,20 @@ export default function DoctorCDS() {
                   <div className="text-primary-700 dark:text-primary-300 text-[11px] mt-0.5">
                     ID #{patientDossier.patient.patient_id} • Blood: {patientDossier.patient.blood_group || "—"} • Gender: {patientDossier.patient.gender}
                   </div>
+                </div>
+
+                {/* Allergies first: they decide what can be prescribed (DEC-087) */}
+                <div>
+                  <span className="font-bold text-slate-500 uppercase text-[10px] block mb-1">
+                    Allergies
+                  </span>
+                  {patientDossier.patient.allergies ? (
+                    <span className="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900">
+                      {patientDossier.patient.allergies}
+                    </span>
+                  ) : (
+                    <span className="text-slate-400">Not recorded</span>
+                  )}
                 </div>
 
                 {/* Known Conditions */}

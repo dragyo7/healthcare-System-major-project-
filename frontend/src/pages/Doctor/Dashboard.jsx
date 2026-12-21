@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Users, Calendar, AlertCircle, Sparkles, Pill, FileText, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { Users, Calendar, AlertCircle, Sparkles, Pill, ArrowRight, Clock } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useAuth } from "../../contexts/AuthContext";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDoctorName } from "../../utils/formatters";
 
 export default function DoctorDashboard() {
   const { user } = useAuth();
@@ -51,7 +52,7 @@ export default function DoctorDashboard() {
             <span>Evidence-Grounded Clinical Guidance • Safety Intelligence</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-            Welcome, Dr. {user?.name || "Bhumi Sharma"}
+            Welcome, {formatDoctorName(user?.name, "Bhumi Sharma")}
           </h1>
           <p className="text-xs sm:text-sm text-primary-100/80">
             Automated patient EHR dossiers, multi-drug safety screening, and evidence-grounded decision support.
@@ -139,7 +140,7 @@ export default function DoctorDashboard() {
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Clock className="h-4 w-4 text-primary-600" />
-                <span>{t("Active Consultation Queue")}</span>
+                <span>{t("Today's Consultation Queue")}</span>
               </h2>
               <Link to="/doctor/appointments" className="text-xs font-semibold text-primary-600 hover:underline">
                 {t("View All")} →
@@ -148,7 +149,7 @@ export default function DoctorDashboard() {
 
             {todayAppointments.length === 0 ? (
               <div className="py-8 text-center text-slate-400 text-xs">
-                {t("No appointments found.")}
+                {t("No appointments today.")}
               </div>
             ) : (
               <div className="space-y-3">

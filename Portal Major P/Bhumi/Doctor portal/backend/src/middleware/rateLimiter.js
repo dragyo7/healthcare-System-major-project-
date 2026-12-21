@@ -17,8 +17,8 @@ const createRateLimiter = ({ windowMs = 60 * 1000, max = 60, message = "Too many
     }, 5 * 60 * 1000).unref();
 
     return (req, res, next) => {
-        // Allow tests running in local test environment to bypass if header present or localhost testing
-        if (process.env.NODE_ENV === "test" || req.headers["x-test-bypass-rate-limit"] === "true") {
+        // Only the server's own configuration can turn the limit off, never a request header
+        if (process.env.NODE_ENV === "test") {
             return next();
         }
 

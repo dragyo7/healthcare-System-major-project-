@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { User, Mail, Shield, Award, Phone, Clock, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { formatDoctorName } from "../../utils/formatters";
+import { Mail, Shield, Award, Clock, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 export default function DoctorProfile() {
   const { user } = useAuth();
@@ -81,7 +82,7 @@ export default function DoctorProfile() {
           <div className="w-24 h-24 mx-auto rounded-full bg-primary/10 text-primary flex items-center justify-center text-3xl font-bold border-2 border-primary/20 shadow-inner">
             {user?.name ? user.name.charAt(0).toUpperCase() : "D"}
           </div>
-          <h2 className="mt-4 text-lg font-bold text-foreground">Dr. {user?.name || "Clinical Specialist"}</h2>
+          <h2 className="mt-4 text-lg font-bold text-foreground">{formatDoctorName(user?.name, "Clinical Specialist")}</h2>
           <p className="text-xs text-muted-foreground">{user?.email || "doctor@gmail.com"}</p>
 
           <div className="mt-6 pt-6 border-t border-border/60 text-left space-y-3">
@@ -125,7 +126,7 @@ export default function DoctorProfile() {
                 <input
                   type="text"
                   readOnly
-                  value={`Dr. ${user?.name || "Practitioner"}`}
+                  value={formatDoctorName(user?.name, "Practitioner")}
                   className="w-full px-3 py-2 text-sm rounded-lg border border-border bg-muted/50 text-muted-foreground cursor-not-allowed"
                 />
               </div>

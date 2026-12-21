@@ -16,6 +16,7 @@ const db = require("../config/db");
 const bcrypt = require("bcrypt");
 const crypto = require("crypto");
 const { validateClinicHours, checkAppointmentConflict } = require("../utils/appointmentValidation");
+const { isDevTokenEchoAllowed, deliverOutOfBandLink } = require("../services/outOfBandDeliveryService");
 
 /**
  * GET /api/receptionist/doctors
@@ -176,16 +177,20 @@ const registerPatient = async (req, res) => {
 
         await connection.beginTransaction();
 
-        // Direct Active Patient Provisioning with Mandatory Secure Unique Password:
-        // Ordinary signup / intake does not require activation tokens, invitation codes, or manual activation links.
-        // Predictable shared passwords (e.g. 'patient123') are strictly forbidden.
-        if (!password || typeof password !== "string" || password.trim().length < 8) {
-            return res.status(400).json({
-                message: "A secure patient-chosen password (at least 8 characters) is required for registration.",
-                field: "password"
-            });
+        // Dual-Mode Secure Patient Provisioning:
+        // If patient provides password (>= 6 chars), provision directly active.
+        // Otherwise, generate cryptographic single-use activation token (DEC-011).
+        let hashedPassword;
+        let rawActivationToken = null;
+        let isActivationPending = false;
+
+        if (password && typeof password === "string" && password.trim().length >= 6) {
+            hashedPassword = await bcrypt.hash(password.trim(), 10);
+        } else {
+            isActivationPending = true;
+            hashedPassword = `!ACTIVATION_PENDING$${crypto.randomUUID()}`;
+            rawActivationToken = crypto.randomBytes(32).toString("hex");
         }
-        const hashedPassword = await bcrypt.hash(password.trim(), 10);
 
         // 1. Insert user
         const [userResult] = await connection.execute(
@@ -218,19 +223,29 @@ const registerPatient = async (req, res) => {
 
         const newPatientId = patientResult.insertId;
 
-        // Step 3: Account is directly active (no activation token required)
+        // 3. If activation pending, store hashed token (single-use, 72h expiry)
+        if (isActivationPending && rawActivationToken) {
+            const tokenHash = crypto.createHash("sha256").update(rawActivationToken).digest("hex");
+            await connection.execute(
+                `INSERT INTO account_activations (user_id, token_hash, expires_at)
+                 VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 72 HOUR))`,
+                [newUserId, tokenHash]
+            );
+        }
 
         await connection.commit();
 
         const responsePayload = {
-            message: "Patient registered successfully. Account is active.",
+            message: isActivationPending
+                ? "Patient registered successfully. Account activation required."
+                : "Patient registered successfully. Account is active.",
             patient: {
                 patient_id: newPatientId,
                 user_id: newUserId,
                 full_name: full_name.trim(),
                 email: email.toLowerCase().trim(),
                 phone: phone.trim(),
-                account_status: "active",
+                account_status: isActivationPending ? "activation_pending" : "active",
                 date_of_birth: normalizedDob,
                 gender: gender || null,
                 blood_group: blood_group || null,
@@ -244,7 +259,27 @@ const registerPatient = async (req, res) => {
             email: email.toLowerCase().trim()
         };
 
-        // No activation URL/token workflow
+        if (isActivationPending && rawActivationToken) {
+            const actionPath = `/activate?token=${rawActivationToken}`;
+            if (isDevTokenEchoAllowed()) {
+                const host = req.get("host") || "localhost:5173";
+                const protocol = req.protocol || "http";
+                responsePayload.activation_url = `${protocol}://${host}${actionPath}`;
+                responsePayload.activation_token = rawActivationToken;
+                responsePayload.activation_delivery = {
+                    delivered: true,
+                    status: "dev_local_echo",
+                    channel: "local_dev_response"
+                };
+            } else {
+                responsePayload.activation_delivery = await deliverOutOfBandLink({
+                    purpose: "patient_activation",
+                    recipientEmail: email.toLowerCase().trim(),
+                    actionPath,
+                    expiresInMinutes: 72 * 60
+                });
+            }
+        }
 
         return res.status(201).json(responsePayload);
 
@@ -328,7 +363,13 @@ const createAppointment = async (req, res) => {
         ].sort();
 
         for (const lk of lockNames) {
-            await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            const [lockRows] = await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            if (!lockRows || !lockRows[0] || lockRows[0].lock_acquired !== 1) {
+                return res.status(409).json({
+                    message: "Unable to acquire scheduling lock due to concurrent booking activity. Please retry.",
+                    error: "LOCK_ACQUISITION_TIMEOUT"
+                });
+            }
         }
 
         await connection.beginTransaction();
@@ -463,7 +504,13 @@ const rescheduleAppointment = async (req, res) => {
         ].sort();
 
         for (const lk of lockNames) {
-            await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            const [lockRows] = await connection.execute("SELECT GET_LOCK(?, 10) AS lock_acquired", [lk]);
+            if (!lockRows || !lockRows[0] || lockRows[0].lock_acquired !== 1) {
+                return res.status(409).json({
+                    message: "Unable to acquire scheduling lock due to concurrent booking activity. Please retry.",
+                    error: "LOCK_ACQUISITION_TIMEOUT"
+                });
+            }
         }
 
         await connection.beginTransaction();
@@ -693,23 +740,27 @@ const registerDoctor = async (req, res) => {
             }
         }
 
-        // Direct Active Physician Provisioning with Mandatory Secure Unique Password:
-        // Ordinary signup / intake does not require activation tokens, invitation codes, or manual activation links.
-        if (!password || typeof password !== "string" || password.trim().length < 8) {
-            return res.status(400).json({
-                message: "A secure physician account password (at least 8 characters) is required.",
-                field: "password"
-            });
+        // Dual-Mode Secure Physician Provisioning:
+        // If password is provided (>= 8 chars), provision directly active.
+        // Otherwise, generate cryptographic single-use activation token (DEC-011).
+        let hashedPassword;
+        let rawActivationToken = null;
+        let isActivationPending = false;
+
+        if (password && typeof password === "string" && password.trim().length >= 8) {
+            hashedPassword = await bcrypt.hash(password.trim(), 10);
+        } else {
+            isActivationPending = true;
+            hashedPassword = `!ACTIVATION_PENDING$${crypto.randomUUID()}`;
+            rawActivationToken = crypto.randomBytes(32).toString("hex");
         }
 
         await connection.beginTransaction();
 
-        const hashedPassword = await bcrypt.hash(password.trim(), 10);
-
         // 1. Insert user
         const [userResult] = await connection.execute(
-            `INSERT INTO users (full_name, email, password, role, phone)
-             VALUES (?, ?, ?, 'doctor', ?)`,
+            `INSERT INTO users (full_name, email, password, role, phone, staff_status)
+             VALUES (?, ?, ?, 'doctor', ?, 'approved')`,
             [
                 full_name.trim(),
                 email.toLowerCase().trim(),
@@ -736,10 +787,22 @@ const registerDoctor = async (req, res) => {
 
         const newDoctorId = docResult.insertId;
 
+        // 3. If activation pending, store hashed token (single-use, 72h expiry)
+        if (isActivationPending && rawActivationToken) {
+            const tokenHash = crypto.createHash("sha256").update(rawActivationToken).digest("hex");
+            await connection.execute(
+                `INSERT INTO account_activations (user_id, token_hash, expires_at)
+                 VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 72 HOUR))`,
+                [newUserId, tokenHash]
+            );
+        }
+
         await connection.commit();
 
         const responsePayload = {
-            message: "Physician registered successfully with active credentials.",
+            message: isActivationPending
+                ? "Physician registered successfully. Account activation required."
+                : "Physician registered successfully with active credentials.",
             doctor: {
                 doctor_id: newDoctorId,
                 user_id: newUserId,
@@ -749,9 +812,31 @@ const registerDoctor = async (req, res) => {
                 specialization: specialization.trim(),
                 qualification: qualification ? qualification.trim() : "MBBS",
                 license_number: license_number ? license_number.trim() : null,
-                account_status: "active"
+                account_status: isActivationPending ? "activation_pending" : "active"
             }
         };
+
+        if (isActivationPending && rawActivationToken) {
+            const actionPath = `/activate?token=${rawActivationToken}`;
+            if (isDevTokenEchoAllowed()) {
+                const host = req.get("host") || "localhost:5173";
+                const protocol = req.protocol || "http";
+                responsePayload.activation_url = `${protocol}://${host}${actionPath}`;
+                responsePayload.activation_token = rawActivationToken;
+                responsePayload.activation_delivery = {
+                    delivered: true,
+                    status: "dev_local_echo",
+                    channel: "local_dev_response"
+                };
+            } else {
+                responsePayload.activation_delivery = await deliverOutOfBandLink({
+                    purpose: "doctor_activation",
+                    recipientEmail: email.toLowerCase().trim(),
+                    actionPath,
+                    expiresInMinutes: 72 * 60
+                });
+            }
+        }
 
         return res.status(201).json(responsePayload);
 
