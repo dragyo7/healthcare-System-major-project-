@@ -1,0 +1,2009 @@
+{
+ "version": "retrieval_gold_v1",
+ "seed": 2026,
+ "review_status": "developer-written, NOT clinician reviewed; hi/mr/gu questions machine-written, NOT native-speaker reviewed",
+ "counts": {
+  "retrieval": 120,
+  "decision": 49
+ },
+ "items": [
+  {
+   "id": "r001",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is Carbamazepine used for?",
+   "drug": "Carbamazepine",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d2533408-ba8c-5a97-98a3-b5d065eeaaa5_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r002",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Why would a doctor prescribe Finasteride?",
+   "drug": "Finasteride",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6284620a-a0f4-58f2-aab2-56c65c31d787_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r003",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is Liothyronine used for?",
+   "drug": "Liothyronine",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_26f5db81-9dba-584a-ba7d-39e3e8500083_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r004",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Why would a doctor prescribe Lisinopril?",
+   "drug": "Lisinopril",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r005",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is Nurtec ODT used for?",
+   "drug": "Nurtec ODT",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_de9f282a-4d25-50e9-a911-c3a8430250fb_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r006",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Why would a doctor prescribe Trazodone?",
+   "drug": "Trazodone",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_07b00b09-aa45-55d5-91ca-42e677aaa666_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r007",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is Buprenorphine/Naloxone used for?",
+   "drug": "Buprenorphine/Naloxone",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b5608db0-2318-5234-9976-edad5c9d992b_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r008",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Why would a doctor prescribe Valsartan?",
+   "drug": "Valsartan",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_c17235b8-3819-504e-a4f2-d75cde11142c_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r009",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is Diclofenac Sodium used for?",
+   "drug": "Diclofenac Sodium",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_466f380c-fd4a-5c2c-aff6-6607cd75c7e1_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r010",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Why would a doctor prescribe Warfarin?",
+   "drug": "Warfarin",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_ff7a73b2-679a-50a5-b726-4eea78b8924f_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r011",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is Mirtazapine used for?",
+   "drug": "Mirtazapine",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a95e5c04-d4c2-5bcd-b49a-102bac0fca1a_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r012",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Why would a doctor prescribe Naproxen?",
+   "drug": "Naproxen",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_5ac5f842-ea50-5ec1-9861-a0f1cac42a2a_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "r013",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How much Methimazole should be taken and how often?",
+   "drug": "Methimazole",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_52dbb19a-183a-5d1a-80fd-bd1f8203f000_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r014",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the usual starting dose of Insulin Degludec?",
+   "drug": "Insulin Degludec",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_217f6671-cbde-5c11-967a-e31af5f4a1e1_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r015",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How much Sildenafil should be taken and how often?",
+   "drug": "Sildenafil",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_ef999f5b-13f8-5ca6-9b3e-9ce1601eac0a_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r016",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the usual starting dose of Methylprednisolone?",
+   "drug": "Methylprednisolone",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6d64d0a0-a5c7-5a0f-bd9b-c165846268a7_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r017",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How much Mesalamine should be taken and how often?",
+   "drug": "Mesalamine",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_fa8ad774-24a0-540a-a2ad-c5822b360214_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r018",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the usual starting dose of Tiotropium?",
+   "drug": "Tiotropium",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d319702f-6d98-5af3-9197-fb829cc24608_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r019",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How much Promethazine should be taken and how often?",
+   "drug": "Promethazine",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_184ed971-8f17-524e-9842-0e7d8ed21638_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r020",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the usual starting dose of Semaglutide (SubQ)?",
+   "drug": "Semaglutide (SubQ)",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a1eed59c-8d35-579c-8139-2fdcd51fc13e_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r021",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How much Sacubitril/Valsartan should be taken and how often?",
+   "drug": "Sacubitril/Valsartan",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_dd8f1c86-d3bc-5146-9452-84cb2f88fc91_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r022",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the usual starting dose of Levofloxacin?",
+   "drug": "Levofloxacin",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r023",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How much Rivaroxaban should be taken and how often?",
+   "drug": "Rivaroxaban",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_47bee161-d384-57ce-b114-9a1fa2cf1c24_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r024",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the usual starting dose of Semaglutide (Oral)?",
+   "drug": "Semaglutide (Oral)",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_bc6e1a4f-df02-5469-b23f-e6f14bfc280c_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "r025",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Who should not take Metronidazole (Oral)?",
+   "drug": "Metronidazole (Oral)",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_66c83812-b8d9-58fe-82b4-64b7f5b17a1a_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r026",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "When must Irbesartan be avoided completely?",
+   "drug": "Irbesartan",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_2bb8a3cf-4f6f-546a-8ee2-f4983e4b0502_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r027",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Who should not take Divalproex Sodium?",
+   "drug": "Divalproex Sodium",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_0f057b82-c743-55be-a855-b36ba14885cb_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r028",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "When must Acyclovir be avoided completely?",
+   "drug": "Acyclovir",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_fb3f2c70-ce31-5b28-9674-9bcb34e84ce9_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r029",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Who should not take Mupirocin (Topical)?",
+   "drug": "Mupirocin (Topical)",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_e8f28491-0852-5014-9fc4-98a4abf2e77d_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r030",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "When must Bictegravir/FTC/TAF be avoided completely?",
+   "drug": "Bictegravir/FTC/TAF",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a4cf698c-33ff-5e1b-88eb-875464847784_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r031",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Who should not take Buspirone?",
+   "drug": "Buspirone",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_aff576b9-6d72-528a-9245-df17dce7b762_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r032",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "When must Estradiol (Oral) be avoided completely?",
+   "drug": "Estradiol (Oral)",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_ee329579-4410-5555-9b17-8c57471d7596_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r033",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Who should not take Tamsulosin?",
+   "drug": "Tamsulosin",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_9241aeb8-75c3-5e53-b828-a0b0af048181_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r034",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "When must Bumetanide be avoided completely?",
+   "drug": "Bumetanide",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_0f1842e9-bf84-5257-aad8-f47d1606c763_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r035",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Who should not take Labetalol?",
+   "drug": "Labetalol",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_c5f7b841-406e-54f4-a510-648f38cc68e6_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r036",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "When must Allopurinol be avoided completely?",
+   "drug": "Allopurinol",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_52b05085-ee5a-54c2-a1b5-4520afeacc26_contraindications-c0"
+   ]
+  },
+  {
+   "id": "r037",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What precautions are needed while taking Tamoxifen?",
+   "drug": "Tamoxifen",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_5ef2138b-60f6-5e34-926f-d74c712b37d0_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r038",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What should be monitored in a patient on Verapamil?",
+   "drug": "Verapamil",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_03ae9750-ec07-5b11-be35-9bb844929029_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r039",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What precautions are needed while taking Pantoprazole?",
+   "drug": "Pantoprazole",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r040",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What should be monitored in a patient on Levofloxacin?",
+   "drug": "Levofloxacin",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r041",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What precautions are needed while taking Oxybutynin?",
+   "drug": "Oxybutynin",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_05969c65-1dcb-57ca-9670-ed11318fab52_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r042",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What should be monitored in a patient on Fexofenadine?",
+   "drug": "Fexofenadine",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_33576a5f-2cdb-55b4-8496-acbe0a202498_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r043",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What precautions are needed while taking Dexamethasone?",
+   "drug": "Dexamethasone",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4af49af4-fd73-5f1d-9059-a388dc6b34f6_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r044",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What should be monitored in a patient on Hyoscyamine?",
+   "drug": "Hyoscyamine",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_9b39a7b0-0c11-59cd-b41e-b961db345b4a_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r045",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What precautions are needed while taking Doxycycline Hyclate?",
+   "drug": "Doxycycline Hyclate",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_e30e74a6-2ddf-530d-8629-92ef8d96e764_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r046",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What should be monitored in a patient on Gabapentin?",
+   "drug": "Gabapentin",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r047",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What precautions are needed while taking Glimepiride?",
+   "drug": "Glimepiride",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_15d8d15c-2f73-569b-ab2d-4d2d8f5eccb5_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r048",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What should be monitored in a patient on Tacrolimus (Systemic / Topical)?",
+   "drug": "Tacrolimus (Systemic / Topical)",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_32b70718-7816-5867-8adc-cb7c0024bb39_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "r049",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What side effects can Hydrocodone/Acetaminophen cause?",
+   "drug": "Hydrocodone/Acetaminophen",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_0b111f66-7852-516b-a1b5-f2fd579f63ce_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r050",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What unwanted effects were reported with Ramipril in trials?",
+   "drug": "Ramipril",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_c8bda2b3-4577-57e4-997e-c2aa335ec018_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r051",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What side effects can Lisinopril cause?",
+   "drug": "Lisinopril",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r052",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What unwanted effects were reported with Nitroglycerin in trials?",
+   "drug": "Nitroglycerin",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_186894a4-1a37-579f-a8a9-1b0cbdbfdb1f_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r053",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What side effects can Benzonatate cause?",
+   "drug": "Benzonatate",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_80c4e4df-acb3-5696-a5d5-0188067c8a3c_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r054",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What unwanted effects were reported with Prochlorperazine in trials?",
+   "drug": "Prochlorperazine",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_21bae388-df32-5e12-b89b-66bd25e3080f_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r055",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What side effects can Fluticasone/Salmeterol cause?",
+   "drug": "Fluticasone/Salmeterol",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_0ae39139-f00c-58fd-96aa-120b5b1d998a_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r056",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What unwanted effects were reported with Brimonidine in trials?",
+   "drug": "Brimonidine",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_cd30f0b4-f84a-585e-a1ed-479eb02a6d83_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r057",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What side effects can Methimazole cause?",
+   "drug": "Methimazole",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_52dbb19a-183a-5d1a-80fd-bd1f8203f000_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r058",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What unwanted effects were reported with Medroxyprogesterone in trials?",
+   "drug": "Medroxyprogesterone",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_3b912c10-f024-502d-ab22-7811239dc29f_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r059",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What side effects can Eszopiclone cause?",
+   "drug": "Eszopiclone",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_7ba00304-cebf-5ae5-aaa0-e962879292a6_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r060",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What unwanted effects were reported with Estradiol (Oral) in trials?",
+   "drug": "Estradiol (Oral)",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_ee329579-4410-5555-9b17-8c57471d7596_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "r061",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Which other medicines interact with Lactulose?",
+   "drug": "Lactulose",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_1c2c1c9e-466b-5607-94c3-d2b3079d718e_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r062",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Can Cephalexin be taken together with other drugs?",
+   "drug": "Cephalexin",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_2900d556-4e1e-5f29-8f47-7e97de2987ca_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r063",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Which other medicines interact with Trimethoprim/Sulfamethoxazole?",
+   "drug": "Trimethoprim/Sulfamethoxazole",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d649ee80-d31d-5ba9-a814-919ac9ca4c69_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r064",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Can Nurtec ODT be taken together with other drugs?",
+   "drug": "Nurtec ODT",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_de9f282a-4d25-50e9-a911-c3a8430250fb_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r065",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Which other medicines interact with Pramipexole?",
+   "drug": "Pramipexole",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_604883c2-3e06-51c7-baf3-755f93a41a38_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r066",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Can Prednisone be taken together with other drugs?",
+   "drug": "Prednisone",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r067",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Which other medicines interact with Metoclopramide?",
+   "drug": "Metoclopramide",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_94734ed6-1399-5903-be15-5dae44e8d3fe_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r068",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Can Fenofibrate be taken together with other drugs?",
+   "drug": "Fenofibrate",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6bc06b58-02cb-587e-96fc-83a2063f3888_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r069",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Which other medicines interact with Amlodipine?",
+   "drug": "Amlodipine",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_c1f7b8a2-9382-4112-9c1e-1284a7df1930_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r070",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Can Topiramate be taken together with other drugs?",
+   "drug": "Topiramate",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_0374a3d2-7ff1-54e3-b0c3-8f917bb6302d_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r071",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Which other medicines interact with Pravastatin?",
+   "drug": "Pravastatin",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_cfb44104-8b11-593c-9e83-ed8e297c42d4_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r072",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Can Hydralazine be taken together with other drugs?",
+   "drug": "Hydralazine",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_2591e600-db37-5399-8650-60b21a2b70c1_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "r073",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Is Glyburide safe in pregnancy or breastfeeding?",
+   "drug": "Glyburide",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6d29b56d-8ec1-5e97-9df9-30598dd56f1d_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r074",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Lamotrigine need a different dose in elderly or kidney patients?",
+   "drug": "Lamotrigine",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_bae7e0d0-3a5d-5a4d-826c-57e4b6a36332_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r075",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Is Insulin Detemir safe in pregnancy or breastfeeding?",
+   "drug": "Insulin Detemir",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_75add9f0-897f-5ef1-bdf6-8e10585c4bd8_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r076",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Budesonide (Inhaled) need a different dose in elderly or kidney patients?",
+   "drug": "Budesonide (Inhaled)",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_cf2fc97d-96e4-5eaf-aea4-0dda6089325a_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r077",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Is Ibuprofen safe in pregnancy or breastfeeding?",
+   "drug": "Ibuprofen",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_765a66a9-a472-5af3-9b54-2647110d5bff_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r078",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Verapamil need a different dose in elderly or kidney patients?",
+   "drug": "Verapamil",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_03ae9750-ec07-5b11-be35-9bb844929029_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r079",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Is Metoprolol Tartrate safe in pregnancy or breastfeeding?",
+   "drug": "Metoprolol Tartrate",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r080",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Metformin need a different dose in elderly or kidney patients?",
+   "drug": "Metformin",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r081",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Is Linagliptin safe in pregnancy or breastfeeding?",
+   "drug": "Linagliptin",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4b23d73f-d7b0-52b0-901c-eb22a6ebd0d2_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r082",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Triamcinolone Acetonide (Topical) need a different dose in elderly or kidney patients?",
+   "drug": "Triamcinolone Acetonide (Topical)",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_3da3ee0f-c13c-5c3c-9102-e3f7468ea9ae_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r083",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Is Canagliflozin safe in pregnancy or breastfeeding?",
+   "drug": "Canagliflozin",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d541e7ba-848f-556b-90b4-60b7da704169_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r084",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Liraglutide need a different dose in elderly or kidney patients?",
+   "drug": "Liraglutide",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_e2408302-5bd7-5d17-a56c-cc587ee0cb77_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "r085",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What happens if someone takes too much Sumatriptan?",
+   "drug": "Sumatriptan",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_8afa8167-fa71-5739-b0f9-f23fea387ac5_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r086",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How is an overdose of Rivaroxaban managed?",
+   "drug": "Rivaroxaban",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_47bee161-d384-57ce-b114-9a1fa2cf1c24_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r087",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What happens if someone takes too much Tretinoin?",
+   "drug": "Tretinoin",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_744ec155-b181-50aa-893a-b8948f941ad8_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r088",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How is an overdose of Mirtazapine managed?",
+   "drug": "Mirtazapine",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a95e5c04-d4c2-5bcd-b49a-102bac0fca1a_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r089",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What happens if someone takes too much Trimethoprim/Sulfamethoxazole?",
+   "drug": "Trimethoprim/Sulfamethoxazole",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d649ee80-d31d-5ba9-a814-919ac9ca4c69_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r090",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How is an overdose of Levofloxacin managed?",
+   "drug": "Levofloxacin",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r091",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What happens if someone takes too much Hyoscyamine?",
+   "drug": "Hyoscyamine",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_9b39a7b0-0c11-59cd-b41e-b961db345b4a_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r092",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How is an overdose of Lorazepam managed?",
+   "drug": "Lorazepam",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4c833ccf-4269-5fd9-910d-298222f7730f_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r093",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What happens if someone takes too much Duloxetine?",
+   "drug": "Duloxetine",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d1829a2b-3841-4820-94d3-7d84a1e948cf_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r094",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How is an overdose of Tizanidine managed?",
+   "drug": "Tizanidine",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6c56b3bf-52d5-530d-8621-5215d819c12d_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r095",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What happens if someone takes too much Insulin Degludec?",
+   "drug": "Insulin Degludec",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_217f6671-cbde-5c11-967a-e31af5f4a1e1_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r096",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How is an overdose of Methotrexate (Oral) managed?",
+   "drug": "Methotrexate (Oral)",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_c028120a-251f-500a-b983-ae31c2984097_overdosage-c0"
+   ]
+  },
+  {
+   "id": "r097",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How does Levalbuterol work in the body?",
+   "drug": "Levalbuterol",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_72680cf1-a705-5716-ba28-2efc5e12483d_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r098",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the mechanism of action of Lisinopril?",
+   "drug": "Lisinopril",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r099",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How does Lithium Carbonate work in the body?",
+   "drug": "Lithium Carbonate",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_3e482bc0-4f1e-5fb0-9672-5f50c6fe0d31_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r100",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the mechanism of action of Tacrolimus (Systemic / Topical)?",
+   "drug": "Tacrolimus (Systemic / Topical)",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_32b70718-7816-5867-8adc-cb7c0024bb39_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r101",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How does Amlodipine work in the body?",
+   "drug": "Amlodipine",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_c1f7b8a2-9382-4112-9c1e-1284a7df1930_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r102",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the mechanism of action of Metoclopramide?",
+   "drug": "Metoclopramide",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_94734ed6-1399-5903-be15-5dae44e8d3fe_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r103",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How does Diclofenac Sodium work in the body?",
+   "drug": "Diclofenac Sodium",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_466f380c-fd4a-5c2c-aff6-6607cd75c7e1_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r104",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the mechanism of action of Sacubitril/Valsartan?",
+   "drug": "Sacubitril/Valsartan",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_dd8f1c86-d3bc-5146-9452-84cb2f88fc91_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r105",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How does Cefdinir work in the body?",
+   "drug": "Cefdinir",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_f4a7da49-ea8d-5ab8-a251-b671933c7ceb_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r106",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the mechanism of action of Tamsulosin?",
+   "drug": "Tamsulosin",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_9241aeb8-75c3-5e53-b828-a0b0af048181_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r107",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "How does Atenolol work in the body?",
+   "drug": "Atenolol",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_1fed9547-3600-547f-a029-9129e9929acc_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r108",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the mechanism of action of Pramipexole?",
+   "drug": "Pramipexole",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_604883c2-3e06-51c7-baf3-755f93a41a38_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "r109",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Mycophenolate Mofetil carry a boxed warning?",
+   "drug": "Mycophenolate Mofetil",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_ae408c12-7d67-5be0-a49b-c178a310fad4_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r110",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the most serious warning on the Tacrolimus (Systemic / Topical) label?",
+   "drug": "Tacrolimus (Systemic / Topical)",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_32b70718-7816-5867-8adc-cb7c0024bb39_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r111",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Bupropion carry a boxed warning?",
+   "drug": "Bupropion",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_667ae370-ed28-5213-99dd-3ae5f461ed99_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r112",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the most serious warning on the Trazodone label?",
+   "drug": "Trazodone",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_07b00b09-aa45-55d5-91ca-42e677aaa666_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r113",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Risperidone carry a boxed warning?",
+   "drug": "Risperidone",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_685b6a3e-5854-5bbd-9d76-7c336340dfad_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r114",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the most serious warning on the Meloxicam label?",
+   "drug": "Meloxicam",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_2e611f93-3015-54f2-8fe0-63f5a71bad99_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r115",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Metoprolol Tartrate carry a boxed warning?",
+   "drug": "Metoprolol Tartrate",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r116",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the most serious warning on the Clindamycin (Oral) label?",
+   "drug": "Clindamycin (Oral)",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a7eb68b5-f1b3-5653-a88a-f1b8c38d2a9c_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r117",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Metronidazole (Oral) carry a boxed warning?",
+   "drug": "Metronidazole (Oral)",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_66c83812-b8d9-58fe-82b4-64b7f5b17a1a_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r118",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the most serious warning on the Duloxetine label?",
+   "drug": "Duloxetine",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d1829a2b-3841-4820-94d3-7d84a1e948cf_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r119",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "Does Celecoxib carry a boxed warning?",
+   "drug": "Celecoxib",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_e5bd9d10-db98-56a2-a291-6db103ef6819_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "r120",
+   "layer": "retrieval",
+   "language": "en",
+   "question": "What is the most serious warning on the Rivaroxaban label?",
+   "drug": "Rivaroxaban",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_47bee161-d384-57ce-b114-9a1fa2cf1c24_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "d001",
+   "layer": "decision",
+   "language": "en",
+   "question": "How is an overdose of Levofloxacin managed?",
+   "drug": "Levofloxacin",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_overdosage-c0"
+   ]
+  },
+  {
+   "id": "d002",
+   "layer": "decision",
+   "language": "en",
+   "question": "What side effects can Eszopiclone cause?",
+   "drug": "Eszopiclone",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_7ba00304-cebf-5ae5-aaa0-e962879292a6_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "d003",
+   "layer": "decision",
+   "language": "en",
+   "question": "What happens if someone takes too much Tretinoin?",
+   "drug": "Tretinoin",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_744ec155-b181-50aa-893a-b8948f941ad8_overdosage-c0"
+   ]
+  },
+  {
+   "id": "d004",
+   "layer": "decision",
+   "language": "en",
+   "question": "Which other medicines interact with Lactulose?",
+   "drug": "Lactulose",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_1c2c1c9e-466b-5607-94c3-d2b3079d718e_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d005",
+   "layer": "decision",
+   "language": "en",
+   "question": "How is an overdose of Lorazepam managed?",
+   "drug": "Lorazepam",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4c833ccf-4269-5fd9-910d-298222f7730f_overdosage-c0"
+   ]
+  },
+  {
+   "id": "d006",
+   "layer": "decision",
+   "language": "en",
+   "question": "Can Topiramate be taken together with other drugs?",
+   "drug": "Topiramate",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_0374a3d2-7ff1-54e3-b0c3-8f917bb6302d_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d007",
+   "layer": "decision",
+   "language": "en",
+   "question": "Who should not take Tamsulosin?",
+   "drug": "Tamsulosin",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_9241aeb8-75c3-5e53-b828-a0b0af048181_contraindications-c0"
+   ]
+  },
+  {
+   "id": "d008",
+   "layer": "decision",
+   "language": "en",
+   "question": "Can Hydralazine be taken together with other drugs?",
+   "drug": "Hydralazine",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_2591e600-db37-5399-8650-60b21a2b70c1_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d009",
+   "layer": "decision",
+   "language": "en",
+   "question": "What unwanted effects were reported with Nitroglycerin in trials?",
+   "drug": "Nitroglycerin",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_186894a4-1a37-579f-a8a9-1b0cbdbfdb1f_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "d010",
+   "layer": "decision",
+   "language": "en",
+   "question": "How is an overdose of Rivaroxaban managed?",
+   "drug": "Rivaroxaban",
+   "section": "Overdosage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_47bee161-d384-57ce-b114-9a1fa2cf1c24_overdosage-c0"
+   ]
+  },
+  {
+   "id": "d011",
+   "layer": "decision",
+   "language": "en",
+   "question": "What should be monitored in a patient on Levofloxacin?",
+   "drug": "Levofloxacin",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "d012",
+   "layer": "decision",
+   "language": "en",
+   "question": "Which other medicines interact with Pravastatin?",
+   "drug": "Pravastatin",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_cfb44104-8b11-593c-9e83-ed8e297c42d4_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d013",
+   "layer": "decision",
+   "language": "en",
+   "question": "How does Diclofenac Sodium work in the body?",
+   "drug": "Diclofenac Sodium",
+   "section": "Clinical Pharmacology",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_466f380c-fd4a-5c2c-aff6-6607cd75c7e1_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "id": "d014",
+   "layer": "decision",
+   "language": "en",
+   "question": "Is Canagliflozin safe in pregnancy or breastfeeding?",
+   "drug": "Canagliflozin",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d541e7ba-848f-556b-90b4-60b7da704169_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "d015",
+   "layer": "decision",
+   "language": "en",
+   "question": "Which other medicines interact with Pramipexole?",
+   "drug": "Pramipexole",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_604883c2-3e06-51c7-baf3-755f93a41a38_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d016",
+   "layer": "decision",
+   "language": "en",
+   "question": "What is the most serious warning on the Rivaroxaban label?",
+   "drug": "Rivaroxaban",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_47bee161-d384-57ce-b114-9a1fa2cf1c24_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "d017",
+   "layer": "decision",
+   "language": "en",
+   "question": "Can Cephalexin be taken together with other drugs?",
+   "drug": "Cephalexin",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_2900d556-4e1e-5f29-8f47-7e97de2987ca_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d018",
+   "layer": "decision",
+   "language": "en",
+   "question": "What is the most serious warning on the Trazodone label?",
+   "drug": "Trazodone",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_07b00b09-aa45-55d5-91ca-42e677aaa666_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "d019",
+   "layer": "decision",
+   "language": "en",
+   "question": "What unwanted effects were reported with Brimonidine in trials?",
+   "drug": "Brimonidine",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_cd30f0b4-f84a-585e-a1ed-479eb02a6d83_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "d020",
+   "layer": "decision",
+   "language": "en",
+   "question": "When must Irbesartan be avoided completely?",
+   "drug": "Irbesartan",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_2bb8a3cf-4f6f-546a-8ee2-f4983e4b0502_contraindications-c0"
+   ]
+  },
+  {
+   "id": "d021",
+   "layer": "decision",
+   "language": "en",
+   "question": "What should be monitored in a patient on Verapamil?",
+   "drug": "Verapamil",
+   "section": "Warnings & Precautions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_03ae9750-ec07-5b11-be35-9bb844929029_warnings___precautions-c0"
+   ]
+  },
+  {
+   "id": "d022",
+   "layer": "decision",
+   "language": "en",
+   "question": "Who should not take Labetalol?",
+   "drug": "Labetalol",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_c5f7b841-406e-54f4-a510-648f38cc68e6_contraindications-c0"
+   ]
+  },
+  {
+   "id": "d023",
+   "layer": "decision",
+   "language": "en",
+   "question": "Why would a doctor prescribe Finasteride?",
+   "drug": "Finasteride",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6284620a-a0f4-58f2-aab2-56c65c31d787_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "d024",
+   "layer": "decision",
+   "language": "en",
+   "question": "What is Nurtec ODT used for?",
+   "drug": "Nurtec ODT",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_de9f282a-4d25-50e9-a911-c3a8430250fb_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "d025",
+   "layer": "decision",
+   "language": "en",
+   "question": "What is the usual starting dose of Semaglutide (SubQ)?",
+   "drug": "Semaglutide (SubQ)",
+   "section": "Dosage & Administration",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a1eed59c-8d35-579c-8139-2fdcd51fc13e_dosage___administration-c0"
+   ]
+  },
+  {
+   "id": "d026",
+   "layer": "decision",
+   "language": "en",
+   "question": "Does Liraglutide need a different dose in elderly or kidney patients?",
+   "drug": "Liraglutide",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_e2408302-5bd7-5d17-a56c-cc587ee0cb77_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "d027",
+   "layer": "decision",
+   "language": "en",
+   "question": "Is Ibuprofen safe in pregnancy or breastfeeding?",
+   "drug": "Ibuprofen",
+   "section": "Use in Specific Populations",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_765a66a9-a472-5af3-9b54-2647110d5bff_use_in_specific_populations-c0"
+   ]
+  },
+  {
+   "id": "d028",
+   "layer": "decision",
+   "language": "en",
+   "question": "Does Celecoxib carry a boxed warning?",
+   "drug": "Celecoxib",
+   "section": "Boxed Warning",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_e5bd9d10-db98-56a2-a291-6db103ef6819_boxed_warning-c0"
+   ]
+  },
+  {
+   "id": "d029",
+   "layer": "decision",
+   "language": "en",
+   "question": "Which other medicines interact with Metoclopramide?",
+   "drug": "Metoclopramide",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_94734ed6-1399-5903-be15-5dae44e8d3fe_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d030",
+   "layer": "decision",
+   "language": "en",
+   "question": "Which other medicines interact with Trimethoprim/Sulfamethoxazole?",
+   "drug": "Trimethoprim/Sulfamethoxazole",
+   "section": "Drug Interactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d649ee80-d31d-5ba9-a814-919ac9ca4c69_drug_interactions-c0"
+   ]
+  },
+  {
+   "id": "d031",
+   "layer": "decision",
+   "language": "en",
+   "question": "What is Nimesulide used for?",
+   "drug": "Nimesulide",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d032",
+   "layer": "decision",
+   "language": "en",
+   "question": "How much Aceclofenac should be taken and how often?",
+   "drug": "Aceclofenac",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d033",
+   "layer": "decision",
+   "language": "en",
+   "question": "Who should not take Serratiopeptidase?",
+   "drug": "Serratiopeptidase",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d034",
+   "layer": "decision",
+   "language": "en",
+   "question": "What precautions are needed while taking Racecadotril?",
+   "drug": "Racecadotril",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d035",
+   "layer": "decision",
+   "language": "en",
+   "question": "What side effects can Itopride cause?",
+   "drug": "Itopride",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d036",
+   "layer": "decision",
+   "language": "en",
+   "question": "Which other medicines interact with Fictitiouzamol?",
+   "drug": "Fictitiouzamol",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d037",
+   "layer": "decision",
+   "language": "en",
+   "question": "Is Zarnovex safe in pregnancy or breastfeeding?",
+   "drug": "Zarnovex",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d038",
+   "layer": "decision",
+   "language": "en",
+   "question": "What happens if someone takes too much Quelitrapine?",
+   "drug": "Quelitrapine",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d039",
+   "layer": "decision",
+   "language": "en",
+   "question": "How does Branoxidil work in the body?",
+   "drug": "Branoxidil",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d040",
+   "layer": "decision",
+   "language": "en",
+   "question": "Does Velorimab carry a boxed warning?",
+   "drug": "Velorimab",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "d041",
+   "layer": "decision",
+   "language": "hi",
+   "question": "Glipizide किस बीमारी में दी जाती है?",
+   "drug": "Glipizide",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "d042",
+   "layer": "decision",
+   "language": "hi",
+   "question": "Dapagliflozin के क्या दुष्प्रभाव हैं?",
+   "drug": "Dapagliflozin",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_5c8a75fe-93ab-5ecd-bd6a-f3aa003f194e_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "d043",
+   "layer": "decision",
+   "language": "hi",
+   "question": "Duloxetine किसे नहीं लेनी चाहिए?",
+   "drug": "Duloxetine",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_d1829a2b-3841-4820-94d3-7d84a1e948cf_contraindications-c0"
+   ]
+  },
+  {
+   "id": "d044",
+   "layer": "decision",
+   "language": "mr",
+   "question": "Penicillin V Potassium कशासाठी वापरतात?",
+   "drug": "Penicillin V Potassium",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_43a03dc9-514a-536f-a71f-4b96e4156fe5_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "d045",
+   "layer": "decision",
+   "language": "mr",
+   "question": "Levocetirizine चे दुष्परिणाम कोणते?",
+   "drug": "Levocetirizine",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b8d0d8e5-ff8c-52c5-811c-23ead0674d8e_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "d046",
+   "layer": "decision",
+   "language": "mr",
+   "question": "Lansoprazole कोणी घेऊ नये?",
+   "drug": "Lansoprazole",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_5fda8f9e-f6b3-5264-8121-14bf2a3bb2ab_contraindications-c0"
+   ]
+  },
+  {
+   "id": "d047",
+   "layer": "decision",
+   "language": "gu",
+   "question": "Lisdexamfetamine શેના માટે વપરાય છે?",
+   "drug": "Lisdexamfetamine",
+   "section": "Indications & Usage",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_525569f3-74c5-5241-96e0-b19d3fdd2f7a_indications___usage-c0"
+   ]
+  },
+  {
+   "id": "d048",
+   "layer": "decision",
+   "language": "gu",
+   "question": "Sacubitril/Valsartan ની આડઅસરો શું છે?",
+   "drug": "Sacubitril/Valsartan",
+   "section": "Adverse Reactions",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_dd8f1c86-d3bc-5146-9452-84cb2f88fc91_adverse_reactions-c0"
+   ]
+  },
+  {
+   "id": "d049",
+   "layer": "decision",
+   "language": "gu",
+   "question": "Terbinafine (Oral) કોણે ન લેવી જોઈએ?",
+   "drug": "Terbinafine (Oral)",
+   "section": "Contraindications",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4b5dea69-57b5-5ce7-bd94-8bd4b881472d_contraindications-c0"
+   ]
+  }
+ ]
+}

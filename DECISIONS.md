@@ -2758,3 +2758,18 @@
   2. "Eliminates unconstrained medical fabrication" → "reduces unsupported claims", with label quoting and the fail-closed verifier described as they work, and the missing leak-rate measurement marked TODO.
   3. The rules are 8 interactions quoted from DailyMed labels (`provenance_status: VERIFIED` means the quote matches the label; `review_status: NOT_CLINICIAN_REVIEWED`), not DrugBank. `medication_side_effects.json` is empty, so SIDER is not used.
 - **Not changed**: dated reports under `audit_evidence/` keep their original wording as historical records and are superseded by this entry. `docs/frontend-spec/` uses "sub-15ms" as a UI requirement, which the in-process numbers meet.
+
+### DEC-099: Gold-Labelled Retrieval and Answer/Abstain Evaluation
+- **Date**: 2026-12-22
+- **Status**: **Implemented and run**. The owner chose "Claude drafts, marked unreviewed".
+- **Context**: Gap analysis item 2: no measured retrieval quality, and the only published figure (98.4% / MRR 0.94) had no source.
+- **Decision**: `evaluation/build_retrieval_gold.py` builds `retrieval_gold_v1.json` deterministically (seed 2026):
+  - 120 retrieval questions, 12 per label section, with paraphrased section names.
+  - Gold = every chunk of that medicine's section, taken from index metadata, never from a retriever.
+  - 49 decision questions: 30 answerable English, 10 unanswerable (5 Indian-market medicines absent from both corpora plus 5 invented names), and 9 Hindi/Marathi/Gujarati.
+  - `evaluation/run_retrieval_eval.py` reports recall@1/3/5/10 and MRR@10 for dense, BM25, RRF and RRF+rerank at production settings, then sends the decision set through the live `/cds/evaluate`.
+- **Results (2026-12-22)**:
+  - Retrieval R@3 / MRR@10: dense 0.950 / 0.911, BM25 0.508 / 0.425, RRF 0.800 / 0.725, RRF+rerank 0.967 / 0.905. Weakest sections after reranking: Overdosage (R@3 0.75) and Use in Specific Populations (0.917).
+  - Decision: 39/39 answerable answered, each citing the asked medicine; 10/10 unanswerable abstained; over-abstention 0.0, leak rate 0.0.
+- **Finding, not acted on**: with equal weights, RRF fusion is worse than dense alone (R@3 0.80 vs 0.95) because BM25 ranks poorly on paraphrased questions. The reranker recovers it. Changing fusion weights touches the frozen RAG and needs the owner's approval plus a before/after run of this script.
+- **Limits**: the questions are developer-written and name the medicine, so this measures finding the right label section, not open clinical reasoning. Gold is strict to one section. The decision set is small (n=49). The hi/mr/gu questions are machine-written. A clinician should review or replace the set before these numbers go in the paper as clinical accuracy.
