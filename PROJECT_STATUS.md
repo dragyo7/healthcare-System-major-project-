@@ -13,6 +13,8 @@
 
 > **Latest audit (2026-12-21, DEC-087)**: browser test of all three roles on the production build against the test DB, and an operational readiness audit: `docs/HOSPITAL_READINESS_AUDIT.md`. Nine defects fixed. Not clinical validation; the blockers to hospital use are listed there.
 
+> **Latest merge (2026-12-22)**: PR #3 (DEC-096 to DEC-100) merged into `main` as `a439e5c`. GitHub CI on `main` passed (`unit`, `integration`). Verified before merge: `node tests/run_all_tests.js` 21/21; Python suites 388 passed, 2 skipped on the pinned `requirements.txt`. **Primary `rag_healthcare` is unchanged: migrations 014 and 015 are NOT applied** (the backend refuses to start on it until 015 is). Not clinical validation; human-action blockers in `docs/GAP_ANALYSIS_2026-12-22.md` §6.
+
 ---
 
 ## 1. Verified vs. Reported Subsystem Status
