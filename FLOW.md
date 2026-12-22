@@ -435,6 +435,35 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-22 — DEC-100
+
+- `/cds/evaluate` naming a medicine → `label_answerer.sections_for()`: "serious/important/main warning" → Boxed Warning, then Warnings & Precautions; "prescribe" → Indications. hi/mr/gu queries → `canonicalizer` also maps the localizer's own Contraindications headings.
+- Express `GET /health` → `hubController.getHealth`: `SELECT 1` → DB; `fetch(CDS_SERVICE_URL/health, 2 s)` → `cds_bridge` and the gateway's real counts → `healthy` / `degraded` (200) / `unhealthy` (503).
+- `scripts/register_backup_task.ps1 -Run` (Task Scheduler) → `db_backup.py backup --key-file --copy-to --keep` (dump → SHA-256 → Fernet `.sql.enc`, plaintext deleted → copy → prune) → `db_backup.py verify` (decrypt to temp → hash → throwaway mysqld → row counts).
+- `start_platform.ps1` → each service command piped `2>&1 | Add-Content logs/<service>.log` (rotated at 10 MB on start).
+- CI `integration` job → `scripts/ci_integration.sh`: provision → seed (000–009) → `run_migrations.js` (010–015) → `start_test_backend.js` (`CDS_SERVICE_URL` = closed port) → 8 DB-only suites.
+
+### 2026-12-22 — DEC-099
+
+- `python evaluation/build_retrieval_gold.py` → index metadata → `evaluation/datasets/retrieval_gold_v1.json` (120 retrieval + 49 decision items, seed 2026).
+- `python evaluation/run_retrieval_eval.py` → in process: `DenseRetriever`, `BM25Retriever`, `HybridRetriever` (RRF k=60), `CrossEncoderReranker` → recall@k / MRR@10 → then `POST /cds/evaluate` per decision item → confusion matrix, answering pipeline, cited medicine and section → `evaluation/results/retrieval_eval_v1_<date>.json` + `.md`.
+
+### 2026-12-22 — DEC-098
+
+- `python evaluation/measure_screening_latency.py` → `CDSOrchestrator.screen_prescription()` in process and `POST /cds/screen-prescription` over HTTP, 200 runs × 4 cases → `evaluation/results/screening_latency_<date>.json`. No runtime path changed.
+
+### 2026-12-22 — DEC-097
+
+- Every password set (signups, activation, reset, receptionist provisioning) → `utils/passwordPolicy.passwordProblem()` → 400 with the reason.
+- `POST /api/auth/{doctor,patient,receptionist,pharmacist}/login` → `authRateLimiter` (IP) → `loginLockout` (per email; counts 401s on `finish`) → handler.
+- `POST /api/doctor/cds`, `/api/patient/cds` → auth → `cdsRateLimiter` (per user); `/api/doctor/prescriptions/upload-ocr` → auth → `uploadRateLimiter`.
+
+### 2026-12-22 — DEC-096
+
+- Doctor `POST /api/doctor/schedule` → `createDoctorSchedule`: HH:MM and start < end, else 400 → `available` = Mon–Sat within `CLINIC_START_HOUR`–`CLINIC_END_HOUR`.
+- `createPrescription` override → `prescriptions.safety_override_reason` (notes untouched). Doctor dossier: `CONCAT_WS(' ', safety_override_reason, notes)`. Patient list → `utils/overrideNotes.patientNotes()`. PDF → `patientNotes()` for text, `hasLegacyOverride() || safety_override_reason` for the badge.
+- `server.js` preflight → requires `prescriptions.safety_override_reason` (migration 015).
+
 ### 2026-12-22 — DEC-095
 
 - Receptionist → `/receptionist/staff` (`pages/Receptionist/StaffApprovals.jsx`) → `receptionistApi.getPendingStaff()` → `GET /api/receptionist/staff/pending` (`authenticateReceptionist` → `getPendingStaff`).

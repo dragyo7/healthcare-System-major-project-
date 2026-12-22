@@ -4,6 +4,15 @@ Back up a MySQL database and prove the backup restores (DEC-087).
     python scripts/db_backup.py backup --db rag_healthcare --out backups
     python scripts/db_backup.py verify backups/rag_healthcare_20261221T101500.sql
 
+Scheduled, encrypted, off-site (DEC-100):
+    python scripts/db_backup.py keygen D:/cdss_keys/backup.key        (once; keep the key OFF the backup disk)
+    python scripts/db_backup.py backup --db rag_healthcare --key-file D:/cdss_keys/backup.key --copy-to "E:/OneDrive/cdss_backups" --keep 14
+    python scripts/db_backup.py verify backups/rag_healthcare_<stamp>.sql.enc --key-file D:/cdss_keys/backup.key
+With --key-file the plaintext dump is replaced by <dump>.sql.enc (Fernet: AES-128-CBC + HMAC-SHA256), so only the
+encrypted file is kept or copied. --copy-to copies the encrypted dump and its .json to a second place (a synced
+folder or network share). --keep N deletes all but the newest N backups of that database in --out.
+scripts/register_backup_task.ps1 schedules the backup and its verify daily with Windows Task Scheduler.
+
 Connection: DB_HOST (127.0.0.1), DB_PORT (3306), DB_USER from the environment; the password from MYSQL_PWD,
 which the MySQL tools read themselves, so it never appears on a command line.
 
@@ -57,6 +66,30 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def encrypt(dump: Path, key_file: Path) -> Path:
+    from cryptography.fernet import Fernet  # ponytail: whole file in memory, fine for a clinic-sized dump; stream it past ~1 GB
+    enc = dump.with_suffix(".sql.enc")
+    enc.write_bytes(Fernet(key_file.read_bytes().strip()).encrypt(dump.read_bytes()))
+    dump.unlink()
+    return enc
+
+
+def decrypt(enc: Path, key_file: Path, into: Path) -> Path:
+    from cryptography.fernet import Fernet
+    plain = into / enc.name.removesuffix(".enc")
+    plain.write_bytes(Fernet(key_file.read_bytes().strip()).decrypt(enc.read_bytes()))  # raises InvalidToken if tampered
+    return plain
+
+
+def prune(out: Path, db: str, keep: int) -> None:
+    dumps = sorted(p for p in out.glob(f"{db}_*.sql*") if p.suffix in (".sql", ".enc"))
+    for old in dumps[:-keep] if keep > 0 else []:
+        old.unlink()
+        old_meta = out / (old.name.split(".sql")[0] + ".json")
+        old_meta.unlink(missing_ok=True)
+        print(f"prune: removed {old.name}")
+
+
 def backup(db: str, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     dump = out / f"{db}_{datetime.now().strftime('%Y%m%dT%H%M%S')}.sql"
@@ -70,8 +103,21 @@ def backup(db: str, out: Path) -> Path:
     return dump
 
 
-def verify(dump: Path, port: int) -> bool:
-    meta = json.loads(dump.with_suffix(".json").read_text(encoding="utf-8"))
+def verify(dump: Path, port: int, key_file: Path = None) -> bool:
+    meta = json.loads((dump.parent / (dump.name.split(".sql")[0] + ".json")).read_text(encoding="utf-8"))
+    if dump.suffix == ".enc":
+        if not key_file:
+            print("verify: FAILED, an encrypted dump needs --key-file")
+            return False
+        tmp = Path(tempfile.mkdtemp(prefix="cdss_decrypt_"))
+        try:
+            return check(decrypt(dump, key_file, tmp), port, meta)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return check(dump, port, meta)
+
+
+def check(dump: Path, port: int, meta: dict) -> bool:
     if sha256(dump) != meta["sha256"]:
         print("verify: FAILED, the dump does not match its recorded SHA-256")
         return False
@@ -120,11 +166,34 @@ if __name__ == "__main__":
     b = sub.add_parser("backup")
     b.add_argument("--db", required=True)
     b.add_argument("--out", type=Path, default=Path("backups"))
+    b.add_argument("--key-file", type=Path)
+    b.add_argument("--copy-to", type=Path)
+    b.add_argument("--keep", type=int, default=0)
     v = sub.add_parser("verify")
     v.add_argument("dump", type=Path)
     v.add_argument("--port", type=int, default=3307)
+    v.add_argument("--key-file", type=Path)
+    k = sub.add_parser("keygen")
+    k.add_argument("key_file", type=Path)
     a = p.parse_args()
-    if a.cmd == "backup":
-        backup(a.db, a.out)
+    if a.cmd == "keygen":
+        from cryptography.fernet import Fernet
+        if a.key_file.exists():
+            sys.exit(f"keygen: {a.key_file} exists; refusing to overwrite a key that may protect existing backups")
+        a.key_file.parent.mkdir(parents=True, exist_ok=True)
+        a.key_file.write_bytes(Fernet.generate_key())
+        print(f"keygen: wrote {a.key_file}. Keep a second copy somewhere safe: without it the backups cannot be read.")
+    elif a.cmd == "backup":
+        dump = backup(a.db, a.out)
+        if a.key_file:
+            dump = encrypt(dump, a.key_file)
+            print(f"backup: encrypted to {dump.name}, plaintext removed")
+        if a.copy_to:
+            a.copy_to.mkdir(parents=True, exist_ok=True)
+            meta = dump.parent / (dump.name.split(".sql")[0] + ".json")
+            for f in (dump, meta):
+                shutil.copy2(f, a.copy_to / f.name)
+            print(f"backup: copied to {a.copy_to}")
+        prune(a.out, a.db, a.keep)
     else:
-        sys.exit(0 if verify(a.dump, a.port) else 1)
+        sys.exit(0 if verify(a.dump, a.port, a.key_file) else 1)

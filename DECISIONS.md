@@ -2723,3 +2723,102 @@
   3. `index.css` defines `--color-primary` (#047857 light, #059669 dark) and `--color-primary-foreground`. The theme had only numbered shades, so 174 uses of `bg-primary`, `text-primary` and similar in 16 files rendered transparent. In light mode, buttons such as "Add New Physician" showed white text on no background. White on #047857 is 5.5:1.
 - **Alternatives rejected**: a second approval endpoint (duplicates the authorisation checks); replacing `primary` with `primary-600` in 174 places (larger diff, same result).
 - **Results**: `tests/integration/test_staff_approval_queue.js` failed before the endpoint (404) and passes after (10 checks), now in `tests/run_all_tests.js`. The route authorization matrix (27/27) and receptionist suite (9/9) pass. In the browser, a test pharmacist was approved from the screen, left the list, and could then sign in (HTTP 200). The account was deleted afterwards. Only the receptionist pages were checked visually after the theme change.
+
+### DEC-096: Clinic-Hours Schedule Rule and Clinician-Only Override Reason
+- **Date**: 2026-12-22
+- **Status**: **Implemented and verified** on the test database. Migration 015 is **not** applied to `rag_healthcare`.
+- **Context**: Gap analysis items 8 and 10. The owner chose "clinic hours win" and "hide the override reason from patients". Correction to the gap analysis: doctor schedule entries are shown only to the doctor and are not used for booking. The real defects were entries that ended before they started, and every entry being stored as `available`.
+- **Decision**:
+  1. `createDoctorSchedule` rejects times that are not HH:MM or where start is not before end. Entries outside Mon–Sat 09:00–17:00 (the booking rule's constants) are saved with `available = FALSE`, and the doctor's schedule table labels them "Outside clinic hours".
+  2. Migration 015 adds `prescriptions.safety_override_reason` (additive). New overrides are stored there, not in the notes. The doctor's patient views show it as before (`CONCAT_WS`). The patient prescription list and both PDFs (which are handed to patients) strip the old `[CLINICIAN OVERRIDE: …]` prefix from earlier rows. The PDF still shows that an override was recorded, but not why. Existing rows are not rewritten.
+  3. The startup schema preflight now requires the column, so a database without 015 refuses to start with "run migrations" instead of failing on the first prescription. Rollback 015 refuses while any reason is stored.
+- **Alternatives rejected**: rewriting old notes rows (a data change to the primary database); a patient-side filter only (the PDF and new rows would still carry the reason).
+- **Results**: `test_doctor_schedule_hours.js` failed before (3 checks) and passes after. `test_doctor_safety_and_alternatives_e2e.js` scenario 9 failed before (unknown column) and passes after: 14/14 scenarios plus 6/6 OCR. That suite and `test_prescription_ocr_live.js` were orphaned and broken by stale fixtures (`users.name`, `patients.age`, hard-coded port 5000). Their fixtures were fixed and the suite is now in the runner.
+- **Deployment note**: apply `migrations/015_add_prescription_override_reason.sql` to `rag_healthcare` before deploying this backend. Without it the backend refuses to start.
+
+### DEC-097: Password Policy, Per-Account Lockout, Clinical Route Limits
+- **Date**: 2026-12-22
+- **Status**: **Implemented and verified** (unit test in CI, integration test, full suite).
+- **Context**: Gap analysis item 11. Eight places set a password with three different rules: 8 characters in five, 6 in receptionist patient registration (which silently fell back to an activation link when shorter), and none in two. There was no lockout, and only the auth routes were rate limited.
+- **Decision**:
+  1. `utils/passwordPolicy.js` is the one rule, following the final NIST SP 800-63B-4 (a password that is the only factor needs at least 15 characters counted as code points, at least 64 allowed, no composition rules, blocklist). It also refuses more than 72 bytes (bcrypt would silently truncate), a built-in list of common long passwords, single repeated characters, and passwords containing the email name or the service name. All eight sites use it. A password given to receptionist registration that fails the rule is now a 400, not a silent switch to an activation link. Existing passwords are not re-checked at sign-in, so the seeded demo accounts still work.
+  2. `loginLockout` on the four login routes: 10 failed sign-ins (401) for one email within 15 minutes lock that account's sign-in for 15 minutes (429 `ACCOUNT_TEMPORARILY_LOCKED`). A success clears the count. The handlers are unchanged; the middleware reads the response status.
+  3. Rate limits on doctor and patient CDS (30/min) and OCR upload (10/min). Once a user is authenticated, limits count per user instead of per IP, so staff behind one hospital network address do not share one limit.
+  4. The frontend's 8-character checks and hints now say 15, through the shared `validatePassword`.
+- **Ceilings (marked `ponytail:` in code)**: the blocklist is a short built-in list, not a breached-password corpus; the lockout is in memory and per process (lost on restart, not shared across servers).
+- **Alternatives rejected**: 12 characters (below NIST for password-only sign-in); composition rules (NIST says not to); a breached-password API call (outbound dependency from a clinical server).
+- **Results**: `node tests/unit/test_rate_limiter.js` (3 PASS, runs in CI); `node src/utils/passwordPolicy.js` self-check; `tests/integration/test_password_policy_and_lockout.js` 7/7. Two suites failed after the change only because their fixtures used short passwords (`test_full_system_multi_role_e2e.js`, `test_knowledge_management.js`); fixtures updated, then 20/20 and 81/81.
+
+### DEC-098: Problem-Statement Claims Measured or Reworded
+- **Date**: 2026-12-22
+- **Status**: **Implemented**.
+- **Context**: FINAL_GOAL.md stated "sub-15ms" screening (its only measurement, 12.59 ms, came from a deleted script) and that the system "eliminates" medical fabrication (no test can show that). PROJECT_STATUS.md said "8 verified DrugBank rules … SIDER adverse profiles".
+- **Decision**:
+  1. `evaluation/measure_screening_latency.py` times `screen_prescription` in process and over HTTP (200 runs × 4 cases) and writes `evaluation/results/screening_latency_<date>.json`. 2026-12-22 on the development laptop: in-process median 0.23–6.49 ms, p95 ≤ 8.31 ms; HTTP median 3.42–10.23 ms, p95 12.05–26.66 ms. So "under 15 ms" holds for the rules engine, not for every request end to end. The docs now state both.
+  2. "Eliminates unconstrained medical fabrication" → "reduces unsupported claims", with label quoting and the fail-closed verifier described as they work, and the missing leak-rate measurement marked TODO.
+  3. The rules are 8 interactions quoted from DailyMed labels (`provenance_status: VERIFIED` means the quote matches the label; `review_status: NOT_CLINICIAN_REVIEWED`), not DrugBank. `medication_side_effects.json` is empty, so SIDER is not used.
+- **Not changed**: dated reports under `audit_evidence/` keep their original wording as historical records and are superseded by this entry. `docs/frontend-spec/` uses "sub-15ms" as a UI requirement, which the in-process numbers meet.
+
+### DEC-099: Gold-Labelled Retrieval and Answer/Abstain Evaluation
+- **Date**: 2026-12-22
+- **Status**: **Implemented and run**. The owner chose "Claude drafts, marked unreviewed".
+- **Context**: Gap analysis item 2: no measured retrieval quality, and the only published figure (98.4% / MRR 0.94) had no source.
+- **Decision**: `evaluation/build_retrieval_gold.py` builds `retrieval_gold_v1.json` deterministically (seed 2026):
+  - 120 retrieval questions, 12 per label section, with paraphrased section names.
+  - Gold = every chunk of that medicine's section, taken from index metadata, never from a retriever.
+  - 49 decision questions: 30 answerable English, 10 unanswerable (5 Indian-market medicines absent from both corpora plus 5 invented names), and 9 Hindi/Marathi/Gujarati.
+  - `evaluation/run_retrieval_eval.py` reports recall@1/3/5/10 and MRR@10 for dense, BM25, RRF and RRF+rerank at production settings, then sends the decision set through the live `/cds/evaluate`.
+- **Correction (same day, DEC-100)**: the two layers measure different pipelines. A question naming a medicine is answered by
+  quoting `data/corpus_real` (`pipeline_mode: label_quote`, DEC-076); all 39 answered decision items went that way. The
+  retrieval layer measures the frozen FAISS/BM25 index, which in production serves only questions that name no medicine.
+  The runner now records the answering pipeline and whether the quote comes from the asked label section.
+- **Results (2026-12-22)**:
+  - Retrieval R@3 / MRR@10: dense 0.950 / 0.911, BM25 0.508 / 0.425, RRF 0.800 / 0.725, RRF+rerank 0.967 / 0.905. Weakest sections after reranking: Overdosage (R@3 0.75) and Use in Specific Populations (0.917).
+  - Decision (label_quote path): 39/39 answerable answered, each citing the asked medicine; 10/10 unanswerable abstained; over-abstention 0.0, leak rate 0.0. Only 29/39 quoted the asked label section before the DEC-100 routing fix.
+- **Finding, not acted on**: with equal weights, RRF fusion is worse than dense alone (R@3 0.80 vs 0.95) because BM25 ranks poorly on paraphrased questions. The reranker recovers it. Changing fusion weights touches the frozen RAG and needs the owner's approval plus a before/after run of this script.
+- **Limits**: the questions are developer-written and name the medicine, so this measures finding the right label section, not open clinical reasoning. Gold is strict to one section. The decision set is small (n=49). The hi/mr/gu questions are machine-written. A clinician should review or replace the set before these numbers go in the paper as clinical accuracy.
+
+### DEC-100: Operations, CI, Dependencies, and Label-Section Routing
+- **Date**: 2026-12-22
+- **Status**: **Implemented**. Owner decisions: "Yes, use a .venv" (tested versions + patched jinja2/urllib3/starlette/python-multipart, torch stays 2.6.0).
+- **Label-section routing** (found by DEC-099's runner):
+  - 10/39 label answers quoted a section other than the one asked. Two were clear errors:
+    - "most serious warning" fell through to the `^what is …?` Indications rule;
+    - Marathi "कोणी घेऊ नये" was transliterated, not translated, because the canonicalizer did not know the localizer's own headings.
+  - Fixes in `cds_module/label_answerer.py` (new rule `(serious|important|main|biggest) (warning|risk|danger)` → Boxed Warning, then Warnings & Precautions; `prescribed` → `prescrib`) and `multilingual_module/canonicalizer.py` (the hi/mr/gu Contraindications headings).
+  - Each fix has a failing test first.
+  - After the fix, gateway restarted: 34/39 quote the asked section (was 29/39); still 39/39 answered and 10/10 abstained.
+  - Five remain, left as is: side effects from Patient Information (2), "monitoring" from Dosage & Administration (2), and elderly/kidney dosing from Dosage & Administration. A clinician reviewer should judge them.
+- **Dependencies**:
+  - `requirements.txt` is now `pip freeze` of the environment the suites passed on: 388 passed, 2 skipped (`cds_module/`, `multilingual_module/tests/`, `rag_module/tests/`).
+  - Patched releases are pinned (pip-audit fix versions): anyio, certifi, dnspython, filelock, fsspec, Jinja2, protobuf, Pygments, python-multipart, sentence-transformers, setuptools, soupsieve, urllib3, and cryptography 50.0.0.
+  - `orjson` was dropped: nothing imports or requires it, and its advisories have no fix.
+  - pip-audit now reports torch 2.6.0 only.
+  - Before/after on the frozen stack: `evaluation/run_retrieval_eval.py` gives identical metrics and 480/480 identical top-3 lists under the new versions.
+  - The project `.venv` (used by `start_platform.ps1`) was updated to these pins.
+- **Backups**:
+  - `scripts/db_backup.py` gains:
+    - `keygen` (refuses to overwrite a key);
+    - `--key-file` (Fernet; the plaintext dump is deleted);
+    - `--copy-to` (off-site copy);
+    - `--keep N` retention;
+    - `verify` of `.sql.enc` (an altered file raises InvalidToken).
+  - `scripts/register_backup_task.ps1` registers a daily Task Scheduler job (backup, then restore-verify, log in `backups/backup_log.txt`). The DB password stays in MySQL's login-path store.
+  - Tested on `rag_healthcare_test`: 22 tables and 1,207 rows restored from the encrypted and the off-site copy.
+  - Not registered on this machine: the key location and the off-site folder are the owner's choice.
+- **Logs and health**:
+  - `start_platform.ps1` sends the gateway, Express and Vite output to `logs/<service>.log`. A log over 10 MB rotates to `.log.1` at start.
+  - Express `/health` probed nothing and reported `cds_bridge: "active"` and a fixed `indexed_chunks_count: 2204`. It now calls the gateway's `/health` (2 s timeout) and reports `healthy`, `degraded` (gateway down, 200: the EHR still works) or `unhealthy` (DB down, 503), with the gateway's real chunk count.
+- **CI**:
+  - New `integration` job runs `scripts/ci_integration.sh`. It builds `rag_healthcare_test` from an empty server (all 16 migrations) and runs the 8 suites that need MySQL but not the gateway.
+  - It uses the runner's own MySQL: the test user is granted on localhost only, and a service container's connections come from the Docker bridge.
+  - Verified locally against a throwaway `mysqld` on port 3310: provisioning needed `allowPublicKeyRetrieval` for loopback (same rule as the seed script); then 16 migrations passed.
+  - **First GitHub run failed (fixed):**
+    - `test_concurrent_prescription_idempotency.js` got 503 `SAFETY_SERVICE_UNAVAILABLE`: creating a prescription runs the gateway's safety screen, which correctly fails closed.
+    - The local check had passed only because a gateway happened to be running on 8000, and the static "no gateway reference" check could not see a server-side dependency.
+    - Fix: the script sets `CDS_SERVICE_URL` to a closed port, so a local run matches CI (the failure reproduced locally that way), and the suite moved back to the full runner only. 8 suites now.
+- **Also**:
+  - `docs/data_checksums_2026-12-22.txt` gives the SHA-256 of the index and corpus files the evaluations ran on.
+  - `docs/testing/ORPHAN_TESTS.md` lists 100 test files outside the runner and CI (static check: 9 reference something gone; none deleted).
+  - The 5 empty `catch {}` blocks were reviewed and kept: best-effort local sign-out and sessionStorage cleanup, where failing must not block logout.
+  - DEC-098 and DEC-099 were committed without their FLOW §15 entries; they are added here.

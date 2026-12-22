@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { receptionistApi } from "../../api/receptionistApi";
+import { validatePassword } from "../../utils/validators";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { formatDoctorName } from "../../utils/formatters";
 import { Activity, Search, Mail, Phone, Award, Clock, AlertTriangle, Loader2, X, CheckCircle2, Copy, UserPlus } from "lucide-react";
@@ -95,8 +96,8 @@ export default function ReceptionistDoctors() {
     else if (formData.phone.trim().length < 7 || formData.phone.trim().length > 20) {
       errs.phone = "Phone must be between 7 and 20 digits.";
     }
-    if (!formData.password || formData.password.trim().length < 8) {
-      errs.password = "Initial password must be at least 8 characters long.";
+    if (!validatePassword(formData.password)) {
+      errs.password = "Initial password must be at least 15 characters long.";
     }
     if (!formData.specialization.trim()) errs.specialization = "Specialization is required.";
 
@@ -407,7 +408,7 @@ export default function ReceptionistDoctors() {
                     required
                     value={formData.password}
                     onChange={(e) => handleInputChange("password", e.target.value)}
-                    placeholder="Minimum 8 characters"
+                    placeholder="Minimum 15 characters"
                     className={`w-full px-3 py-2 text-xs sm:text-sm rounded-xl border bg-background text-foreground focus:outline-hidden ${
                       fieldErrors.password ? "border-destructive ring-1 ring-destructive" : "border-border focus:border-primary"
                     }`}

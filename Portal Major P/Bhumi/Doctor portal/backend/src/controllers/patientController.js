@@ -17,6 +17,7 @@ const db = require("../config/db");
 const PDFDocument = require("pdfkit");
 const { sanitizePatientContext, forwardToFastAPICDS } = require("../services/cdsBridgeService");
 const { generatePrescriptionPdfStream } = require("../services/prescriptionPdfService");
+const { patientNotes } = require("../utils/overrideNotes");
 const { validateClinicHours, checkAppointmentConflict } = require("../utils/appointmentValidation");
 const { generateConsultationToken, checkConsultationJoinWindow } = require("../services/consultationService");
 
@@ -228,7 +229,7 @@ const getPatientPrescriptions = async (req, res) => {
                     prescription_id: row.prescription_id,
                     prescription_date: row.prescription_date,
                     diagnosis: row.diagnosis,
-                    notes: row.notes,
+                    notes: patientNotes(row.notes),
                     doctor_name: row.doctor_name,
                     specialization: row.specialization,
                     medicines: []
@@ -943,6 +944,7 @@ const generatePatientPrescriptionPDF = async (req, res) => {
                 p.doctor_id,
                 p.diagnosis,
                 p.notes,
+                p.safety_override_reason,
                 p.prescription_date,
                 u.full_name AS patient_name,
                 doc_u.full_name AS doctor_name,

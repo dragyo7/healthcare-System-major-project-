@@ -38,8 +38,8 @@ export default function Activate() {
       return;
     }
 
-    if (password.length < 8) {
-      setError(t("Password must be at least 8 characters long."));
+    if ([...password.trim()].length < 15) {
+      setError(t("Password must be at least 15 characters long. A short phrase of a few words works well."));
       return;
     }
 
@@ -258,7 +258,7 @@ export default function Activate() {
 
               <div>
                 <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                  {t("Create Password")} <span className="text-[10px] text-slate-400 font-normal">({t("Min. 8 characters")})</span>
+                  {t("Create Password")} <span className="text-[10px] text-slate-400 font-normal">({t("Min. 15 characters")})</span>
                 </label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />

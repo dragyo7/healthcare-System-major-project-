@@ -74,30 +74,39 @@ powershell -ExecutionPolicy Bypass -File ./scripts/start_platform.ps1
 
 ## 4. Test Suites Execution
 
-### 4.1 Master Test Suite (16 Automated Suites)
-Runs the complete suite of integration, security, and multi-role end-to-end checks:
+### 4.1 Master Test Suite (21 Automated Suites)
+Runs the complete suite of integration, security, and multi-role end-to-end checks against the test DB, a test
+backend on 5001 and the gateway on 8000 (environment variables in `AGENTS.md` §6):
 ```powershell
 node tests/run_all_tests.js
 ```
-**Expected Outcome**: 16/16 suites passed (exit code 0).
+**Expected Outcome**: 21/21 suites passed (exit code 0). Last run 2026-12-22: 21/21.
 
-Included test suites:
-1. `tests/integration/test_route_authorization_matrix.js`: BOLA/IDOR security matrix.
-2. `scratch/test_activation_and_role_mismatch.js`: Single-use account activation.
-3. `scratch/test_receptionist_endpoints.js`: Front-desk doctor addition.
-4. `scratch/test_phase3_express_bridge.js`: Gateway HTTP communication.
-5. `scratch/test_portal_cds_responsibilities.js`: Mode segregation (`doctor` vs `patient`).
-6. `scratch/test_prescription_ocr_pipeline.js`: Tesseract OCR & clinician review invariant.
-7. `scratch/test_patient_and_discharge.js`: Patient discharge care & queries.
-8. `scratch/test_doctor_portal_e2e.js`: Doctor clinical workflow & safety screening.
-9. `scratch/test_full_system_multi_role_e2e.js`: Synthetic journey across all 3 roles.
-10. `tests/test_adversarial_gateway_e2e.js`: Prompt injection, emergency triage, tampering.
-11. `scratch/test_supabase_security_and_deployment.js`: Deployment security invariants.
-12. `scratch/test_auth_and_tampering_security.js`: JWT tampering & role elevation.
-13. `tests/integration/test_concurrent_prescription_idempotency.js`: Duplicate submission locks.
-14. `tests/integration/test_pdf_ownership_and_lock_failure.js`: PDF download authorization.
-15. `tests/test_jwt_security_configuration.js`: Fail-closed JWT production startup.
-16. `tests/test_destructive_guard_rejection.js`: Destructive test containment invariants.
+Included test suites (in runner order):
+1. `tests/integration/test_route_authorization_matrix.js`: Route Authorization & BOLA Matrix.
+2. `scratch/test_activation_and_role_mismatch.js`: Account Activation & RBAC Isolation.
+3. `scratch/test_receptionist_endpoints.js`: Receptionist Administrative Workflow.
+4. `scratch/test_phase3_express_bridge.js`: Express-to-FastAPI Gateway Bridge.
+5. `scratch/test_portal_cds_responsibilities.js`: Portal CDS Role Boundaries.
+6. `scratch/test_prescription_ocr_pipeline.js`: Prescription OCR Pipeline & Review.
+7. `scratch/test_patient_and_discharge.js`: Patient Self-Service & Discharge Care.
+8. `scratch/test_doctor_portal_e2e.js`: Doctor Portal Clinical E2E.
+9. `scratch/test_full_system_multi_role_e2e.js`: Full-System Multi-Role Synthetic Journey.
+10. `tests/test_adversarial_gateway_e2e.js`: Adversarial Gateway & Security Invariants.
+11. `scratch/test_supabase_security_and_deployment.js`: Supabase Auth & Deployment Security.
+12. `scratch/test_auth_and_tampering_security.js`: Authentication & Role Tampering Security.
+13. `tests/integration/test_concurrent_prescription_idempotency.js`: Concurrent Prescription Idempotency & Locking.
+14. `tests/integration/test_staff_approval_queue.js`: Staff Approval Queue.
+15. `tests/integration/test_doctor_schedule_hours.js`: Doctor Schedule Clinic Hours.
+16. `tests/integration/test_password_policy_and_lockout.js`: Password Policy & Account Lockout.
+17. `tests/integration/test_doctor_safety_and_alternatives_e2e.js`: Doctor Safety, Alternatives, Override Privacy & OCR.
+18. `tests/integration/test_pdf_ownership_and_lock_failure.js`: Prescription PDF Ownership & Lock Failure.
+19. `tests/test_jwt_security_configuration.js`: JWT Security & Fail-Closed Configuration.
+20. `tests/test_destructive_guard_rejection.js`: Destructive Test Guard Rejection & Safety Invariants.
+21. `scratch/test_knowledge_management.js`: Knowledge Management Permissions & Workflow.
+
+CI (`.github/workflows/tests.yml`, job `integration`) runs the 8 of these that need MySQL but not the gateway,
+from an empty database, via `scripts/ci_integration.sh`. Test files outside the runner: `docs/testing/ORPHAN_TESTS.md`.
 
 ---
 

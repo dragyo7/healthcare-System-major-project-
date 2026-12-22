@@ -57,6 +57,16 @@ async function verifySchemaPreflight() {
             }
         }
 
+        if (existingTables.has("prescriptions")) {
+            const [rxCols] = await db.query(
+                "SELECT column_name FROM information_schema.columns WHERE table_schema = ? AND table_name = 'prescriptions' AND column_name = 'safety_override_reason'",
+                [curDb]
+            );
+            if (rxCols.length === 0) {
+                missing.push("Column 'prescriptions.safety_override_reason' (migration 015)");
+            }
+        }
+
         if (missing.length > 0) {
             console.error("\n==========================================================================");
             console.error("  FATAL STARTUP REFUSAL: INCOMPATIBLE DATABASE SCHEMA");

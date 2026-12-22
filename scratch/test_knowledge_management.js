@@ -38,7 +38,7 @@ const PAGE = `<!DOCTYPE html><html><head><meta property="og:title" content="${NA
 <h2>Treatment</h2><p>${NAME} fever is treated with rest and fluids under medical supervision.</p></main></body></html>`;
 
 const staff = async (kind, name) => {
-    const email = `${name}.${stamp}@example.test`, password = "KnowTest#2026";
+    const email = `${name}.${stamp}@example.test`, password = "KnowTest#2026-phrase";
     const body = { full_name: `${name} ${stamp}`, email, password, terms_accepted: true };
     const s = await call("POST", `/auth/${kind}/signup`, { body });
     const userId = (s.data[kind] || s.data.user || s.data.doctor || {}).user_id;
@@ -57,10 +57,10 @@ const grant = (user_id, permission, extra = {}) => call("POST", "/knowledge/gran
     const reviewer = await staff("doctor", "kmreviewer");
     const pharmacist = await staff("pharmacist", "kmpharm");
     const publisher = await staff("doctor", "kmpublisher");
-    const pendingPharm = await call("POST", "/auth/pharmacist/signup", { body: { full_name: "Pending Pharm", email: `pend.${stamp}@example.test`, password: "KnowTest#2026", terms_accepted: true } });
+    const pendingPharm = await call("POST", "/auth/pharmacist/signup", { body: { full_name: "Pending Pharm", email: `pend.${stamp}@example.test`, password: "KnowTest#2026-phrase", terms_accepted: true } });
     expect("pharmacist signup gives no token", { status: pendingPharm.data.token === null ? 201 : 500, data: pendingPharm.data }, 201);
-    expect("pending pharmacist cannot log in", await call("POST", "/auth/pharmacist/login", { body: { email: `pend.${stamp}@example.test`, password: "KnowTest#2026" } }), 403);
-    const patient = await call("POST", "/auth/patient/signup", { body: { full_name: "KM Patient", email: `kmpat.${stamp}@example.test`, password: "KnowTest#2026", confirm_password: "KnowTest#2026", terms_accepted: true } });
+    expect("pending pharmacist cannot log in", await call("POST", "/auth/pharmacist/login", { body: { email: `pend.${stamp}@example.test`, password: "KnowTest#2026-phrase" } }), 403);
+    const patient = await call("POST", "/auth/patient/signup", { body: { full_name: "KM Patient", email: `kmpat.${stamp}@example.test`, password: "KnowTest#2026-phrase", confirm_password: "KnowTest#2026", terms_accepted: true } });
 
     // Access without grants, and from accounts that may not have any
     expect("no token -> 401", await call("GET", "/knowledge/me"), 401);

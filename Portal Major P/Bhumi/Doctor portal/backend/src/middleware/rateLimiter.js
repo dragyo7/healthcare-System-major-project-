@@ -22,7 +22,9 @@ const createRateLimiter = ({ windowMs = 60 * 1000, max = 60, message = "Too many
             return next();
         }
 
-        const ip = req.ip || req.headers["x-forwarded-for"] || req.socket.remoteAddress || "127.0.0.1";
+        // After authentication count per user, so staff behind one hospital network address do not share a limit
+        const ip = (req.user && req.user.user_id && `user:${req.user.user_id}`) ||
+            req.ip || req.headers["x-forwarded-for"] || req.socket.remoteAddress || "127.0.0.1";
         const now = Date.now();
 
         let record = hits.get(ip);
@@ -55,7 +57,65 @@ const authRateLimiter = createRateLimiter({
     message: "Too many authentication requests from this IP. Please try again after 60 seconds."
 });
 
+/**
+ * Per-account sign-in lockout (DEC-097): after LOCKOUT_FAILURES failed sign-ins for one email within
+ * LOCKOUT_WINDOW_MS, that account's sign-in is refused for LOCKOUT_WINDOW_MS. A success clears the count.
+ * Wraps the login handler without changing it: it reads the response status when the response finishes.
+ * Unlike the IP limiter it also runs under NODE_ENV=test, so the integration test can exercise it.
+ * ponytail: in-memory and per process; move to a DB table (users.failed_logins, locked_until) for several servers.
+ */
+const LOCKOUT_FAILURES = 10;
+const LOCKOUT_WINDOW_MS = 15 * 60 * 1000;
+const loginFailures = new Map();
+
+const loginLockout = (req, res, next) => {
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    if (!email) return next();
+    const key = `${req.path}|${email}`;
+    const now = Date.now();
+    const record = loginFailures.get(key);
+    if (record && now - record.first > LOCKOUT_WINDOW_MS && !record.lockedUntil) loginFailures.delete(key);
+    const current = loginFailures.get(key);
+    if (current && current.lockedUntil && now < current.lockedUntil) {
+        const retry = Math.ceil((current.lockedUntil - now) / 1000);
+        res.setHeader("Retry-After", retry);
+        return res.status(429).json({
+            message: `Too many failed sign-in attempts for this account. Try again in ${Math.ceil(retry / 60)} minutes.`,
+            error: "ACCOUNT_TEMPORARILY_LOCKED",
+            retry_after_seconds: retry
+        });
+    }
+    if (current && current.lockedUntil) loginFailures.delete(key);  // lock expired
+    res.on("finish", () => {
+        if (res.statusCode === 200) {
+            loginFailures.delete(key);
+        } else if (res.statusCode === 401) {
+            const r = loginFailures.get(key) || { count: 0, first: Date.now() };
+            r.count += 1;
+            if (r.count >= LOCKOUT_FAILURES) r.lockedUntil = Date.now() + LOCKOUT_WINDOW_MS;
+            loginFailures.set(key, r);
+        }
+    });
+    next();
+};
+
+// Expensive or abusable clinical routes: CDS questions (model inference) and file uploads (OCR)
+const cdsRateLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    max: 30,
+    message: "Too many clinical assistant requests. Please wait a minute and try again."
+});
+const uploadRateLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    max: 10,
+    message: "Too many uploads. Please wait a minute and try again."
+});
+
 module.exports = {
     createRateLimiter,
-    authRateLimiter
+    authRateLimiter,
+    loginLockout,
+    LOCKOUT_FAILURES,
+    cdsRateLimiter,
+    uploadRateLimiter
 };

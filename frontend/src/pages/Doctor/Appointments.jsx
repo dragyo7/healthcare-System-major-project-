@@ -509,6 +509,11 @@ export default function DoctorAppointments() {
                       </td>
                       <td className="py-4 px-6 text-slate-900 dark:text-white font-medium">
                         {slot.activity_type}
+                        {!slot.available && (
+                          <span className="block text-[10px] font-semibold text-amber-600 dark:text-amber-400" title="Outside clinic hours (Mon–Sat 09:00–17:00)">
+                            Outside clinic hours
+                          </span>
+                        )}
                       </td>
                       <td className="py-4 px-6 text-slate-500">
                         {slot.location || "Hospital OPD"}

@@ -1,5 +1,6 @@
 const express = require("express");
 const { authenticatePatient } = require("../middleware/authMiddleware");
+const { cdsRateLimiter } = require("../middleware/rateLimiter");
 const {
     getPatientProfile,
     getPatientDashboard,
@@ -40,6 +41,6 @@ router.post("/appointments/:id/consultation/token", authenticatePatient, getPati
  * POST /api/patient/cds
  * Restricted Patient Mode Clinical Decision Support / Health Assistant.
  */
-router.post("/cds", authenticatePatient, evaluatePatientCDS);
+router.post("/cds", authenticatePatient, cdsRateLimiter, evaluatePatientCDS);
 
 module.exports = router;

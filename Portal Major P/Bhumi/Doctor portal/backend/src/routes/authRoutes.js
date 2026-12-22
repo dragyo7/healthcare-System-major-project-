@@ -22,22 +22,22 @@ const {
     unlinkSupabaseGoogle
 } = require("../controllers/authController");
 const { authenticatePatient } = require("../middleware/authMiddleware");
-const { authRateLimiter } = require("../middleware/rateLimiter");
+const { authRateLimiter, loginLockout } = require("../middleware/rateLimiter");
 
 const router = express.Router();
 
 router.use(authRateLimiter);
 
-router.post("/doctor/login", doctorLogin);
+router.post("/doctor/login", loginLockout, doctorLogin);
 router.post("/doctor/signup", doctorSignup);
-router.post("/patient/login", patientLogin);
+router.post("/patient/login", loginLockout, patientLogin);
 router.post("/patient/activate", patientActivate);
 router.post("/patient/activate-google", patientActivateGoogle);
 router.post("/patient/signup", patientSignup);
-router.post("/receptionist/login", receptionistLogin);
+router.post("/receptionist/login", loginLockout, receptionistLogin);
 router.post("/receptionist/signup", receptionistSignup);
 router.post("/receptionist/provision", provisionReceptionist);
-router.post("/pharmacist/login", pharmacistLogin);
+router.post("/pharmacist/login", loginLockout, pharmacistLogin);
 router.post("/pharmacist/signup", pharmacistSignup);
 router.patch("/staff/:userId/approval", updateStaffApprovalStatus);
 router.post("/forgot-password", forgotPassword);

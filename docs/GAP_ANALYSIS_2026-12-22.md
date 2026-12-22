@@ -60,3 +60,39 @@ Ordered by risk. "Owner" means it needs your decision, credentials or people, no
 - Android was tested on one emulator image (Pixel 8, Android 15), not on physical devices.
 - The frozen RAG benchmark was not re-run (no RAG code changed).
 - `pip-audit` reads public advisory databases; the installed-environment audit covered the project's 80 listed packages only.
+
+## 5. Status after DEC-096 to DEC-100 (same day)
+
+Final verification (§1 above records the morning run): `node tests/run_all_tests.js` 21/21; Python suites 388 passed, 2 skipped on the pinned `requirements.txt`; GitHub CI (`unit`, `integration`, Vercel) all green at `61d0119`.
+
+| # | Gap | Status |
+|---|---|---|
+| §2.1–2 | Unsourced 98.4% / 12.59 ms | **Replaced by measurements**: screening latency (DEC-098), retrieval and answer/abstain (DEC-099). |
+| 1 | Clinical validation | **Open, owner.** Unchanged: the pharmacist sheet is not returned. |
+| 2 | Retrieval quality | **Measured, developer-written set** (DEC-099/100): frozen index R@3 0.967 reranked; label path 39/39 answered, 10/10 abstained, 34/39 from the asked section. A clinician-written or reviewed set is still needed for the paper. |
+| 3 | Regulatory status | **Open, owner.** |
+| 4 | Migration 014 (now also 015) on `rag_healthcare` | **Open, owner.** The backend refuses to start on a DB without 015 (preflight). |
+| 5 | HTTPS host, release key | **Open, owner.** |
+| 6 | `requirements.txt` | **Fixed (DEC-100)**: frozen from the tested environment, patched; only torch 2.6.0 still has advisories (owner's choice); frozen retrieval identical before/after. |
+| 7 | Translations | **Open, owner.** |
+| 8 | Booking hours vs schedules | **Fixed (DEC-096)**: clinic hours win; start < end enforced. |
+| 10 | Override note visible to patients | **Fixed (DEC-096)**: separate column, hidden from patients. |
+| 11 | Security hardening | **Mostly fixed (DEC-097)**: 15-character minimum (NIST SP 800-63B-4), small blocklist, lockout, CDS/upload limits. Open: a full breached-password list, an external penetration test. |
+| 12 | Operations | **Partly fixed (DEC-100)**: encrypted, off-site, restore-verified backups with a scheduler script; service logs to rotated files; a truthful `/health`. Open: register the task (owner), uptime alerting, load test, single machine. |
+| 13 | ESLint | Empty catches **reviewed, kept** (best-effort cleanup). The other rules are unchanged. |
+| 14 | Orphan tests | **Listed** in `docs/testing/ORPHAN_TESTS.md` (100 files, 9 stale); not deleted, per the owner's rule. |
+| 15 | CI subset | **Extended (DEC-100)**: `integration` job builds the DB from empty and runs 8 suites; verified locally, GitHub run pending a push. The gateway suites still need the local data. |
+| 16–18 | Indian sources, LiveKit, delivery webhook | **Open, owner.** |
+| 19 | Data checksums | **Fixed (DEC-100)**: `docs/data_checksums_2026-12-22.txt`. |
+
+### Owner checklist (things only you can do)
+
+1. **Pharmacist review**: send `docs/clinical_review/` (8 rules, 73 pairs); a clinician to review `evaluation/datasets/retrieval_gold_v1.json`.
+2. **Translations**: send `docs/translation_review/ui_translation_review.xlsx` to a native speaker per language.
+3. **CDSCO**: write the intended-use statement and check the software classification.
+4. **Primary DB**: back up, then apply migrations 014 and 015 with your credentials (the runner refuses `rag_healthcare`):
+   `python scripts/db_backup.py backup --db rag_healthcare`, then run the two `.sql` files in `migrations/` with the MySQL client.
+5. **Scheduled backups**: the three one-time steps at the top of `scripts/register_backup_task.ps1` (login path, `keygen`, register).
+6. **HTTPS and release key**: deploy behind TLS (`deploy/`), then the `keytool` step in `docs/ANDROID_WEB_INTEGRATION.md`.
+7. **Accounts**: LiveKit; an email/SMS provider for `OUT_OF_BAND_DELIVERY_WEBHOOK_URL`.
+8. **Licensing**: the Indian source decisions in `docs/INDIAN_SOURCE_RESEARCH.md`.

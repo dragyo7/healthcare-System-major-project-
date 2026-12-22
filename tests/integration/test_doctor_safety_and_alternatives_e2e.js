@@ -71,13 +71,13 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     // Create dynamic synthetic test fixtures instead of mutating real patient #1
     const synthEmail = `e2e_synth_${Date.now()}_${Math.floor(Math.random() * 10000)}@synthtest.local`;
     const [userRes] = await db.execute(
-      `INSERT INTO users (role, name, email, password_hash) VALUES ('patient', 'Synthetic E2E Patient', ?, 'synth_hash')`,
+      `INSERT INTO users (role, full_name, email, password) VALUES ('patient', 'Synthetic E2E Patient', ?, 'synth_hash')`,
       [synthEmail]
     );
     synthUserId = userRes.insertId;
 
     const [patRes] = await db.execute(
-      `INSERT INTO patients (user_id, age, gender, allergies) VALUES (?, 45, 'M', 'Penicillin')`,
+      `INSERT INTO patients (user_id, date_of_birth, gender, allergies) VALUES (?, '1980-01-01', 'Male', 'Penicillin')`,
       [synthUserId]
     );
     synthPatientId = patRes.insertId;
@@ -299,15 +299,26 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     const createdId = overriddenSubmitRes.data.prescription_id;
     console.log(`   ✓ Prescription successfully persisted with override: #${createdId}`);
 
-    // Verify notes contain the override audit trail
+    // Override reason is kept for clinicians in its own column, never in patient-visible notes (DEC-096)
     const [persistedRx] = await db.execute(
-      `SELECT notes FROM prescriptions WHERE prescription_id = ?`,
+      `SELECT notes, safety_override_reason FROM prescriptions WHERE prescription_id = ?`,
       [createdId]
     );
-    if (!persistedRx[0].notes.includes(overrideReason)) {
-      throw new Error(`Clinician override reason was not recorded in prescription notes! Notes: "${persistedRx[0].notes}"`);
+    if (!(persistedRx[0].safety_override_reason || "").includes(overrideReason)) {
+      throw new Error(`Override reason not stored in safety_override_reason: "${persistedRx[0].safety_override_reason}"`);
     }
-    console.log(`   ✓ Verified auditable notes trail: "${persistedRx[0].notes}"`);
+    if ((persistedRx[0].notes || "").includes(overrideReason)) {
+      throw new Error(`Override reason leaked into prescription notes: "${persistedRx[0].notes}"`);
+    }
+    const patientRx = await httpRequest({ path: "/api/patient/prescriptions", method: "GET", headers: { Authorization: `Bearer ${patToken}` } });
+    if (patientRx.status !== 200 || patientRx.raw.includes(overrideReason) || patientRx.raw.includes("CLINICIAN OVERRIDE")) {
+      throw new Error(`Patient prescription view must not show the override reason (status ${patientRx.status})`);
+    }
+    const doctorView = await httpRequest({ path: `/api/doctor/patients/${synthPatientId}`, method: "GET", headers: { Authorization: `Bearer ${docToken}` } });
+    if (!doctorView.raw.includes(overrideReason)) {
+      throw new Error(`Doctor patient view should still show the override reason (status ${doctorView.status})`);
+    }
+    console.log("   ✓ Override reason stored for clinicians, hidden from the patient view");
 
     // -------------------------------------------------------------------------
     // SCENARIO 10: Legitimate Dosage Change not blocked by duplicate submission guard

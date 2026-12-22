@@ -21,6 +21,14 @@ Write-Host "       Mode: $Mode | Primary DB is protected and untouched in Demo m
 Write-Host "==========================================================================" -ForegroundColor Cyan
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
+# Service output goes to logs\<service>.log (DEC-100). Over 10 MB at start, the old log becomes <service>.log.1.
+$LogDir = Join-Path $RepoRoot "logs"
+New-Item -ItemType Directory -Force $LogDir | Out-Null
+function Get-LogPipe($Name) {
+    $log = Join-Path $LogDir "$Name.log"
+    if ((Test-Path $log) -and (Get-Item $log).Length -gt 10MB) { Move-Item $log "$log.1" -Force }
+    return " 2>&1 | Add-Content -LiteralPath `"$log`""
+}
 $MysqlPort = 3306
 $FastApiPort = 8000
 $FrontendPort = 5173
@@ -117,7 +125,7 @@ if ($fastApiReady.ready -eq $true -and $fastApiReady.corpus_integrity_verified -
             $pythonPath = (Get-Command python -CommandType Application -ErrorAction Stop).Source
         }
         Write-Host "  -> Launching FastAPI CDS Gateway (rag_module.api:app)..." -ForegroundColor Gray
-        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; & `"$pythonPath`" -m uvicorn rag_module.api:app --host 127.0.0.1 --port $FastApiPort" -WindowStyle Hidden
+        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; `$env:PYTHONUNBUFFERED='1'; & `"$pythonPath`" -m uvicorn rag_module.api:app --host 127.0.0.1 --port $FastApiPort$(Get-LogPipe 'fastapi')" -WindowStyle Hidden
     }
     $ready = $false
     for ($i = 0; $i -lt 45; $i++) {
@@ -143,11 +151,11 @@ if ($expressHealth -and $expressHealth.status -eq "healthy" -and $expressHealth.
     }
     if ($Mode -eq "Demo") {
         Write-Host "  -> Launching isolated test Express EHR Backend on port $ExpressPort..." -ForegroundColor Gray
-        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; `$env:TEST_EXPRESS_PORT='$ExpressPort'; node scripts/start_test_backend.js" -WindowStyle Hidden
+        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$RepoRoot`"; `$env:TEST_EXPRESS_PORT='$ExpressPort'; node scripts/start_test_backend.js$(Get-LogPipe 'express_demo')" -WindowStyle Hidden
     } else {
         $backendDir = Join-Path $RepoRoot "Portal Major P\Bhumi\Doctor portal\backend"
         Write-Host "  -> Launching production Express EHR Backend on port $ExpressPort..." -ForegroundColor Gray
-        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "Remove-Item Env:DB_NAME,Env:DB_USER,Env:DB_PASSWORD,Env:DB_HOST,Env:DB_PORT,Env:PORT,Env:TEST_EXPRESS_PORT,Env:EXPRESS_PORT,Env:ALLOW_DESTRUCTIVE_DATABASE_TESTS -ErrorAction SilentlyContinue; cd `"$backendDir`"; node server.js" -WindowStyle Minimized
+        Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "Remove-Item Env:DB_NAME,Env:DB_USER,Env:DB_PASSWORD,Env:DB_HOST,Env:DB_PORT,Env:PORT,Env:TEST_EXPRESS_PORT,Env:EXPRESS_PORT,Env:ALLOW_DESTRUCTIVE_DATABASE_TESTS -ErrorAction SilentlyContinue; cd `"$backendDir`"; node server.js$(Get-LogPipe 'express')" -WindowStyle Minimized
     }
     $ready = $false
     for ($i = 0; $i -lt 12; $i++) {
@@ -170,7 +178,7 @@ if (Test-PortOpen $FrontendPort) {
     $frontendDir = Join-Path $RepoRoot "frontend"
     Write-Host "  -> Launching Vite Dev Server for Unified Frontend..." -ForegroundColor Gray
     $frontendApi = "http://127.0.0.1:$ExpressPort"
-    Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$frontendDir`"; `$env:VITE_API_BASE_URL='$frontendApi'; `$env:VITE_API_URL='$frontendApi'; npm.cmd run dev -- --host 127.0.0.1 --port $FrontendPort --strictPort" -WindowStyle Hidden
+    Start-Process -FilePath "powershell.exe" -ArgumentList "-NoExit", "-Command", "cd `"$frontendDir`"; `$env:VITE_API_BASE_URL='$frontendApi'; `$env:VITE_API_URL='$frontendApi'; npm.cmd run dev -- --host 127.0.0.1 --port $FrontendPort --strictPort$(Get-LogPipe 'frontend')" -WindowStyle Hidden
     $ready = $false
     for ($i = 0; $i -lt 10; $i++) {
         Start-Sleep -Seconds 1

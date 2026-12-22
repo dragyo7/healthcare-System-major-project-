@@ -7,6 +7,7 @@
  */
 
 const PDFDocument = require("pdfkit");
+const { patientNotes, hasLegacyOverride } = require("../utils/overrideNotes");
 
 function generatePrescriptionPdfStream({
     prescription,
@@ -123,7 +124,8 @@ function generatePrescriptionPdfStream({
 
     // 6. Clinical Directives & Doctor Notes Box
     y += 12;
-    const notes = prescription?.notes || "Take all medications exactly as prescribed. Complete full course.";
+    // The PDF is handed to the patient: never print the override justification (DEC-096)
+    const notes = patientNotes(prescription?.notes) || "Take all medications exactly as prescribed. Complete full course.";
     doc.rect(40, y, 515, 52).fill(bgLight);
     doc.rect(40, y, 515, 52).stroke("#cbd5e1");
     doc.fillColor("#334155").fontSize(8).font("Helvetica-Bold").text("CLINICAL DIRECTIVES & SPECIAL PRECAUTIONS", 55, y + 8);
@@ -132,8 +134,7 @@ function generatePrescriptionPdfStream({
 
     // 7. Security & Safety Verification Badge (truthful status derived from saved override data)
     y += 62;
-    const notesText = prescription?.notes || "";
-    const hasOverride = notesText.includes("[CLINICIAN OVERRIDE") || notesText.includes("[EMERGENCY CLINICIAN OVERRIDE") || Boolean(prescription?.safety_override_reason);
+    const hasOverride = hasLegacyOverride(prescription?.notes) || Boolean(prescription?.safety_override_reason);
 
     const badgeBg = hasOverride ? "#fffbeb" : lightEmeraldBg;
     const badgeBorder = hasOverride ? "#f59e0b" : "#10b981";

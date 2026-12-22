@@ -53,14 +53,14 @@ See DEC-087 for the full list, the cause of each, and the before/after evidence.
 | Area | State | Gap |
 |---|---|---|
 | Error handling | JSON 404 for unknown `/api` routes. 5xx responses no longer return internal messages. | Some controllers still build their own 500 bodies (generic text; checked by grep). |
-| Logging | One JSON line per API request: method, path (no query string), status, ms, role. No patient data. | Console only: no rotation, no central store, no alerting. |
-| Monitoring | `/health` on the gateway and backend. | No uptime checks or metrics. The reranker shows `fallback_pass_through` until the first query (lazy load). |
-| Backup and restore | `scripts/db_backup.py backup` / `verify`. Test DB: 18 tables and 464 rows restored with identical counts on a throwaway server (≈10 s). A tampered dump is refused. | No schedule, no off-site copy, no encryption at rest. |
+| Logging | One JSON line per API request: method, path (no query string), status, ms, role. No patient data. | Since DEC-100: `start_platform.ps1` writes each service to `logs/<service>.log`, rotated at 10 MB on start. Still no central store or alerting. |
+| Monitoring | `/health` on the gateway and backend. | Since DEC-100 the backend `/health` actually probes the gateway (`healthy` / `degraded` / `unhealthy`). Still no uptime checks or metrics. The reranker shows `fallback_pass_through` until the first query (lazy load). |
+| Backup and restore | `scripts/db_backup.py backup` / `verify`. Test DB: 18 tables and 464 rows restored with identical counts on a throwaway server (≈10 s). A tampered dump is refused. | Since DEC-100: encrypted (`--key-file`), off-site copy (`--copy-to`), retention (`--keep`), daily task script `scripts/register_backup_task.ps1`. Tested on the test DB; **not yet registered on the clinic machine**. |
 | Migrations | Numbered migrations plus rollback scripts exist (`run_migrations.js`, `run_rollback.js`). | Not re-tested in this audit. |
-| Auth and API security | JWT with a production secret guard. Rate limiting on auth routes. CORS restricted in production. Security headers set manually. | Password policy is 8 characters minimum only. Rate limiting covers auth routes only. No account lockout audit. |
-| Privacy | Server-side patient isolation verified (§2). PII is stripped before CDS calls (existing design). | The override justification is merged into the prescription notes the patient sees: a product decision is needed. |
-| Dependencies | `npm audit --omit=dev`: 0 vulnerabilities for frontend and backend. | Dev-only moderate advisory (glob/minimatch under `@capacitor/cli`) needs an upstream release. `pip-audit` was not run (not installed). |
-| CI | Unit tests plus a new frontend build gate. | The full suites need local data and MySQL, so they do not run in CI (`docs/REBUILD_DATA.md`). |
+| Auth and API security | JWT with a production secret guard. Rate limiting on auth routes. CORS restricted in production. Security headers set manually. | Since DEC-097: 15-character minimum (NIST SP 800-63B-4) with a small blocklist, lockout after 10 failed logins, CDS and upload rate limits. Still no full breached-password list and no external penetration test. |
+| Privacy | Server-side patient isolation verified (§2). PII is stripped before CDS calls (existing design). | Since DEC-096: stored in `prescriptions.safety_override_reason` and hidden from patients (needs migration 015 on the primary DB). |
+| Dependencies | `npm audit --omit=dev`: 0 vulnerabilities for frontend and backend. | Dev-only moderate advisory (glob/minimatch under `@capacitor/cli`) needs an upstream release. Since DEC-100 `requirements.txt` is pinned to the tested, patched versions; `pip-audit` lists only torch 2.6.0 (kept by the owner). |
+| CI | Unit tests plus a new frontend build gate. | Since DEC-100 an `integration` job builds the DB from empty and runs 8 MySQL-only suites. Suites that need the gateway, corpus or models still run locally only (`docs/REBUILD_DATA.md`). |
 | Performance (one machine, sequential) | Patient dashboard p50 6 ms, p95 8 ms (n=30). Patient assistant p50 94 ms, max 266 ms (n=8, label-quote path). | No load test or concurrency test. Questions that reach the generator are slower and were not timed here. |
 | Memory | Gateway 886 MB, MySQL 331 MB, Express 87 MB (working set). | — |
 | Deployment | `npm start` / `scripts/start_platform.ps1` start everything on one Windows machine. | No container or service install. The frontend API URL is fixed at build time (no fallback, DEC-002). |
@@ -113,8 +113,8 @@ Local medicine names (`scripts/corpus_drug_names.txt`) are read at start-up and 
 1. **No clinical validation.** Interaction rules, severity and advice are marked "not clinician reviewed". The pharmacist review sheet (`docs/clinical_review/`) has not been returned.
 2. **US label corpus.** Indian-only medicines are refused. Indian sources need licensing decisions (`docs/INDIAN_SOURCE_RESEARCH.md`): NFI needs written IPC permission.
 3. **No administrator interface** for knowledge (§5) or for user and account management beyond the current screens.
-4. **Operations:** no scheduled or off-site backups, no central logs or alerting, no load test, one machine.
-5. **Security review:** no external penetration test; password policy minimal; rate limiting on auth only.
+4. **Operations:** backups are encrypted, off-site and scriptable (DEC-100) but not yet scheduled on the clinic machine; no central logs or alerting, no load test, one machine.
+5. **Security review:** no external penetration test. Password policy, lockout and CDS/upload rate limits were added in DEC-097.
 6. **Regulatory:** software that supports clinical decisions may count as a medical device in India (CDSCO) and elsewhere. Not assessed.
 
 ## 8. Application-wide verification, second pass (2026-12-21, DEC-088)
