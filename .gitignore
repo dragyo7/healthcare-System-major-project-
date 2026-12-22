@@ -107,3 +107,7 @@ logs/
 # Written by scripts/ci_integration.sh
 ci_backend.log
 ci_suite.log
+
+# Large local files: unused corpus (DEC-072) and a test image made by scratch/generate_ocr_synthetic_assets.py
+data/corpus_real_dailymed/
+scratch/ocr_test_assets/oversized_prescription.png

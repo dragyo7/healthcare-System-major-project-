@@ -1,5 +1,20 @@
 # DATA MODEL SPECIFICATION — APPLICATION DATABASE
 
+> **Correction (2026-12-22).** Sections 1 to 3 describe the original 10-table dump and are kept as history. The source of truth is now `migrations/000`–`015`. With all 16 applied there are **22 tables** (counted on `rag_healthcare_test`); the primary `rag_healthcare` is recorded at `013` (18 tables).
+>
+> | Added since the dump | Migration |
+> | :--- | :--- |
+> | `discharges` | 002 |
+> | `prescription_ocr_jobs` | 003 (`confirmed_by_doctor_id`: 009) |
+> | `account_activations` | 004 |
+> | `prescription_idempotency_keys` | 005 |
+> | `password_resets` | 010 |
+> | `supabase_identity_links`, `supabase_identity_audit_log` | 013 |
+> | `knowledge_permission_grants`, `knowledge_proposals`, `knowledge_versions`, `knowledge_audit_log` | 014 |
+> | `schema_migrations` | the migration runner |
+>
+> Changed: `users.role` is `doctor`, `patient`, `receptionist` or `pharmacist`; `users` also has consent, staff-approval and account-status columns; `appointments` has seven statuses plus consultation columns; `prescriptions` has `safety_override_reason` (015).
+
 **Database Engine**: MySQL 8.0 (InnoDB)  
 **Database Name**: `rag_healthcare`  
 **Character Set / Collation**: `utf8mb4` / `utf8mb4_0900_ai_ci`  

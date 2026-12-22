@@ -3,7 +3,7 @@
 > **Status Reference**: Authoritative Living Project Status
 > **Repository**: `dragyo7/healthcare-System-major-project-`
 > **Current Branch**: `main`
-> **Snapshot Timing**: 2026-12-02 (Primary `rag_healthcare:5000` migrated `000`–`013` & seeded with Synthea FHIR R4 cohort; isolated `rag_healthcare_test:5001` cleanly reset; CDS DDI isolation + missed-dose fail-closed gate + Saved History + OCR E2E fixes applied)
+> **Snapshot Timing**: header and §1 to §2 history from 2026-12-02; latest check 2026-12-22, below. (2026-12-02: Primary `rag_healthcare:5000` migrated `000`–`013` & seeded with Synthea FHIR R4 cohort; isolated `rag_healthcare_test:5001` cleanly reset; CDS DDI isolation + missed-dose fail-closed gate + Saved History + OCR E2E fixes applied)
 > **Active Services Status**: Runtime configured for MySQL (`3306`, `rag_healthcare`), FastAPI (`8000`), Express (`5000` default / `5001` isolated test), and Vite (`5173`).
 > **Frozen RAG Implementation Baseline**: Commit `497a547` (V2.10 Hard-Frozen, 2,204 chunks, 193 pass, 2 skip, 0 fail). Default system routing is 100% hard-frozen baseline.
 > **Candidate Bundle Target**: Opt-in candidate bundle `candidate-v2.12.4-batch2-amox-suspension-548` (548 chunks) activated strictly via `x-cds-corpus-target: candidate`.
@@ -14,6 +14,8 @@
 > **Latest audit (2026-12-21, DEC-087)**: browser test of all three roles on the production build against the test DB, and an operational readiness audit: `docs/HOSPITAL_READINESS_AUDIT.md`. Nine defects fixed. Not clinical validation; the blockers to hospital use are listed there.
 
 > **Latest merge (2026-12-22)**: PR #3 (DEC-096 to DEC-100) merged into `main` as `a439e5c`. GitHub CI on `main` passed (`unit`, `integration`). Verified before merge: `node tests/run_all_tests.js` 21/21; Python suites 388 passed, 2 skipped on the pinned `requirements.txt`. **Primary `rag_healthcare` is unchanged: migrations 014 and 015 are NOT applied** (the backend refuses to start on it until 015 is). Not clinical validation; human-action blockers in `docs/GAP_ANALYSIS_2026-12-22.md` §6.
+
+> **Latest check (2026-12-22, `main` at `5479079` plus uncommitted doc and test fixes)**: Python 388 passed, 2 skipped (RAG 193, CDS 151, multilingual 44); knowledge ingestion 14 passed; all 21 Node suites passed (20 in one run; the knowledge suite, 81 checks, on a re-run with the data folder that matches the test DB); prescription save safety 11 passed after its stale assertion was updated for DEC-096; frontend builds; corpus check passed (40,368 passages). Not re-run: browser, Android, answer benchmarks. The older per-suite counts in §2 are history.
 
 ---
 
@@ -26,7 +28,7 @@
 | **FastAPI CDS Gateway (Port 8000)** | Complete | **Verified** | Centralized clinical orchestrator (`POST /cds/evaluate`, `POST /cds/screen-prescription`). Stripped of PII. Discharge care directive grounding & doctor dossier integration verified. |
 | **Prescription PDF Generation** | Complete | **Verified** | Generates real, styled outpatient prescription PDFs with St. Mary Hospital header, prescriber credentials, medication tables, and CDSS attestation stamp (%PDF- byte validated). |
 | **Post-Discharge Care Grounding** | Complete | **Verified** | Ordinary recovery questions and paraphrases use the authenticated patient's saved discharge plan first. Missing plans abstain with zero citations; browser verified for one patient with and one without a plan. |
-| **MySQL Database (Port 3306)** | Complete | **Verified** | 18 tables after 14 forward migrations (`000` to `013`, each with a rollback; counted on `rag_healthcare_test`, 2026-12-21). Relational EHR data strictly separated from vector storage. Primary DB `rag_healthcare` preserved 100% untouched. |
+| **MySQL Database (Port 3306)** | Complete | **Verified** | 22 tables after 16 forward migrations (`000` to `015`; counted on `rag_healthcare_test`, 2026-12-22). Primary is at `013`, 18 tables. Relational EHR data strictly separated from vector storage. Primary DB `rag_healthcare` preserved 100% untouched. |
 | **Label-Quote Knowledge Base** | Complete | **Verified** | `data/corpus_real`: 40,368 verbatim passages (711 FDA labels, 1,014 MedlinePlus topics, 5 CDC clinical pages). Build check verifies every passage against its source file. Clinics add names, medicines and source pages without code changes (`docs/CLINIC_KNOWLEDGE_GUIDE.md`, DEC-086). NLEM 2022 coverage 294/365. |
 | **Frozen Medical RAG v2.10** | Hard Frozen | **Verified** | 2,204 DailyMed chunks in FAISS. Hybrid BM25+Dense retrieval, Cross-Encoder rerank, TinyLlama-1.1B, and fail-closed grounding verifier. |
 | **Deterministic Medication Safety** | Complete | **Verified** | Evaluates 8 interaction rules quoted from DailyMed labels (quote verified against the label; **not clinician reviewed**) and allergy classes. In-process p95 ≤ 8.3 ms (2026-12-22). The SIDER side-effect file is empty and unused. Passes its own deterministic safety suite. |

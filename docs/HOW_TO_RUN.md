@@ -101,7 +101,7 @@ FASTAPI_URL=http://127.0.0.1:8000
 ```
 
 > [!IMPORTANT]
-> **Migration & Cleanup Safety**: Schema migrations `000`–`013` live in `migrations/`. Never run destructive `*_rollback.sql` scripts or `scripts/run_migrations.js` / `scratch/cleanup_transient_test_records.js` without first taking a `mysqldump` backup. Launchers: `npm start` runs `scripts/start_platform.ps1` (default `-Mode Production` on port `5000` / `rag_healthcare`; pass `-Mode Demo` for isolated `5001` / `rag_healthcare_test`).
+> **Migration & Cleanup Safety**: Schema migrations `000`–`015` live in `migrations/`. Never run destructive `*_rollback.sql` scripts or `scripts/run_migrations.js` / `scratch/cleanup_transient_test_records.js` without first taking a `mysqldump` backup. Launchers: `npm start` runs `scripts/start_platform.ps1` (default `-Mode Production` on port `5000` / `rag_healthcare`; pass `-Mode Demo` for isolated `5001` / `rag_healthcare_test`).
 
 ### Python RAG & CDS Backend Environment
 Set in your PowerShell session or `.env` file at root:

@@ -181,15 +181,15 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
 
 ## 8. Verified Test Baseline
 
-Last full run: 2026-12-21, branch `real-dailymed-corpus`, MySQL `rag_healthcare_test`.
+Last run: 2026-12-22, `main`, MySQL `rag_healthcare_test`. The two "Answer facts" rows are from 2026-12-21 and were not re-run.
 
 | Test Suite | Command | Result |
 | :--- | :--- | :--- |
 | RAG regression | `python -m pytest rag_module/tests/ -q` | 193 passed, 2 skipped |
-| CDS gateway | `python -m pytest cds_module/ -q` | 136 passed |
-| Multilingual | `python -m pytest multilingual_module/ -q` | 41 passed |
+| CDS gateway | `python -m pytest cds_module/ -q` | 151 passed |
+| Multilingual | `python -m pytest multilingual_module/ -q` | 44 passed |
 | Knowledge ingestion | `python -m pytest tests/test_clinical_knowledge_ingestion.py -q` | 14 passed |
-| Node integration (16 suites, listed in `tests/run_all_tests.js`) | `node tests/run_all_tests.js` (env in `AGENTS.md` section 6) | 16/16 suites passed |
+| Node integration (21 suites, listed in `tests/run_all_tests.js`) | `node tests/run_all_tests.js` (env in `AGENTS.md` section 6) | 21/21 suites passed |
 | Prescription save safety | `node tests/test_prescription_save_safety.js` | 11 passed, 0 failed |
 | Rate limiter | `node tests/unit/test_rate_limiter.js` | pass |
 | Frontend build | `cd frontend; npm run build` | builds (one web app since DEC-081) |
@@ -253,7 +253,7 @@ The Node suites print pass or fail per suite; their per-assertion counts were no
 * **Android Mobile Client (Capacitor)**: `com.abhyudaya.medai` on Pixel 8 (`emulator-5554`, Android 15 API 35)
 * **Express API Gateway**: `http://localhost:5000`
 * **FastAPI CDS Gateway**: `http://127.0.0.1:8000`
-* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`; migrations `000`–`013`, 18 tables)
+* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`; migrations `000`–`013` applied, 18 tables; `014` and `015` still to be applied by the owner)
 
 ---
 

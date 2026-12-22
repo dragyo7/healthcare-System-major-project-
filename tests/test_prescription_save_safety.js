@@ -17,7 +17,7 @@ const execute = async (sql, args = []) => {
   if (sql.includes("GET_LOCK")) return [[{ acquired: 1 }]];
   if (sql.includes("SELECT allergies")) return [[{ allergies: patient.allergies }]];
   if (sql.includes("MAX(pr.prescription_date)")) return [patient.active.map((medicine_name) => ({ medicine_name }))];
-  if (sql.includes("INSERT INTO prescriptions")) { saved = { notes: args[3] }; return [{ insertId: 1 }]; }
+  if (sql.includes("INSERT INTO prescriptions")) { saved = { notes: args[3], reason: args[4] }; return [{ insertId: 1 }]; }
   if (/^\s*INSERT|RELEASE_LOCK/.test(sql)) return [{ affectedRows: 1 }];
   if (sql.includes("FROM prescriptions") || sql.includes("medical_history")) return [[]];
   throw new Error(`Unexpected SQL: ${sql}`);
@@ -59,7 +59,8 @@ const tests = {
     assert.deepStrictEqual([r.status, r.data.rule_id, r.data.safety_override_required, saved], [422, "ALLERGY_REVIEW_RULE", true, null]);
     const again = await save("Amoxicillin", { allergies: "Penicilin" }, "Confirmed: no penicillin allergy");
     assert.strictEqual(again.status, 201);
-    assert.ok(saved.notes.includes("Confirmed: no penicillin allergy"));
+    assert.ok(saved.reason.includes("Confirmed: no penicillin allergy"));
+    assert.ok(!String(saved.notes).includes("Confirmed"), "the reason must stay out of the notes patients can read (DEC-096)");
   },
   "major interaction is caught under Indian brand names": async () => {
     for (const name of ["Combiflam", "Ecosprin 75", "Aspirin"]) {

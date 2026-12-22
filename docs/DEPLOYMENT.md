@@ -116,7 +116,7 @@ Never commit populated `.env` files, Google Client Secrets, Supabase `service_ro
 
 1. **Provision Isolated Staging MySQL Database & Least-Privilege User**:
    - Execute [deploy/mysql_staging_setup.sql](file:///e:/Major%20Project%20Code/deploy/mysql_staging_setup.sql) with administrative MySQL credentials after substituting strong passwords from your secret store.
-   - Apply schema migrations (`000`–`013`) using the separate migration account:
+   - Apply schema migrations (`000`–`015`) using the separate migration account:
      ```powershell
      $env:ALLOW_STAGING_MIGRATIONS = "true"
      $env:DB_NAME = "rag_healthcare_staging"

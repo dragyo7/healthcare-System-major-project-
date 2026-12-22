@@ -82,6 +82,10 @@ node tests/run_all_tests.js
 ```
 **Expected Outcome**: 21/21 suites passed (exit code 0). Last run 2026-12-22: 21/21.
 
+The knowledge suite needs `KNOWLEDGE_DATA_ROOT` (outside the repo) to be the folder the test DB last published to: its
+files must match the latest row of `knowledge_versions`. A fresh copy of `data/` fails with 409 "changed outside the
+Knowledge module" unless the test DB is fresh too. Never leave it unset: publishing would write to the real `data/`.
+
 Included test suites (in runner order):
 1. `tests/integration/test_route_authorization_matrix.js`: Route Authorization & BOLA Matrix.
 2. `scratch/test_activation_and_role_mismatch.js`: Account Activation & RBAC Isolation.

@@ -37,7 +37,7 @@ This document details the multi-scale performance, memory footprint, and latency
 - **WHY**: Eliminates calibration errors caused by adding unbounded BM25 scores directly to bounded cosine similarities.
 - **INPUT**: Ranked list from dense retrieval (top 20) and ranked list from BM25 (top 20).
 - **OUTPUT**: Unified candidate list of top 10 unique documents ranked by RRF score.
-- **WHERE**: [`rag_module/retrieval/hybrid_search.py`](file:///e:/Major%20Project%20Code/rag_module/retrieval/hybrid_search.py) (`HybridSearcher._reciprocal_rank_fusion`).
+- **WHERE**: [`rag_module/retrieval/hybrid_retriever.py`](file:///e:/Major%20Project%20Code/rag_module/retrieval/hybrid_retriever.py) (`HybridRetriever.search`).
 - **COST**: Compute: $O(K \log K)$ sorting where $K \le 40$. Latency < 0.1ms.
 - **FAILURE**: If one modality fails, RRF gracefully ranks available candidates from the surviving modality.
 - **EXAMPLE**: A chunk ranked #1 in dense ($1/(60+1) = 0.01639$) and #1 in BM25 ($1/(60+1) = 0.01639$) receives composite score $0.03278$.
@@ -49,7 +49,7 @@ This document details the multi-scale performance, memory footprint, and latency
 - **WHY**: Overcomes bi-encoder representation bottleneck by computing full token-to-token cross-attention interactions.
 - **INPUT**: List of `(query_text, chunk_text)` tuples for the top 10 RRF candidates.
 - **OUTPUT**: Cross-encoder logit scores (typically range `[-12.0, +12.0]`).
-- **WHERE**: [`rag_module/retrieval/hybrid_search.py`](file:///e:/Major%20Project%20Code/rag_module/retrieval/hybrid_search.py) (`HybridSearcher._rerank_candidates`).
+- **WHERE**: [`rag_module/reranking/cross_encoder_reranker.py`](file:///e:/Major%20Project%20Code/rag_module/reranking/cross_encoder_reranker.py) (`CrossEncoderReranker.rerank`).
 - **COST**: Compute: 10 forward passes through a 6-layer MiniLM transformer. CPU latency: ~40–70ms total per query.
 - **FAILURE**: If model weights cannot be loaded, pipeline falls back to top RRF candidates with a warning.
 - **EXAMPLE**: For query `"What are the contraindications for Metformin?"`, reranker assigns logit `+6.7963` to Contraindications section and `-1.2932` to generic Precautions.

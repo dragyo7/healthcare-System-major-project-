@@ -62,10 +62,11 @@
     * Maintain compatibility with `Dump20261003 (1).sql`.
     * Do not drop or rename tables (`users`, `patients`, `doctors`, `appointments`, `medical_history`, `prescriptions`, `medical_reports`).
 14. **All Regression Suites Must Remain 100% Green**:
-    * RAG Regression: **190 passed, 2 skipped, 0 failed**
-    * CDS Gateway: **9/9 passed**
+    * RAG Regression: **193 passed, 2 skipped, 0 failed** (2026-12-22)
+    * CDS Gateway: **151 passed** (2026-12-22)
+    * Node integration runner: **21/21 suites** (2026-12-22); it includes the three below, whose counts are older
     * Express Bridge: **7/7 passed**
     * Portal Responsibilities: **25/25 passed**
     * Doctor E2E: **26/26 passed**
-    * Multilingual Suite: **16/16 passed**
+    * Multilingual Suite: **44 passed** (2026-12-22)
     * Frontend Builds: **0 errors**
