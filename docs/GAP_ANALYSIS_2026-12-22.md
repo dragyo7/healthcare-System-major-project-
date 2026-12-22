@@ -96,3 +96,26 @@ Final verification (§1 above records the morning run): `node tests/run_all_test
 6. **HTTPS and release key**: deploy behind TLS (`deploy/`), then the `keytool` step in `docs/ANDROID_WEB_INTEGRATION.md`.
 7. **Accounts**: LiveKit; an email/SMS provider for `OUT_OF_BAND_DELIVERY_WEBHOOK_URL`.
 8. **Licensing**: the Indian source decisions in `docs/INDIAN_SOURCE_RESEARCH.md`.
+
+## 6. Merged status (2026-12-22)
+
+- PR #3 merged into `main` as `a439e5c` (7 commits: DEC-096 to DEC-100, the CI fix `61d0119`, the docs fix `bd4da94`). The merged tree is identical to the PR head.
+- GitHub CI on `main` at `a439e5c`: `unit` and `integration` passed.
+- Primary `rag_healthcare`: table files unchanged; migrations 014 and 015 **not applied** (owner approval required).
+
+**Remaining, owner only:**
+1. Back up `rag_healthcare`, then apply migrations 014 and 015.
+2. Register the backup task.
+3. Clinical review (pharmacist sheet, retrieval gold set).
+4. Translation review.
+5. CDSCO assessment.
+6. HTTPS host and release key.
+7. LiveKit and an email/SMS provider.
+8. Indian source licensing.
+9. An external penetration test.
+
+**Remaining, technical (not in PR #3):**
+- transformers 5.25.0 and a torch upgrade, each with a before/after `evaluation/run_retrieval_eval.py` run;
+- the npm `tar`/`plist`/`glob`/`minimatch` alerts from `@capacitor/cli` (Android build tooling) and `nodemon` (dev);
+- uptime alerting and a load test;
+- cleanup of `docs/testing/ORPHAN_TESTS.md`.
