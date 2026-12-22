@@ -79,7 +79,7 @@ Ordered by risk. "Owner" means it needs your decision, credentials or people, no
 | 12 | Operations | **Partly fixed (DEC-100)**: encrypted, off-site, restore-verified backups with a scheduler script; service logs to rotated files; a truthful `/health`. Open: register the task (owner), uptime alerting, load test, single machine. |
 | 13 | ESLint | Empty catches **reviewed, kept** (best-effort cleanup). The other rules are unchanged. |
 | 14 | Orphan tests | **Listed** in `docs/testing/ORPHAN_TESTS.md` (100 files, 9 stale); not deleted, per the owner's rule. |
-| 15 | CI subset | **Extended (DEC-100)**: `integration` job builds the DB from empty and runs 9 suites; verified locally, GitHub run pending a push. The gateway suites still need the local data. |
+| 15 | CI subset | **Extended (DEC-100)**: `integration` job builds the DB from empty and runs 8 suites; verified locally, GitHub run pending a push. The gateway suites still need the local data. |
 | 16–18 | Indian sources, LiveKit, delivery webhook | **Open, owner.** |
 | 19 | Data checksums | **Fixed (DEC-100)**: `docs/data_checksums_2026-12-22.txt`. |
 

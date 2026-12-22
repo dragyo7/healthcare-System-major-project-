@@ -23,7 +23,7 @@ jobs:
       - run: npm run build
         working-directory: frontend
 
-  # Builds the test DB from empty (all migrations) and runs the 9 suites that need MySQL but not the CDS
+  # Builds the test DB from empty (all migrations) and runs the 8 suites that need MySQL but not the CDS
   # gateway, corpus or models (DEC-100). The runner's own MySQL is used, not a container: the test user is
   # granted on localhost only, and container connections arrive from the Docker bridge address.
   integration:

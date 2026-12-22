@@ -6,6 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export TEST_EXPRESS_PORT="${TEST_EXPRESS_PORT:-5001}" DB_NAME=rag_healthcare_test ALLOW_DESTRUCTIVE_DATABASE_TESTS=true
+# No gateway in CI. Point the backend at a closed port so a local run behaves the same even if 8000 is up.
+export CDS_SERVICE_URL=http://127.0.0.1:9
 
 DB_USER=root DB_PASSWORD="$DB_ROOT_PASSWORD" node scratch/provision_and_verify_test_db.js
 node scripts/seed_disposable_test_db.js
@@ -19,11 +21,12 @@ curl -sf "http://127.0.0.1:$TEST_EXPRESS_PORT/health" >/dev/null || { cat ci_bac
 
 export DB_USER=cdss_test_user
 failed=0
+# Not here: test_concurrent_prescription_idempotency.js. Creating a prescription runs the gateway's safety screen,
+# which fails closed (503) without it. It runs in tests/run_all_tests.js with the gateway.
 for suite in \
   tests/integration/test_route_authorization_matrix.js \
   scratch/test_activation_and_role_mismatch.js \
   scratch/test_auth_and_tampering_security.js \
-  tests/integration/test_concurrent_prescription_idempotency.js \
   tests/integration/test_staff_approval_queue.js \
   tests/integration/test_doctor_schedule_hours.js \
   tests/integration/test_password_policy_and_lockout.js \

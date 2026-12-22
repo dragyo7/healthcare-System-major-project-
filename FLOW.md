@@ -441,7 +441,7 @@ graph TD
 - Express `GET /health` → `hubController.getHealth`: `SELECT 1` → DB; `fetch(CDS_SERVICE_URL/health, 2 s)` → `cds_bridge` and the gateway's real counts → `healthy` / `degraded` (200) / `unhealthy` (503).
 - `scripts/register_backup_task.ps1 -Run` (Task Scheduler) → `db_backup.py backup --key-file --copy-to --keep` (dump → SHA-256 → Fernet `.sql.enc`, plaintext deleted → copy → prune) → `db_backup.py verify` (decrypt to temp → hash → throwaway mysqld → row counts).
 - `start_platform.ps1` → each service command piped `2>&1 | Add-Content logs/<service>.log` (rotated at 10 MB on start).
-- CI `integration` job → `scripts/ci_integration.sh`: provision → seed (000–009) → `run_migrations.js` (010–015) → `start_test_backend.js` → 9 DB-only suites.
+- CI `integration` job → `scripts/ci_integration.sh`: provision → seed (000–009) → `run_migrations.js` (010–015) → `start_test_backend.js` (`CDS_SERVICE_URL` = closed port) → 8 DB-only suites.
 
 ### 2026-12-22 — DEC-099
 

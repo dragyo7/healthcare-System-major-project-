@@ -2810,10 +2810,13 @@
   - `start_platform.ps1` sends the gateway, Express and Vite output to `logs/<service>.log`. A log over 10 MB rotates to `.log.1` at start.
   - Express `/health` probed nothing and reported `cds_bridge: "active"` and a fixed `indexed_chunks_count: 2204`. It now calls the gateway's `/health` (2 s timeout) and reports `healthy`, `degraded` (gateway down, 200: the EHR still works) or `unhealthy` (DB down, 503), with the gateway's real chunk count.
 - **CI**:
-  - New `integration` job runs `scripts/ci_integration.sh`. It builds `rag_healthcare_test` from an empty server (all 16 migrations) and runs the 9 suites that need MySQL but not the gateway.
+  - New `integration` job runs `scripts/ci_integration.sh`. It builds `rag_healthcare_test` from an empty server (all 16 migrations) and runs the 8 suites that need MySQL but not the gateway.
   - It uses the runner's own MySQL: the test user is granted on localhost only, and a service container's connections come from the Docker bridge.
-  - Verified locally against a throwaway `mysqld` on port 3310: provisioning needed `allowPublicKeyRetrieval` for loopback (same rule as the seed script); then 16 migrations and 9/9 suites passed.
-  - The GitHub run itself is pending a push.
+  - Verified locally against a throwaway `mysqld` on port 3310: provisioning needed `allowPublicKeyRetrieval` for loopback (same rule as the seed script); then 16 migrations passed.
+  - **First GitHub run failed (fixed):**
+    - `test_concurrent_prescription_idempotency.js` got 503 `SAFETY_SERVICE_UNAVAILABLE`: creating a prescription runs the gateway's safety screen, which correctly fails closed.
+    - The local check had passed only because a gateway happened to be running on 8000, and the static "no gateway reference" check could not see a server-side dependency.
+    - Fix: the script sets `CDS_SERVICE_URL` to a closed port, so a local run matches CI (the failure reproduced locally that way), and the suite moved back to the full runner only. 8 suites now.
 - **Also**:
   - `docs/data_checksums_2026-12-22.txt` gives the SHA-256 of the index and corpus files the evaluations ran on.
   - `docs/testing/ORPHAN_TESTS.md` lists 100 test files outside the runner and CI (static check: 9 reference something gone; none deleted).
