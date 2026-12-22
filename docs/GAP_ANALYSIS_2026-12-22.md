@@ -63,6 +63,8 @@ Ordered by risk. "Owner" means it needs your decision, credentials or people, no
 
 ## 5. Status after DEC-096 to DEC-100 (same day)
 
+Final verification (§1 above records the morning run): `node tests/run_all_tests.js` 21/21; Python suites 388 passed, 2 skipped on the pinned `requirements.txt`; GitHub CI (`unit`, `integration`, Vercel) all green at `61d0119`.
+
 | # | Gap | Status |
 |---|---|---|
 | §2.1–2 | Unsourced 98.4% / 12.59 ms | **Replaced by measurements**: screening latency (DEC-098), retrieval and answer/abstain (DEC-099). |
