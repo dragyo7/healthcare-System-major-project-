@@ -2822,3 +2822,12 @@
   - `docs/testing/ORPHAN_TESTS.md` lists 100 test files outside the runner and CI (static check: 9 reference something gone; none deleted).
   - The 5 empty `catch {}` blocks were reviewed and kept: best-effort local sign-out and sessionStorage cleanup, where failing must not block logout.
   - DEC-098 and DEC-099 were committed without their FLOW §15 entries; they are added here.
+
+### DEC-101: Single-Page-App Rewrite on Vercel and Preview Link
+- **Date**: 2026-12-23
+- **Status**: **Proposed** in PR #5. Not merged: the owner reviews it first.
+- **Context**: The old public address returned `DEPLOYMENT_NOT_FOUND`. The live address, `healthcare-system-major-project-one.vercel.app`, returned 404 for `/login`, because Vercel looked for a file with that name while routing happens in the browser (`BrowserRouter`).
+- **Decision**: `frontend/vercel.json` rewrites every path to `/index.html`. Vercel serves real files, such as `/assets/*`, before it applies rewrites. The README links the preview and says that signing in needs the local backend.
+- **Alternatives**: `HashRouter` needs no hosting config, but it changes every URL, including activation links.
+- **Trade-offs**: An unknown path now returns 200 with the app, not a 404.
+- **Not solved**: The deployed build calls `http://localhost:5000` (the `appConfig.js` default), so visitors cannot sign in until a backend is hosted.

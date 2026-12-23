@@ -11,6 +11,8 @@ An evidence-grounded clinical decision support (CDS) platform for doctors, front
 
 Final-year major project, Computer Engineering, 2026. A research prototype, not a medical device.
 
+**[Interface preview](https://healthcare-system-major-project-one.vercel.app)**: the web app only. Signing in needs the backend, which runs on your own computer (see [Run it](#run-it)).
+
 ## What it does
 
 | Who | Workflow |
