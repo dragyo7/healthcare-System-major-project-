@@ -66,7 +66,7 @@ This project is a **Modular Clinical Decision Support (CDS) System** designed to
   * Every file under `frontend/src` is reachable from `main.jsx` (DEC-080).
 * **`data/`**: Production vector indices, metadata, and clinical interaction rules.
   * `data/faiss_index/` & `rag_module/data/faiss_index/`: Production FAISS index (`index_v2.bin`, `meta_v2.pkl`) with 2,204 chunks.
-  * `data/rules/medication_interactions/`: Verified drug-drug interaction and adverse effect JSON rules.
+  * `data/rules/medication_interactions/`: 8 drug-drug interaction rules that quote DailyMed labels (not clinician reviewed) and side-effect term lists.
 * **`docs/`**: Active architectural documentation and archived historical audit records (`docs/archive/`).
 
 ---
@@ -220,7 +220,7 @@ Last run 2026-12-22 (after DEC-100): 21/21 suites passed. CI runs 8 of them from
 2. **Compact Generator Capacity (`TinyLlama-1.1B-Chat`)**:
    * Local 1.1B generator occasionally generates conversational preambles or anaphora drift. The `AnswerGroundingVerifier` intercepts these fail-closed, withholding unverified answers safely.
 3. **Corpus Coverage**:
-   * The production corpus contains 2,204 chunks covering major cardiovascular, diabetic, and primary care medications. Unindexed entities correctly trigger policy abstentions (`abstained_policy`).
+   * The frozen index contains 2,204 chunks (the 2,176 marked DailyMed are template summaries, not label text) covering major cardiovascular, diabetic, and primary care medications. Unindexed entities correctly trigger policy abstentions (`abstained_policy`).
 
 ---
 
@@ -240,7 +240,7 @@ Last run 2026-12-22 (after DEC-100): 21/21 suites passed. CI runs 8 of them from
 
 * [`FINAL_GOAL.md`](file:///E:/Major%20Project%20Code/FINAL_GOAL.md): Authoritative product completion contract & acceptance criteria.
 * [`PROJECT_STATUS.md`](file:///E:/Major%20Project%20Code/PROJECT_STATUS.md): Living reality snapshot (verified vs reported functionality, test results).
-* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-100 as of 2026-12-22).
+* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-104 as of 2026-12-30).
 * [`FLOW.md`](file:///E:/Major%20Project%20Code/FLOW.md): Function-by-function execution and data-flow map.
 * [`docs/CURRENT_STATE.md`](file:///E:/Major%20Project%20Code/docs/CURRENT_STATE.md): Canonical state inventory and subsystem architecture.
 * [`docs/DO_NOT_BREAK.md`](file:///E:/Major%20Project%20Code/docs/DO_NOT_BREAK.md): Non-negotiable architectural invariants & freeze rules.

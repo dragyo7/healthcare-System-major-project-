@@ -208,8 +208,7 @@ The platform implements strict Role-Based Access Control (RBAC) backed by JWT au
 2. Click **Send**.
 3. **Observe Grounded Output**:
    - The system detects general pharmacological intent.
-   - Routes request to the frozen hybrid retrieval pipeline (FAISS dense + BM25 sparse + RRF k=60 + Cross-Encoder reranker).
-   - Generates answer grounded in DailyMed FDA monographs.
+   - The question names a medicine, so the label answerer quotes the real FDA label word for word (`data/corpus_real`, DEC-076). The frozen hybrid pipeline is not used here.
    - Shows verified citations: `[1] DailyMed - Metformin Hydrochloride Tablet Monograph (FDA Section: Indications & Usage)`.
    - Displays mandatory clinical disclaimer.
 
@@ -265,7 +264,7 @@ The platform implements strict Role-Based Access Control (RBAC) backed by JWT au
    - *Outcome*: Returns `403 Forbidden` (`"Doctor privileges required"`).
 4. **Unsupported Chemical Inquiry**:
    - Querying `"fictitiousexoticchem12345"` in CDS.
-   - *Outcome*: Safe fail-closed abstention (`abstained_policy`) with zero hallucination.
+   - *Outcome*: Safe fail-closed abstention (`abstained_policy`); no answer is given.
 
 ---
 

@@ -49,7 +49,7 @@
 ## 4. Multilingual Subsystem Invariants
 11. **Do NOT Create Duplicate Vector Indexes Per Language**:
     * Do not build separate Hindi FAISS or Marathi FAISS indices without verified benchmark justification.
-    * The single English DailyMed SPL index (2,204 chunks) is authoritative.
+    * Keep one English index (2,204 chunks). It is frozen, not authoritative: most of it is template summaries (`DATA_PROVENANCE.md`).
     * Multilingual support is an independent cross-cutting translation/canonicalization layer.
 12. **Safety-Critical Translations Must Use Pre-Verified Templates**:
     * Never use unconstrained open-ended LLM translation for emergency advice, contraindications, or drug-drug interaction warnings.

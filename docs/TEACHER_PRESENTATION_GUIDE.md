@@ -43,14 +43,14 @@ The platform is structured into three cooperating tiers designed with clear sepa
                                │  • Deterministic Allergy Hard-Stops (HTTP 422) │
                                │  • Authoritative PDF Generation (PDFKit)       │
                                └───────────────────────┬────────────────────────┘
-                                                       │ Zero-PII Context Forwarding
+                                                       │ Context without names or IDs
                                                        ▼
                                ┌────────────────────────────────────────────────┐
                                │             FASTAPI CDS GATEWAY                │
                                │               Python (Port 8000)               │
                                │  • Emergency Triage Interceptor (112 / 108)    │
-                               │  • Multilingual Translation (en, hi, mr, gu)   │
-                               │  • Drug Interaction Engine (DrugBank / SIDER)  │
+                               │  • Multilingual Queries (en, hi, mr, gu)       │
+                               │  • Drug Interaction Engine (8 DailyMed rules)  │
                                │  • Frozen Evidence RAG Pipeline (v2.10)        │
                                └───────────────────────┬────────────────────────┘
                                                        │
@@ -74,11 +74,11 @@ One of the project's most critical innovations is distinguishing between **what 
 
 | Clinical Dimension | Technology Used | Why This Choice? | Safety Behavior |
 | :--- | :--- | :--- | :--- |
-| **Allergy Contraindications** | Deterministic Rule Engine | No LLM randomness permitted for life-threatening anaphylaxis. | **Hard Stop (HTTP 422)**. Cannot be overridden even by doctor. |
-| **Drug-Drug Interactions (DDI)** | Curated Interaction Rules (DrugBank/SIDER) | Interactions (e.g. Atorvastatin + Clarithromycin → Rhabdomyolysis) must be detected 100% reliably. | **Alert & Override (HTTP 409)**. Requires doctor's recorded clinical rationale. |
+| **Allergy Contraindications** | Deterministic Rule Engine | No LLM randomness permitted for life-threatening anaphylaxis. | **Hard Stop (HTTP 422)** for recognised medicines; a doctor cannot override it. An unrecognised name needs a written reason. |
+| **Drug-Drug Interactions (DDI)** | 8 curated rules that quote DailyMed labels | Interactions (e.g. Atorvastatin + Clarithromycin → Rhabdomyolysis) must be detected the same way every time. Pairs without a rule are reported as unchecked. | **Alert & Override (HTTP 422)**. Requires doctor's recorded clinical rationale. |
 | **Emergency Triage** | Regex & Intent Detection | Chest pain, acute dyspnea, anaphylaxis require immediate diversion to emergency services. | **Immediate Diversion**. Calls 112 / 108 immediately with zero LLM latency. |
 | **Prompt Injection Defense** | Deterministic Pattern Matcher | Malicious attempts to bypass safety or exfiltrate system prompts must be blocked. | **Strict Block**. System refuses to process adversarial inputs. |
-| **Medical Question Answering** | Hybrid RAG (FAISS + BM25 + Cross-Encoder) | Clinical guidelines (DailyMed) are vast and require semantic search. | **Fail-Closed Verification**. If TinyLlama output cannot be grounded in retrieved monograph, answer is withheld. |
+| **Medical Question Answering** | Label quoting for named medicines and topics; hybrid RAG (FAISS + BM25 + Cross-Encoder) for the rest | Quoting real FDA labels word for word avoids invented text. | **Fail-Closed Verification**. RAG output that does not match its retrieved text is withheld. |
 
 ---
 
@@ -100,10 +100,10 @@ One of the project's most critical innovations is distinguishing between **what 
    - Prescribe `Atorvastatin 20mg` (cholesterol) and `Clarithromycin 500mg` (antibiotic).
    - The CDSS identifies a severe CYP3A4 interaction causing myopathy / rhabdomyolysis risk.
    - The doctor inputs a clinical rationale (*"Patient counseled on warning signs. Short 5-day therapy under close clinical monitoring"*).
-   - Prescription is authorized and saved as an authoritative legal record.
+   - Prescription is saved with the doctor's reason on record (prototype, not a legal record).
 5. **Prescription PDF Generation**:
    - Click **Download Prescription (PDF)**.
-   - The system generates an official A4 document featuring hospital branding, patient/doctor metadata, medication instructions, and a digital CDSS verification seal.
+   - The system generates an official A4 document featuring hospital branding, patient/doctor metadata, medication instructions, and a CDSS stamp (not a digital signature).
 6. **Post-Discharge Episode Creation**:
    - Navigate to **Discharge Care**. Author personalized recovery directives, discharge instructions, follow-up dates, and red-flag warning signs.
 
@@ -144,7 +144,7 @@ In academic engineering projects, acknowledging boundaries is as important as pr
    * *Limitation*: Compact models occasionally generate conversational preamble drift.
    * *Engineering Defense*: Our `AnswerGroundingVerifier` intercepts unverified outputs fail-closed, withholding them safely rather than presenting questionable claims.
 2. **Formulary Coverage (2,204 Production Chunks)**:
-   * The vector knowledge base covers major cardiovascular, diabetic, and primary care medications.
+   * Say this openly: the 2,176 chunks marked DailyMed are template summaries, not label text. Questions that name a medicine are answered from real FDA labels instead (`data/corpus_real`).
    * *Limitation*: Unindexed rare disease entities (e.g. Gorham-Stout disease) are not in the local corpus.
    * *Engineering Defense*: The system strictly abstains (`abstained_policy`) within < 2 seconds rather than hallucinating answers.
 3. **Cross-Encoder Lazy Loading**:
@@ -156,18 +156,18 @@ In academic engineering projects, acknowledging boundaries is as important as pr
 
 ## 7. Full Empirical Verification & Test Results
 
-The platform has been validated across **10 regression test suites**, achieving a **100% pass rate** across all automated tests:
+These are developer-written software tests from an earlier run (the current runner has 21 suites, last run 2026-12-22). They show the software behaves as designed. **They are not medical accuracy or clinical validation**; for answer quality, use `docs/RETRIEVAL_ARCHITECTURE.md` section 3.4:
 
 | Test Suite | Purpose & Coverage | Verified Result | Pass Rate |
 | :--- | :--- | :---: | :---: |
-| **Acceptance Suite (24 Cases + CONC-01)** | RAG accuracy, fail-closed safety, emergency diversion, concurrency conflicts | **25 / 25 Passed** | **100%** |
+| **Acceptance Suite (24 Cases + CONC-01)** | Expected RAG responses, fail-closed safety, emergency diversion, concurrency conflicts | **25 / 25 Passed** | **100%** |
 | **Full-System Multi-Role E2E** | Receptionist -> Doctor -> Patient lifecycle + RBAC negative security matrix | **20 / 20 Passed** | **100%** |
 | **Doctor Portal E2E** | Doctor consultation, dossier, appointments, prescriptions, discharge | **26 / 26 Passed** | **100%** |
 | **Multilingual Foundation Pytest** | Query canonicalization, safety templates, Hindi/Marathi/Gujarati CDS | **38 / 38 Passed** | **100%** |
 | **CDS Gateway Pytest** | FastAPI evaluate, screen-prescription, input validation | **9 / 9 Passed** | **100%** |
 | **Patient & Discharge Care** | Patient portal, discharge viewing, restricted assistant, PDF endpoints | **14 / 14 Passed** | **100%** |
 | **Prescription OCR Pipeline** | Multer magic-byte validation, OCR extraction, pending_review state | **12 / 12 Passed** | **100%** |
-| **Express -> FastAPI Bridge** | Service-to-service communication, sanitization, zero-PII forwarding | **7 / 7 Passed** | **100%** |
+| **Express -> FastAPI Bridge** | Service-to-service communication, removal of names and IDs | **7 / 7 Passed** | **100%** |
 | **Portal CDS Responsibilities** | Role boundary enforcement, doctor vs patient CDS parameter isolation | **25 / 25 Passed** | **100%** |
 | **Negative Security Matrix** | BOLA attacks, cross-role tampering, unauthenticated access | **7 / 7 Passed** | **100%** |
 | **TOTAL AUTOMATED VERIFICATIONS** | **All 10 Subsystem Test Suites** | **183 / 183 Passed** | **100%** |

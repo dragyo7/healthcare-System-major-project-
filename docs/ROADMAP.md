@@ -73,7 +73,7 @@
 ### PHASE 0 — Medical Evidence RAG Foundation
 * **Status**: **COMPLETE / HARD FROZEN** (Baseline Commit `497a547`)
 * **Scope Completed**:
-  * Ingestion of 2,204 DailyMed SPL monograph knowledge chunks.
+  * Ingestion of 2,204 knowledge chunks (2,176 later found to be template summaries, not label text).
   * Dense FAISS index (`BAAI/bge-small-en`, 384 dimensions) and BM25 lexical retriever.
   * Reciprocal Rank Fusion (`k=60`) and Cross-Encoder second-stage reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`).
   * `EvidencePolicyEngine` with dynamic entity isolation.
@@ -87,7 +87,7 @@
 * **Scope Completed**:
   * Unified FastAPI CDS Gateway (`/cds/evaluate`, `/cds/screen-prescription`).
   * Role-scoped execution modes (`doctor`, `patient`, non-clinical `receptionist` rejection).
-  * Integration of deterministic `drug_module` interaction engine (DrugBank 8 rules, SIDER 20 profiles).
+  * Integration of deterministic `drug_module` interaction engine (8 rules quoting DailyMed labels; the SIDER profiles were later removed).
   * Emergency triage diversion (108/112) and prompt injection early blocking.
   * Automated Gateway Test Suite: 9/9 passed.
 

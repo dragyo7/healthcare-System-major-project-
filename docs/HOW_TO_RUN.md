@@ -35,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File ./scripts/doctor.ps1
 This diagnostic probe verifies 14 pre-flight readiness criteria:
 - **Runtimes & CLI Tools**: Node.js (>= 18), Python (>= 3.9), Git.
 - **Port Bindings**: Port 3306 (MySQL), Port 8000 (FastAPI), Port 5000/5001 (Express), Port 5173 (Vite).
-- **Clinical Artifacts**: Production FAISS Vector Index (`index_v2.bin`, `meta_v2.pkl` with 2,204 chunks), Synthea FHIR R4 Archive SHA-256 validation (`6D3C5433BCAE4791BC5C30469D1445B430FB4894D5C13BDA15FEE0584BBD7778`), and DrugBank interaction rules.
+- **Clinical Artifacts**: Production FAISS Vector Index (`index_v2.bin`, `meta_v2.pkl` with 2,204 chunks), Synthea FHIR R4 Archive SHA-256 validation (`6D3C5433BCAE4791BC5C30469D1445B430FB4894D5C13BDA15FEE0584BBD7778`), and the 8 interaction rules.
 - **Live HTTP Health Probes**: FastAPI `/health`, Express Dev `/health`, and Express Test `/health`.
 
 ---
@@ -66,7 +66,7 @@ E:\Major Project Code\
 ├── data/                          # Production indices, clinical rules, and Synthea archive
 │   ├── faiss_index/               # 2,204 chunks production index
 │   ├── synthea/                   # synthea_sample_data_fhir_r4_nov2021.zip
-│   └── rules/                     # DrugBank & SIDER interaction rules
+│   └── rules/                     # 8 interaction rules quoting DailyMed labels
 └── audit_evidence/                # Verification reports, screenshots, Synthea manifests
 ```
 
@@ -304,7 +304,7 @@ Evaluates 15 true positives, 5 negative controls, duplicate ingredients, allergy
 ```powershell
 python scripts/evaluate_ddi_comprehensive.py
 ```
-*Expected: 29 / 29 PASSED (100% Sensitivity, 100% Specificity)*
+*Expected: 29 / 29 PASSED (on 29 developer-written cases; not clinical sensitivity or specificity)*
 
 ### 8.3: FastAPI CDS Gateway Pytest Suite
 ```powershell

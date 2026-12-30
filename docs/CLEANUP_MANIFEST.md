@@ -43,6 +43,6 @@ All removals satisfied the non-negotiable safety conditions:
 The following essential assets were explicitly audited and **preserved**:
 1. **Frozen RAG V2.10 Core**: FAISS index (`data/faiss_index/index_v2.bin`, `meta_v2.pkl`, 2,204 chunks) and embedding configuration.
 2. **Database Migrations & Schemas**: `migrations/001_initial_schema.sql`, `002_discharge_care.sql`, `003_prescription_ocr_jobs.sql`, `004_account_activations.sql`, and `scratch/pre_cleanup_backup.sql`.
-3. **Deterministic Safety Rules**: `data/rules/medication_interactions/medication_interactions.json` (8 verified bidirectional DrugBank rules) and `sider_side_effects.json`.
+3. **Deterministic Safety Rules**: `data/rules/medication_interactions/medication_interactions.json` (8 rules; they quote DailyMed labels and are not clinician reviewed). The SIDER file was later removed.
 4. **All Regression Suites**: 193 pytest unit tests, 12 master integration test suites, and multi-role synthetic end-to-end journey tests.
 5. **Teammate Attribution & Project History**: All original teammate source directories in `Portal Major P/` remain intact for academic and forensic review.

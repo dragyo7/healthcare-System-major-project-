@@ -14,7 +14,7 @@ This project is a **Modular AI-Powered Multilingual Clinical Decision Support (C
 
 The system serves three roles (Doctor, Patient, Receptionist) from one web app, "CDSS Healthcare" (`frontend/`, port 5173), connected to a centralized clinical intelligence engine:
 1. **Evidence-Grounded Medical Intelligence (RAG)**: Multi-source, citation-backed answers with strict fail-closed verification.
-2. **Deterministic Medication Safety Engine (`drug_module`)**: Multi-drug interaction screening and contraindication detection based on verified clinical rules (DrugBank, SIDER).
+2. **Deterministic Medication Safety Engine (`drug_module`)**: Multi-drug interaction screening and contraindication detection based on 8 rules that quote DailyMed labels (not clinician reviewed) and allergy classes. Dose, pregnancy, kidney function and existing conditions are not checked.
 3. **Prescription Extraction & Safety Flow (Express backend)**: Offline OCR (`tesseract.js`) image scanning, regex entity extraction and safety screening. The old Python `prescription_module` was removed (DEC-081).
 4. **Post-Discharge Care & Follow-Up**: Doctor discharge summaries, red-flag warning signs, and restricted patient post-discharge CDS.
 5. **Multilingual Foundation (`multilingual_module`)**: Cross-cutting language identification, canonical medical normalization, and localized response generation for English, Hindi, Marathi, and Gujarati.
@@ -54,15 +54,15 @@ The system serves three roles (Doctor, Patient, Receptionist) from one web app, 
            │   Receptionist)       │  │  ┌──────────────────────┐    ┌──────────────────────┐  │
            │ • Patients & Profiles │  │  │ Multilingual Layer   │    │  Deterministic Drug  │  │
            │ • Medical Hist & Sym  │  │  │ (en / hi / mr / gu)  │    │     Safety Engine    │  │
-           │ • Prescriptions & Rx  │  │  │ • Detector           │    │ • DrugBank 8 Rules   │  │
-           │ • Discharges (Table)  │  │  │ • Canonicalizer      │    │ • SIDER 20 Profiles  │  │
+           │ • Prescriptions & Rx  │  │  │ • Detector           │    │ • 8 DailyMed Rules   │  │
+           │ • Discharges (Table)  │  │  │ • Canonicalizer      │    │ • Allergy Classes    │  │
            │ • OCR Jobs (Table)    │  │  │ • Safety Templates   │    │ • Severity Rules     │  │
            │ • Activations (Table) │  │  └──────────┬───────────┘    └──────────┬───────────┘  │
            │ • Appointments/Sched  │  │             │                           │              │
            └───────────────────────┘  │             ▼                           ▼              │
                                       │  ┌──────────────────────────────────────────────────┐  │
                                       │  │              FROZEN MEDICAL RAG V2.10            │  │
-                                      │  │ • 2,204 DailyMed SPL Knowledge Chunks            │  │
+                                      │  │ • 2,204 Chunks (2,176 template summaries)        │  │
                                       │  │ • FAISS Dense (BAAI/bge-small-en 384D)           │  │
                                       │  │ • BM25 Lexical Retriever                         │  │
                                       │  │ • Reciprocal Rank Fusion (k=60)                  │  │
@@ -95,7 +95,7 @@ The system serves three roles (Doctor, Patient, Receptionist) from one web app, 
 The following components are **HARD FROZEN** and validated. They must NOT be altered without formal architectural review and regression benchmarks:
 
 1. **RAG V2.10 Knowledge Base**:
-   * FAISS dense index (`data/faiss_index/index_v2.bin`, 2,204 DailyMed SPL chunks, 384 dimensions)
+   * FAISS dense index (`data/faiss_index/index_v2.bin`, 2,204 chunks, of which 2,176 are template summaries, not label text; 384 dimensions)
    * Pre-computed metadata (`meta_v2.pkl`)
    * BAAI/bge-small-en dense embedding model
    * BM25 sparse lexical index
@@ -124,7 +124,7 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
   * Prescription drafting with MySQL transaction commitment and dynamic PDFKit rendering.
   * Appointment lifecycle state machine (`scheduled` $\to$ `completed` $\to$ `cancelled`).
   * Doctor consultation schedule slot CRUD.
-  * In-dossier CDS Assistant (grounded queries, candidate medication screening, DrugBank interaction alerts, emergency diversion, unsupported query fail-closed abstention, prompt injection defense).
+  * In-dossier CDS Assistant (grounded queries, candidate medication screening, interaction alerts, emergency diversion, unsupported query fail-closed abstention, prompt injection defense).
 * **Receptionist Portal Workflows (9/9 Verified)**:
   * Receptionist authentication, JWT verification, and RBAC authorization boundary.
   * Verified endpoints: `GET /api/receptionist/doctors`, `GET /api/receptionist/patients`, `POST /api/receptionist/patients`, `GET /api/receptionist/appointments`, `POST /api/receptionist/appointments`, `PATCH /api/receptionist/appointments/:id/status`.
@@ -223,7 +223,7 @@ The Node suites print pass or fail per suite; their per-assertion counts were no
 
 * **Supported Languages**: English (`en`), Hindi (`hi`), Marathi (`mr`).
 * **Implementation Mechanism**: Cross-cutting pre-retrieval canonicalization and post-verification response localization.
-* **Authoritative Corpus**: Single English DailyMed SPL index (2,204 chunks). Zero duplicate regional vector indexes.
+* **Authoritative Corpus**: Real English label text in `data/corpus_real`, plus the frozen 2,204-chunk index (mostly template summaries). Zero duplicate regional vector indexes.
 * **Safety Translation**: Controlled localization templates with certified emergency numbers (`112`, `108`).
 
 ---

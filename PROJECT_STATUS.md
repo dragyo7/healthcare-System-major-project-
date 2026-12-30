@@ -8,7 +8,7 @@
 > **Frozen RAG Implementation Baseline**: Commit `497a547` (V2.10 Hard-Frozen, 2,204 chunks, 193 pass, 2 skip, 0 fail). Default system routing is 100% hard-frozen baseline.
 > **Candidate Bundle Target**: Opt-in candidate bundle `candidate-v2.12.4-batch2-amox-suspension-548` (548 chunks) activated strictly via `x-cds-corpus-target: candidate`.
 > **Architecture Note**: Single-port unified entry on port 5173 (`/doctor`, `/patient`, `/receptionist`, `/activate`, `/reset-password`) per DEC-013, DEC-034, DEC-046.
-> **Engineering Governance**: Governed by DEC-001 through DEC-100 and `FINAL-CDSS-VERIFICATION-008`.
+> **Engineering Governance**: Governed by DEC-001 through DEC-104 and `FINAL-CDSS-VERIFICATION-008`.
 > **Release Gate Verdict**: **STAGING-READY (SYNTHETIC ENVIRONMENT)**: 12/12 fresh holdout pass (100% phrase/citation assertions), 24/24 regression pass (100%), 8/8 cross-product and DDI isolation pass (100%), 20/20 multi-role E2E pass (100%), 20/20 activation/RBAC pass (100%), 27/27 route auth matrix pass (100%), 4/4 frontend production builds 0 errors. Latencies clearly disambiguated: in-process component and concurrent benchmarks (Reranker p50: 189.28ms, p95: 368.34ms; Concurrent 3-Worker Warm p95: 1.391s in-process) vs authenticated HTTP round-trip times through Express (Single-User Warm p95: 1.402s; Fresh Holdout Warm p95: 2.225s, all well under 5.0s SLA). Networked staging stays blocked pending HTTPS, out-of-band activation delivery, and a least-privilege staging database account.
 
 > **Latest audit (2026-12-21, DEC-087)**: browser test of all three roles on the production build against the test DB, and an operational readiness audit: `docs/HOSPITAL_READINESS_AUDIT.md`. Nine defects fixed. Not clinical validation; the blockers to hospital use are listed there.
@@ -30,9 +30,9 @@
 | **Post-Discharge Care Grounding** | Complete | **Verified** | Ordinary recovery questions and paraphrases use the authenticated patient's saved discharge plan first. Missing plans abstain with zero citations; browser verified for one patient with and one without a plan. |
 | **MySQL Database (Port 3306)** | Complete | **Verified** | 22 tables after 16 forward migrations (`000` to `015`; counted on `rag_healthcare_test`, 2026-12-22). Primary is at `013`, 18 tables. Relational EHR data strictly separated from vector storage. Primary DB `rag_healthcare` preserved 100% untouched. |
 | **Label-Quote Knowledge Base** | Complete | **Verified** | `data/corpus_real`: 40,368 verbatim passages (711 FDA labels, 1,014 MedlinePlus topics, 5 CDC clinical pages). Build check verifies every passage against its source file. Clinics add names, medicines and source pages without code changes (`docs/CLINIC_KNOWLEDGE_GUIDE.md`, DEC-086). NLEM 2022 coverage 294/365. |
-| **Frozen Medical RAG v2.10** | Hard Frozen | **Verified** | 2,204 DailyMed chunks in FAISS. Hybrid BM25+Dense retrieval, Cross-Encoder rerank, TinyLlama-1.1B, and fail-closed grounding verifier. |
+| **Frozen Medical RAG v2.10** | Hard Frozen | **Verified** | 2,204 chunks in FAISS; the 2,176 marked DailyMed are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Hybrid BM25+Dense retrieval, Cross-Encoder rerank, TinyLlama-1.1B, and fail-closed grounding verifier. |
 | **Deterministic Medication Safety** | Complete | **Verified** | Evaluates 8 interaction rules quoted from DailyMed labels (quote verified against the label; **not clinician reviewed**) and allergy classes. In-process p95 ≤ 8.3 ms (2026-12-22). The SIDER side-effect file is empty and unused. Passes its own deterministic safety suite. |
-| **Decoupled Allergy Hard Stop** | Complete | **Verified** | Documented patient allergies (and cross-reactive classes) return HTTP 422 with `cannot_override: true` across all persistence paths (DEC-016). |
+| **Decoupled Allergy Hard Stop** | Complete | **Verified** | Documented patient allergies (and cross-reactive classes) return HTTP 422 with `cannot_override: true` across all persistence paths (DEC-016). This applies to recognised medicine names; an unrecognised one needs a written reason (DEC-103). |
 | **Evidence-Backed Alternative Engine**| Complete | **Verified** | DailyMed-backed alternative suggestions with explicit evidence provenance (`FDA_LABEL_EXPLICIT_MENTION` vs `CLINICAL_CONSENSUS_INFERRED`). |
 | **Indic Multilingual Engine** | Complete | **Verified** | Entity-preserving canonicalization and pre-verified safety templates for English, Hindi, Marathi, Gujarati across UI and RAG. 100% pass on 12/12 multilingual matrix. |
 | **Prescription OCR Pipeline** | Complete | **Verified** | Local Tesseract.js with auto-orientation correction, magic byte validation, and strictly local traineddata assets (`gzip: false`). Enforces human clinician review invariant. |
@@ -41,6 +41,10 @@
 ---
 
 ## 2. Test Execution Evidence & Pass Rates
+
+> **How to read this table (2026-12-30).** Most rows are older runs on developer-written tests and were not re-run on this date.
+> A pass rate shows the software did what its tests expect. It is not medical accuracy.
+> Retrieval figures here use the template index and are replaced by `docs/RETRIEVAL_ARCHITECTURE.md` section 3.
 
 | Test Suite / Runner | Target Boundary | Pass / Total | Exit Code | Verified Execution Notes |
 | :--- | :--- | :---: | :---: | :--- |
@@ -75,7 +79,7 @@
 | `node scratch/test_full_system_multi_role_e2e.js` | Multi-role end-to-end journey (Receptionist -> Doctor -> Patient) | **20 / 20** | `0` | Cross-role lifecycle and negative security matrix verified |
 | `node scratch/test_doctor_direct_registration_e2e.js` | Direct Doctor Signup, Immediate Login, DB Persistence, Security Invariants | **36 / 36** | `0` | 100% pass across doctor signup (HTTP 201), immediate login (HTTP 200), bcrypt verification, profile updates, BOLA defense, negative auth, existing accounts, primary DB intact |
 | `node scratch/test_identity_receptionist_directory_e2e.js` | Team-Blocker Repair (Identity Isolation, CDS Gateway, Doctor Directory, Direct Receptionist Signup) | **45 / 45** | `0` | 100% pass across synthetic patient isolation (Priya vs Rohan), grounded CDS retrieval, doctor directory discoverability, appointment booking loop, direct receptionist signup, 403 RBAC |
-| `node scratch/run_quality_engineering_benchmark.js` | Quality Engineering 55-Query Taxonomy Benchmark (Cat A-K) | **49 / 55 (89.1%)** | `0` | Baseline 36/55 (65.5%) -> Post-Repair 49/55 (89.1%), 22 grounded answers (+83.3%), 0.0% hallucination leakage (DEC-037) |
+| `node scratch/run_quality_engineering_benchmark.js` | Quality Engineering 55-Query Taxonomy Benchmark (Cat A-K) | **49 / 55 (89.1%)** | `0` | Baseline 36/55 (65.5%) -> Post-Repair 49/55 (89.1%), 22 grounded answers (+83.3%) (DEC-037). The earlier "0.0% hallucination leakage" is withdrawn: the script counts only a few failure types and does not check whether answers are true |
 | `node scratch/test_priority1_post_discharge.js` | Priority 1: Post-Discharge Assistant Transport Fallback, Grounding, Absent Care Disclosure, Emergency Intercept, BOLA | **5 / 5** | `0` | 100% pass across verified grounded answers, absent wound-care disclosure, emergency intercept, and BOLA rejection |
 | `node scratch/test_receptionist_direct_signup_e2e.js` | Priority 2: Direct Receptionist Walk-in Patient Registration Without Activation Tokens | **4 / 4** | `0` | Immediate active status, zero token/activation URL generated, immediate login |
 | `node scratch/test_doctor_metrics_e2e.js` | Priority 3: Doctor Patient Access, Authorized Dossiers, Truthful Dashboard Aggregates, BOLA Denial | **5 / 5** | `0` | Live database metrics (48 active meds, 27 followups), no fake strings, 403 BOLA denial |
@@ -119,7 +123,7 @@
 3. **Negative Control Inferred Non-Interacting Status**:
    - In `evaluate_ddi_comprehensive.py`, negative controls are compatible based on zero matched DDI rules among indexed entities. The CDSS does not claim universal compatibility certification across all unindexed drug classes.
 4. **Knowledge Corpus Boundary**:
-   - The production FAISS index contains **2,204 verified chunks** (DailyMed FDA monographs, MedlinePlus summaries, ICMR guidelines). Inquiries on unindexed entities safely trigger policy abstentions (`abstained_policy`).
+   - The production FAISS index contains **2,204 chunks**: 2,176 marked DailyMed that are template summaries, not label text, 16 MedlinePlus, 8 ICMR and 4 MoHFW. The ICMR and MoHFW passages were typed by hand and not checked against the source documents. Inquiries on unindexed entities safely trigger policy abstentions (`abstained_policy`).
    - Questions that name a medicine or topic are answered from the label-quote corpus instead (DEC-076). It has no text for medicines without a US label (vaccines, antisera, ORS, Indian-only brands such as domperidone); these are refused as unknown, never guessed.
 5. **OCR Semantic Accuracy vs Confidence**:
    - Tesseract's reported confidence score (e.g. 0.94) is an optical character probability, not semantic field extraction accuracy. Human clinician confirmation (`needs_review: true`) is mandatory before any prescription is persisted.
@@ -142,7 +146,7 @@
 - [x] `AGENTS.md`: Authoritative developer operations manual aligned to `main`.
 - [x] `FINAL_GOAL.md`: Product completion contract authored.
 - [x] `PROJECT_STATUS.md`: Authoritative living status updated with latest verified reality.
-- [x] `DECISIONS.md`: Engineering decisions log (DEC-001 through DEC-100) established and updated.
+- [x] `DECISIONS.md`: Engineering decisions log (DEC-001 through DEC-104) established and updated.
 - [x] `FLOW.md`: Function-by-function execution and data-flow map established (including LIVE-ACCEPTANCE-REPAIR-AND-VERIFICATION-002).
 - [x] `audit_evidence/live_acceptance_repair_20261025/FINAL_ACCEPTANCE_REPORT.md`: Comprehensive live CDSS acceptance report authored.
 

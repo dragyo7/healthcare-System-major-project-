@@ -2,6 +2,109 @@
 
 Audited: local `main` at `a416884` plus its uncommitted changes. Items are ticked as they are fixed.
 
+## Audit of 2026-12-30: what is not done or wrongly applied
+
+Read-only audit; no app code changed. **Verified** = reproduced or read in the code on this date. **Reported** = taken from the
+project's own documents, not re-checked. Test suites were not run (no app code changed).
+
+### P0: patient safety
+
+- [ ] **N1. (Allergy part fixed, DEC-103: an unrecognised medicine now needs review when a medicine allergy is recorded. Still open: a sourced
+  Indian brand list, and interactions missed under unknown brands.) The allergy block misses common Indian brands (Verified).** In `screen_prescription`, 9 of 10 brands gave no contraindication and
+  no review request: Septran DS (sulfa allergy); Mox, Novamox, Moxikind-CV, Clavam (penicillin); Taxim-O (cephalosporin); Zerodol-P,
+  Voveran, Meftal Spas (NSAID). Bactrim was caught. In a separate check, Augmentin was also caught.
+  - The doctor sees only "not in the local rule set". The save route then accepted it: Septran DS saved with 201 for a sulfa-allergic
+    patient (real controller and screening service, stand-in database).
+  - Interactions are missed the same way: Warf + Ecosprin and Clopilet + Omez find nothing, though both pairs have a rule.
+  - Cause: brand names come from US labels and a short list in `drug_module/normalizer.py`.
+  - Fix: if a medicine is unrecognised and the patient has any recorded allergy, require review. Then add a sourced Indian brand list.
+- [ ] **N2. Item A below is still open (Verified).** 1,960 of the 2,204 chunks are template text. None of the 231 set IDs in that index
+  is among the 711 set IDs of the real label corpus.
+  - Medicine questions in the app now quote the real label (warfarin: "BLEEDING RISK", correct). The frozen pipeline still gives the
+    wrong warfarin warning, with a DailyMed link that item A found does not exist. Express `/chat` exposes it to any logged-in user (N9).
+- [ ] **N3. Conditions, pregnancy, kidney function and dose are never checked (Verified).** `active_conditions` is declared in
+  `cds_module/models.py` and read nowhere; the save route sends `[]`. All of these return `no_alerts` with coverage `FULL`: metformin with
+  eGFR 10, lisinopril in pregnancy, ibuprofen with a bleeding ulcer, metformin 50,000 mg, methotrexate 15 mg daily.
+  - `data/rules/contraindications/` and `data/rules/duplicate_ingredients/` are empty folders.
+  - Fix now: stop saying `FULL`; state what was not checked. Later: quote the label's contraindication section for recorded conditions.
+- [ ] **N4. Dangerous pairs without a rule do not stop a prescription (Verified by code and screening; no live save).** 10 of 10 known
+  risky pairs tried had no rule, including sildenafil + nitroglycerin. A label quote is shown, but only the 8 rules can block a save.
+  - Fix: require a documented reason when the label quote comes from a Contraindications or Boxed Warning section.
+
+### P1: concepts wrongly applied
+
+- [ ] **N5. Hybrid search does not run on the real corpus (Verified).** `data/corpus_real` has FAISS and BM25 indexes for all 40,368 passages,
+  but the app does not search them. It matches a medicine or topic name, then reranks only inside that name.
+  - On the 56 v2 questions, the key fact was in the top 3 for 36 with hybrid + reranking on that index, and 30 with dense search alone.
+    The app's answers contained it for at most 14. This compares retrieved passages with final answers, so it shows potential, not a like-for-like gain.
+  - This is also the likely fix for N2: search the real corpus and retire the synthetic one. Needs approval (frozen RAG).
+- [ ] **N6. The similarity gate never rejects anything (Verified).** Cut-offs are 0.35, 0.50 and 0.55. The lowest top score was 0.747, across 96 v2
+  questions and 5 off-topic ones ("best biryani recipe"). Medians: answerable 0.852, unanswerable 0.823, off-topic 0.758.
+  - No single cut-off separates answerable from unanswerable here. Test a cut-off on the reranker score, which is never used to refuse.
+- [ ] **N7. Item B is only partly fixed (Verified, DEC-102).** Topic questions get a passage from the right topic that does not answer them:
+  45 of 56 were answered this way, at most 8 with the key fact. 13 of 40 unanswerable questions were also answered. All are marked `grounded`.
+- [ ] **N8. A drug-safety question about suicidal thoughts gets the emergency message (Verified; deliberate, needs your decision).** "Does
+  fluoxetine have a warning about suicidal thoughts?" is diverted. The code comment says self-harm is never answered as a general question
+  (`rag_module/safety/guardrails.py`, `SELF_HARM`). That suits patients, but a doctor cannot look up this boxed warning. Option: in doctor mode
+  only, show the crisis line and then the label quote. Needs safety tests first.
+- [ ] **N9. Express `/chat` and `/rag/query` bypass the safer path (Verified by code reading).** They call the frozen pipeline directly, forward the
+  body without removing patient identifiers, have no rate limit, accept any role, and do not check for disabled accounts. The frontend uses neither.
+  - Fix: remove them, or send them through `/cds/evaluate` with the same checks.
+- [ ] **N10. "Active medicines" means the last 20 medicines ever prescribed (Verified by code reading).** Duration is ignored, so finished courses
+  cause false alerts and medicines beyond 20 are missed (`doctorController.js`, around lines 737 and 1940).
+- [ ] **N11. OCR is proven only on one clean printed text (Verified).** `scratch/measure_ocr_accuracy.js` gives 108/108 fields, but all 6 images are
+  the same three generated lines, including the "noisy" one.
+  - Extraction rules on typical Indian lines: "Tab. Crocin 650 1-0-1 x 5 days", "Tab. Pan 40 1-0-0" and "T. Glycomet GP1 SOS" give nothing;
+    "Inj. Ceftriaxone 1g IV BD" gives the medicine "Inj." at 0.85, not flagged ambiguous. Only 15 drug names are known.
+  - A missing route becomes "Oral" and missing instructions become "As directed". "Confidence" only counts which fields were found.
+  - Fix: leave missing fields empty, support 1-0-1 and TID/SOS, reuse the drug normaliser, and measure on real de-identified prescriptions.
+- [ ] **N12. The reranker fails silently (Verified by code reading).** On an error it prints a warning and returns unranked results.
+- [ ] **N13. Chunking has no effect in the frozen index (Verified).** Every section is one chunk of 11 to 144 words, so the 250/35 window never splits.
+  The "semantic chunker" is a sentence window, not semantic. Real-corpus passages have a median of 152 words and a maximum of 257.
+- [ ] **N14. RRF uses equal, untuned weights (Verified, DEC-101).** Defensible as a default; do not describe it as optimised.
+
+### Evaluation and claims
+
+- [ ] **N15. Most v1 retrieval gold is template text (Verified). This corrects DEC-101 and DEC-102.** In 144 of 159 v1 questions with gold, every gold
+  chunk is template text; in v2, 7 of 56 (12 have at least one). v1 scores show how well search finds templated sections, not medical accuracy.
+  - Fix: rebuild the gold on `corpus_real` when N5 is done.
+- [ ] **N16. Item D is still open (Verified).** `evaluation/runners/run_clinical_benchmark.py` still writes leakage as a constant 0 (lines 283-284) and
+  prints "0.0%" (line 342). Do not quote these numbers in the report, viva or paper.
+- [ ] **N17. Item C is still open.** No answer in the v2 run was generated (Verified). Faithfulness of generated answers has never been measured.
+  Call the system extractive question answering, or replace the generator and measure it.
+- [x] **N18. Documents claimed things that are not true: live documents corrected 2026-12-30.**
+  - Dated records (`docs/archive/`, `audit_evidence/`, old `DECISIONS.md` entries, dated FLOW sections) were left as history.
+  - The About page listed DrugBank and SIDER as data sources to users; corrected the same day (DEC-104).
+  - What was found:
+  - `PROJECT_STATUS.md` line 122: "2,204 verified chunks (DailyMed FDA monographs...)". `docs/DATA_PROVENANCE.md` line 55: "100.0% (0 Invalid)".
+  - "DrugBank rules" or "20 SIDER profiles" in README, FINAL_GOAL, ARCHITECTURE, CURRENT_STATE, PROJECT_CONTEXT, INTEGRATION_CONTRACT and HOW_TO_RUN.
+    The rules cite DailyMed, and the SIDER engine was removed (item 13).
+  - The allergy block "cannot be bypassed" (code comment): not true for unrecognised names (N1).
+- [ ] **N19. CI is narrow (Verified).** It runs 2 Python test files, 2 Node unit tests, the web build and 8 database suites. RAG, screening and OCR
+  tests run only on this machine.
+
+### Not done, needs the owner (Reported)
+
+- [ ] Pharmacist or clinician review of the 8 rules, label pairs and severity grades.
+- [ ] Native-speaker review of 400 strings in Hindi, Marathi and Gujarati. Quoted medical answers stay in English.
+- [ ] Migrations 014 and 015 on `rag_healthcare` (back up first; the backend refuses to start without 015).
+- [ ] HTTPS host, Android signing key, email/SMS delivery for reset links, scheduled backup task.
+- [ ] LiveKit video and Google sign-in: built, not enabled.
+- [ ] Load test, alerting, external penetration test, regulatory (CDSCO) assessment, checked Indian sources.
+- [ ] ESLint errors; items 7, 16, 17 and 18 below (`orchestrator.py` is now 4,270 lines, Verified).
+
+### Checked and sound
+
+- BGE query prefix, normalised vectors with inner product, BM25 and RRF formulas, and a passage limit safely inside the reranker's input size.
+- All 8 interaction rules now cite set IDs present in the real label corpus, so that part of item A is fixed.
+- Saving a prescription fails closed when the safety service is down; recognised allergy matches cannot be overridden.
+- Doctor routes re-check the account status in the database. Ecosprin, Brufen and Combiflam with warfarin are caught; Crocin + Dolo is flagged as a duplicate.
+
+### Suggested order
+
+1. N1, N3 and N4 (safety, small changes). 2. N9 and N18 (remove a bypass, correct claims). 3. N5 with N2, N6, N7 and N15 as one approved RAG
+change with before-and-after numbers. 4. N11, N10, then decide N8. 5. Owner items.
+
 ## Core problems (found 2026-12-16, fix before everything below)
 
 - [ ] **A. The default "DailyMed" corpus is not DailyMed text.** `scratch/build_dailymed_200_dataset.py` fills one template per drug and computes a fake set ID with `uuid5` (line 40).

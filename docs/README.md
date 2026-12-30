@@ -42,8 +42,8 @@
 | :--- | :---: | :--- |
 | [`MULTILINGUAL_ARCHITECTURE.md`](file:///E:/Major%20Project%20Code/docs/MULTILINGUAL_ARCHITECTURE.md) | **ACTIVE / ARCHITECTURE** | Cross-cutting multilingual foundation spec (`en`, `hi`, `mr`, `gu`). |
 | [`RETRIEVAL_ARCHITECTURE.md`](file:///E:/Major%20Project%20Code/docs/RETRIEVAL_ARCHITECTURE.md) | **ACTIVE / ARCHITECTURE** | Hybrid RRF + Cross-Encoder retrieval and RAG V2.10 freeze specifications. |
-| [`CORPUS_STRUCTURE.md`](file:///E:/Major%20Project%20Code/docs/CORPUS_STRUCTURE.md) | **ACTIVE / CONTEXT** | DailyMed SPL monograph knowledge base structure (2,204 chunks). |
-| [`KNOWLEDGE_BASES.md`](file:///E:/Major%20Project%20Code/docs/KNOWLEDGE_BASES.md) | **ACTIVE / CONTEXT** | Authoritative data sources: DailyMed, DrugBank, SIDER, ICMR. |
+| [`CORPUS_STRUCTURE.md`](file:///E:/Major%20Project%20Code/docs/CORPUS_STRUCTURE.md) | **ACTIVE / CONTEXT** | Frozen index structure (2,204 chunks, mostly template summaries). |
+| [`KNOWLEDGE_BASES.md`](file:///E:/Major%20Project%20Code/docs/KNOWLEDGE_BASES.md) | **ACTIVE / CONTEXT** | Data sources: DailyMed, MedlinePlus, ICMR, MoHFW, with corrections. |
 | [`DATA_PIPELINE.md`](file:///E:/Major%20Project%20Code/docs/DATA_PIPELINE.md) | **ACTIVE / CONTEXT** | Ingestion adapters, semantic chunking, and incremental FAISS/BM25 indexing. |
 | [`DATA_PROVENANCE.md`](file:///E:/Major%20Project%20Code/docs/DATA_PROVENANCE.md) | **ACTIVE / CONTEXT** | Source lineage, SPL set IDs, and frozen index SHA-256 checksums. |
 | [`PRESCRIPTION_SAFETY_AND_DDI_WORKFLOW.md`](file:///E:/Major%20Project%20Code/docs/PRESCRIPTION_SAFETY_AND_DDI_WORKFLOW.md) | **ACTIVE / CLINICAL** | Deterministic prescription screening & DDI workflow. |

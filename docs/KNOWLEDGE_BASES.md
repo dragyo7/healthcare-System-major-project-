@@ -1,5 +1,9 @@
 # Authoritative Medical Knowledge Base Catalog (Phase 24)
 
+> **Correction (2026-12-30).** The 2,176 "DailyMed" chunks described here are template summaries, not label text, and their set IDs are not real labels
+> (`docs/DATA_PROVENANCE.md`). Real label text is in `data/corpus_real` (40,368 passages). The ICMR and MoHFW passages were typed
+> by hand and not checked against their sources.
+
 This document details the authorized, peer-reviewed, and regulatory knowledge bases integrated into the Healthcare Clinical Decision Support System (CDS-RAG).
 
 ---
@@ -27,7 +31,7 @@ This document details the authorized, peer-reviewed, and regulatory knowledge ba
 ### 1. DailyMed (FDA Structured Product Labels)
 * **Publisher**: National Library of Medicine (NLM) & U.S. Food and Drug Administration (FDA).
 * **Format**: Structured Product Labeling (SPL) XML and JSON Monographs.
-* **Corpus Scale (Phase 24)**: 231 authentic drug monographs yielding 2,176 canonical clinical chunks.
+* **Corpus Scale (Phase 24)**: 231 drugs, 2,176 template summary chunks (not label text).
 * **Preserved Clinical Sections**:
   - `Boxed Warning` (LOINC 34066-1)
   - `Indications & Usage` (LOINC 34067-9)

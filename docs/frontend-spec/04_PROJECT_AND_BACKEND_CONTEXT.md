@@ -24,7 +24,7 @@ Modern healthcare systems face severe clinician burnout, high patient volumes, a
 ### 1.2 The Architectural Solution
 This project implements a **Modular Clinical Decision Support System (CDSS)** designed around four hardened safety invariants:
 1. **Deterministic Drug Safety Over Generative Reasoning**: Drug interactions and documented allergy contraindications are screened via deterministic rule graphs in **< 15ms**, never by an unconstrained neural model.
-2. **Strict Fail-Closed Medical RAG**: Generative intelligence is strictly grounded in 2,204 verified DailyMed FDA monographs and ICMR guidelines. Every generated statement is verified at the atomic proposition level by an `AnswerGroundingVerifier`. If grounding fails, the answer is safely withheld fail-closed (`withheld_verification_failure`).
+2. **Strict Fail-Closed Medical RAG**: Named medicines and topics are answered with quotes from real FDA labels and MedlinePlus. Other questions use the frozen index (2,204 chunks, mostly template summaries, not label text). Every generated statement is checked against the retrieved text at the atomic proposition level by an `AnswerGroundingVerifier`. If grounding fails, the answer is safely withheld fail-closed (`withheld_verification_failure`).
 3. **Physical Decoupling of EHR and Vector Storage**: Protected Health Information (PHI) resides exclusively in MySQL. Clinical knowledge resides in FAISS. Patient data is **never** vectorized, embedded, or leaked into the public corpus.
 4. **Non-Autonomous Assistive Invariant**: The system never prescribes autonomously; every clinical order requires explicit human clinician review and cryptographic attestation.
 
@@ -187,7 +187,7 @@ erDiagram
 | Endpoint | Method | Payload Contract | Response Schema | Description |
 | :--- | :---: | :--- | :--- | :--- |
 | `/cds/evaluate` | `POST` | `{ clinical_query, candidate_medications, patient_context, language }` | `CDSEvaluateResponse`<br>`{ answer, citations: [...], is_grounded, verification_status, pipeline_mode, abstained }` | Evaluates clinical inquiry, discharge care grounding, or general medical RAG. |
-| `/cds/screen-prescription`| `POST` | `{ candidate_medications, active_medications, allergies, active_conditions }` | `PrescriptionScreenResponse`<br>`{ screen_status: "safe"\|"warning"\|"critical", contraindications: [...], interactions: [...] }` | Evaluates 8 DrugBank interaction rules, SIDER profiles, and patient allergies in < 15ms. |
+| `/cds/screen-prescription`| `POST` | `{ candidate_medications, active_medications, allergies, active_conditions }` | `PrescriptionScreenResponse`<br>`{ screen_status: "critical"\|"needs_review"\|"warning"\|"no_matching_local_rule"\|"no_alerts", contraindications: [...], interactions: [...] }` | Evaluates 8 rules quoting DailyMed labels, and patient allergies, in < 15ms. |
 | `/health` | `GET` | *None* | `{ status: "healthy", indexed_chunks: 2204 }` | Liveness and index vector readiness probe. |
 
 ---
@@ -215,7 +215,7 @@ erDiagram
 - Before forwarding clinical context from Express to FastAPI (`/cds/evaluate`), the backend runs `sanitizePatientContext(rawData)`:
   - Strips patient names, telephone numbers, Aadhaar/SSN identifiers, and street addresses.
   - Passes only de-identified clinical tokens (e.g. *Age: 54, Gender: Male, Allergies: Penicillin, Conditions: Heart Failure*).
-  - Guarantees zero PII persists in vector caches or model activations.
+  - Patient data is not written to the vector index.
 
 ---
 

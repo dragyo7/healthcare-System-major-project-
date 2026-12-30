@@ -167,7 +167,7 @@ graph TD
 
 ### 5.1 Prescription Creation Form
 - **Form Fields**:
-  - `medicine_name`: Text with clinical autocomplete from DrugBank/DailyMed formulary.
+  - `medicine_name`: Text with clinical autocomplete from the medicine names on DailyMed labels.
   - `dosage`: e.g., `500mg`, `10mg`, `2.5ml`.
   - `frequency`: Dropdown (`Once daily (OD)`, `Twice daily (BD)`, `Thrice daily (TID)`, `Four times daily (QID)`, `As needed (PRN)`).
   - `duration`: e.g., `7 days`, `30 days`, `Ongoing`.
@@ -246,7 +246,7 @@ graph TD
 
 ## 7. Clinical Decision Support (CDS) Assistant (`pages/Doctor/CDS.jsx`)
 
-The Doctor CDS Assistant provides an AI copilot grounded in the frozen DailyMed knowledge base (2,204 chunks) with strict fail-closed verification.
+The Doctor CDS Assistant provides an AI copilot that quotes real FDA labels for named medicines and uses the frozen index (2,204 chunks, mostly template summaries) for the rest, with strict fail-closed verification.
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
