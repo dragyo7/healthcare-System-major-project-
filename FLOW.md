@@ -435,6 +435,17 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-30 — DEC-102 (evaluation only, no runtime path changed)
+
+- `python evaluation/build_no_medicine_gold.py` → index metadata + text rules → `evaluation/datasets/retrieval_gold_v2.json` (56 answerable questions naming no medicine, 40 unanswerable).
+- `run_retrieval_eval.py [v1|v2] [--no-decision | --decision-only]` and `run_context_depth.py [v1|v2]`; `--decision-only` → `POST /cds/evaluate` per question → route, answer, key-fact check → `evaluation/results/decision_eval_<set>_<date>.json`.
+- Measured, unchanged: `/cds/evaluate` with a generic topic word ("medicine", "blood", "hospital") → `LabelAnswerer.find_entities()` → `best_passages()` quotes that topic with no relevance floor → `grounded`, so the frozen pipeline is never asked.
+
+### 2026-12-30 — DEC-101 (evaluation only, no runtime path changed)
+
+- `python evaluation/run_retrieval_eval.py` → as in DEC-099, plus precision@k, same_medicine@k and a dense/BM25 weight sweep (cross-encoder scores computed once per question and reused).
+- `python evaluation/run_context_depth.py` → `MedicalRAGPipeline.query(top_k=5 | 10, generate_answer=False)` → entity filter → evidence policy → `ContextBuilder` (max 3 chunks) → `evaluation/results/context_depth_v1_<date>.json`.
+
 ### 2026-12-22 — DEC-100
 
 - `/cds/evaluate` naming a medicine → `label_answerer.sections_for()`: "serious/important/main warning" → Boxed Warning, then Warnings & Precautions; "prescribe" → Indications. hi/mr/gu queries → `canonicalizer` also maps the localizer's own Contraindications headings.

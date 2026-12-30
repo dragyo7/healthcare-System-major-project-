@@ -2822,3 +2822,32 @@
   - `docs/testing/ORPHAN_TESTS.md` lists 100 test files outside the runner and CI (static check: 9 reference something gone; none deleted).
   - The 5 empty `catch {}` blocks were reviewed and kept: best-effort local sign-out and sessionStorage cleanup, where failing must not block logout.
   - DEC-098 and DEC-099 were committed without their FLOW §15 entries; they are added here.
+
+### DEC-101: Precision, Top-k Depth and Fusion-Weight Measurements; Retrieval Doc Corrected
+- **Date**: 2026-12-30
+- **Status**: **Implemented (evaluation and docs only)**. No runtime code, index, weight or threshold changed.
+- **Context**: the 50/50 fusion weights and `top_k: 5` had no recorded reason, precision was not reported, and the benchmark table in `docs/RETRIEVAL_ARCHITECTURE.md` did not match its own data file.
+- **Decision**:
+  1. `run_retrieval_eval.py` also reports precision@k, same_medicine@k and a weight sweep. The old metrics and all 480 top-3 lists are identical to 2026-12-22.
+  2. New `run_context_depth.py` compares top_k 5 and 10 through the real pipeline.
+  3. Keep equal weights: after reranking, every dense share from 50% to 100% gives R@3 0.967; below 50% it drops to 0.908.
+  4. Keep `top_k: 5`: 10 cuts wrongly refused questions from 19 to 9 of 120, but lets 1 of 10 unanswerable questions past the refusal gate (0 of 10 at 5).
+  5. `RETRIEVAL_ARCHITECTURE.md`: wrong table replaced; "0.0% hallucination leakage" and "zero missed recalls" withdrawn.
+- **Alternatives**: dense only (same reranked result here, but the question set works against BM25, so it cannot justify removing it); passing 5 chunks to the LLM instead of 3 (not tested; touches the frozen pipeline).
+- **Limits**: one gold chunk per question, so precision@k is recall@k / k; every question names a medicine, while production sends this pipeline questions that name none; only 10 unanswerable questions; not clinician reviewed.
+
+### DEC-102: Questions Naming No Medicine and More Unanswerable Ones
+- **Date**: 2026-12-30
+- **Status**: **Implemented (evaluation and docs only)**. No runtime code, index, weight or threshold changed.
+- **Context**: every v1 question named a medicine, but production sends the hybrid pipeline only questions that name none, and 10 unanswerable questions were too few (DEC-101 limits).
+- **Decision**:
+  1. New set `retrieval_gold_v2`: 56 answerable questions naming no medicine, 40 unanswerable. Gold comes from text rules, never from a retriever. v1 is untouched and its results reproduce exactly.
+  2. Report hit@k and recall@k separately, since v2 questions can have several gold chunks.
+  3. Give each answerable question a key fact, checked against its own gold, because `grounded` does not show that an answer fits the question.
+- **Findings**:
+  1. Search: reranked Hit@3 0.875 (v1: 0.967), dense alone 0.893.
+  2. App: 45 of the 56 were answered by label quoting, at most 8 of them with the key fact; it also answered 13 of 40 unanswerable questions, all with an off-point topic page. The hybrid pipeline answered 6, all with the key fact, and none of the unanswerable ones.
+  3. This weakens DEC-101 item 4: on v2, top_k 10 lets through no more unanswerable questions than 5 (14 of 40 each) and refuses fewer valid ones (13 against 18 of 56). top_k stays 5 until a change to the frozen setup is approved.
+- **Alternatives**: fixing the routing in the same change (not done: the request was to leave app code alone).
+- **Correction (2026-12-30, later audit)**: most v1 gold is template text, not real label text: every gold chunk in 144 of 159 v1 questions, and in 7 of 56 v2 questions. The scores show how well search finds sections of the frozen index, not medical accuracy (`RECTIFICATION_LIST.md` N15).
+- **Limits**: written by the developer's AI assistant, not clinician reviewed. Key facts were written after the first run of the app, so they are generous and give an upper limit. Side-effect questions cover only the 23 medicines with their own text in the index. The index gives ticagrelor clopidogrel's CYP2C19 warning, a template error; it is excluded from gold.
