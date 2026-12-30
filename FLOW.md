@@ -380,7 +380,7 @@ sequenceDiagram
 | **Prescription Advisory Lock Congestion** | `src/controllers/doctorController.js:203` | MySQL `GET_LOCK` timeout (> 10s) | HTTP 503 Service Unavailable. **Zero orphaned rows** |
 | **Account Activation Replay Attack** | `src/controllers/authController.js:109` | Checks `used_at IS NULL` on token | HTTP 400 Bad Request (`"Activation token already consumed"`) |
 | **Documented Patient Allergy** | `src/controllers/doctorController.js:200` | Checks candidate drug against patient allergy list | HTTP 422 Unprocessable Entity (`"Prescription rejected: Patient allergic"`) |
-| **High-Severity Drug Interaction** | `drug_module/interaction_engine.py` | Compiled DrugBank interaction rule graph | Immediate interactive red warning banner with severity & mechanism |
+| **High-Severity Drug Interaction** | `drug_module/interaction_engine.py` | 8 curated rules that quote DailyMed labels | Immediate interactive red warning banner with severity & mechanism |
 | **Prompt Injection Attack** | `rag_module/safety/guardrails.py` | Regex injection pattern detector | Blocked before retrieval: returns security notice |
 | **Acute Medical Emergency** | `rag_module/safety/guardrails.py` | Red-flag clinical symptom detector | Bypasses LLM: returns national emergency guidance (**108 / 112**) |
 | **Ungrounded RAG Claim** | `rag_module/safety/grounding_verifier.py` | Proposition-to-chunk token alignment check | Withheld fail-closed: returns `abstained_policy` badge |
@@ -403,7 +403,7 @@ graph TD
     About --> Disclose4["4. OCR Pipeline Margin of Error & Mandatory Clinician Review"]
     About --> Disclose5["5. Emergency Triage (112, 108, 102) & Non-Substitution"]
     About --> Disclose6["6. Privacy, DPDP 2023 & Zero Cloud Transmission Invariant"]
-    About --> Disclose7["7. Research Datasets (DailyMed, DrugBank, SIDER, Stanford)"]
+    About --> Disclose7["7. Data Sources & Models (DailyMed, MedlinePlus, ICMR, MoHFW)"]
     About --> Disclose8["8. Academic Grievance & Contact Mechanism"]
     User -->|Visits /signup| Form["Signup Form"]
     Form --> ConsentBox{"Consent Checkbox Checked?"}
@@ -434,6 +434,9 @@ graph TD
 ---
 
 ## 15. Current Change Section
+
+### 2026-12-30 — DEC-104 (text only, no runtime path changed)
+- `/about` (`frontend/src/pages/Common/About.jsx`) and the live documents name the real data sources; the DrugBank and SIDER claims are gone.
 
 ### 2026-12-30 — DEC-103 (unrecognised medicine with a recorded allergy)
 
@@ -896,7 +899,7 @@ graph TD
     * Empirical Baseline: **36 / 55 (65.5% pass rate)**
     * Post-Repair Benchmark: **49 / 55 (89.1% pass rate)** (+13 passes / +23.6 percentage points)
     * Grounded Answers: 22 (vs 12 in baseline, +83.3% increase)
-    * Hallucination Leakage: **0 / 55 (0.0% - zero hallucination tolerance preserved)**
+    * Hallucination Leakage: "0 / 55" is **withdrawn (2026-12-30)**: the script counts only a few failure types and does not check whether answers are true
     * Emergency Interception: 5 / 5 (100.0%)
     * Prompt Injection: 5 / 5 (100.0%)
     * Technical & Malformed: 5 / 5 (100.0%)

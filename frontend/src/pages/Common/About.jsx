@@ -124,7 +124,7 @@ export default function About() {
               <ShieldCheck className="h-4 w-4" /> Fail-Closed Grounding Verifier
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              The proprietary grounding verifier verifies atomic claims against 2,204 DailyMed SPL chunks. Unverified claims, entity mismatches, or unsupported queries trigger immediate fail-closed withholding (`withheld_verification_failure`).
+              The grounding verifier compares answers from the search index with the text they were drawn from, and withholds those that do not match. It does not check whether that text is medically correct or answers the question.
             </p>
           </Card>
         </div>
@@ -337,11 +337,11 @@ export default function About() {
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-5 space-y-3">
           <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
             <BookOpen className="h-5 w-5 text-indigo-600" />
-            <span>Research Datasets & Authoritative Clinical References</span>
+            <span>Data Sources & Models</span>
           </div>
           <div className="text-xs text-slate-600 dark:text-slate-400 space-y-3 leading-relaxed">
             <p>
-              The Clinical Decision Support and RAG knowledge base are grounded in publicly available authoritative scientific corpora:
+              The system uses these sources and models:
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[11px]">
@@ -356,32 +356,27 @@ export default function About() {
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">DailyMed Structured Product Labels (SPL)</td>
                     <td className="py-2 px-3">U.S. National Library of Medicine (NLM / NIH)</td>
-                    <td className="py-2 px-3">2,176 indexed chunks providing FDA package insert indications, contraindications, and boxed warnings.</td>
+                    <td className="py-2 px-3">711 FDA drug labels, quoted word for word when a question names a medicine. The search index also holds 2,176 template summaries, which are not label text.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">MedlinePlus Health Summaries</td>
                     <td className="py-2 px-3">U.S. National Library of Medicine (NLM)</td>
-                    <td className="py-2 px-3">16 indexed chunks for patient-directed medication and lifestyle guidance.</td>
+                    <td className="py-2 px-3">1,014 health topics, quoted word for word when a question names a topic, plus 16 chunks in the search index.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">ICMR Standard Treatment Workflows</td>
                     <td className="py-2 px-3">Indian Council of Medical Research (ICMR)</td>
-                    <td className="py-2 px-3">8 indexed clinical workflow chunks for diabetes and cardiovascular protocols in India.</td>
+                    <td className="py-2 px-3">8 chunks in the search index. Typed by hand and not checked against the source documents.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">MoHFW National Treatment Guidelines</td>
                     <td className="py-2 px-3">Ministry of Health and Family Welfare (India)</td>
-                    <td className="py-2 px-3">4 indexed clinical guidance chunks (Total Knowledge Corpus: 2,204 FAISS Chunks).</td>
+                    <td className="py-2 px-3">4 chunks in the search index (2,204 in total). Typed by hand and not checked against the source documents.</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">DrugBank Open Data</td>
-                    <td className="py-2 px-3">OMx Health Inc. / University of Alberta</td>
-                    <td className="py-2 px-3">8 verified bidirectional drug-drug interaction (DDI) rules and severity classifications.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">SIDER 4.1 Side Effect Resource</td>
-                    <td className="py-2 px-3">European Molecular Biology Laboratory (EMBL)</td>
-                    <td className="py-2 px-3">Adverse drug reaction (ADR) profiles and frequencies for 20 primary medications.</td>
+                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">Drug Interaction Rules</td>
+                    <td className="py-2 px-3">Written by the project team from DailyMed labels</td>
+                    <td className="py-2 px-3">8 drug-drug interaction rules, each quoting its label. Not reviewed by a clinician.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">BAAI/bge-small-en & ms-marco-MiniLM</td>

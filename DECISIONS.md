@@ -2862,3 +2862,10 @@
 - **Side effect**: the doctor assistant also lists this review when a current medicine is unrecognised. The patient page shows only confirmed conflicts, so it is unchanged there.
 - **Limits**: "Metformin + Shelcal" typed as one entry counts as recognised, so its unknown half is not reviewed. Interactions under unrecognised brands (Warf + Ecosprin) are still missed.
 - **Evidence**: 10 new tests failed first, then passed: `cds_module` 163 passed; `tests/test_prescription_save_safety.js` 12 passed (real controller and screening service, stand-in database). The MySQL suites, `rag_module` and multilingual suites were not run.
+
+### DEC-104: False Source Claims Corrected in the Docs and on the About Page
+- **Date**: 2026-12-30
+- **Status**: **Implemented (text only)**. No logic, route or RAG change.
+- **Context**: live documents and the public `/about` page named DrugBank and SIDER as data sources, and described 2,176 template summaries as FDA label text (`RECTIFICATION_LIST.md` N18).
+- **Decision**: state the real sources: 711 FDA labels and 1,014 MedlinePlus topics quoted word for word, 8 interaction rules written from DailyMed labels, and the frozen index as mostly template summaries. The SIDER row is removed. The verifier is described as checking a match with its text, not medical correctness.
+- **Alternatives**: rewriting dated audit records and old decisions (rejected: they are history).
