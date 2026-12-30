@@ -2851,3 +2851,14 @@
 - **Alternatives**: fixing the routing in the same change (not done: the request was to leave app code alone).
 - **Correction (2026-12-30, later audit)**: most v1 gold is template text, not real label text: every gold chunk in 144 of 159 v1 questions, and in 7 of 56 v2 questions. The scores show how well search finds sections of the frozen index, not medical accuracy (`RECTIFICATION_LIST.md` N15).
 - **Limits**: written by the developer's AI assistant, not clinician reviewed. Key facts were written after the first run of the app, so they are generous and give an upper limit. Side-effect questions cover only the 23 medicines with their own text in the index. The index gives ticagrelor clopidogrel's CYP2C19 warning, a template error; it is excluded from gold.
+
+### DEC-103: An Unrecognised Medicine Is Reviewed Against Recorded Allergies
+- **Date**: 2026-12-30
+- **Status**: **Implemented**. `drug_module/allergy.py` only; no route, UI or RAG change.
+- **Context**: a medicine name we do not know has no ingredients to compare, so the allergy check found nothing and the prescription was saved. Septran DS saved (201) for a sulfa-allergic patient; 9 of 10 Indian brands tried were missed (`RECTIFICATION_LIST.md` N1).
+- **Decision**: if a medicine is `UNRECOGNIZED` and the patient has a recorded medicine or drug-class allergy, `check_allergies` returns a review. Saving then needs a written reason, as for unreadable allergies (DEC-074). Recognised medicines, "no known allergies" and food or dust allergies behave as before.
+- **Alternatives**: a hard block (rejected: many safe Indian products are unrecognised, and a confirmed conflict cannot be overridden); only adding brand names (rejected as the sole fix: any brand missing from the list would still pass silently).
+- **Trade-offs**: more prompts, for example for Pan 40, Shelcal or ORS, in patients with a medicine allergy. A sourced Indian brand list would reduce them.
+- **Side effect**: the doctor assistant also lists this review when a current medicine is unrecognised. The patient page shows only confirmed conflicts, so it is unchanged there.
+- **Limits**: "Metformin + Shelcal" typed as one entry counts as recognised, so its unknown half is not reviewed. Interactions under unrecognised brands (Warf + Ecosprin) are still missed.
+- **Evidence**: 10 new tests failed first, then passed: `cds_module` 163 passed; `tests/test_prescription_save_safety.js` 12 passed (real controller and screening service, stand-in database). The MySQL suites, `rag_module` and multilingual suites were not run.

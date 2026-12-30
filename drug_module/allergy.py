@@ -2,7 +2,8 @@
 The one allergy check. Reads allergies the way they are typed ("Penicillin allergy", "sulfa drugs (rash)").
 
 contraindications: the allergy clearly covers a proposed medicine. Never overridable.
-reviews: the text is misspelt, negated or not understood. A person must decide; it is never treated as "no allergy".
+reviews: the allergy is misspelt, negated or not understood, or the medicine is not one we know.
+A person must decide; it is never treated as "no allergy".
 """
 import difflib
 import re
@@ -98,12 +99,12 @@ def check_allergies(medicines: List[str], allergies: Optional[List[str]]) -> Dic
                         f"ALLERGY CONTRAINDICATION: Patient has documented allergy to '{allergy}', matching proposed drug "
                         f"'{medicine}' (active ingredient '{hit}', {covered[hit]}).")
                     continue
-                for word in re.findall(r"[a-z]{6,}", medicine.lower()):
-                    guess = closest_drug_name(word)
-                    if guess in covered and get_drug_identity(medicine)["status"] == "UNRECOGNIZED":
-                        reviews.append(f"ALLERGY NEEDS REVIEW: '{medicine}' is not a medicine name we know. If it means "
-                                       f"'{guess}', it conflicts with the documented allergy to '{allergy}'. Correct the name.")
-                        break
+                if get_drug_identity(medicine)["status"] == "UNRECOGNIZED":
+                    guess = next((g for g in map(closest_drug_name, re.findall(r"[a-z]{6,}", medicine.lower())) if g in covered), None)
+                    reviews.append(f"ALLERGY NEEDS REVIEW: '{medicine}' is not a medicine name we know"
+                                   + (f". If it means '{guess}', it conflicts with the documented allergy to '{allergy}'. Correct the name."
+                                      if guess else f", so it could not be checked against the documented allergy to '{allergy}'. "
+                                                    "Enter its generic name, or confirm it is safe for this patient."))
             continue
         words = set(re.findall(r"\w+", allergy))
         core = " ".join(w for w in allergy.split() if w not in FILLER)

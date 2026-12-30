@@ -85,6 +85,23 @@ def test_unrelated_or_absent_allergy_is_quiet(cds, allergy, drug):
     assert not r.contraindications and not r.allergy_reviews
 
 
+@pytest.mark.parametrize("allergy,drug", [
+    ("sulfa", "Septran DS"), ("Penicillin allergy", "Mox 500"), ("penicillin", "Novamox 500"), ("penicillin", "Moxikind-CV 625"),
+    ("penicillin", "Clavam 625"), ("cephalosporin", "Taxim-O 200"), ("nsaids", "Zerodol-P"), ("nsaids", "Voveran 50"),
+    ("nsaids", "Meftal Spas"),
+])
+def test_unknown_medicine_with_a_medicine_allergy_needs_review(cds, allergy, drug):
+    r = screen(cds, ["Metformin", drug], allergies=[allergy])
+    assert r.screen_status == "needs_review" and not r.contraindications
+    assert len(r.allergy_reviews) == 1 and drug in r.allergy_reviews[0]
+
+
+@pytest.mark.parametrize("allergies", [[], ["No known drug allergies"], ["Peanuts"]])
+def test_unknown_medicine_without_a_medicine_allergy_is_quiet(cds, allergies):
+    r = screen(cds, ["Septran DS"], allergies=allergies)
+    assert not r.contraindications and not r.allergy_reviews
+
+
 def test_allergic_alternative_is_not_offered(cds):
     plain = screen(cds, ["Ibuprofen"], ["Warfarin"]).candidate_alternatives
     allergic = screen(cds, ["Ibuprofen"], ["Warfarin"], ["paracetamol allergy"]).candidate_alternatives

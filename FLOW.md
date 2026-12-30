@@ -166,7 +166,7 @@ sequenceDiagram
    - Fetches patient's documented allergies: `SELECT allergies FROM medical_histories WHERE patient_id = ?`.
    - Forwards medications to FastAPI: `POST http://127.0.0.1:8000/cds/screen-prescription`.
 4. FastAPI route `screen_prescription` (`cds_module/router.py`) calls `CDSOrchestrator.screen_prescription`:
-   - Allergies: `drug_module/allergy.py:check_allergies`, the only allergy matcher. It returns confirmed conflicts and, separately, allergy text it could not interpret (`allergy_reviews`).
+   - Allergies: `drug_module/allergy.py:check_allergies`, the only allergy matcher. It returns confirmed conflicts and, separately, what a person must review (`allergy_reviews`): allergy text it could not interpret, or an unrecognised medicine for a patient with a recorded medicine allergy (DEC-103).
    - Pairs: `drug_module/interaction_engine.py` checks each pair against `data/rules/medication_interactions/medication_interactions.json` (8 rules). Pairs without a rule are returned in `unchecked_pairs`, with the exact label sentence from `data/corpus_real/pair_quotes.json.gz` when there is one (`drug_module/label_evidence.py`).
    - Status: `critical`, `needs_review`, `warning`, `no_matching_local_rule` or `no_alerts`. There is no `safe` status.
    - No LLM inference.
@@ -434,6 +434,11 @@ graph TD
 ---
 
 ## 15. Current Change Section
+
+### 2026-12-30 — DEC-103 (unrecognised medicine with a recorded allergy)
+
+- `createPrescription` → `POST /cds/screen-prescription` → `check_allergies()` → `get_drug_identity()` returns `UNRECOGNIZED` and the allergy names a medicine or class → `allergy_reviews` → 422 `ALLERGY_REVIEW_RULE` until a written reason is given. Before: nothing returned, saved with 201.
+- `CDSOrchestrator.evaluate()` step 4.0b uses the same function, so the review also appears in `safety_alerts`; answers are unchanged.
 
 ### 2026-12-30 — DEC-102 (evaluation only, no runtime path changed)
 
