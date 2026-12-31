@@ -4,7 +4,9 @@ Answers medicine and health-topic questions by quoting the real corpus.
 1. Find which medicine or health topic the question names. An unknown name: abstain.
 2. A medicine: work out which label sections can answer (dose, contraindications, ...), rank only those passages of
    only that medicine, and quote them word for word. A passage about another medicine can never be used.
-3. A health topic, or no name at all: hybrid search over every passage, quote the best ones the reranker scores as
+3. A medicine described but not named ("Which gout medicine can cause a rash?"): quote the labels of medicines that are
+   of that kind and say that (DEC-108).
+4. A health topic, or no name at all: hybrid search over every passage, quote the best ones the reranker scores as
    relevant, and abstain when there are none (DEC-106).
 
 No text is generated. Used by CDSOrchestrator for every question (DEC-076).
@@ -64,6 +66,16 @@ TOPIC_INTENTS = [(r"symptom|\bsigns?\b", "Symptoms"), (r"treat|cure|manage|thera
 # The reranker's score is a logit, so 0 is its own "as likely relevant as not" line. Checked on topic_dev_v1, not on the
 # questions the results are reported for.
 RELEVANT, HYBRID_QUOTES = 0.0, 3
+# "Which gout medicine can cause a rash?": the kind of medicine, then what its label must say
+KIND = (r"(?:medicines?|drugs?|tablets?|pills?|capsules?|injections?|drops|inhalers?|patch(?:es)?|creams?|painkillers?|thinners?|"
+        r"steroids?|statins?|antibiotics?|anti(?!body|bodies)[a-z]+)")
+DESCRIBED = re.compile(rf"(?:which|what) ((?:[\w'-]+ ){{0,5}}?{KIND}(?: {KIND})?) (.+?)\??", re.IGNORECASE)
+NOT_A_KIND = re.compile(r"\b(is|are|do|does|did|can|should|of|for|to|with|the)\b|^(medicines?|drugs?|tablets?|pills?|capsules?|injections?|"
+                        r"drops|inhalers?|patch(es)?|creams?)$", re.IGNORECASE)
+KIND_SECTIONS = {"Indications & Usage": 2, "Description": 1, "Patient Information": 1}  # what a medicine is; passages read from each
+USED_FOR = re.compile(r"used (to|for|in|with|along)|treat")
+# Reranker score both halves must reach. Chosen on describe_dev_v1, not on the questions the results are reported for.
+FITS, SHORTLIST = 4.0, 12
 RARE = 10  # a word in fewer passages than this is a name we know almost nothing about
 SALT = r" (sodium|potassium|calcium|carbonate|sulfate|acetate|succinate|fumarate|decanoate|propionate|bromide|chloride)$"
 # Topic abbreviations and slang that are also everyday words, e.g. ALL = acute lymphocytic leukemia.
@@ -77,6 +89,15 @@ DRUG_LIKE = re.compile(
 def british_to_us(text: str) -> str:
     """Indian prescriptions use British spelling; US labels do not ("ferrous sulphate" -> "ferrous sulfate")."""
     return re.sub(r"sulph", "sulf", text)
+
+
+def described(question: str) -> Optional[tuple[str, str]]:
+    """(kind of medicine, what is said about it) when the question describes a medicine instead of naming it."""
+    m = DESCRIBED.fullmatch(question.strip())
+    if not m or NOT_A_KIND.search(m.group(1)):
+        return None
+    # "Water tablet" is the everyday name; labels say diuretic
+    return re.sub(r"\bwater (tablet|pill)s?\b", "diuretic", m.group(1), flags=re.IGNORECASE), m.group(2)
 
 
 def mentions(chunk: dict[str, Any], word: str) -> bool:
@@ -157,6 +178,13 @@ class LabelAnswerer:
 
     def answer(self, question: str) -> dict[str, Any]:
         entities, unknown = self.find_entities(question)
+        parts = described(question) if self.hybrid and not unknown else None
+        if parts and not any(kind == "drug" for kind, _ in self.find_entities(parts[0])[0]):
+            quotes = self.by_description(question, *parts)
+            if quotes:
+                return {"abstained": False, "reason": "described", "unknown": [], "quotes": quotes, "answer": self.quoted(quotes)}
+            # No medicine fits: a health topic may still answer, another medicine's label may not
+            return self.search(question, [name for kind, name in entities if kind == "topic"], labels=False)
         if self.hybrid and not unknown and (not entities or entities[0][0] == "topic"):
             return self.search(question, [name for _, name in entities])
         if unknown or not entities:
@@ -175,14 +203,54 @@ class LabelAnswerer:
         text = "\n\n".join(f"{c['title']}:\n{c['raw_passage']}\nSource: {c['official_label']} {c['url']}" for c in quotes)
         return {"abstained": False, "reason": "quoted", "unknown": [], "answer": text, "quotes": quotes}
 
-    def search(self, question: str, topics: list[str]) -> dict[str, Any]:
+    @staticmethod
+    def quoted(quotes: list[dict[str, Any]]) -> str:
+        return "\n\n".join(f"{c['title']}:\n{c['raw_passage']}\nSource: {c['official_label']} {c['url']}" for c in quotes)
+
+    def by_description(self, question: str, kind: str, says: str) -> list[dict[str, Any]]:
+        """One passage from each medicine that is of this kind and whose label says this, best first."""
+        near = [dict(self.hybrid.dense_retriever.search(q, top_k=len(self.chunks))) for q in (kind, says, question)]
+
+        def fact(i):
+            return max(near[1].get(i, 0), near[2].get(i, 0))
+
+        def best(ids, closeness, n):
+            return sorted(ids, key=closeness, reverse=True)[:n]
+
+        medicines = {}
+        for key, ids in self.by_name.items():
+            if key.startswith("drug:"):
+                what = [i for i in ids if self.chunks[i]["section"] in KIND_SECTIONS] or ids
+                medicines[key] = max(near[0].get(i, 0) for i in what) + max(fact(i) for i in ids)
+        fits = []
+        for key in best(medicines, medicines.get, SHORTLIST):
+            name, ids = key[5:], self.by_name[key]
+            # The name is filled in, so the reranker judges one claim about one medicine
+            passage = self.closest(f"{name} {says}", best(ids, fact, 3))
+            if passage["rerank_score"] < FITS:
+                continue
+            what = [i for section, n in KIND_SECTIONS.items() for i in best(
+                [i for i in ids if self.chunks[i]["section"] == section
+                 and (section != "Patient Information" or USED_FOR.search(self.chunks[i]["text"]))], near[0].get, n)]
+            score = min(passage["rerank_score"], self.closest(f"Is {name} a {kind}?", what)["rerank_score"])
+            if score >= FITS:
+                fits.append(dict(passage, rerank_score=score))
+        return sorted(fits, key=lambda c: c["rerank_score"], reverse=True)[:HYBRID_QUOTES]
+
+    def closest(self, claim: str, ids: list[int]) -> dict[str, Any]:
+        """The passage that best supports the claim. No score (nothing to read, or the reranker did not run) never counts."""
+        ranked = self.reranker.rerank(claim, [self.chunks[i] for i in ids], top_k=1)
+        return {"rerank_score": float("-inf"), **(ranked[0] if ranked else {})}
+
+    def search(self, question: str, topics: list[str], labels: bool = True) -> dict[str, Any]:
         """Best passages anywhere: dense and BM25 fused, reranked, and kept only when relevant."""
         # The sources' own name for the topic: "hypertension" is filed under High Blood Pressure
         query = " ".join([question] + [t for t in topics if t.lower() not in question.lower()])
         # A name the sources barely use must be in the passage: gliclazide is not answered from glimepiride's label
         names = [w for w in re.findall(r"[a-z]{6,}", self.pattern.sub(" ", british_to_us(question.lower())))
                  if w not in self.common_words and self.vocabulary[w] < RARE]
-        pool = [c for c in self.hybrid.search(query, final_k=40) if all(mentions(c, w) for w in names)]
+        pool = [c for c in self.hybrid.search(query, final_k=40) if all(mentions(c, w) for w in names)
+                and (labels or not c["drug_name"])]
         ranked = self.reranker.rerank(question, pool, top_k=len(pool))
         # No score means the reranker did not run: nothing vouches for the passage, so it is not quoted
         quotes = [c for c in ranked if c.get("rerank_score", float("-inf")) >= RELEVANT]

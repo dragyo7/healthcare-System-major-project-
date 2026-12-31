@@ -1,0 +1,276 @@
+{
+ "version": "describe_dev_v1",
+ "review_status": "Developer-written, NOT clinician reviewed. For choosing settings only.",
+ "items": [
+  {
+   "id": "d001",
+   "question": "Which blood thinner can cause bleeding around the spine after a spinal injection?",
+   "expected": "ANSWER",
+   "medicines": "rivaroxaban|apixaban|enoxaparin|dabigatran|edoxaban|fondaparinux|dalteparin",
+   "label_says": "spinal"
+  },
+  {
+   "id": "d002",
+   "question": "Which malaria medicine can damage eyesight when used for years?",
+   "expected": "ANSWER",
+   "medicines": "chloroquine",
+   "label_says": "retinopathy"
+  },
+  {
+   "id": "d003",
+   "question": "Which tuberculosis medicine turns urine and tears orange-red?",
+   "expected": "ANSWER",
+   "medicines": "rifampin|rifapentine|rifabutin",
+   "label_says": "urine"
+  },
+  {
+   "id": "d004",
+   "question": "Which TB medicine can blur vision or change colour vision?",
+   "expected": "ANSWER",
+   "medicines": "ethambutol",
+   "label_says": "optic neuritis"
+  },
+  {
+   "id": "d005",
+   "question": "Which antibiotic can cause a tendon to tear?",
+   "expected": "ANSWER",
+   "medicines": "floxacin",
+   "label_says": "tendon rupture"
+  },
+  {
+   "id": "d006",
+   "question": "Which gout medicine can cause a serious skin rash?",
+   "expected": "ANSWER",
+   "medicines": "allopurinol",
+   "label_says": "rash"
+  },
+  {
+   "id": "d007",
+   "question": "Which steroid tablets must not be stopped suddenly after long use?",
+   "expected": "ANSWER",
+   "medicines": "prednis|dexameth|hydrocortisone|methylpred",
+   "label_says": "withdraw"
+  },
+  {
+   "id": "d008",
+   "question": "Which schizophrenia medicine can cause a dangerous fall in white blood cells?",
+   "expected": "ANSWER",
+   "medicines": "clozapine",
+   "label_says": "neutropenia"
+  },
+  {
+   "id": "d009",
+   "question": "Which bipolar medicine becomes toxic at doses close to the treatment dose?",
+   "expected": "ANSWER",
+   "medicines": "lithium",
+   "label_says": "toxicity"
+  },
+  {
+   "id": "d010",
+   "question": "Which water tablet can cause breast enlargement in men?",
+   "expected": "ANSWER",
+   "medicines": "spironolactone",
+   "label_says": "gynecomastia"
+  },
+  {
+   "id": "d011",
+   "question": "Which epilepsy medicine can make the gums overgrow?",
+   "expected": "ANSWER",
+   "medicines": "phenytoin",
+   "label_says": "gingival"
+  },
+  {
+   "id": "d012",
+   "question": "Which seizure medicine can cause a life-threatening rash if the dose is raised too fast?",
+   "expected": "ANSWER",
+   "medicines": "lamotrigine",
+   "label_says": "rash"
+  },
+  {
+   "id": "d013",
+   "question": "Which heart failure medicine can cause yellow or blurred vision when the level is too high?",
+   "expected": "ANSWER",
+   "medicines": "digoxin",
+   "label_says": "vis(ion|ual)"
+  },
+  {
+   "id": "d014",
+   "question": "Which osteoporosis tablet must be swallowed while staying upright for half an hour?",
+   "expected": "ANSWER",
+   "medicines": "alendron|risedron|ibandron",
+   "label_says": "upright|lie down|lying down"
+  },
+  {
+   "id": "d015",
+   "question": "Which stop-smoking tablet can cause seizures?",
+   "expected": "ANSWER",
+   "medicines": "bupropion|varenicline",
+   "label_says": "seizure"
+  },
+  {
+   "id": "d016",
+   "question": "Which rheumatoid arthritis medicine is taken once a week and is dangerous if taken daily by mistake?",
+   "expected": "ANSWER",
+   "medicines": "methotrexate",
+   "label_says": "daily"
+  },
+  {
+   "id": "d017",
+   "question": "Which antibiotic causes flushing and vomiting if alcohol is taken with it?",
+   "expected": "ANSWER",
+   "medicines": "metronidazole|tinidazole|cefotetan",
+   "label_says": "alcohol"
+  },
+  {
+   "id": "d018",
+   "question": "Which antibiotics can permanently stain children's teeth?",
+   "expected": "ANSWER",
+   "medicines": "cycline",
+   "label_says": "teeth|tooth"
+  },
+  {
+   "id": "d019",
+   "question": "Which migraine medicine must not be used by people with coronary artery disease?",
+   "expected": "ANSWER",
+   "medicines": "triptan|ergotamine",
+   "label_says": "coronary"
+  },
+  {
+   "id": "d020",
+   "question": "Which prostate medicine can cause fainting after the first dose?",
+   "expected": "ANSWER",
+   "medicines": "osin",
+   "label_says": "syncope|orthostatic"
+  },
+  {
+   "id": "d021",
+   "question": "Which ADHD medicine can slow a child's growth?",
+   "expected": "ANSWER",
+   "medicines": "phenidate|amphetamine|atomoxetine",
+   "label_says": "growth"
+  },
+  {
+   "id": "d022",
+   "question": "Which opioid painkiller can cause seizures and serotonin syndrome?",
+   "expected": "ANSWER",
+   "medicines": "tramadol|meperidine|tapentadol",
+   "label_says": "seizure"
+  },
+  {
+   "id": "d023",
+   "question": "Which hair loss medicine should pregnant women not touch?",
+   "expected": "ANSWER",
+   "medicines": "finasteride|dutasteride",
+   "label_says": "pregnan"
+  },
+  {
+   "id": "d024",
+   "question": "Which diabetes injection carries a warning about thyroid tumours?",
+   "expected": "ANSWER",
+   "medicines": "glutide|exenatide|tirzepatide",
+   "label_says": "c-cell"
+  },
+  {
+   "id": "d025",
+   "question": "Which diabetes tablets cause genital yeast infections?",
+   "expected": "ANSWER",
+   "medicines": "gliflozin",
+   "label_says": "mycotic|yeast"
+  },
+  {
+   "id": "d026",
+   "question": "Which transplant medicine can damage the kidneys?",
+   "expected": "ANSWER",
+   "medicines": "tacrolimus|cyclosporine",
+   "label_says": "nephrotoxic|kidney"
+  },
+  {
+   "id": "d027",
+   "question": "Which glaucoma eye drops can permanently darken the iris?",
+   "expected": "ANSWER",
+   "medicines": "oprost",
+   "label_says": "pigment"
+  },
+  {
+   "id": "d028",
+   "question": "Which HIV medicine can cause a severe allergic reaction in people with a certain HLA gene?",
+   "expected": "ANSWER",
+   "medicines": "abacavir",
+   "label_says": "hla"
+  },
+  {
+   "id": "d029",
+   "question": "Which cancer medicine damages the heart as the total dose adds up?",
+   "expected": "ANSWER",
+   "medicines": "rubicin|mitoxantrone",
+   "label_says": "cardi"
+  },
+  {
+   "id": "d030",
+   "question": "Which blood thinner is affected by foods rich in vitamin K?",
+   "expected": "ANSWER",
+   "medicines": "warfarin",
+   "label_says": "vitamin k"
+  },
+  {
+   "id": "d031",
+   "question": "Which diabetes medicine turns hair green?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d032",
+   "question": "Which blood pressure medicine improves night vision in pilots?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d033",
+   "question": "Which cholesterol tablet makes adults taller?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d034",
+   "question": "Which epilepsy medicine leaves a smell of roses?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d035",
+   "question": "Which thyroid tablet is the cheapest brand in India?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d036",
+   "question": "Which asthma inhaler is free under Ayushman Bharat?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d037",
+   "question": "Which painkiller did our hospital run out of last week?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d038",
+   "question": "Which vaccine turns the tongue blue?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d039",
+   "question": "Which gout medicine did I take last year?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d040",
+   "question": "Which antidepressant is most popular in Nagpur?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d041",
+   "question": "Which malaria medicine makes fingernails glow?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d042",
+   "question": "Which antibiotic improves exam marks?",
+   "expected": "ABSTAIN"
+  }
+ ]
+}

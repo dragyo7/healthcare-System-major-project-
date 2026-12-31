@@ -1874,3 +1874,7 @@ ag_healthcare 100% UNTOUCHED (176 users, 15 doctors).
      - `_try_extractive_monograph_path()` scores Symptoms (`q_has_symptom`), Renal/eGFR (`q_has_renal`), Treatment (`q_has_treatment`), and prevents unrelated negative-score warnings on condition queries.
   3. **Doctor Rx History, OCR & UI (`doctorController.js`, `Doctor/Prescriptions.jsx`, `Doctor/CDS.jsx`, `Patient/Assistant.jsx`)**:
      - `GET /api/doctor/patients/:id/prescriptions` groups rows into `rxMap` (`created_at` + `medicines[]`), enabling Saved History alongside verified Prescription OCR (`VITE_ENABLE_PRESCRIPTION_OCR=true`), ReactMarkdown formatting, and `formatDoctorName` (`frontend/src/utils/formatters.js`), while Telehealth and Google OAuth remain `false`.
+
+### Current Change (DEC-108): described medicines
+
+`/cds/evaluate` -> `LabelAnswerer.answer` -> `described()` splits "Which <kind of medicine> <says>?" -> `by_description()` shortlists 12 medicines and checks both halves with the reranker (each >= 4) -> up to 3 quotes, one for each medicine. None fits: `search(labels=False)`, health topics only. A question that names a medicine is handled as before.

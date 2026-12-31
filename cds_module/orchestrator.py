@@ -4050,7 +4050,7 @@ class CDSOrchestrator:
             abstention_reason=None if quoted else found["answer"],
             execution_mode=request.mode,
             retrieved_chunks_count=len(citations),
-            pipeline_mode="hybrid_quote" if found["reason"] in ("searched", "nothing_relevant") else "label_quote",
+            pipeline_mode="hybrid_quote" if found["reason"] in ("searched", "described", "nothing_relevant") else "label_quote",
             language=lang,
             detected_language=detected_lang,
             canonical_query=canon_info["canonical_query"] if canon_info.get("was_canonicalized") else None,

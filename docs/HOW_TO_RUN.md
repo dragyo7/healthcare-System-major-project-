@@ -233,7 +233,7 @@ python -m uvicorn rag_module.api:app --host 127.0.0.1 --port 8000
     "dense_ready": true,
     "bm25_ready": true,
     "hybrid_ready": true,
-    "reranker_status": "fallback_pass_through"
+    "reranker_status": "loads_on_first_use"
   }
   ```
 

@@ -202,7 +202,7 @@ class RAGServiceHealth(BaseModel):
     dense_ready: bool = Field(..., description="Whether dense FAISS retriever is ready.")
     bm25_ready: bool = Field(..., description="Whether BM25 retriever is ready.")
     hybrid_ready: bool = Field(..., description="Whether hybrid retriever is ready.")
-    reranker_status: str = Field(..., description="Reranker operational status.")
+    reranker_status: str = Field(..., description="Reranker of the /chat pipeline: 'available', 'loads_on_first_use' or 'disabled'.")
     corpus_mode: str = Field(default="production_frozen", description="Active corpus mode ('production_frozen' or 'candidate').")
     faiss_index_file: str = Field(default="", description="Active FAISS vector index file.")
     bm25_index_file: str = Field(default="", description="Active BM25 lexical index file.")
@@ -312,12 +312,11 @@ class RAGService:
         service_ready = dense_ready or bm25_ready
         status = "healthy" if (dense_ready and bm25_ready) else ("degraded" if service_ready else "unready")
 
-        reranker_status = "fallback_pass_through"
         if self.reranker and getattr(self.reranker, "use_reranker", False):
             if getattr(self.reranker, "_model", None) is not None:
                 reranker_status = "available"
             else:
-                reranker_status = "fallback_pass_through"
+                reranker_status = "loads_on_first_use"  # a failed load turns use_reranker off
         else:
             reranker_status = "disabled"
 

@@ -2930,6 +2930,26 @@
 - **Trade-offs**: the guidelines are nine years old. No clinician has checked the selection, and the exclusions above are the developer's reading, not a clinical review.
 - **Alternatives**: retyping the lost tables (rejected: that is how the old index got unverifiable text); lowering the relevance cut-off (rejected in DEC-106).
 - **What still fails on `retrieval_gold_v2`** (36 of 56, sorted by reading the questions): 19 describe a medicine without naming it ("Which diabetes medicine is linked to a dangerous build-up of lactic acid?"). For the six checked, the answer is in the indexed labels, so this is a search gap, not missing text. 13 ask for guideline advice on diabetes, blood pressure, chest infection or antibiotic use. 4 are general knowledge. DEC-106 gave missing Indian guidelines as the first reason; that was not the largest group.
-- **Known defect , not fixed**: `/health` reports `reranker_status: fallback_pass_through` although `/cds/evaluate` does rerank. It looks at the `/chat` pipeline's own copy of the model, which loads on first use.
+- **Known defect (fixed in DEC-108)**: `/health` reports `reranker_status: fallback_pass_through` although `/cds/evaluate` does rerank. It looks at the `/chat` pipeline's own copy of the model, which loads on first use.
 - **Evidence**: after the index rebuild, `cds_module` 204 passed; MySQL suites 20 of 21, the only failure being the Supabase host check (the owner has paused that project). `rag_module` 193 passed, 2 skipped, before the rebuild. Frontend build passed. Seen in the browser on the test database: the snake-bite answer with its source, and "Allergies not recorded." in both places. The multilingual and save-safety suites were not run.
 - **Rollback**: delete the five files in `data/knowledge_sources/` and run `build_real_corpus.py --sources`.
+
+## DEC-108: Questions that describe a medicine without naming it (2026-12-31)
+
+- **Context**: "Which stop-smoking tablet can cause seizures?" was answered from levetiracetam, an epilepsy medicine: one search score cannot tell "mentions seizures" from "is a stop-smoking tablet". The right passage was usually found, then rejected or outranked.
+- **Decision**: split the question into the kind of medicine and what is said about it. Shortlist 12 medicines by vector similarity to both halves, then have the reranker judge each half with the medicine's name filled in. Both must score at least 4. Quote one passage for each medicine, at most 3. If none fits, only health-topic passages may answer, never another medicine's label. "Water tablet" is read as "diuretic".
+- **Settings** were chosen on `describe_dev_v1`. `describe_test_v1` was written before the change and not used for choosing. Both are developer-written, not clinician reviewed. The developer had already read the `retrieval_gold_v2` questions, so that set is not fully blind.
+
+| Set (English, answerer called directly) | Right medicine or fact quoted | Only wrong quotes | Refused | Unanswerable answered |
+|---|---|---|---|---|
+| `describe_test_v1` | 10 -> 18 of 30 | 8 -> 3 | 12 -> 9 | 0 -> 0 of 12 |
+| `retrieval_gold_v2` | 20 -> 28 of 56 | 14 -> 10 | 22 -> 18 | 0 -> 0 of 40 |
+| `topic_dev_v1` | 33 -> 33 of 40 | 3 -> 4 | 4 -> 3 | 2 -> 2 of 25 |
+| `guideline_v1` | 19 -> 19 of 22 | 2 -> 2 | 1 -> 1 | 0 -> 0 of 12 |
+
+- **Still wrong**: clozapine is quoted for an Alzheimer's question (`t014`) and an HIV combination for a thyroid question (`n055`). The kind check is a model score, not a drug-class list.
+- **Alternatives**: lowering the relevance cut-off (rejected: it lets in more wrong medicines); a curated drug-class table (more reliable, but needs a sourced list and review).
+- **Also**: `/health` now says `loads_on_first_use` instead of `fallback_pass_through` for a reranker that has not loaded yet.
+- **Considered**: dropping quotes that score well below the best one. On `describe_dev_v1` it also dropped right medicines, and most of the "extra" ones were of the right kind, so it was not added.
+- **Evidence**: `cds_module` 219, `rag_module` 196 (2 skipped) and `multilingual_module` 44 passed. MySQL suites: 19 of 21 in a run sharing the CPU with two Python suites; the Knowledge suite hit its 180 s limit there and passed alone (81 checks), so only the Supabase host check fails (project paused by the owner). Through the running API, `retrieval_gold_v2` gives 28 of 56 key facts, 9 only wrong, 19 refused, 0 of 40 unanswerable answered. Answers took about 2 to 3.5 s on the CPU. Seen in the browser: warfarin quoted for the vitamin K question; tadalafil for a patient already on nitroglycerin shows the label warning and is refused without a reason. Results: `evaluation/results/described_*_dec108.json`, `decision_eval_v2_2026-12-31_after_dec108.json`.
+- **Rollback**: remove the `described` branch in `LabelAnswerer.answer`.

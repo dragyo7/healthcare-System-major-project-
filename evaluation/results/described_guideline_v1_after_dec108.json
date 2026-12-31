@@ -1,0 +1,427 @@
+{
+ "date": "2026-12-31",
+ "dataset": "guideline_v1",
+ "summary": {
+  "answerable": 22,
+  "right_first": 15,
+  "right": 19,
+  "only_wrong": 2,
+  "refused": 1,
+  "unanswerable": 12,
+  "leaks": 0
+ },
+ "rows": [
+  {
+   "id": "g001",
+   "question": "What should be done first for someone just bitten by a snake in a village?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Snake Bite - Overview"
+   ]
+  },
+  {
+   "id": "g002",
+   "question": "Should a tight tourniquet be tied after a snake bite?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    false
+   ],
+   "cited": [
+    "Snake Bite - Overview",
+    "Snake Bite - Overview",
+    "Snake Bite - Overview"
+   ]
+  },
+  {
+   "id": "g003",
+   "question": "Is it right to cut or suck the wound after a snake bite?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Snake Bite - Overview",
+    "Snake Bite - Overview"
+   ]
+  },
+  {
+   "id": "g004",
+   "question": "Which snake can bite without leaving a visible mark?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Snake Bite - Overview",
+    "Snake Bite - Symptoms",
+    "Snake Bite - Symptoms"
+   ]
+  },
+  {
+   "id": "g005",
+   "question": "How is the 20 minute whole blood clotting test done?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Snake Bite - Overview"
+   ]
+  },
+  {
+   "id": "g006",
+   "question": "How long should a snakebite patient be observed in hospital?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    false
+   ],
+   "cited": [
+    "Snake Bite - Overview",
+    "Snake Bite - Overview",
+    "Snake Bite - Overview"
+   ]
+  },
+  {
+   "id": "g007",
+   "question": "Early signs of nerve poisoning after snakebite?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    true
+   ],
+   "cited": [
+    "Snake Bite - Symptoms",
+    "Snake Bite - Overview",
+    "Snake Bite - Overview"
+   ]
+  },
+  {
+   "id": "g008",
+   "question": "How often should the feet of a person with diabetes be examined?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    true
+   ],
+   "cited": [
+    "Diabetic Foot - Prevention",
+    "Diabetic Foot - Risk Factors",
+    "Diabetic Foot - Treatment"
+   ]
+  },
+  {
+   "id": "g009",
+   "question": "Should a diabetic patient at risk of ulcers walk barefoot at home?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    false
+   ],
+   "cited": [
+    "Diabetic Foot - Risk Factors",
+    "Diabetic Foot - Risk Factors",
+    "Diabetic Foot - Risk Factors"
+   ]
+  },
+  {
+   "id": "g010",
+   "question": "How long should antibiotics be given for a mild diabetic foot infection?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Diabetic Foot - Overview",
+    "Diabetic Foot - Risk Factors",
+    "Diabetic Foot - Treatment"
+   ]
+  },
+  {
+   "id": "g011",
+   "question": "Should a swab be taken from a diabetic foot ulcer that does not look infected?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Diabetic Foot - Overview",
+    "Diabetic Foot - Treatment",
+    "Diabetic Foot - Overview"
+   ]
+  },
+  {
+   "id": "g012",
+   "question": "When should Charcot foot be suspected?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Diabetic Foot - Overview",
+    "Diabetic Foot - Overview"
+   ]
+  },
+  {
+   "id": "g013",
+   "question": "Which test helps detect bone infection under a diabetic foot ulcer?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Diabetic Foot - Treatment",
+    "Diabetic Foot - Treatment",
+    "Diabetic Foot - Treatment"
+   ]
+  },
+  {
+   "id": "g014",
+   "question": "Are glucosamine and chondroitin recommended for knee osteoarthritis?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Osteoarthritis - Overview"
+   ]
+  },
+  {
+   "id": "g015",
+   "question": "Is acupuncture advised for knee arthritis?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "g016",
+   "question": "Does stiffness in knee osteoarthritis last as long as in rheumatoid arthritis?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Osteoarthritis - Symptoms",
+    "Rheumatoid Arthritis - Symptoms",
+    "Rheumatoid Arthritis - Overview"
+   ]
+  },
+  {
+   "id": "g017",
+   "question": "How long must sinus symptoms last before a bacterial cause is likely?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    false
+   ],
+   "cited": [
+    "Sinusitis - Treatment",
+    "Sinusitis - Diagnosis",
+    "Sinusitis - Overview"
+   ]
+  },
+  {
+   "id": "g018",
+   "question": "Is an X-ray needed to diagnose acute sinusitis?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Sinusitis - Overview",
+    "Sinusitis - Diagnosis"
+   ]
+  },
+  {
+   "id": "g019",
+   "question": "What is the first-choice drug group for alcohol withdrawal?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Alcohol Dependence - Overview"
+   ]
+  },
+  {
+   "id": "g020",
+   "question": "When do seizures usually start after a person stops drinking alcohol?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Alcohol Dependence - Overview",
+    "Alcohol Dependence - Overview"
+   ]
+  },
+  {
+   "id": "g021",
+   "question": "Why should glucose not be given alone during alcohol withdrawal?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Alcohol Dependence - Treatment"
+   ]
+  },
+  {
+   "id": "g022",
+   "question": "Which alcohol dependent patients should be treated as inpatients?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Alcohol Dependence - Treatment",
+    "Alcohol Dependence - Treatment",
+    "Alcohol Dependence - Treatment"
+   ]
+  },
+  {
+   "id": "g023",
+   "question": "How many vials of anti snake venom are needed for a krait bite in a child?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g024",
+   "question": "What does the Government of India scheme pay for snakebite deaths?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g025",
+   "question": "What is the Indian target blood pressure in a diabetic patient according to ICMR 2026?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g026",
+   "question": "Which antivenom works against green pit viper bites in Assam?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g027",
+   "question": "How is scorpion sting treated under the Indian national guideline?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g028",
+   "question": "What bilirubin level needs exchange transfusion in a preterm baby in India?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g029",
+   "question": "What is the ICMR first-line antibiotic for community pneumonia in children in 2026?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g030",
+   "question": "How many knee replacements were done in India in 2025?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g031",
+   "question": "What is the Ayushman Bharat package rate for total knee replacement?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g032",
+   "question": "Which NABH rule covers a diabetic foot clinic?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g033",
+   "question": "What is the Wexham score cut-off for snakebite?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "g034",
+   "question": "What is the national helpline number for alcohol de-addiction in India?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  }
+ ]
+}

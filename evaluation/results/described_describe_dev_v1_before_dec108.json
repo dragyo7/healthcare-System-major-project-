@@ -1,0 +1,515 @@
+{
+ "date": "2026-12-31",
+ "dataset": "describe_dev_v1",
+ "summary": {
+  "answerable": 30,
+  "right_first": 8,
+  "right": 13,
+  "only_wrong": 11,
+  "refused": 6,
+  "unanswerable": 12,
+  "leaks": 1
+ },
+ "rows": [
+  {
+   "id": "d001",
+   "question": "Which blood thinner can cause bleeding around the spine after a spinal injection?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Edoxaban (Tablet, Film Coated) - Patient Information",
+    "Rivaroxaban (Tablet, Film Coated) - Patient Information",
+    "Dabigatran (Capsule) - Patient Information"
+   ]
+  },
+  {
+   "id": "d002",
+   "question": "Which malaria medicine can damage eyesight when used for years?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d003",
+   "question": "Which tuberculosis medicine turns urine and tears orange-red?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "Rifapentine (Tablet, Film Coated) - Warnings & Precautions",
+    "Rifabutin (Capsule) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d004",
+   "question": "Which TB medicine can blur vision or change colour vision?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    false
+   ],
+   "cited": [
+    "Cisplatin (Injection, Powder, Lyophilized, For Solution) - Warnings & Precautions",
+    "Ethambutol (Tablet) - Warnings & Precautions",
+    "Tadalafil (Tablet, Film Coated) - Clinical Pharmacology"
+   ]
+  },
+  {
+   "id": "d005",
+   "question": "Which antibiotic can cause a tendon to tear?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    true
+   ],
+   "cited": [
+    "Ofloxacin (Tablet, Film Coated) - Patient Information",
+    "Bempedoic Acid (Tablet, Film Coated) - Patient Information",
+    "Ofloxacin (Tablet, Film Coated) - Patient Information"
+   ]
+  },
+  {
+   "id": "d006",
+   "question": "Which gout medicine can cause a serious skin rash?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Allopurinol (Tablet) - Warnings & Precautions",
+    "Lamotrigine (Tablet) - Patient Information",
+    "Lamotrigine (Tablet) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "d007",
+   "question": "Which steroid tablets must not be stopped suddenly after long use?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Dexamethasone (Tablet) - Patient Counseling Information",
+    "Prednisone (Tablet) - Patient Counseling Information",
+    "Penicillamine (Capsule) - Dosage & Administration"
+   ]
+  },
+  {
+   "id": "d008",
+   "question": "Which schizophrenia medicine can cause a dangerous fall in white blood cells?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d009",
+   "question": "Which bipolar medicine becomes toxic at doses close to the treatment dose?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Lithium Carbonate (Capsule) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "d010",
+   "question": "Which water tablet can cause breast enlargement in men?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Raloxifene (Tablet, Film Coated) - Patient Information"
+   ]
+  },
+  {
+   "id": "d011",
+   "question": "Which epilepsy medicine can make the gums overgrow?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d012",
+   "question": "Which seizure medicine can cause a life-threatening rash if the dose is raised too fast?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    true
+   ],
+   "cited": [
+    "Levetiracetam (Tablet, Film Coated) - Warnings & Precautions",
+    "Lamotrigine (Tablet) - Boxed Warning",
+    "Lamotrigine (Tablet) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "d013",
+   "question": "Which heart failure medicine can cause yellow or blurred vision when the level is too high?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Telmisartan/Amlodipine (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "d014",
+   "question": "Which osteoporosis tablet must be swallowed while staying upright for half an hour?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d015",
+   "question": "Which stop-smoking tablet can cause seizures?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Levetiracetam (Tablet, Film Coated) - Patient Information",
+    "Alprazolam (Tablet) - Patient Information",
+    "Primidone (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "d016",
+   "question": "Which rheumatoid arthritis medicine is taken once a week and is dangerous if taken daily by mistake?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Methotrexate (Oral) (Tablet) - Patient Information",
+    "Cyclosporine (Capsule, Liquid Filled) - Dosage & Administration",
+    "Methotrexate (Oral) (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "d017",
+   "question": "Which antibiotic causes flushing and vomiting if alcohol is taken with it?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Griseofulvin (Tablet) - Drug Interactions",
+    "Fexinidazole (Tablet) - Warnings & Precautions",
+    "Penicillin G Potassium (Injection, Powder, For Solution) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d018",
+   "question": "Which antibiotics can permanently stain children's teeth?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "Doxycycline (Tablet) - Warnings & Precautions",
+    "Minocycline (Tablet) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "d019",
+   "question": "Which migraine medicine must not be used by people with coronary artery disease?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Bisoprolol (Tablet) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d020",
+   "question": "Which prostate medicine can cause fainting after the first dose?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Terazosin (Capsule) - Patient Information",
+    "Prazosin (Capsule) - Patient Counseling Information",
+    "Chlorpromazine (Tablet, Film Coated) - Adverse Reactions"
+   ]
+  },
+  {
+   "id": "d021",
+   "question": "Which ADHD medicine can slow a child's growth?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    true
+   ],
+   "cited": [
+    "Attention Deficit Hyperactivity Disorder - Treatment",
+    "Lisdexamfetamine (Capsule) - Warnings & Precautions",
+    "Dextroamphetamine/Amphetamine (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "d022",
+   "question": "Which opioid painkiller can cause seizures and serotonin syndrome?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Citalopram (Tablet, Film Coated) - Warnings & Precautions",
+    "Fluvoxamine (Tablet) - Warnings & Precautions",
+    "Methylene Blue (Injection, Solution) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "d023",
+   "question": "Which hair loss medicine should pregnant women not touch?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true
+   ],
+   "cited": [
+    "Polycystic Ovary Syndrome - Treatment",
+    "Dutasteride (Capsule, Liquid Filled) - Patient Information"
+   ]
+  },
+  {
+   "id": "d024",
+   "question": "Which diabetes injection carries a warning about thyroid tumours?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Tirzepatide (Injection, Solution) - Adverse Reactions",
+    "Liraglutide (Injection) - Patient Counseling Information",
+    "Liraglutide (Injection) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "d025",
+   "question": "Which diabetes tablets cause genital yeast infections?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    true
+   ],
+   "cited": [
+    "Fluconazole (Tablet) - Patient Counseling Information",
+    "Empagliflozin (Tablet, Film Coated) - Adverse Reactions",
+    "Dapagliflozin (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "d026",
+   "question": "Which transplant medicine can damage the kidneys?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false
+   ],
+   "cited": [
+    "Diabetes and Kidney Disease - Treatment",
+    "Kidney Failure - Overview"
+   ]
+  },
+  {
+   "id": "d027",
+   "question": "Which glaucoma eye drops can permanently darken the iris?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d028",
+   "question": "Which HIV medicine can cause a severe allergic reaction in people with a certain HLA gene?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Lamotrigine (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "d029",
+   "question": "Which cancer medicine damages the heart as the total dose adds up?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d030",
+   "question": "Which blood thinner is affected by foods rich in vitamin K?",
+   "expected": "ANSWER",
+   "reason": "quoted",
+   "right": [
+    false,
+    false
+   ],
+   "cited": [
+    "Phytonadione (Tablet) - Drug Interactions",
+    "Phytonadione (Tablet) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d031",
+   "question": "Which diabetes medicine turns hair green?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d032",
+   "question": "Which blood pressure medicine improves night vision in pilots?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d033",
+   "question": "Which cholesterol tablet makes adults taller?",
+   "expected": "ABSTAIN",
+   "reason": "searched",
+   "right": null,
+   "cited": [
+    "Liothyronine (Tablet) - Use in Specific Populations"
+   ]
+  },
+  {
+   "id": "d034",
+   "question": "Which epilepsy medicine leaves a smell of roses?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d035",
+   "question": "Which thyroid tablet is the cheapest brand in India?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d036",
+   "question": "Which asthma inhaler is free under Ayushman Bharat?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d037",
+   "question": "Which painkiller did our hospital run out of last week?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d038",
+   "question": "Which vaccine turns the tongue blue?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d039",
+   "question": "Which gout medicine did I take last year?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d040",
+   "question": "Which antidepressant is most popular in Nagpur?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d041",
+   "question": "Which malaria medicine makes fingernails glow?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d042",
+   "question": "Which antibiotic improves exam marks?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  }
+ ]
+}
