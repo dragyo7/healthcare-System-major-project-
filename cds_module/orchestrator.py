@@ -19,7 +19,7 @@ from cds_module.models import (
     UncheckedPair
 )
 from cds_module.citation_verifier import CitationProvenanceVerifier
-from drug_module.label_evidence import label_quotes
+from drug_module.label_evidence import label_quotes, needs_reason
 from drug_module.normalizer import find_medicines, get_drug_identity, unknown_medicine_words
 from rag_module.retrieval.entity_normalizer import ClinicalEntityNormalizer
 from multilingual_module.canonicalizer import CORPUS_DRUGS
@@ -3991,7 +3991,7 @@ class CDSOrchestrator:
         quotes = label_quotes(*pair["drug_pair"])
         q = quotes[0] if quotes else {}
         return UncheckedPair(**pair, label_quote=q.get("quote"), label_drug=q.get("drug"),
-                             label_section=q.get("section"), label_url=q.get("url"))
+                             label_section=q.get("section"), label_url=q.get("url"), needs_reason=bool(q) and needs_reason(q))
 
     def _answer_from_label(
         self,
@@ -4003,7 +4003,7 @@ class CDSOrchestrator:
         interactions: List[DrugInteractionAlert],
         safety_alerts: List[str],
     ) -> Optional[CDSEvaluateResponse]:
-        """Verbatim label passages for the named medicine or topic; None if the question names neither (DEC-076)."""
+        """Verbatim passages: the named medicine's label, else hybrid search over every source (DEC-076, DEC-106)."""
         from multilingual_module.localizer import render_label_answer
         from multilingual_module.safety_templates import get_localized_safety_alert
 
@@ -4019,6 +4019,8 @@ class CDSOrchestrator:
             typed = {transliterate_token(w).lower(): w for w in re.findall(r"[^\s?,.!।]+", request.clinical_query)}
             answer = get_localized_safety_alert(
                 "label_unknown_name", lang, names=", ".join(typed.get(u, u) for u in found["unknown"]))
+        elif found["reason"] == "nothing_relevant":
+            answer = get_localized_safety_alert("source_not_found", lang)
         elif found["reason"] == "not_covered":
             answer = get_localized_safety_alert("label_not_covered", lang)
         else:
@@ -4048,7 +4050,7 @@ class CDSOrchestrator:
             abstention_reason=None if quoted else found["answer"],
             execution_mode=request.mode,
             retrieved_chunks_count=len(citations),
-            pipeline_mode="label_quote",
+            pipeline_mode="hybrid_quote" if found["reason"] in ("searched", "nothing_relevant") else "label_quote",
             language=lang,
             detected_language=detected_lang,
             canonical_query=canon_info["canonical_query"] if canon_info.get("was_canonicalized") else None,
@@ -4220,11 +4222,12 @@ class CDSOrchestrator:
             )
 
         # Establish rule coverage & screening status
-        rule_coverage = "FULL"
+        rule_coverage = "PARTIAL"  # never full: nothing below looks at what not_checked lists
         if len(unindexed_drugs) == len(all_med_names) and len(all_med_names) > 0:
             rule_coverage = "NO_MATCHING_LOCAL_RULE"
-        elif unindexed_drugs or unchecked_pairs:
-            rule_coverage = "PARTIAL"
+        not_checked = ["Dose, frequency and duration", "Pregnancy and breastfeeding", "Kidney and liver function", "Age and weight"]
+        conditions = [c.strip() for c in request.active_conditions if c.strip()]
+        not_checked.append(f"Recorded conditions: {', '.join(conditions)}" if conditions else "Medical conditions")
 
         # There is no "safe": a pair without a rule is missing information, and one medicine alone was compared with nothing
         screen_status = "no_alerts"
@@ -4232,7 +4235,7 @@ class CDSOrchestrator:
             screen_status = "critical"
         elif any(i.severity.lower() in ["high", "critical", "major"] for i in interactions):
             screen_status = "critical"
-        elif allergy_reviews:
+        elif allergy_reviews or any(p.needs_reason for p in unchecked_pairs):
             screen_status = "needs_review"
         elif interactions or duplicate_ingredients:
             screen_status = "warning"
@@ -4247,6 +4250,7 @@ class CDSOrchestrator:
             allergy_status=allergy_status(request.allergies),
             screen_status=screen_status,
             rule_coverage=rule_coverage,
+            not_checked=not_checked,
             interactions=interactions,
             contraindications=contraindications,
             allergy_reviews=allergy_reviews,

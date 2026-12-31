@@ -37,7 +37,7 @@ def ask(cds, question, **extra):
                                         ("Sildenafil", "Nitroglycerin"), ("Viagra 50mg", "Nitroglycerin")])
 def test_pair_without_a_rule_is_never_safe(cds, new, active):
     r = screen(cds, [new], [active])
-    assert r.screen_status == "no_matching_local_rule"
+    assert r.screen_status in ("no_matching_local_rule", "needs_review")
     assert r.rule_coverage != "FULL"
     assert len(r.unchecked_pairs) == 1
     assert r.unchecked_pairs[0].label_quote, "the label has a warning about this pair"
@@ -57,6 +57,33 @@ def test_pairs_the_patient_already_takes_are_not_listed(cds):
 
 def test_single_medicine_is_not_called_safe(cds):
     assert screen(cds, ["Metformin"]).screen_status == "no_alerts"
+
+
+@pytest.mark.parametrize("a,b", [
+    ("Sildenafil", "Nitroglycerin"), ("Simvastatin", "Clarithromycin"), ("Morphine", "Alprazolam"),
+    ("Rizatriptan", "Selegiline"), ("Rasagiline", "Atomoxetine"), ("Linezolid", "Sertraline"),
+])
+def test_pair_the_label_says_not_to_combine_needs_a_reason(cds, a, b):
+    for new, old in ((a, b), (b, a)):
+        r = screen(cds, [new], [old])
+        assert r.screen_status == "needs_review"
+        assert [p.needs_reason for p in r.unchecked_pairs] == [True] and r.unchecked_pairs[0].label_quote
+
+
+@pytest.mark.parametrize("a,b", [("Clarithromycin", "Warfarin"), ("Metformin", "Warfarin"), ("Heparin", "Rasburicase"), ("Sodium nitroprusside", "Dextrose")])
+def test_other_label_text_does_not_stop_the_prescription(cds, a, b):
+    r = screen(cds, [a], [b])
+    assert r.screen_status == "no_matching_local_rule" and not any(p.needs_reason for p in r.unchecked_pairs)
+
+
+@pytest.mark.parametrize("candidates,active", [(["Metformin"], []), (["Ibuprofen"], ["Warfarin"]), (["DrugABC"], [])])
+def test_response_says_what_was_not_checked(cds, candidates, active):
+    r = cds.screen_prescription(PrescriptionScreenRequest(
+        candidate_medications=candidates, active_medications=active, active_conditions=["CKD stage 5", "Pregnancy"]))
+    assert r.rule_coverage != "FULL"
+    said = " ".join(r.not_checked).lower()
+    assert all(w in said for w in ("dose", "pregnan", "kidney", "liver", "age"))
+    assert "ckd stage 5, pregnancy" in said
 
 
 # --- allergies ---
@@ -159,7 +186,7 @@ def test_not_reviewed_notice_is_localized(cds, language):
     "What is oxycodone/acetaminophen?", "What is hydrocodone with paracetamol?", "Symptoms of diabetes and hypertension"])
 def test_other_questions_are_not_pair_checks(cds, question):
     """Since DEC-076 these are quoted from the label (label_quote) instead of reaching retrieval; still not pair checks."""
-    assert ask(cds, question).pipeline_mode == "label_quote"
+    assert ask(cds, question).pipeline_mode in ("label_quote", "hybrid_quote")  # hybrid_quote: topics, since DEC-106
 
 
 # --- found by probing after the first version passed ---

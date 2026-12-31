@@ -233,7 +233,7 @@ export default function DoctorCDS() {
                   className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-300 cursor-pointer"
                   title="Select evidence knowledge base"
                 >
-                  <option value="baseline">Frozen Baseline (2,204 chunks)</option>
+                  <option value="baseline">Published sources (40,368 passages)</option>
                   <option value="candidate">Candidate v2.12 (548 chunks)</option>
                 </select>
                 </>)}

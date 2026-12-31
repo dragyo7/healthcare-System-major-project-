@@ -87,6 +87,12 @@ SAFETY_TEMPLATES: Dict[str, Dict[str, str]] = {
         "mr": "अधिकृत लेबलमध्ये या प्रश्नाचे उत्तर नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
         "gu": "અધિકૃત લેબલમાં આ પ્રશ્નનો જવાબ નથી. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો."
     },
+    "source_not_found": {
+        "en": "No published source here answers this question. Ask a doctor or pharmacist.",
+        "hi": "यहाँ प्रकाशित किसी स्रोत में इस प्रश्न का उत्तर नहीं मिला। डॉक्टर या फार्मासिस्ट से पूछें।",
+        "mr": "येथील प्रकाशित स्रोतांमध्ये या प्रश्नाचे उत्तर मिळाले नाही. डॉक्टर किंवा फार्मासिस्टला विचारा.",
+        "gu": "અહીં પ્રકાશિત કોઈ સ્રોતમાં આ પ્રશ્નનો જવાબ મળ્યો નથી. ડૉક્ટર અથવા ફાર્માસિસ્ટને પૂછો."
+    },
     "rule_not_reviewed": {
         "en": "The label behind this alert is real, but the severity grade and advice were written for this project and have not been reviewed by a clinician.",
         "hi": "इस चेतावनी का आधार असली लेबल है, लेकिन गंभीरता स्तर और सलाह इस परियोजना के लिए लिखी गई है और किसी चिकित्सक ने इसकी समीक्षा नहीं की है।",

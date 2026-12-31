@@ -1,5 +1,7 @@
 # Knowledge Management Module — Design and Implementation
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+
 > Status: **implemented and verified on the test database and a scratch data copy** (2026-12-21, DEC-089).
 > Not yet used with real reviewers: no doctor or pharmacist has reviewed real content through it.
 

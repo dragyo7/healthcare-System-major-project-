@@ -1,5 +1,7 @@
 # Retrieval Architecture & Evaluation Benchmark
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+
 ## 1. Architectural Overview
 
 The Clinical Decision Support (CDS) Retrieval-Augmented Generation system uses a **two-stage hybrid retrieval pipeline** with reciprocal rank fusion (RRF) and cross-encoder reranking. This architecture combines the high recall of dense semantic embeddings with the precision of lexical keyword matching (crucial for exact drug names, dosages, and medical acronyms), followed by full cross-attention scoring for top-k candidates.

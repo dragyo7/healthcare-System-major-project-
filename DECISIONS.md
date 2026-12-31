@@ -4,7 +4,7 @@
 > **Project**: Modular AI-Powered Multilingual Clinical Decision Support System (CDSS)
 > **Repository**: `dragyo7/healthcare-System-major-project-`
 > **Status**: **LIVING LOG — ALL MEANINGFUL ARCHITECTURAL DECISIONS RECORDED**
-> **Last Updated**: October 2026
+> **Last Updated**: 2026-12-31
 
 ---
 
@@ -2869,3 +2869,37 @@
 - **Context**: live documents and the public `/about` page named DrugBank and SIDER as data sources, and described 2,176 template summaries as FDA label text (`RECTIFICATION_LIST.md` N18).
 - **Decision**: state the real sources: 711 FDA labels and 1,014 MedlinePlus topics quoted word for word, 8 interaction rules written from DailyMed labels, and the frozen index as mostly template summaries. The SIDER row is removed. The verifier is described as checking a match with its text, not medical correctness.
 - **Alternatives**: rewriting dated audit records and old decisions (rejected: they are history).
+
+### DEC-105: The Screen Says What It Did Not Check, and "Do Not Combine" Label Warnings Need a Reason
+- **Date**: 2026-12-31
+- **Status**: **Implemented**. `drug_module/label_evidence.py`, `scripts/build_interaction_evidence.py`, `cds_module/`, `doctorController.js`, `SafetyAnalysisModal.jsx`.
+- **Context**: dose, pregnancy, kidney function and conditions were never checked, yet coverage could read `FULL` (`RECTIFICATION_LIST.md` N3). Pairs such as sildenafil with nitroglycerin have no rule, so a prescription saved without a question (N4).
+- **Decision**: `rule_coverage` is never `FULL`, and `not_checked` lists what the screen does not look at; the doctor sees it in every result. When the label's own words forbid the pair (a contraindication, a boxed warning about combined use, "avoid concomitant use"), saving returns 422 `LABEL_WARNING_RULE` until a written reason is given. 1,561 of 12,390 quoted pairs qualify.
+- **Alternatives**: stopping on every unchecked pair (rejected earlier in this log: constant prompts are clicked through); grading severity ourselves (rejected: that needs a clinician).
+- **Limits**: this reads wording, not danger. Tramadol with sertraline, methotrexate with trimethoprim, spironolactone with lisinopril, digoxin with amiodarone, warfarin with fluconazole and allopurinol with azathioprine show their label quote but do not stop the save. They are in `docs/clinical_review/interaction_review_sheet.xlsx` for a pharmacist to grade. Nothing listed in `not_checked` is checked yet.
+
+### DEC-106: Hybrid Search Runs on the Real Passages; the Template Index Is Retired
+- **Date**: 2026-12-31
+- **Status**: **Implemented**. Changes the frozen RAG baseline, with the owner's approval.
+- **Context**: hybrid search used 2,204 passages, 2,176 of them template summaries. Topic questions skipped it and quoted a section of the topic's page, often one that did not answer (N2, N5, N7).
+- **Decision**:
+  - A question naming a medicine is still quoted from that medicine's own label only.
+  - Any other question goes to hybrid search over all published passages: 20 dense + 20 BM25, RRF (k = 60), reranked. Up to 3 passages are quoted word for word, only if the reranker scores them 0 or more. Otherwise the app abstains. No text is generated.
+  - A word that fewer than 10 passages use must be in the quoted passage. Without this, "What is the use of gliclazide?" quoted glimepiride.
+  - `/chat`, `/rag/query` and `/health` use the same passages. The evidence policy also refuses when the reranker calls no passage relevant; this only makes it stricter.
+  - Vectors are looked up by passage SHA-256 and BM25 is rebuilt at load, so passages published in the Knowledge module are searchable without rebuilding the index (`rag_module/retrieval/real_corpus.py`).
+- **Before and after** (`retrieval_gold_v2`, 56 answerable and 40 unanswerable, developer-written, not clinician reviewed):
+
+| | Before | After |
+|---|---|---|
+| Unanswerable questions answered | 13/40 | 0/40 |
+| Answers containing the key fact | 14/56 | 19/56 |
+| Answered without the key fact | 37/56 | 13/56 |
+| Answerable questions refused | 5/56 | 24/56 |
+
+  v1 is unchanged at 39/39 answered and 10/10 refused. The four `answer_facts` sets pass 190/190 answerable and 35/35 refusals.
+- **How the settings were chosen**: on `topic_dev_v1` (40 answerable, 25 unanswerable; result 33/40 key facts, 2/25 wrongly answered) and the `answer_facts` sets, never on v2. The first run scored 21/56 on v2, before the gliclazide and topic-name fixes; the final figure is reported, not the best one.
+- **Trade-offs**: more refusals. Many refused v2 questions ask about Indian guidelines, which the real passages do not contain; others describe a medicine without naming it. Reranking about 35 passages takes about 1.3 s on this CPU.
+- **Alternatives**: a lower cut-off (rejected: on the dev set it added wrong answers faster than right ones); adding the topic's name to the reranker's question (rejected: lost 2 dev answers).
+- **Evidence**: `cds_module` 194 passed, `rag_module` 193 passed and 2 skipped (now on the real corpus), multilingual 44 passed, save-safety 13 passed, frontend build passed. MySQL suites 19/21: one outdated test corrected and passed on its own; the Supabase suite fails only its check that the configured host resolves in DNS.
+- **Rollback**: `RAG_USE_TEMPLATE_INDEX=1` puts `/chat` and `/rag/query` back on the old index, which stays on disk for old measurements only. `/cds/evaluate` needs a code revert.

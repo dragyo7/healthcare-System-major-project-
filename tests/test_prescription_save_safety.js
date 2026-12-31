@@ -77,6 +77,16 @@ const tests = {
   "unchecked pair does not block saving": async () => {
     assert.strictEqual((await save("Clarithromycin", { active: ["Warfarin"] })).status, 201);
   },
+  "pair the label says not to combine needs a written reason": async () => {
+    for (const [name, active] of [["Sildenafil 50mg", "Nitroglycerin"], ["Clarithromycin", "Simvastatin"], ["Rizatriptan", "Selegiline"]]) {
+      const r = await save(name, { active: [active] });
+      assert.deepStrictEqual([r.status, r.data.rule_id, r.data.safety_override_required, saved], [422, "LABEL_WARNING_RULE", true, null], `${name}: ${JSON.stringify(r)}`);
+      assert.ok(r.data.label_warnings[0].label_quote);
+      const again = await save(name, { active: [active] }, "Cardiologist advised, monitoring");
+      assert.strictEqual(again.status, 201);
+      assert.ok(saved.reason.includes("Cardiologist advised"));
+    }
+  },
   "no known allergies saves": async () => {
     assert.strictEqual((await save("Amoxicillin", { allergies: "No known drug allergies" })).status, 201);
   },
@@ -89,6 +99,7 @@ const tests = {
     assert.strictEqual(data.screen_status, "needs_review");
     assert.strictEqual(data.allergy_reviews.length, 1);
     assert.ok(data.unchecked_pairs[0].label_quote);
+    assert.ok(data.not_checked.some((n) => /dose/i.test(n)));
   },
   "a medicine without dose or frequency is refused": async () => {
     patient = { allergies: "", active: [] };

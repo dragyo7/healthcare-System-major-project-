@@ -7,6 +7,7 @@ from typing import Dict, Any, Optional, List, Set
 from pathlib import Path
 
 from rag_module.config.rag_config import DEFAULT_CONFIG, RAGConfig
+from rag_module.retrieval import real_corpus
 from rag_module.retrieval.dense_retriever import DenseRetriever
 from rag_module.retrieval.bm25_retriever import BM25Retriever
 from rag_module.retrieval.hybrid_retriever import HybridRetriever
@@ -46,10 +47,15 @@ class MedicalRAGPipeline:
         self.bm25_retriever = bm25_retriever
         
         # Lazy load retrievers if not provided
-        if self.dense_retriever is None and self.config.FAISS_INDEX_PATH.exists():
+        if self.dense_retriever is None and self.bm25_retriever is None and self.config.USES_REAL_CORPUS:
+            corpus = real_corpus.load()  # never falls back to the template index: no corpus means no retrieval
+            if corpus:
+                self.dense_retriever, self.bm25_retriever = corpus.dense, corpus.bm25
+
+        if self.dense_retriever is None and not self.config.USES_REAL_CORPUS and self.config.FAISS_INDEX_PATH.exists():
             self.dense_retriever = DenseRetriever(config=self.config)
             
-        if self.bm25_retriever is None and self.config.BM25_INDEX_PATH.exists():
+        if self.bm25_retriever is None and not self.config.USES_REAL_CORPUS and self.config.BM25_INDEX_PATH.exists():
             self.bm25_retriever = BM25Retriever.load(self.config.BM25_INDEX_PATH)
         elif self.bm25_retriever is None and self.dense_retriever is not None:
             # Build in-memory BM25 from metadata

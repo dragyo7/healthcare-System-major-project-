@@ -729,6 +729,7 @@ async function executePrescriptionSafetyGateAndPersist({
         // If that call fails, nothing is saved (invariant 2).
         let contraindications = [];
         let allergyReviews = [];
+        let labelWarnings = [];
 
         // Server-Side Safety Revalidation: Screen candidate medicines against patient's active prescriptions for severe DDIs
         let severeInteractions = [];
@@ -756,6 +757,7 @@ async function executePrescriptionSafetyGateAndPersist({
 
                 contraindications = screenRes.contraindications || [];
                 allergyReviews = screenRes.allergy_reviews || [];
+                labelWarnings = (screenRes.unchecked_pairs || []).filter(p => p.needs_reason);
 
                 // Major/critical interactions that involve at least one medicine being prescribed now
                 const candidateNames = new Set(candidateMedNames.map(n => n.trim()));
@@ -796,8 +798,9 @@ async function executePrescriptionSafetyGateAndPersist({
             };
         }
 
-        // STRICT SAFETY INVARIANT 3: Severe DDIs and allergies nobody could interpret require a documented clinician reason
-        if (severeInteractions.length > 0 || allergyReviews.length > 0) {
+        // STRICT SAFETY INVARIANT 3: Severe DDIs, allergies nobody could interpret and pairs whose FDA label says
+        // not to combine them require a documented clinician reason
+        if (severeInteractions.length > 0 || allergyReviews.length > 0 || labelWarnings.length > 0) {
             const hasValidOverride = safetyOverride === true &&
                 typeof safetyOverrideReason === "string" &&
                 safetyOverrideReason.trim().length >= 5;
@@ -808,12 +811,15 @@ async function executePrescriptionSafetyGateAndPersist({
                     data: {
                         message: severeInteractions.length > 0
                             ? "Prescription rejected by clinical safety boundary due to severe drug interaction."
-                            : `Prescription not saved: a documented allergy needs review first. ${allergyReviews.join(" ")}`,
+                            : allergyReviews.length > 0
+                            ? `Prescription not saved: a documented allergy needs review first. ${allergyReviews.join(" ")}`
+                            : `Prescription not saved: an FDA label warns against combining ${labelWarnings.map(p => p.drug_pair.join(" + ")).join("; ")}. Write a reason to continue.`,
                         rule_id: severeInteractions.length > 0
                             ? severeInteractions[0].rule_id || "SEVERE_DDI_RULE"
-                            : "ALLERGY_REVIEW_RULE",
+                            : allergyReviews.length > 0 ? "ALLERGY_REVIEW_RULE" : "LABEL_WARNING_RULE",
                         severe_interactions: severeInteractions,
                         allergy_reviews: allergyReviews,
+                        label_warnings: labelWarnings,
                         safety_override_required: true,
                         requires_clinician_reason: true
                     }
@@ -2000,6 +2006,7 @@ const screenPrescriptionSafety = async (req, res) => {
         return res.status(200).json({
             screen_status: screenResponse.screen_status,
             rule_coverage: screenResponse.rule_coverage,
+            not_checked: screenResponse.not_checked || [],
             interactions: screenResponse.interactions || [],
             contraindications: screenResponse.contraindications || [],
             allergy_reviews: screenResponse.allergy_reviews || [],

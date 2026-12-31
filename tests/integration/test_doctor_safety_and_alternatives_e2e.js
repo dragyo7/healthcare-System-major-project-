@@ -145,7 +145,7 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     console.log(`   ✓ Advil resolved to ibuprofen, matching rule ${interactions2[0].rule_id}`);
 
     // -------------------------------------------------------------------------
-    // SCENARIO 3: Unsupported Drug Pair returns 'no_matching_local_rule', NEVER 'safe'
+    // SCENARIO 3: Unknown medicines for a patient with a medicine allergy need review, NEVER 'safe'
     // -------------------------------------------------------------------------
     console.log("\n► [Scenario 3] Unsupported Drug Pair: DrugABC + DrugXYZ...");
     const screenRes3 = await httpRequest({
@@ -162,10 +162,12 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     if (screenRes3.data.screen_status === "safe") {
       throw new Error("VIOLATION: Unsupported drug pair must never return a green 'safe' result!");
     }
-    if (screenRes3.data.screen_status !== "no_matching_local_rule") {
-      throw new Error(`Expected 'no_matching_local_rule', got '${screenRes3.data.screen_status}'`);
+    // This patient has a penicillin allergy, so medicines nobody recognises must be reviewed against it (DEC-103)
+    if (screenRes3.data.screen_status !== "needs_review" || screenRes3.data.allergy_reviews.length !== 2 ||
+        screenRes3.data.interactions.length !== 0) {
+      throw new Error(`Expected 'needs_review' with 2 allergy reviews and no matching rule, got: ${JSON.stringify(screenRes3.data)}`);
     }
-    console.log("   ✓ Unsupported pair correctly returned 'no_matching_local_rule' with explicit unindexed warning.");
+    console.log("   ✓ Unknown medicines returned 'needs_review', never safe.");
 
     // -------------------------------------------------------------------------
     // SCENARIO 4: Documented Allergy Contraindication

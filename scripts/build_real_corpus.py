@@ -648,6 +648,8 @@ def build_index(chunks: list[dict]) -> None:
     index = faiss.IndexFlatIP(emb.shape[1])
     index.add(np.asarray(emb, dtype=np.float32))
     faiss.write_index(index, str(OUT / "candidate_index.bin"))
+    # The app finds each passage's vector by this hash, so passages published later do not make the index wrong (DEC-106)
+    (OUT / "candidate_index_sha256.json").write_text(json.dumps([c["sha256_hash"] for c in chunks]), encoding="utf-8")
     bm25 = BM25Retriever()
     bm25.fit(chunks)
     bm25.save(OUT / "candidate_bm25.pkl")

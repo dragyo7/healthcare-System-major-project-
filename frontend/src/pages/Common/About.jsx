@@ -124,7 +124,7 @@ export default function About() {
               <ShieldCheck className="h-4 w-4" /> Fail-Closed Grounding Verifier
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              The grounding verifier compares answers from the search index with the text they were drawn from, and withholds those that do not match. It does not check whether that text is medically correct or answers the question.
+              Answers are passages quoted word for word. A passage is shown only when the reranker scores it as relevant; otherwise the assistant says it found no source. This does not check that the source is medically correct, or that it fully answers the question.
             </p>
           </Card>
         </div>
@@ -356,22 +356,17 @@ export default function About() {
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">DailyMed Structured Product Labels (SPL)</td>
                     <td className="py-2 px-3">U.S. National Library of Medicine (NLM / NIH)</td>
-                    <td className="py-2 px-3">711 FDA drug labels, quoted word for word when a question names a medicine. The search index also holds 2,176 template summaries, which are not label text.</td>
+                    <td className="py-2 px-3">711 FDA drug labels, quoted word for word when a question names a medicine.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">MedlinePlus Health Summaries</td>
                     <td className="py-2 px-3">U.S. National Library of Medicine (NLM)</td>
-                    <td className="py-2 px-3">1,014 health topics, quoted word for word when a question names a topic, plus 16 chunks in the search index.</td>
+                    <td className="py-2 px-3">1,014 health topics, found by hybrid search and quoted word for word.</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">ICMR Standard Treatment Workflows</td>
-                    <td className="py-2 px-3">Indian Council of Medical Research (ICMR)</td>
-                    <td className="py-2 px-3">8 chunks in the search index. Typed by hand and not checked against the source documents.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">MoHFW National Treatment Guidelines</td>
-                    <td className="py-2 px-3">Ministry of Health and Family Welfare (India)</td>
-                    <td className="py-2 px-3">4 chunks in the search index (2,204 in total). Typed by hand and not checked against the source documents.</td>
+                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">CDC Clinical Pages</td>
+                    <td className="py-2 px-3">U.S. Centers for Disease Control and Prevention (CDC)</td>
+                    <td className="py-2 px-3">46 passages added through the Knowledge module. No Indian guideline (ICMR, MoHFW) is included yet.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">Drug Interaction Rules</td>

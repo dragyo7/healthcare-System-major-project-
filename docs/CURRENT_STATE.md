@@ -1,5 +1,7 @@
 ﻿# CURRENT STATE — CANONICAL PROJECT BASELINE
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+
 > **Document Type**: Authoritative Canonical Project State
 > **Repository Branch**: `main` (Merged Release Baseline `cbee83a`, Hardened `5a03d85`)
 > **Status**: **VERIFIED, HARDENED & MERGED ON MAIN (All Phases Complete: Phase 0 RAG, Phase 1 CDS Gateway, Phase 2 Doctor E2E, Phase 3 Multilingual, Phase 4 Receptionist Integration, Phase 5 Patient Portal, Phase 6 Discharge Care, Phase 7 Prescription OCR Pipeline, Phase 8 Full-System Multi-Role E2E, Phase 9 Account Lifecycle & RBAC)**

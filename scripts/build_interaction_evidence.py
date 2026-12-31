@@ -24,6 +24,9 @@ import sys
 
 from build_real_corpus import OUT, ROOT, RXNORM, get
 
+sys.path.insert(0, str(ROOT))
+from drug_module.label_evidence import needs_reason  # noqa: E402
+
 EVIDENCE = OUT / "interaction_evidence.json"
 PAIRS = OUT / "pair_quotes.json.gz"
 RULES = ROOT / "data" / "rules" / "medication_interactions"
@@ -126,6 +129,8 @@ def build() -> None:
 
 # A sentence about being allergic to both drugs is not about taking them together.
 NOT_ABOUT_THE_PAIR = re.compile(r"hypersensitiv|allerg|urticaria|anaphyla", re.I)
+# Unless it is one contraindication list that names both the allergy and the other treatment.
+ALSO_THE_PAIR = re.compile(r"concomitant (use|treatment|administration|therapy)|patients[^.;•]{0,20} taking|within 14 days", re.I)
 WARNS = re.compile(r"contraindicat|avoid|increas|decreas|reduc|risk|monitor|toxicit|do not|should not|not recommended|"
                    r"potentiat|hypotens|bleed|caution|syndrome|death|fatal|sedation", re.I)
 # "[See Warnings and Precautions (5.4)]" is not itself a warning.
@@ -169,12 +174,12 @@ def write_pairs() -> None:
 
     pairs = collections.defaultdict(list)
     for r in evidence["records"]:
-        if not NOT_ABOUT_THE_PAIR.search(r["quote"]):
+        if not NOT_ABOUT_THE_PAIR.search(r["quote"]) or (r["section"] == "Contraindications" and ALSO_THE_PAIR.search(r["quote"])):
             pairs["|".join(sorted((r["drug"], r["other"])))].append(r)
 
     def rank(r: dict) -> tuple:
         q = r["quote"]
-        return (r["says_no_effect"], not WARNS.search(CROSS_REFERENCE.sub(" ", q)), r["via"] != "name", SECTIONS.index(r["section"]),
+        return (r["says_no_effect"], not needs_reason(r), not WARNS.search(CROSS_REFERENCE.sub(" ", q)), r["via"] != "name", SECTIONS.index(r["section"]),
                 abs(len(q.split()) - 35), q)
 
     best = {}

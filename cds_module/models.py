@@ -212,14 +212,16 @@ class UncheckedPair(BaseModel):
     label_drug: Optional[str] = None
     label_section: Optional[str] = None
     label_url: Optional[str] = None
+    needs_reason: bool = Field(default=False, description="The quoted label says not to combine the pair: saving needs a written reason.")
 
 
 class PrescriptionScreenResponse(BaseModel):
     screen_status: str  # "critical", "needs_review", "warning", "no_matching_local_rule", "no_alerts" (nothing to compare). Never "safe".
     rule_coverage: str = Field(
-        "FULL",
-        description="'FULL' (every drug known and every pair covered by a rule), 'PARTIAL' (some drug or pair is not), 'NO_MATCHING_LOCAL_RULE' (no drug known)."
+        "PARTIAL",
+        description="'PARTIAL' or 'NO_MATCHING_LOCAL_RULE' (no drug known). Never full: see not_checked."
     )
+    not_checked: List[str] = Field(default_factory=list, description="What this screening never looks at, for the prescriber to check.")
     interactions: List[DrugInteractionAlert] = Field(default_factory=list)
     contraindications: List[str] = Field(default_factory=list)
     allergy_reviews: List[str] = Field(default_factory=list, description="Allergy text a person must confirm before saving.")

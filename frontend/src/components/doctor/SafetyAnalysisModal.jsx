@@ -58,6 +58,7 @@ export default function SafetyAnalysisModal({
     allergy_reviews = [],
     allergy_status = "not_recorded",
     unchecked_pairs = [],
+    not_checked = [],
     duplicate_ingredients = [],
     candidate_alternatives = [],
     unindexed_drugs = [],
@@ -67,11 +68,12 @@ export default function SafetyAnalysisModal({
   } = safetyData;
 
   const isCritical = screen_status === "critical" || contraindications.length > 0;
-  const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || interactions.length > 0 || duplicate_ingredients.length > 0;
+  const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || unchecked_pairs.some((p) => p.needs_reason) || interactions.length > 0 || duplicate_ingredients.length > 0;
   const isNoMatchingRule = screen_status === "no_matching_local_rule" || rule_coverage === "NO_MATCHING_LOCAL_RULE" || unchecked_pairs.length > 0;
   const needsAllergyReview = allergy_reviews.length > 0;
+  const hasLabelWarning = unchecked_pairs.some((p) => p.needs_reason);
 
-  const requiresOverride = isCritical || needsAllergyReview || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
+  const requiresOverride = isCritical || needsAllergyReview || hasLabelWarning || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
 
   // The server refuses any prescription with an allergy contraindication, override or not.
   const blockedByAllergy = contraindications.length > 0;
@@ -467,7 +469,7 @@ export default function SafetyAnalysisModal({
             </div>
           )}
 
-          {/* Pairs no rule covers: shown, not blocking */}
+          {/* Pairs no rule covers. Blocking only when the label itself says not to combine them */}
           {unchecked_pairs.length > 0 && (
             <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs text-slate-700 dark:text-slate-300 space-y-2.5">
               <p className="font-bold text-sm text-indigo-900 dark:text-indigo-200">
@@ -478,6 +480,11 @@ export default function SafetyAnalysisModal({
                 {unchecked_pairs.map((p, idx) => (
                   <li key={idx} className="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-indigo-100 dark:border-indigo-900">
                     <span className="font-semibold">{p.drug_pair.join(" + ")}</span>
+                    {p.needs_reason && (
+                      <span className="ml-2 px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-bold">
+                        {t("Label warns against combining: reason required")}
+                      </span>
+                    )}
                     {p.label_quote ? (
                       <>
                         <blockquote className="mt-1 pl-2 border-l-2 border-indigo-300 italic">{p.label_quote}</blockquote>
@@ -513,6 +520,16 @@ export default function SafetyAnalysisModal({
           {!isCritical && !isWarning && !isNoMatchingRule && (
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
               {t("No allergy conflict was found and there was no other medicine to compare. This is not a confirmation that the prescription is safe.")}
+            </div>
+          )}
+
+          {/* What the screening never looks at */}
+          {not_checked.length > 0 && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <p className="font-bold text-sm mb-1">{t("Not checked by this system. Please check yourself:")}</p>
+              <ul className="pl-6 list-disc space-y-1">
+                {not_checked.map((n) => <li key={n}>{t(n)}</li>)}
+              </ul>
             </div>
           )}
 

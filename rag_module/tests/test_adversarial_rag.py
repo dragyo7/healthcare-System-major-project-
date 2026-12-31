@@ -222,7 +222,7 @@ class TestRAGAdversarialStress(unittest.TestCase):
         self.assertEqual(res_c.filters_applied, {})
 
         for item in res_a.evidence:
-            self.assertEqual(item.source_id, "DailyMed")
+            self.assertEqual(item.source_id.lower(), "dailymed")
 
     def test_14_multithreaded_concurrent_requests(self):
         """Verify concurrent multi-threaded execution causes no race conditions or state corruption."""

@@ -1,5 +1,7 @@
 # AGENTS.md — Developer & AI Agent Operations Manual
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+
 > **Authoritative Root Guide for Developers and AI Coding Agents**
 > **Project**: Modular AI-Powered Clinical Decision Support (CDS) System (4th-Year Major Project)
 > **Repository Branch**: `main` (Merged Baseline `cbee83a`, Hardened `5a03d85`)
@@ -35,7 +37,7 @@ This project is a **Modular Clinical Decision Support (CDS) System** designed to
           ▼                          ▼                          ▼
      rag_module                 drug_module            label answerer
 (Evidence RAG v2.10)        (Drug Safety Engine)     (cds_module, DEC-076)
-   • FAISS (2,204 chunks)      • 8 Interaction Rules       • Quotes DailyMed /
+   • FAISS (40,368 passages)   • 8 Interaction Rules       • Quotes DailyMed /
    • BM25 Lexical Search       • Label pair quotes           MedlinePlus text
    • RRF Fusion (k=60)         • Allergy classes           • data/corpus_real
    • Cross-Encoder Rerank
@@ -77,12 +79,13 @@ The RAG backend evaluation state is **HARD FROZEN** at commit `497a547`.
 
 > **Correction (2026-12-20).** The frozen safety and generation files have changed since `497a547`: commits
 > `4453c81`, `b805e7f` and `19e213f` edited `rag_module/safety/` and `rag_module/generation/generator_v2.py`.
+> Since DEC-106 (2026-12-31, approved by the owner) all retrieval uses the real passages, not the template index.
 > The working baseline is the current `rag_module/`, not `497a547`. Since DEC-076, questions that name a medicine
 > or health topic are answered by quoting `data/corpus_real` (`cds_module/label_answerer.py`); the frozen pipeline
 > answers the rest.
 
 **DO NOT MODIFY OR REDESIGN:**
-* FAISS index structure (`2,204` production chunks)
+* Retrieval corpus: the published passages in `data/corpus_real` (DEC-106)
 * Embedding model (`BAAI/bge-small-en`, 384 dimensions)
 * BM25 sparse lexical retriever
 * Reciprocal Rank Fusion (RRF, `k=60`)
@@ -160,13 +163,13 @@ The Node suites below, and eight more, run together against MySQL `rag_healthcar
 ```powershell
 $env:ALLOW_DESTRUCTIVE_DATABASE_TESTS="true"; $env:DB_NAME="rag_healthcare_test"; $env:DB_USER="cdss_test_user"; $env:TEST_EXPRESS_PORT="5001"; node tests/run_all_tests.js
 ```
-Last run 2026-12-22 (after DEC-100): 21/21 suites passed. CI runs 8 of them from an empty database (`scripts/ci_integration.sh`). Python suites: 388 passed, 2 skipped, on the pinned `requirements.txt` (the knowledge suite needs `OPERATOR_SECRET` set to the test backend's value; since DEC-090 the test backend also needs `OPERATOR_SECRET_EXPIRES_AT` within 7 days, and `KNOWLEDGE_DATA_ROOT` set to the same scratch copy enables the disk-level checks; that copy must be the one the test DB last published to, otherwise publishing is refused with 409 "changed outside the Knowledge module"). Per-assertion counts for the Node suites were not re-counted on that date.
+Last run 2026-12-31 (after DEC-106): 19/21 suites passed. The doctor safety suite had an outdated expectation; corrected, it passed on its own. The Supabase suite fails one check: the configured Supabase host does not resolve in DNS. CI runs 8 of them from an empty database (`scripts/ci_integration.sh`). Python suites: 388 passed, 2 skipped, on the pinned `requirements.txt` (the knowledge suite needs `OPERATOR_SECRET` set to the test backend's value; since DEC-090 the test backend also needs `OPERATOR_SECRET_EXPIRES_AT` within 7 days, and `KNOWLEDGE_DATA_ROOT` set to the same scratch copy enables the disk-level checks; that copy must be the one the test DB last published to, otherwise publishing is refused with 409 "changed outside the Knowledge module"). Per-assertion counts for the Node suites were not re-counted on that date.
 
-1. **RAG Core Regression (193 passed, 2 skipped, 2026-12-22)**:
+1. **RAG Core Regression (193 passed, 2 skipped, 2026-12-31, on the real corpus)**:
    ```powershell
    python -m pytest rag_module/tests/ -q
    ```
-2. **CDS Gateway Suite (151 passed, 2026-12-22)**:
+2. **CDS Gateway Suite (194 passed, 2026-12-31)**:
    ```powershell
    python -m pytest cds_module/ -v
    ```
@@ -182,7 +185,7 @@ Last run 2026-12-22 (after DEC-100): 21/21 suites passed. CI runs 8 of them from
    ```powershell
    node scratch/test_doctor_portal_e2e.js
    ```
-6. **Multilingual Foundation Suite (44 passed, 2026-12-22)**:
+6. **Multilingual Foundation Suite (44 passed, 2026-12-31)**:
    ```powershell
    python -m pytest multilingual_module/tests/ -v
    ```
@@ -240,7 +243,7 @@ Last run 2026-12-22 (after DEC-100): 21/21 suites passed. CI runs 8 of them from
 
 * [`FINAL_GOAL.md`](file:///E:/Major%20Project%20Code/FINAL_GOAL.md): Authoritative product completion contract & acceptance criteria.
 * [`PROJECT_STATUS.md`](file:///E:/Major%20Project%20Code/PROJECT_STATUS.md): Living reality snapshot (verified vs reported functionality, test results).
-* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-104 as of 2026-12-30).
+* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-106 as of 2026-12-31).
 * [`FLOW.md`](file:///E:/Major%20Project%20Code/FLOW.md): Function-by-function execution and data-flow map.
 * [`docs/CURRENT_STATE.md`](file:///E:/Major%20Project%20Code/docs/CURRENT_STATE.md): Canonical state inventory and subsystem architecture.
 * [`docs/DO_NOT_BREAK.md`](file:///E:/Major%20Project%20Code/docs/DO_NOT_BREAK.md): Non-negotiable architectural invariants & freeze rules.

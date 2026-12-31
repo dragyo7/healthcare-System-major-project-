@@ -10,6 +10,7 @@ from typing import List, Dict, Any, Optional
 from pydantic import BaseModel, Field, field_validator, ConfigDict
 
 from rag_module.config.rag_config import DEFAULT_CONFIG, RAGConfig
+from rag_module.retrieval import real_corpus
 from rag_module.retrieval.dense_retriever import DenseRetriever
 from rag_module.retrieval.bm25_retriever import BM25Retriever
 from rag_module.retrieval.hybrid_retriever import HybridRetriever
@@ -99,11 +100,11 @@ class RAGQueryRequest(BaseModel):
     )
     source_filter: Optional[List[str]] = Field(
         default=None,
-        description="Optional filter by source_id (e.g. ['DailyMed', 'medquad_nih'])."
+        description="Optional filter by source_id (e.g. ['dailymed', 'medlineplus'])."
     )
     domain_filter: Optional[List[str]] = Field(
         default=None,
-        description="Optional filter by medical domain (e.g. ['pharmacology', 'general_medicine'])."
+        description="Optional filter by medical domain (e.g. ['pharmacotherapy', 'patient_education'])."
     )
     section_filter: Optional[List[str]] = Field(
         default=None,
@@ -237,15 +238,19 @@ class RAGService:
 
         # 1. Dense Retriever
         self.dense_retriever = dense_retriever
-        if self.dense_retriever is None and self.config.FAISS_INDEX_PATH.exists():
+        self.bm25_retriever = bm25_retriever
+        if self.dense_retriever is None and self.bm25_retriever is None and self.config.USES_REAL_CORPUS:
+            corpus = real_corpus.load()  # never falls back to the template index: no corpus means no retrieval
+            if corpus:
+                self.dense_retriever, self.bm25_retriever = corpus.dense, corpus.bm25
+        if self.dense_retriever is None and not self.config.USES_REAL_CORPUS and self.config.FAISS_INDEX_PATH.exists():
             try:
                 self.dense_retriever = DenseRetriever(config=self.config)
             except Exception:
                 self.dense_retriever = None
 
         # 2. BM25 Retriever
-        self.bm25_retriever = bm25_retriever
-        if self.bm25_retriever is None and self.config.BM25_INDEX_PATH.exists():
+        if self.bm25_retriever is None and not self.config.USES_REAL_CORPUS and self.config.BM25_INDEX_PATH.exists():
             try:
                 self.bm25_retriever = BM25Retriever.load(self.config.BM25_INDEX_PATH)
             except Exception:
@@ -317,6 +322,7 @@ class RAGService:
             reranker_status = "disabled"
 
         artifact_checks = self.config.validate_active_artifacts()
+        real = self.config.USES_REAL_CORPUS
 
         return RAGServiceHealth(
             status=status,
@@ -330,10 +336,10 @@ class RAGService:
             hybrid_ready=hybrid_ready,
             reranker_status=reranker_status,
             corpus_mode=artifact_checks.get("corpus_mode", "production_frozen"),
-            faiss_index_file=self.config.FAISS_INDEX_PATH.name,
-            bm25_index_file=self.config.BM25_INDEX_PATH.name,
-            metadata_file=self.config.METADATA_PATH.name,
-            manifest_file=self.config.MANIFEST_PATH.name,
+            faiss_index_file=real_corpus.INDEX if real else self.config.FAISS_INDEX_PATH.name,
+            bm25_index_file="built at load" if real else self.config.BM25_INDEX_PATH.name,
+            metadata_file="candidate_chunks.json" if real else self.config.METADATA_PATH.name,
+            manifest_file="candidate_provenance_manifest.json" if real else self.config.MANIFEST_PATH.name,
             corpus_integrity_verified=artifact_checks.get("counts_match", False)
         )
 
@@ -523,6 +529,13 @@ class RAGService:
         else:
             candidate_chunks = candidate_chunks[:top_k]
 
+        # Dense-only and BM25-only results keep their own order and score, but the evidence policy still needs to know
+        # whether the reranker calls any of them relevant (DEC-106)
+        relevance: Dict[str, float] = {}
+        if mode in ("dense", "bm25") and candidate_chunks and getattr(self.reranker, "use_reranker", False):
+            relevance = {c["chunk_id"]: c["rerank_score"] for c in self.reranker.rerank(
+                sanitized_query, [dict(c) for c in candidate_chunks], top_k=len(candidate_chunks)) if "rerank_score" in c}
+
         # Step 4: Construct structured EvidenceItem models
         evidence_items: List[EvidenceItem] = []
         for rank, chunk in enumerate(candidate_chunks, start=1):
@@ -547,7 +560,8 @@ class RAGService:
                 dense_score=round(float(chunk["dense_score"]), 4) if "dense_score" in chunk and chunk["dense_score"] is not None else None,
                 bm25_score=round(float(chunk["bm25_score"]), 4) if "bm25_score" in chunk and chunk["bm25_score"] is not None else None,
                 fused_score=round(float(chunk["fused_score"]), 6) if "fused_score" in chunk and chunk["fused_score"] is not None else None,
-                rerank_score=round(float(chunk["rerank_score"]), 4) if "rerank_score" in chunk and chunk["rerank_score"] is not None else None
+                rerank_score=round(float(chunk["rerank_score"]), 4) if "rerank_score" in chunk and chunk["rerank_score"] is not None
+                else relevance.get(chunk.get("chunk_id"))
             )
             evidence_items.append(item)
 
@@ -602,4 +616,4 @@ def get_rag_service(config: Optional[RAGConfig] = None) -> RAGService:
     global _rag_service
     if _rag_service is None:
         _rag_service = RAGService(config=config)
-    return _rag_service
+    return real_corpus.keep_current(_rag_service)

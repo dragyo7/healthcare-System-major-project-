@@ -18,36 +18,36 @@ project's own documents, not re-checked. Test suites were not run (no app code c
   - Interactions are missed the same way: Warf + Ecosprin and Clopilet + Omez find nothing, though both pairs have a rule.
   - Cause: brand names come from US labels and a short list in `drug_module/normalizer.py`.
   - Fix: if a medicine is unrecognised and the patient has any recorded allergy, require review. Then add a sourced Indian brand list.
-- [ ] **N2. Item A below is still open (Verified).** 1,960 of the 2,204 chunks are template text. None of the 231 set IDs in that index
+- [x] **N2. [2026-12-31: DEC-106, the app no longer uses the template index.] Item A below is still open (Verified).** 1,960 of the 2,204 chunks are template text. None of the 231 set IDs in that index
   is among the 711 set IDs of the real label corpus.
   - Medicine questions in the app now quote the real label (warfarin: "BLEEDING RISK", correct). The frozen pipeline still gives the
     wrong warfarin warning, with a DailyMed link that item A found does not exist. Express `/chat` exposes it to any logged-in user (N9).
-- [ ] **N3. Conditions, pregnancy, kidney function and dose are never checked (Verified).** `active_conditions` is declared in
+- [ ] **N3. [2026-12-31: DEC-105: the app now says these are not checked. Checking them is still to do.] Conditions, pregnancy, kidney function and dose are never checked (Verified).** `active_conditions` is declared in
   `cds_module/models.py` and read nowhere; the save route sends `[]`. All of these return `no_alerts` with coverage `FULL`: metformin with
   eGFR 10, lisinopril in pregnancy, ibuprofen with a bleeding ulcer, metformin 50,000 mg, methotrexate 15 mg daily.
   - `data/rules/contraindications/` and `data/rules/duplicate_ingredients/` are empty folders.
   - Fix now: stop saying `FULL`; state what was not checked. Later: quote the label's contraindication section for recorded conditions.
-- [ ] **N4. Dangerous pairs without a rule do not stop a prescription (Verified by code and screening; no live save).** 10 of 10 known
+- [ ] **N4. [2026-12-31: DEC-105 for labels that say not to combine. The rest needs a pharmacist.] Dangerous pairs without a rule do not stop a prescription (Verified by code and screening; no live save).** 10 of 10 known
   risky pairs tried had no rule, including sildenafil + nitroglycerin. A label quote is shown, but only the 8 rules can block a save.
   - Fix: require a documented reason when the label quote comes from a Contraindications or Boxed Warning section.
 
 ### P1: concepts wrongly applied
 
-- [ ] **N5. Hybrid search does not run on the real corpus (Verified).** `data/corpus_real` has FAISS and BM25 indexes for all 40,368 passages,
+- [x] **N5. [2026-12-31: DEC-106.] Hybrid search does not run on the real corpus (Verified).** `data/corpus_real` has FAISS and BM25 indexes for all 40,368 passages,
   but the app does not search them. It matches a medicine or topic name, then reranks only inside that name.
   - On the 56 v2 questions, the key fact was in the top 3 for 36 with hybrid + reranking on that index, and 30 with dense search alone.
     The app's answers contained it for at most 14. This compares retrieved passages with final answers, so it shows potential, not a like-for-like gain.
   - This is also the likely fix for N2: search the real corpus and retire the synthetic one. Needs approval (frozen RAG).
-- [ ] **N6. The similarity gate never rejects anything (Verified).** Cut-offs are 0.35, 0.50 and 0.55. The lowest top score was 0.747, across 96 v2
+- [x] **N6. [2026-12-31: DEC-106: the reranker score is now a gate.] The similarity gate never rejects anything (Verified).** Cut-offs are 0.35, 0.50 and 0.55. The lowest top score was 0.747, across 96 v2
   questions and 5 off-topic ones ("best biryani recipe"). Medians: answerable 0.852, unanswerable 0.823, off-topic 0.758.
   - No single cut-off separates answerable from unanswerable here. Test a cut-off on the reranker score, which is never used to refuse.
-- [ ] **N7. Item B is only partly fixed (Verified, DEC-102).** Topic questions get a passage from the right topic that does not answer them:
+- [x] **N7. [2026-12-31: DEC-106.] Item B is only partly fixed (Verified, DEC-102).** Topic questions get a passage from the right topic that does not answer them:
   45 of 56 were answered this way, at most 8 with the key fact. 13 of 40 unanswerable questions were also answered. All are marked `grounded`.
 - [ ] **N8. A drug-safety question about suicidal thoughts gets the emergency message (Verified; deliberate, needs your decision).** "Does
   fluoxetine have a warning about suicidal thoughts?" is diverted. The code comment says self-harm is never answered as a general question
   (`rag_module/safety/guardrails.py`, `SELF_HARM`). That suits patients, but a doctor cannot look up this boxed warning. Option: in doctor mode
   only, show the crisis line and then the label quote. Needs safety tests first.
-- [ ] **N9. Express `/chat` and `/rag/query` bypass the safer path (Verified by code reading).** They call the frozen pipeline directly, forward the
+- [ ] **N9. [2026-12-31: partly, DEC-106: same real passages and a stricter gate, but still the generator path.] Express `/chat` and `/rag/query` bypass the safer path (Verified by code reading).** They call the frozen pipeline directly, forward the
   body without removing patient identifiers, have no rate limit, accept any role, and do not check for disabled accounts. The frontend uses neither.
   - Fix: remove them, or send them through `/cds/evaluate` with the same checks.
 - [ ] **N10. "Active medicines" means the last 20 medicines ever prescribed (Verified by code reading).** Duration is ignored, so finished courses

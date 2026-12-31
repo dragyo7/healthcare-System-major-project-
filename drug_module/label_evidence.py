@@ -15,6 +15,25 @@ logger = logging.getLogger("drug_module.label_evidence")
 PAIRS_FILE = Path(__file__).resolve().parent.parent / "data" / "corpus_real" / "pair_quotes.json.gz"
 
 
+# The label's own words for "do not combine these", used to ask the prescriber for a written reason (DEC-105).
+_CO_USE = r"(?:concomitant|concurrent|co-?administ\w*|combin\w*|simultaneous)"
+_TOGETHER = re.compile(rf"{_CO_USE}|co-?prescri|together|(?:used|use|taken|given) with", re.I)
+_DO_NOT_COMBINE = re.compile(
+    rf"\bavoid(?:ed)?\b (?:the )?{_CO_USE}"
+    rf"|{_CO_USE}[^.;:]{{0,60}}\b(?:should be avoided|(?:is|are) (?:contraindicated|not recommended))"
+    rf"|\bdo not (?:co-?administer|use [^.;]{{0,40}}{_CO_USE})"
+    rf"|should not be (?:co-?administered|used {_CO_USE}|taken with|given with|combined)|contraindicated (?:with|in patients taking)", re.I)
+
+
+def needs_reason(quote: Dict[str, Any]) -> bool:
+    """True when the label tells people not to combine the pair: any Contraindications text, a Boxed Warning about
+    combined use, or "avoid concomitant use" wording elsewhere. It reads wording only; it is not a severity grade."""
+    if quote["section"] == "Contraindications":
+        return True
+    wording = _TOGETHER if quote["section"] == "Boxed Warning" else _DO_NOT_COMBINE
+    return bool(wording.search(quote["quote"]))
+
+
 @lru_cache(maxsize=1)
 def load() -> Dict[str, Any]:
     try:

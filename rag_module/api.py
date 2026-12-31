@@ -19,6 +19,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from rag_module.config.rag_config import DEFAULT_CONFIG
 from rag_module.rag_pipeline import MedicalRAGPipeline
+from rag_module.retrieval import real_corpus
 from rag_module.safety.evidence_policy import GroundingReasonCode
 from rag_module.service import (
     RAGService,
@@ -233,7 +234,7 @@ def get_legacy_pipeline() -> MedicalRAGPipeline:
     global _legacy_pipeline
     if _legacy_pipeline is None:
         _legacy_pipeline = MedicalRAGPipeline()
-    return _legacy_pipeline
+    return real_corpus.keep_current(_legacy_pipeline)
 
 
 # =====================================================================

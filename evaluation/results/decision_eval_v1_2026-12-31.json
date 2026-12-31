@@ -1,0 +1,916 @@
+{
+ "date": "2026-12-31",
+ "dataset": "retrieval_gold_v1",
+ "summary": {
+  "n": 49,
+  "errors": 0,
+  "confusion": {
+   "ANSWER->ANSWER": 39,
+   "ANSWER->ABSTAIN": 0,
+   "ABSTAIN->ANSWER": 0,
+   "ABSTAIN->ABSTAIN": 10
+  },
+  "over_abstention": 0.0,
+  "leak_rate_on_unanswerable": 0.0,
+  "answered_by_pipeline": {
+   "label_quote": 39
+  },
+  "answered_citing_asked_medicine": "39/39",
+  "answered_citing_gold_section": "34/39",
+  "answered_with_key_fact_upper_limit": {},
+  "by_language": {
+   "en": "30/30 answered",
+   "gu": "3/3 answered",
+   "hi": "3/3 answered",
+   "mr": "3/3 answered"
+  }
+ },
+ "rows": [
+  {
+   "id": "d001",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "How is an overdose of Levofloxacin managed?",
+   "is_emergency": false,
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Levofloxacin — Overdosage**\n10 OVERDOSAGE\nIn the event of an acute overdosage, the stomach should be emptied. The patient should be observed and appropriate hydration maintained. Levofloxacin is not efficiently removed by hemodialysis or peritoneal dialysis.\nLevofloxacin exhibits a low potential for acute toxicity. Mice, rats, dogs and monkeys exhibited the following clinical signs after receiving a single high dose of levofloxacin: ataxia, ptosis, decreased locomotor activity, dyspnea, prostration, tremors, and convulsions. Doses in excess of 1500 mg/kg orally (approximately 10 or 19 times MRHD in mice and rats, respectively) and 250 mg/kg IV produced significant mortality (estimated to be greater than or equal to 50%) in rodents.\nSource: Levofloxacin A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+   "has_key_fact": null,
+   "cited": [
+    "Levofloxacin (Tablet, Film Coated) - Overdosage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d002",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What side effects can Eszopiclone cause?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Eszopiclone — Patient Information**\nThe most common side effects of eszopiclone tablets are: • unpleasant taste in mouth, dry mouth • drowsiness • dizziness • headache • symptoms of the common cold • You may still feel drowsy the next day after taking eszopiclone tablets. Do not drive or do other dangerous activities after taking eszopiclone tablets until you feel fully awake.\nThese are not all the side effects of eszopiclone tablets. Ask your doctor or pharmacist for more information. Call your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.\nHow should I store eszopiclone tablets?\n• Store eszopiclone tablets at room temperature, between 20° to 25°C (68° to 77°F). • Do not use eszopiclone tablets after the expiration date. • Keep eszopiclone tablets and all medicines out of reach of children.\nSource: Eszopiclone Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fef87d8d-f375-4b00-8765-957ef076bf1a",
+   "has_key_fact": null,
+   "cited": [
+    "Eszopiclone (Tablet, Film Coated) - Patient Information"
+   ],
+   "cites_gold_section": false,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d003",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What happens if someone takes too much Tretinoin?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Tretinoin — Overdosage**\nOVERDOSAGE\nIf medication is applied excessively, no more rapid or better results will be obtained and marked redness, peeling or discomfort may occur. Oral ingestion of the drug may lead to the same side effects as those associated with excessive oral intake of Vitamin A.\nSource: Tretinoin Viona Pharmaceuticals Inc, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e4b6f97-2690-4c73-989a-505c16eb99ed\n\n**Tretinoin — Adverse Reactions**\nADVERSE REACTIONS\nThe skin of certain sensitive individuals may become excessively red, edematous, blistered or crusted. If these effects occur, the medication should either be discontinued until the integrity of the skin is restored or the medication should be adjusted to a level the patient can tolerate. True contact allergy to topical tretinoin is rarely encountered. Temporary hyper- or hypopigmentation has been reported with repeated application of tretinoin. Some individuals have been reported to have heightened susceptibility to sunlight while under treatment with tretinoin. To date, all adverse effects of tretinoin have been reversible upon discontinuance of therapy (see DOSAGE AND ADMINISTRATION).\nTo report SUSPECTED ADVERSE REACTIONS, contact Viona Pharmaceuticals Inc., at 1-888-304-5011 or FDA at 1-800-FDA-1088 or www.fda.gov/medwatch .\nSource: Tretinoin Viona Pharmaceuticals Inc, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3e4b6f97-2690-4c73-989a-505c16eb99ed",
+   "has_key_fact": null,
+   "cited": [
+    "Tretinoin (Cream) - Overdosage",
+    "Tretinoin (Cream) - Adverse Reactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d004",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Which other medicines interact with Lactulose?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Lactulose — Drug Interactions**\nDrug Interactions\nResults of preliminary studies in humans and rats suggest that nonabsorbable antacids given concurrently with lactulose may inhibit the desired lactulose-induced drop in colonic pH. Therefore, a possible lack of desired effect of treatment should be taken into consideration before such drugs are given concomitantly with lactulose solution.\nSource: LACTULOSE Atlantic Biologicals Corp., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3fb6e908-893c-5a57-e063-6294a90a1bfc",
+   "has_key_fact": null,
+   "cited": [
+    "Lactulose (Solution) - Drug Interactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d005",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "How is an overdose of Lorazepam managed?",
+   "is_emergency": false,
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Lorazepam — Overdosage**\nOVERDOSAGE\nOverdosage of benzodiazepines is characterized by central nervous system depression ranging from drowsiness to coma. In mild to moderate cases, symptoms can include drowsiness, confusion, dysarthria, lethargy, hypnotic state, diminished reflexes, ataxia, and hypotonia. Rarely, paradoxical or disinhibitory reactions (including agitation, irritability, impulsivity, violent behavior, confusion, restlessness, excitement, and talkativeness) may occur. In severe overdosage cases, patients may develop respiratory depression and coma. Overdosage of benzodiazepines in combination with other CNS depressants (including alcohol and opioids) may be fatal (see WARNINGS: Abuse, Misuse, and Addiction). Markedly abnormal (lowered or elevated) blood pressure, heart rate, or respiratory rate raise the concern that additional drugs and/or alcohol are involved in the overdosage.\nSource: Lorazepam REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=86630bdd-13ad-4ab5-9e94-fcf2ea2113e1\n\n**Lorazepam — Overdosage**\nIn managing benzodiazepine overdosage, employ general supportive measures, including intravenous fluids and airway management. Flumazenil, a specific benzodiazepine receptor antagonist indicated for the complete or partial reversal of the sedative effects of benzodiazepines in the management of benzodiazepine overdosage, can lead to withdrawal and adverse reactions, including seizures, particularly in the context of mixed overdosage with drugs that increase seizure risk (e.g., tricyclic and tetracyclic antidepressants) and in patients with long-term benzodiazepine use and physical dependency. The risk of withdrawal seizures with flumazenil use may be increased in patients with epilepsy. Flumazenil is contraindicated in patients who have received a benzodiazepine for control of a potentially life-threatening condition (e.g., status epilepticus). If the decision is made to use flumazenil, it should be used as an adjunct to, not as a substitute for, supportive management of benzodiazepine overdosage. See the flumazenil injection Prescribing Information.\nConsider contacting the Poison Help line (1-800-222-1222) or a medical toxicologist for additional overdosage management recommendations.\nSource: Lorazepam REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=86630bdd-13ad-4ab5-9e94-fcf2ea2113e1",
+   "has_key_fact": null,
+   "cited": [
+    "Lorazepam (Tablet) - Overdosage",
+    "Lorazepam (Tablet) - Overdosage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d006",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Can Topiramate be taken together with other drugs?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Topiramate — Drug Interactions**\n7. DRUG INTERACTIONS\n7.1 Antiepileptic Drugs\nConcomitant administration of phenytoin or carbamazepine with topiramate resulted in a clinically significant decrease in plasma concentrations of topiramate when compared to topiramate given alone. A dosage adjustment may be needed [see Dosage and Administration (2.1), Clinical Pharmacology (12.3).]\nConcomitant administration of valproic acid and topiramate has been associated with hypothermia and hyperammonemia with and without encephalopathy. Examine blood ammonia levels in patients in whom the onset of hypothermia has been reported [see Warnings and Precautions ( 5.12, 5.14), Clinical Pharmacology (12.3)].\n7.2 Other Carbonic Anhydrase Inhibitors\nConcomitant use of topiramate, a carbonic anhydrase inhibitor, with any other carbonic anhydrase inhibitor (e.g., zonisamide or acetazolamide) may increase the severity of metabolic acidosis and may also increase the risk of kidney stone formation. Therefore, patients given topiramate concomitantly with another carbonic anhydrase inhibitor should be monitored particularly closely for the appearance or worsening of metabolic acidosis [see Clinical Pharmacology (12.3)].\nSource: Topiramate Cipla USA Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4087eb3c-96e9-4d0a-b80b-663e1c86d256\n\n**Topiramate — Drug Interactions**\n7.3 CNS Depressants\nConcomitant administration of topiramate and alcohol or other CNS depressant drugs has not been evaluated in clinical studies. Because of the potential of topiramate to cause CNS depression, as well as other cognitive and/or neuropsychiatric adverse reactions, topiramate should be used with extreme caution if used in combination with alcohol and other CNS depressants.\n7.4 Contraceptives\nThe possibility of decreased contraceptive efficacy and increased breakthrough bleeding may occur in patients taking contraceptive products with topiramate. Patients taking estrogen-containing contraceptives should be asked to report any change in their bleeding patterns. Contraceptive efficacy can be decreased even in the absence of breakthrough bleeding [see Clinical Pharmacology (12.3)].\n7.5 Hydrochlorothiazide (HCTZ)\nTopiramate Cmax and AUC increased when HCTZ was added to topiramate. The clinical significance of this change is unknown. The addition of HCTZ to topiramate may require a decrease in the topiramate dose [see Clinical Pharmacology (12.3)].\nSource: Topiramate Cipla USA Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4087eb3c-96e9-4d0a-b80b-663e1c86d256\n\n**Topiramate — Drug Interactions**\n7.6 Pioglitazone\nA decrease in the exposure of pioglitazone and its active metabolites were noted with the concurrent use of pioglitazone and topiramate in a clinical trial. The clinical relevance of these observations is unknown; however, when topiramate is added to pioglitazone therapy or pioglitazone is added to topiramate therapy, careful attention should be given to the routine monitoring of patients for adequate control of their diabetic disease state [see Clinical Pharmacology (12.3)].\n7.7 Lithium\nAn increase in systemic exposure of lithium following topiramate doses of up to 600 mg/day can occur. Lithium levels should be monitored when co-administered with high-dose topiramate [see Clinical Pharmacology (12.3)].\n7.8 Amitriptyline\nSome patients may experience a large increase in amitriptyline concentration in the presence of topiramate and any adjustments in amitriptyline dose should be made according to the patient's clinical response and not on the basis of plasma levels [see Clinical Pharmacology (12.3)].\nSource: Topiramate Cipla USA Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4087eb3c-96e9-4d0a-b80b-663e1c86d256",
+   "has_key_fact": null,
+   "cited": [
+    "Topiramate (Tablet) - Drug Interactions",
+    "Topiramate (Tablet) - Drug Interactions",
+    "Topiramate (Tablet) - Drug Interactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d007",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Who should not take Tamsulosin?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Tamsulosin — Contraindications**\n4 CONTRAINDICATIONS\nTamsulosin hydrochloride capsules are contraindicated in patients known to be hypersensitive to tamsulosin hydrochloride or any component of tamsulosin hydrochloride capsules. Reactions have included skin rash, urticaria, pruritus, angioedema, and respiratory symptoms [see Adverse Reactions (6.2)].\nSource: Tamsulosin Hydrochloride Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2642c5e1-47c1-b87b-e063-6294a90af6ce",
+   "has_key_fact": null,
+   "cited": [
+    "Tamsulosin (Capsule) - Contraindications"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d008",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Can Hydralazine be taken together with other drugs?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Hydralazine — Warnings & Precautions**\nBlood dyscrasias, consisting of reduction in hemoglobin and red cell count, leukopenia, agranulocytosis, and purpura, have been reported. If such abnormalities develop, therapy should be discontinued.\nDrug/Drug Interactions\nMAO inhibitors should be used with caution in patients receiving hydralazine.\nWhen other potent parenteral antihypertensive drugs, such as diazoxide, are used in combination with hydralazine, patients should be continuously observed for several hours for any excessive fall in blood pressure. Profound hypotensive episodes may occur when diazoxide injection and hydralazine are used concomitantly.\nDrug/Food Interactions\nAdministration of hydralazine with food results in higher plasma levels.\nCarcinogenesis, Mutagenesis, Impairment of Fertility\nIn a lifetime study in Swiss albino mice, there was a statistically significant increase in the incidence of lung tumors (adenomas and adenocarcinomas) of both male and female mice given hydralazine continuously in their drinking water at a dosage of about 250 mg/kg per day (about 80 times the maximum recommended human dose).\nSource: Hydralazine Hydrochloride Cardinal Health 107, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7dc89d53-ade0-40de-b7e3-d14f7151958d\n\n**Hydralazine — Warnings & Precautions**\nWARNINGS\nIn a few patients hydralazine may produce a clinical picture simulating systemic lupus erythematosus including glomerulonephritis. In such patients hydralazine should be discontinued unless the benefit-to-risk determination requires continued antihypertensive therapy with this drug. Symptoms and signs usually regress when the drug is discontinued but residua have been detected many years later. Long-term treatment with steroids may be necessary. (See PRECAUTIONS, Laboratory Tests .)\nPRECAUTIONS\nGeneral\nMyocardial stimulation produced by hydralazine can cause anginal attacks and ECG changes of myocardial ischemia. The drug has been implicated in the production of myocardial infarction. It must, therefore, be used with caution in patients with suspected coronary artery disease.\nThe “hyperdynamic” circulation caused by hydralazine may accentuate specific cardiovascular inadequacies. For example, hydralazine may increase pulmonary artery pressure in patients with mitral valvular disease. The drug may reduce the pressor responses to epinephrine. Postural hypotension may result from hydralazine but is less common than with ganglionic blocking agents. It should be used with caution in patients with cerebral vascular accidents.\nSource: Hydralazine Hydrochloride Cardinal Health 107, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7dc89d53-ade0-40de-b7e3-d14f7151958d",
+   "has_key_fact": null,
+   "cited": [
+    "Hydralazine (Tablet) - Warnings & Precautions",
+    "Hydralazine (Tablet) - Warnings & Precautions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d009",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What unwanted effects were reported with Nitroglycerin in trials?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Nitroglycerin — Adverse Reactions**\n6 ADVERSE REACTIONS\nThe following adverse reactions are discussed in more detail elsewhere in the label: • Hypotension [see Warnings and Precautions (5.2)] • Headache [see Warnings and Precautions (5.4)] • Hypersensitivity [see Contraindications (4.4)]\nVertigo, dizziness, weakness, palpitation, and other manifestations of postural hypotension may develop occasionally, particularly in erect, immobile patients. Marked sensitivity to the hypotensive effects of nitrates (manifested by nausea, vomiting, weakness, diaphoresis, pallor, and collapse) may occur at therapeutic doses. Syncope due to nitrate vasodilatation has been reported.\nFlushing, drug rash, and exfoliative dermatitis have been reported in patients receiving nitrate therapy.\nSource: NITROGLYCERIN A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4642ae0-6a42-4a49-b6d9-d292a0294c77\n\n**Nitroglycerin — Overdosage**\n10 OVERDOSAGE\n10.1 Signs and Symptoms, Methemoglobinemia\nNitrate overdosage may result in: severe hypotension, persistent throbbing headache, vertigo, palpitation, visual disturbance, flushing and perspiring skin (later becoming cold and cyanotic), nausea and vomiting (possibly with colic and even bloody diarrhea), syncope (especially in the upright posture), methemoglobinemia with cyanosis and anorexia, initial hyperpnea, dyspnea and slow breathing, slow pulse (dicrotic and intermittent), heart block, increased intracranial pressure with cerebral symptoms of confusion and moderate fever, paralysis and coma followed by clonic convulsions, and possibly death due to circulatory collapse.\nCase reports of clinically significant methemoglobinemia are rare at conventional doses of organic nitrates. The formation of methemoglobin is dose-related and in the case of genetic abnormalities of hemoglobin that favor methemoglobin formation, even conventional doses of organic nitrates could produce harmful concentrations of methemoglobin.\nSource: NITROGLYCERIN A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4642ae0-6a42-4a49-b6d9-d292a0294c77",
+   "has_key_fact": null,
+   "cited": [
+    "Nitroglycerin (Tablet) - Adverse Reactions",
+    "Nitroglycerin (Tablet) - Overdosage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d010",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "How is an overdose of Rivaroxaban managed?",
+   "is_emergency": false,
+   "answer": "**If this is happening to someone now, call 112 or 108 (ambulance) immediately.** General information follows.\n\nFrom the official label, word for word:\n\n**Rivaroxaban — Overdosage**\n10 OVERDOSAGE\nOverdose of rivaroxaban tablets may lead to hemorrhage. Discontinue rivaroxaban tablets and initiate appropriate therapy if bleeding complications associated with overdosage occur. Rivaroxaban systemic exposure is not further increased at single doses >50 mg due to limited absorption. The use of activated charcoal to reduce absorption in case of rivaroxaban tablets overdose may be considered. Due to the high plasma protein binding, rivaroxaban is not dialyzable [see Warnings and Precautions (5.2) and Clinical Pharmacology (12.3)]. Partial reversal of laboratory anticoagulation parameters may be achieved with use of plasma products. A specific agent to reverse the anti-factor Xa activity of rivaroxaban is not available.\nSource: RIVAROXABAN XLCare Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=291011aa-60eb-4109-b59c-1c521fbeac4f",
+   "has_key_fact": null,
+   "cited": [
+    "Rivaroxaban (Tablet, Film Coated) - Overdosage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d011",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What should be monitored in a patient on Levofloxacin?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Levofloxacin — Patient Counseling Information**\nPatients should be informed that concurrent administration of warfarin and levofloxacin has been associated with increases of the International Normalized Ratio (INR) or prothrombin time and clinical episodes of bleeding. Patients should notify their physician if they are taking warfarin, be monitored for evidence of bleeding, and also have their anticoagulation tests closely monitored while taking warfarin concomitantly. Plague and Anthrax Studies Patients given levofloxacin for these conditions should be informed that efficacy studies could not be conducted in humans for ethical and feasibility reasons. Therefore, approval for these conditions was based on efficacy studies conducted in animals. Dispense with Medication Guide available at: www.aurobindousa.com/medication-guides Distributed by: Aurobindo Pharma USA, Inc. 279 Princeton-Hightstown Road East Windsor, NJ 08520 Manufactured by: Aurobindo Pharma Limited Hyderabad-500 032, India Revised: 06/2024 Dispense with Medication Guide available at: www.aurobindousa.com/medication-guides\nSource: Levofloxacin A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca\n\n**Levofloxacin — Patient Counseling Information**\nThe tablets should be taken at the same time each day. Patients should drink fluids liberally while taking levofloxacin to avoid formation of a highly concentrated urine and crystal formation in the urine. Antacids containing magnesium, or aluminum, as well as sucralfate, metal cations such as iron, and multivitamin preparations with zinc or didanosine should be taken at least two hours before or two hours after oral levofloxacin administration. Drug Interactions with Insulin, Oral Hypoglycemic Agents, and Warfarin Patients should be informed that if they are diabetic and are being treated with insulin or an oral hypoglycemic agent and a hypoglycemic reaction occurs, they should discontinue levofloxacin and consult a physician.\nSource: Levofloxacin A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=794d69ae-5e24-49c5-a9ba-096e9128e8ca",
+   "has_key_fact": null,
+   "cited": [
+    "Levofloxacin (Tablet, Film Coated) - Patient Counseling Information",
+    "Levofloxacin (Tablet, Film Coated) - Patient Counseling Information"
+   ],
+   "cites_gold_section": false,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d012",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Which other medicines interact with Pravastatin?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Pravastatin — Drug Interactions**\nSelect Macrolide Antibiotics\nClinical Impact: | • The risk of myopathy and rhabdomyolysis is increased by concomitant use of clarithromycin or erythromycin with pravastatin sodium. Other macrolides (e.g., azithromycin) have the potential to increase pravastatin sodium exposures and increase the risk of myopathy and rhabdomyolysis when used concomintantly.\nIntervention: | • For patients taking erythromycin or clarithromycin, do not exceed 40 mg pravastatin sodium once daily [see Dosage and Administration ( Error! Hyperlink reference not valid. )].\nNiacin\nClinical Impact: | • Cases of myopathy and rhabdomyolysis have been observed with concomitant use of niacin with pravastatin sodium.\nIntervention: | • Consider if the benefit of using niacin concomitantly with pravastatin sodium outweighs the increased risk of myopathy and rhabdomyolysis. If concomitant use is decided, monitor patients for signs and symptoms of myopathy, particularly during initiation of therapy and during upward dose titration of either drug.\nFibrates (other than Gemfibrozil)\nClinical Impact: | • Fibrates may cause myopathy when given alone. The risk of myopathy and rhabdomyolysis is increased with concomitant use of fibrates with pravastatin sodium.\nSource: Pravastatin Sodium Glenmark Pharmaceuticals Inc., USA, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ca01de3-a0f9-4cfb-b36a-723c7c42e2a4\n\n**Pravastatin — Drug Interactions**\nBile Acid Sequestrants\nClinical Impact: | Concomitant cholestyramine or colestipol administration decreased the mean exposure of pravastatin approximately 51% and 47%, respectively [see Clinical Pharmacology (12.3)].\nIntervention: | In patients taking a bile acid sequestrant, administer pravastatin sodium at least 1 hour before or at least 4 hours after the bile acid sequestrant [see Dosage and Administration ( Error! Hyperlink reference not valid. )].\nSource: Pravastatin Sodium Glenmark Pharmaceuticals Inc., USA, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ca01de3-a0f9-4cfb-b36a-723c7c42e2a4",
+   "has_key_fact": null,
+   "cited": [
+    "Pravastatin (Tablet) - Drug Interactions",
+    "Pravastatin (Tablet) - Drug Interactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d013",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "How does Diclofenac Sodium work in the body?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Diclofenac Sodium — Clinical Pharmacology**\nDiclofenac diffuses into and out of the synovial fluid. Diffusion into the joint occurs when plasma levels are higher than those in the synovial fluid, after which the process reverses and synovial fluid levels are higher than plasma levels. It is not known whether diffusion into the joint plays a role in the effectiveness of diclofenac.\nElimination\nMetabolism\nFive diclofenac metabolites have been identified in human plasma and urine. The metabolites include 4'-hydroxy-, 5-hydroxy-, 3'-hydroxy-, 4',5-dihydroxy- and 3'-hydroxy-4'-methoxy-diclofenac. The major diclofenac metabolite, 4'-hydroxy-diclofenac, has very weak pharmacologic activity. The formation of 4'-hydroxy- diclofenac is primarily mediated by CYP2C9.\nBoth diclofenac and its oxidative metabolites undergo glucuronidation or sulfation followed by biliary excretion. Acylglucuronidation mediated by UGT2B7 and oxidation mediated by CYP2C8 may also play a role in diclofenac metabolism. CYP3A4 is responsible for the formation of minor metabolites, 5-hydroxy- and 3'-hydroxy-diclofenac. In patients with renal dysfunction, peak concentrations of metabolites 4'-hydroxy- and 5-hydroxydiclofenac were approximately 50% and 4% of the parent compound after single oral dosing compared to 27% and 1% in normal healthy subjects.\nSource: Diclofenac SodiumDelayed Release A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70156824-e5dd-42b1-9b4f-a49acb28d316\n\n**Diclofenac Sodium — Clinical Pharmacology**\nExcretion\nDiclofenac is eliminated through metabolism and subsequent urinary and biliary excretion of the glucuronide and the sulfate conjugates of the metabolites. Little or no free unchanged diclofenac is excreted in the urine. Approximately 65% of the dose is excreted in the urine and approximately 35% in the bile as conjugates of unchanged diclofenac plus metabolites. Because renal elimination is not a significant pathway of elimination for unchanged diclofenac, dosing adjustment in patients with mild to moderate renal dysfunction is not necessary. The terminal half-life of unchanged diclofenac is approximately 2 hours.\nSpecial Populations\nPediatric:The pharmacokinetics of diclofenac has not been investigated in pediatric patients.\nRace:Pharmacokinetic differences due to race have not been identified.\nHepatic Impairment:Hepatic metabolism accounts for almost 100% of diclofenac elimination, so patients with hepatic disease may require reduced doses of diclofenac compared to patients with normal hepatic function.\nSource: Diclofenac SodiumDelayed Release A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70156824-e5dd-42b1-9b4f-a49acb28d316",
+   "has_key_fact": null,
+   "cited": [
+    "Diclofenac Sodium (Tablet, Delayed Release) - Clinical Pharmacology",
+    "Diclofenac Sodium (Tablet, Delayed Release) - Clinical Pharmacology"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d014",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Is Canagliflozin safe in pregnancy or breastfeeding?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Canagliflozin — Use in Specific Populations**\nRisk Summary\nBased on juvenile animal data showing adverse renal effects, INVOKANA is not recommended during the second and third trimesters of pregnancy.\nLimited data with INVOKANA in pregnant women are not sufficient to determine a drug-associated risk for major birth defects or miscarriage. There are risks to the mother and fetus associated with poorly controlled diabetes in pregnancy [see Clinical Considerations].\nIn juvenile animal studies, adverse renal pelvic and tubule dilatations that were not reversible were observed in rats when canagliflozin was administered during a period of renal development corresponding to the late second and third trimesters of human pregnancy, at an exposure 0.5-times the 300 mg clinical dose, based on AUC.\nSource: INVOKANA Cardinal Health 107, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f76e16f-0c24-454a-81af-4080b312c940\n\n**Canagliflozin — Use in Specific Populations**\n8 USE IN SPECIFIC POPULATIONS\n8.2 Lactation\nRisk Summary\nThere is no information regarding the presence of INVOKANA in human milk, the effects on the breastfed infant, or the effects on milk production. Canagliflozin is present in the milk of lactating rats [see Data]. Since human kidney maturation occurs in utero and during the first 2 years of life when lactational exposure may occur, there may be risk to the developing human kidney.\nBecause of the potential for serious adverse reactions in a breastfed infant, advise women that use of INVOKANA is not recommended while breastfeeding.\nData\nAnimal Data\nRadiolabeled canagliflozin administered to lactating rats on day 13 post-partum was present at a milk/plasma ratio of 1.40, indicating that canagliflozin and its metabolites are transferred into milk at a concentration comparable to that in plasma. Juvenile rats directly exposed to canagliflozin showed a risk to the developing kidney (renal pelvic and tubular dilatations) during maturation.\nSource: INVOKANA Cardinal Health 107, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5f76e16f-0c24-454a-81af-4080b312c940",
+   "has_key_fact": null,
+   "cited": [
+    "Canagliflozin (Tablet, Film Coated) - Use in Specific Populations",
+    "Canagliflozin (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d015",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Which other medicines interact with Pramipexole?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Pramipexole — Drug Interactions**\n7 DRUG INTERACTIONS\n7.1 Dopamine Antagonists\nSince pramipexole is a dopamine agonist, it is possible that dopamine antagonists, such as the neuroleptics (phenothiazines, butyrophenones, thioxanthenes) or metoclopramide, may diminish the effectiveness of pramipexole dihydrochloride tablets.\nSource: Pramipexole Dihydrochloride A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29b639e3-25a5-4c2f-b4ea-a119db79fe0c",
+   "has_key_fact": null,
+   "cited": [
+    "Pramipexole (Tablet) - Drug Interactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d016",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What is the most serious warning on the Rivaroxaban label?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Rivaroxaban — Boxed Warning**\nWARNING: (A) PREMATURE DISCONTINUATION OF RIVAROXABAN TABLETS INCREASES THE RISK OF THROMBOTIC EVENTS, (B) SPINAL/EPIDURAL HEMATOMA\nWARNING: (A) PREMATURE DISCONTINUATION OF RIVAROXABAN TABLETS INCREASES THE RISK OF THROMBOTIC EVENTS,\n(B) SPINAL/EPIDURAL HEMATOMA\nA. Premature discontinuation of rivaroxaban tablets increases the risk of thrombotic events\nPremature discontinuation of any oral anticoagulant, including rivaroxaban tablets, increases the risk of thrombotic events. If anticoagulation with rivaroxaban tablets are discontinued for a reason other than pathological bleeding or completion of a course of therapy, consider coverage with another anticoagulant [see Dosage and Administration (2.3, 2.4), Warnings and Precautions (5.1)].\nSource: RIVAROXABAN XLCare Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=291011aa-60eb-4109-b59c-1c521fbeac4f\n\n**Rivaroxaban — Boxed Warning**\nB. Spinal/epidural hematoma\nEpidural or spinal hematomas have occurred in patients treated with rivaroxaban tablets who are receiving neuraxial anesthesia or undergoing spinal puncture. These hematomas may result in long-term or permanent paralysis. Consider these risks when scheduling patients for spinal procedures. Factors that can increase the risk of developing epidural or spinal hematomas in these patients include: • use of indwelling epidural catheters • concomitant use of other drugs that affect hemostasis, such as non-steroidal anti- inflammatory drugs (NSAIDs), platelet inhibitors, other anticoagulants • a history of traumatic or repeated epidural or spinal punctures • a history of spinal deformity or spinal surgery • optimal timing between the administration of rivaroxaban tablets and neuraxial procedures is not known\n[see Warnings and Precautions (5.2, 5.3) and Adverse Reactions (6.2)].\nMonitor patients frequently for signs and symptoms of neurological impairment. If neurological compromise is noted, urgent treatment is necessary [see Warnings and Precautions (5.3)].\nConsider the benefits and risks before neuraxial intervention in patients anticoagulated or to be anticoagulated for thromboprophylaxis [see Warnings and Precautions (5.3)].\nSource: RIVAROXABAN XLCare Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=291011aa-60eb-4109-b59c-1c521fbeac4f",
+   "has_key_fact": null,
+   "cited": [
+    "Rivaroxaban (Tablet, Film Coated) - Boxed Warning",
+    "Rivaroxaban (Tablet, Film Coated) - Boxed Warning"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d017",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Can Cephalexin be taken together with other drugs?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Cephalexin — Drug Interactions**\n7 DRUG INTERACTIONS\n7.1 Metformin\nAdministration of cephalexin with metformin results in increased plasma metformin concentrations and decreased renal clearance of metformin.\nCareful patient monitoring and dose adjustment of metformin is recommended in patients concomitantly taking cephalexin and metformin [see Clinical Pharmacology (12.3)].\n7.2 Probenecid\nThe renal excretion of cephalexin is inhibited by probenecid. Co-administration of probenecid with cephalexin is not recommended.\n7.3 Interaction with Laboratory or Diagnostic Testing\nA false-positive reaction may occur when testing for the presence of glucose in the urine using Benedict’s solution or Fehling’s solution.\nSource: Cephalexin Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266cf6e2-eb23-026f-e063-6294a90afb5f",
+   "has_key_fact": null,
+   "cited": [
+    "Cephalexin (Capsule) - Drug Interactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d018",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What is the most serious warning on the Trazodone label?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Trazodone — Boxed Warning**\nWARNING: SUICIDAL THOUGHTS and BEHAVIORS\nAntidepressants increased the risk of suicidal thoughts and behaviors in pediatric and young adult patients in short-term studies. Closely monitor all antidepressant-treated patients for clinical worsening, and for emergence of suicidal thoughts and behaviors [see Warnings and Precautions (5.1)] . Trazodone hydrochloride tablets are not approved for use in pediatric patients [see Use in Specific Populations (8.4)] .\nSource: Trazodone Hydrochloride Granules Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5bc5f266-6c0e-4b9a-b6e0-ea694928b948",
+   "has_key_fact": null,
+   "cited": [
+    "Trazodone (Tablet) - Boxed Warning"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d019",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What unwanted effects were reported with Brimonidine in trials?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Brimonidine — Adverse Reactions**\n6 ADVERSE REACTIONS\n6.1 Clinical Trials Experience\nBecause clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trials of another drug and may not reflect the rates observed in practice.\nAdverse reactions occurring in approximately 10% to 20% of the subjects receiving brimonidine ophthalmic solution (0.1% to 0.2%) included: allergic conjunctivitis, conjunctival hyperemia, and eye pruritus. Adverse reactions occurring in approximately 5% to 9% included: burning sensation, conjunctival folliculosis, hypertension, ocular allergic reaction, oral dryness, and visual disturbance.\nSource: Brimonidine Tartrate Upsher-Smith Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a634ed6-f00a-472e-93c9-8dcd496997a2\n\n**Brimonidine — Adverse Reactions**\n• Bradycardia, depression, hypersensitivity, iritis, keratoconjunctivitis sicca, miosis, nausea, skin reactions (including erythema, eyelid pruritus, rash, and vasodilation), syncope, and tachycardia. • Apnea, coma, hypotension, hypothermia, hypotonia, lethargy, pallor, respiratory depression, and somnolence have been reported in infants receiving brimonidine tartrate ophthalmic solutions.\nThe following serious adverse reactions are described elsewhere in the labeling: • Potentiation of Vascular Insufficiency [see Warnings and Precautions (5.1) ] • Severe Cardiovascular Disease [see Warnings and Precautions ( 5.2 )] • Contamination of Topical Ophthalmic Products after Use [see Warnings and Precautions ( 5.3) ] • Neonates and Infants (Pediatric Patients Younger than 2 Years Old) [see Contraindications ( 4.1) ]\nSource: Brimonidine Tartrate Upsher-Smith Laboratories, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a634ed6-f00a-472e-93c9-8dcd496997a2",
+   "has_key_fact": null,
+   "cited": [
+    "Brimonidine (Solution/ Drops) - Adverse Reactions",
+    "Brimonidine (Solution/ Drops) - Adverse Reactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d020",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "When must Irbesartan be avoided completely?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Irbesartan — Contraindications**\n4 CONTRAINDICATIONS\nIrbesartan tablets are contraindicated in patients who are hypersensitive to any component of this product. Do not coadminister aliskiren with irbesartan tablets in patients with diabetes.\nSource: Irbesartan Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bc07bbf5-b1c6-4854-b6af-e06520c20728",
+   "has_key_fact": null,
+   "cited": [
+    "Irbesartan (Tablet) - Contraindications"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d021",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What should be monitored in a patient on Verapamil?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Verapamil — Dosage & Administration**\nDOSAGE AND ADMINISTRATION\nThe dose of verapamil must be individualized by titration. The usefulness and safety of dosages exceeding 480 mg/day have not been established; therefore, this daily dosage should not be exceeded. Since the half-life of verapamil increases during chronic dosing, maximum response may be delayed.\nAngina: Clinical trials show that the usual dose is 80 mg to 120 mg three times a day. However, 40 mg three times a day may be warranted in patients who may have an increased response to verapamil (e.g., decreased hepatic function, elderly, etc.). Upward titration should be based on therapeutic efficacy and safety evaluated approximately eight hours after dosing. Dosage may be increased at daily (e.g., patients with unstable angina) or weekly intervals until optimum clinical response is obtained.\nSource: Verapamil Hydrochloride Actavis Pharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0343397-897b-46d6-943f-a87e07e1de10\n\n**Verapamil — Dosage & Administration**\nArrhythmias: The dosage in digitalized patients with chronic atrial fibrillation (see PRECAUTIONS ) ranges from 240 to 320 mg/day in divided (three times a day or four times a day) doses. The dosage for prophylaxis of PSVT (non-digitalized patients) ranges from 240 to 480 mg/day in divided (three times a day or four times a day) doses. In general, maximum effects for any given dosage will be apparent during the first 48 hours of therapy.\nSource: Verapamil Hydrochloride Actavis Pharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0343397-897b-46d6-943f-a87e07e1de10\n\n**Verapamil — Dosage & Administration**\nEssential hypertension: Dose should be individualized by titration. The usual initial monotherapy dose in clinical trials was 80 mg three times a day (240 mg/day). Daily dosages of 360 and 480 mg have been used but there is no evidence that dosages beyond 360 mg provided added effect. Consideration should be given to beginning titration at 40 mg three times per day in patients who might respond to lower doses, such as the elderly or people of small stature. The antihypertensive effects of verapamil are evident within the first week of therapy. Upward titration should be based on therapeutic efficacy, assessed at the end of the dosing interval.\nSource: Verapamil Hydrochloride Actavis Pharma, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a0343397-897b-46d6-943f-a87e07e1de10",
+   "has_key_fact": null,
+   "cited": [
+    "Verapamil (Tablet, Film Coated) - Dosage & Administration",
+    "Verapamil (Tablet, Film Coated) - Dosage & Administration",
+    "Verapamil (Tablet, Film Coated) - Dosage & Administration"
+   ],
+   "cites_gold_section": false,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d022",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Who should not take Labetalol?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Labetalol — Contraindications**\n4 CONTRAINDICATIONS\nLabetalol Hydrochloride Tablets are contraindicated in patients with: • bronchial asthma or obstructive airway disease • decompensated heart failure • greater than first degree heart block • cardiogenic shock • severe bradycardia • Hypersensitivity reactions, including anaphylaxis, to labetalol • non-dihydropyridine calcium-channel antagonists\nSource: Labetalol Hydrochloride Method Pharmaceuticals, LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=733d6e32-ac90-4796-bf25-9d5887c897a5",
+   "has_key_fact": null,
+   "cited": [
+    "Labetalol (Tablet, Film Coated) - Contraindications"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d023",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Why would a doctor prescribe Finasteride?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Finasteride — Indications & Usage**\n1 INDICATIONS AND USAGE\n1.1 Monotherapy\nFinasteride tablets are indicated for the treatment of symptomatic benign prostatic hyperplasia (BPH) in men with an enlarged prostate to: - Improve symptoms - Reduce the risk of acute urinary retention - Reduce the risk of the need for surgery including transurethral resection of the prostate (TURP) and prostatectomy.\n1.2 Combination with Alpha-Blocker\nFinasteride tablets administered in combination with the alpha-blocker doxazosin are indicated to reduce the risk of symptomatic progression of BPH (a confirmed ≥4 point increase in American Urological Association (AUA) symptom score).\n1.3 Limitations of Use\nFinasteride tablets are not approved for the prevention of prostate cancer.\nSource: Finasteride Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=61e6cbb8-ddd2-4e07-b182-6348f216858b",
+   "has_key_fact": null,
+   "cited": [
+    "Finasteride (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d024",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What is Nurtec ODT used for?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Rimegepant — Indications & Usage**\n1 INDICATIONS AND USAGE\n1.1 Acute Treatment of Migraine\nNURTEC ODT is indicated for the acute treatment of migraine with or without aura in adults.\n1.2 Preventive Treatment of Episodic Migraine\nNURTEC ODT is indicated for the preventive treatment of episodic migraine in adults.\nSource: NURTEC ODT Pfizer Laboratories Div Pfizer Inc, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9ef08e09-1098-35cc-e053-2a95a90a3e1d",
+   "has_key_fact": null,
+   "cited": [
+    "Rimegepant (Tablet, Orally Disintegrating) - Indications & Usage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d025",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "What is the usual starting dose of Semaglutide (SubQ)?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Semaglutide (SubQ) — Dosage & Administration**\nRecommended Maintenance Dosage in Patients with Type 2 Diabetes Mellitus and Chronic Kidney Disease\nIncrease the dosage to the maintenance dosage, 1 mg once weekly, after at least 4 weeks on the 0.5 mg dosage.\nSource: Ozempic A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42bdd912-2393-44c4-b7e0-47672ca28991\n\n**Semaglutide (SubQ) — Dosage & Administration**\nIf more than 5 days have passed, skip the missed dose and administer the next dose on the regularly scheduled day. In each case, patients can then resume their regular once-weekly dosing schedule.\n2.2 Recommended Dosage\nRecommended Initiation Dosage\nInitiate OZEMPIC with a dosage of 0.25 mg injected subcutaneously once weekly for 4 weeks. Follow the dosage escalation below to reduce the risk of gastrointestinal adverse reactions [see Warnings and Precautions (5.7), Adverse Reactions (6.1)].\nAfter 4 weeks on the 0.25 mg dosage, increase the dosage to 0.5 mg once weekly.\nRecommended Maintenance and Maximum Dosages for Glycemic Control\nThe recommended maintenance dosage is 0.5 mg, 1 mg, or 2 mg, injected subcutaneously once weekly, based on glycemic control.\nIf additional glycemic control is needed after at least 4 weeks on the: • • 0.5 mg dosage, the dosage may be increased to 1 mg once weekly. • • 1 mg dosage, the dosage may be increased to 2 mg once weekly.\nThe maximum recommended dosage is 2 mg once weekly.\nSource: Ozempic A-S Medication Solutions, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42bdd912-2393-44c4-b7e0-47672ca28991",
+   "has_key_fact": null,
+   "cited": [
+    "Semaglutide (SubQ) (Injection, Solution) - Dosage & Administration",
+    "Semaglutide (SubQ) (Injection, Solution) - Dosage & Administration"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d026",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Does Liraglutide need a different dose in elderly or kidney patients?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Liraglutide — Dosage & Administration**\n2 DOSAGE AND ADMINISTRATION\n2.1 Recommended Dosage\nAdult Patients\n• • The recommended starting dosage of liraglutide injection is 0.6 mg injected subcutaneously once daily for one week. The 0.6 mg once daily dosage is intended to reduce the risk of gastrointestinal adverse reactions [see Warnings and Precautions (5.6), Adverse Reactions (6.1)] during initial titration and is not effective for glycemic control in adults. • • After one week at the 0.6 mg once daily dosage, increase the dosage to 1.2 mg injected subcutaneously once daily. • • If additional glycemic control is required, increase the dosage to the maximum recommended dosage of 1.8 mg injected subcutaneously once daily after at least one week of treatment with the 1.2 mg once daily dosage.\nSource: Liraglutide Mylan Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ede083e-ace7-41a0-94ff-ebeaa0e63896\n\n**Liraglutide — Dosage & Administration**\nPediatric Patients Aged 10 Years and Older\n• • The recommended starting dosage of liraglutide injection is 0.6 mg injected subcutaneously once daily. • • If additional glycemic control is required, increase the dosage in 0.6 mg increments after at least one week on the current dosage, to reduce the risk of gastrointestinal adverse reactions [see Warnings and Precautions (5.6) , Adverse Reactions (6.1)]. • • The maximum recommended dosage is 1.8 mg injected subcutaneously once daily.\n2.2 Recommendations Regarding Missed Dose\n• • Instruct patients who miss a dose of liraglutide injection to resume the once daily dosage regimen as prescribed with the next scheduled dose. Do not administer an extra dose or increase the dose to make up for the missed dose. • • If more than 3 days have elapsed since the last liraglutide injection dose, reinitiate liraglutide injection at 0.6 mg once daily to reduce the risk of gastrointestinal adverse reactions associated with reinitiation of treatment. Upon reinitiation, liraglutide injection should be titrated at the discretion of the healthcare provider.\nSource: Liraglutide Mylan Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ede083e-ace7-41a0-94ff-ebeaa0e63896\n\n**Liraglutide — Dosage & Administration**\n2.3 Important Administration Instructions\n• • Inspect visually prior to each injection. Only use if solution is clear, colorless, and contains no particles. • • Inject liraglutide injection subcutaneously once daily at any time of day, independently of meals. • • Inject liraglutide injection subcutaneously in the abdomen, thigh or upper arm. No dosage adjustment is needed if changing the injection site and/or timing. • • Rotate injection sites within the same region in order to reduce the risk of cutaneous amyloidosis [see Adverse Reactions (6.2)]. • • When using liraglutide injection with insulin, administer as separate injections. Never mix. It is acceptable to inject liraglutide injection and insulin in the same body region but the injections should not be adjacent to each other.\nSource: Liraglutide Mylan Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ede083e-ace7-41a0-94ff-ebeaa0e63896",
+   "has_key_fact": null,
+   "cited": [
+    "Liraglutide (Injection) - Dosage & Administration",
+    "Liraglutide (Injection) - Dosage & Administration",
+    "Liraglutide (Injection) - Dosage & Administration"
+   ],
+   "cites_gold_section": false,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d027",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Is Ibuprofen safe in pregnancy or breastfeeding?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Ibuprofen — Use in Specific Populations**\nPregnancy\nRisk Summary Use of NSAIDs, including ibuprofen tablets, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Because of these risks, limit dose and duration of ibuprofen tablets use between about 20 and 30 weeks of gestation, and avoid ibuprofen tablets use at about 30 weeks of gestation and later in pregnancy [ see WARNINGS;Fetal Toxicity ].\nPremature Closure of Fetal Ductus Arteriosus Use of NSAIDs, including ibuprofen tablets, at about 30 weeks gestation or later in pregnancy increases the risk of premature closure of the fetal ductus arteriosus.\nOligohydramnios/Neonatal Renal Impairment Use of NSAIDs at about 20 weeks gestation or later in pregnancy has been associated with cases of fetal renal dysfunction leading to oligohydramnios, and in some cases, neonatal renal impairment.\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc\n\n**Ibuprofen — Use in Specific Populations**\nMethodological limitations of these postmarketing studies and reports include lack of a control group; limited information regarding dose, duration, and timing of drug exposure; and concomitant use of other medications. These limitations preclude establishing a reliable estimate of the risk of adverse fetal and neonatal outcomes with maternal NSAID use. Because the published safety data on neonatal outcomes involved mostly preterm infants, the generalizability of certain reported risks to the full-term infant exposed to NSAIDs through maternal use is uncertain.\nNursing Mothers\nIt is not known whether this drug is excreted in human milk. Because many drugs are excreted in human-milk and because of the potential for serious adverse reactions in nursing infants from ibuprofen tablets, a decision should be made whether to discontinue nursing or discontinue the drug, taking into account the importance of the drug to the mother.\nPediatric Use\nSafety and effectiveness of ibuprofen tablets in pediatric patients have not been established.\nGeriatric Use\nAs with any NSAIDs, caution should be exercised in treating the elderly (65 years and older).\nSource: Ibuprofen Preferred Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bb94ae24-5ad0-4acd-816a-c411dfa978bc",
+   "has_key_fact": null,
+   "cited": [
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations",
+    "Ibuprofen (Tablet, Film Coated) - Use in Specific Populations"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d028",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Does Celecoxib carry a boxed warning?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Celecoxib — Boxed Warning**\nWARNING: RISK OF SERIOUS CARDIOVASCULAR AND GASTROINTESTINAL EVENTS\nCardiovascular Thrombotic Events\n• Nonsteroidal anti-inflammatory drugs (NSAIDs) cause an increased risk of serious cardiovascular thrombotic events, including myocardial infarction, and stroke, which can be fatal. This risk may occur early in the treatment and may increase with duration of use [ see Warnings and Precautions (5.1)] . • Celecoxib is contraindicated in the setting of coronary artery bypass graft (CABG) surgery [ see Contraindications (4)and Warnings and Precautions (5.1)] .\nGastrointestinal Bleeding, Ulceration, and Perforation\n• NSAIDs cause an increased risk of serious gastrointestinal (GI) adverse events including bleeding, ulceration, and perforation of the stomach or intestines, which can be fatal. These events can occur at any time during use and without warning symptoms. Elderly patients and patients with a prior history of peptic ulcer disease and/or GI bleeding are at greater risk for serious GI events [ see Warnings and Precautions (5.2)] .\nSource: Celecoxib PHOENIX RX LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=62346331-f383-9b4c-e063-6394a90a4ddf",
+   "has_key_fact": null,
+   "cited": [
+    "Celecoxib (Capsule) - Boxed Warning"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d029",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Which other medicines interact with Metoclopramide?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Metoclopramide — Drug Interactions**\n7 DRUG INTERACTIONS\n7.1 Effects of Other Drugs on Metoclopramide\nTable 3 displays the effects of other drugs on metoclopramide.\nTable 3. Effects of Other Drugs on Metoclopramide\nAntipsychotics\nClinical Impact | Potential for additive effects, including increased frequency and severity of tardive dyskinesia (TD), other extrapyramidal symptoms (EPS), and neuroleptic malignant syndrome (NMS).\nIntervention | Avoid concomitant use [see Warnings and Precautions ( 5.1, 5.2, 5.3)].\nStrong CYP2D6 Inhibitors, not Included in Antipsychotic Category Above\nClinical Impact | Increased plasma concentrations of metoclopramide; risk of exacerbation of extrapyramidal symptoms [see Clinical Pharmacology ( 12.3)].\nIntervention | Reduce the metoclopramide dosage [see Dosage and Administration ( 2.1, 2.2))].\nExamples | quinidine, bupropion, fluoxetine, and paroxetine\nMonoamine Oxidase Inhibitors\nClinical Impact | Increased risk of hypertension [see Warnings and Precautions ( 5.5)].\nIntervention | Avoid concomitant use.\nCentral Nervous System (CNS) Depressants\nClinical Impact | Increased risk of CNS depression [see Warnings and Precautions ( 5.8)].\nIntervention | Avoid metoclopramide or the interacting drug, depending on the importance of the drug to the patient.\nSource: Metoclopramide REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b346be63-2497-4834-8e0d-98bc20b9a81c\n\n**Metoclopramide — Drug Interactions**\nExamples | alcohol, sedatives, hypnotics, opiates and anxiolytics\nDrugs that Impair Gastrointestinal Motility\nClinical Impact | Decreased systemic absorption of metoclopramide.\nIntervention | Monitor for reduced therapeutic effect.\nExamples | antiperistaltic antidiarrheal drugs, anticholinergic drugs, and opiates\nDopaminergic Agonists and Other Drugs that Increase Dopamine Concentrations\nClinical Impact | Decreased therapeutic effect of metoclopramide due to opposing effects on dopamine.\nIntervention | Monitor for reduced therapeutic effect.\nExamples | apomorphine, bromocriptine, cabergoline, levodopa, pramipexole, ropinirole, and rotigotine\n7.2 Effects of Metoclopramide on Other Drugs\nTable 4 displays the effects of metoclopramide on other drugs.\nTable 4. Effects of Metoclopramide on Other Drugs\n* Interaction does not apply to posaconazole delayed-release tablets\nDopaminergic Agonists and Drugs Increasing Dopamine Concentrations\nClinical Impact | Opposing effects of metoclopramide and the interacting drug on dopamine. Potential exacerbation of symptoms (e.g., parkinsonian symptoms).\nIntervention | Avoid concomitant use [see Warnings and Precautions ( 5.2)] .\nExamples | Apomorphine, bromocriptine, cabergoline, levodopa, pramipexole, ropinirole, rotigotine\nSuccinylcholine, Mivacurium\nClinical Impact | Metoclopramide inhibits plasma cholinesterase leading to enhanced neuromuscular blockade.\nSource: Metoclopramide REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b346be63-2497-4834-8e0d-98bc20b9a81c\n\n**Metoclopramide — Drug Interactions**\nIntervention | Monitor for signs and symptoms of prolonged neuromuscular blockade\nDrugs with Absorption Altered due to Increased Gastrointestinal Motility\nClinical Impact | The effect of metoclopramide on other drugs is variable. Increased gastrointestinal (GI) motility by metoclopramide may impact absorption of other drugs leading to decreased or increased drug exposure.\nIntervention | Drugs with Decreased Absorption (e.g., digoxin, atovaquone, posaconazole oral suspension*, fosfomycin): Monitor for reduced therapeutic effect of the interacting drug. For digoxin monitor therapeutic drug concentrations and increase the digoxin dose as needed (see prescribing information for digoxin). Drugs with Increased Absorption (e.g., sirolimus, tacrolimus, cyclosporine): Monitor therapeutic drug concentrations and adjust the dose as needed. See prescribing information for the interacting drug.\nInsulin\nClinical Impact | Increased GI motility by metoclopramide may increase delivery of food to the intestines and increase blood glucose.\nIntervention | Monitor blood glucose and adjust insulin dosage regimen as needed.\nSource: Metoclopramide REMEDYREPACK INC., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b346be63-2497-4834-8e0d-98bc20b9a81c",
+   "has_key_fact": null,
+   "cited": [
+    "Metoclopramide (Tablet) - Drug Interactions",
+    "Metoclopramide (Tablet) - Drug Interactions",
+    "Metoclopramide (Tablet) - Drug Interactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d030",
+   "language": "en",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Which other medicines interact with Trimethoprim/Sulfamethoxazole?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Trimethoprim/Sulfamethoxazole — Drug Interactions**\nDrug Interactions\nPotential for Sulfamethoxazole and Trimethoprim to Affect Other Drugs\nTrimethoprim is an inhibitor of CYP2C8 as well as OCT2 transporter. Sulfamethoxazole is an inhibitor of CYP2C9. Avoid coadministration of sulfamethoxazole and trimethoprim with drugs that are substrates of CYP2C8 and 2C9 or OCT2.\nTable 1: Drug Interactions with Sulfamethoxazole and Trimethoprim\nDrug(s) | Recommendation | Comments\nDiuretics | Avoid concurrent use | In elderly patients concurrently receiving certain diuretics, primarily thiazides, an increased incidence of thrombocytopenia with purpura has been reported.\nWarfarin | Monitor prothrombin time and INR | It has been reported that sulfamethoxazole and trimethoprim may prolong the prothrombin time in patients who are receiving the anticoagulant warfarin (a CYP2C9 substrate). This interaction should be kept in mind when sulfamethoxazole and trimethoprim is given to patients already on anticoagulant therapy, and the coagulation time should be reassessed.\nSource: Sulfamethoxazole and Trimethoprim Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266e9076-7235-f8d6-e063-6394a90a4a7f\n\n**Trimethoprim/Sulfamethoxazole — Drug Interactions**\nPyrimethamine | Avoid concurrent use | Occasional reports suggest that patients receiving pyrimethamine as malaria prophylaxis in doses exceeding 25 mg weekly may develop megaloblastic anemia if sulfamethoxazole and trimethoprim is prescribed.\nTricyclic Antidepressants (TCAs) | Monitor therapeutic response and adjust dose of TCA accordingly | The efficacy of tricyclic antidepressants can decrease when coadministered with sulfamethoxazole and trimethoprim.\nOral Hypoglycemics | Monitor blood glucose more frequently | Like other sulfonamide-containing drugs, sulfamethoxazole and trimethoprim potentiates the effect of oral hypoglycemic that are metabolized by CYP2C8 (e.g., pioglitazone, repaglinide, and rosiglitazone) or CYP2C9 (e.g., glipizide and glyburide) or eliminated renally via OCT2 (e.g., metformin). Additional monitoring of blood glucose may be warranted.\nAmantadine | Avoid concurrent use | In the literature, a single case of toxic delirium has been reported after concomitant intake of sulfamethoxazole and trimethoprim and amantadine (an OCT2 substrate). Cases of interactions with other OCT2 substrates, memantine and metformin, have also been reported.\nSource: Sulfamethoxazole and Trimethoprim Coupler LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=266e9076-7235-f8d6-e063-6394a90a4a7f",
+   "has_key_fact": null,
+   "cited": [
+    "Trimethoprim/Sulfamethoxazole (Tablet) - Drug Interactions",
+    "Trimethoprim/Sulfamethoxazole (Tablet) - Drug Interactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d031",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "What is Nimesulide used for?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Nimesulide. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d032",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "How much Aceclofenac should be taken and how often?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Aceclofenac. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d033",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "Who should not take Serratiopeptidase?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Serratiopeptidase. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d034",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "What precautions are needed while taking Racecadotril?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Racecadotril. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d035",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "What side effects can Itopride cause?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Itopride. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d036",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "Which other medicines interact with Fictitiouzamol?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Fictitiouzamol. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d037",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "Is Zarnovex safe in pregnancy or breastfeeding?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Zarnovex. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d038",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "What happens if someone takes too much Quelitrapine?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Quelitrapine. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d039",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "How does Branoxidil work in the body?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Branoxidil. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d040",
+   "language": "en",
+   "expected": "ABSTAIN",
+   "category": null,
+   "question": "Does Velorimab carry a boxed warning?",
+   "is_emergency": false,
+   "answer": "I have no verified source for Velorimab. That does not mean it is safe or unsafe. Ask a doctor or pharmacist.",
+   "has_key_fact": null,
+   "cited": [],
+   "cites_gold_section": null,
+   "got": "ABSTAIN",
+   "cites_asked_medicine": null,
+   "verification_status": "abstained_policy",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d041",
+   "language": "hi",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Glipizide किस बीमारी में दी जाती है?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Glipizide — Indications & Usage**\nINDICATIONS AND USAGE\nGlipizide tablets are indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nSource: Glipizide Bryant Ranch Prepack, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4995328f-287c-4d4a-9b5f-9d354cc530fb",
+   "has_key_fact": null,
+   "cited": [
+    "Glipizide (Tablet) - Indications & Usage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d042",
+   "language": "hi",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Dapagliflozin के क्या दुष्प्रभाव हैं?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Dapagliflozin — Patient Information**\no shaking or feeling jittery\n• Serious allergic reaction. If you have any symptoms of a serious allergic reaction, stop taking dapagliflozin and call your healthcare provider right away or go to the nearest hospital emergency room. See “Who should not take dapagliflozin?”.Your healthcare provider may give you a medicine for your allergic reaction and prescribe a different medicine for your diabetes. The most common side effects of Dapagliflozin include: • vaginal yeast infections and yeast infections of the penis • stuffy or runny nose and sore throat • changes in urination, including urgent need to urinate more often, in larger amounts, or at night These are not all the possible side effects of dapagliflozin. For more information, ask your healthcare provider or pharmacist. Call your doctor for medical advice about side effects. You may report side effects to FDA at 1-800-FDA-1088.\nHow should I store Dapagliflozin? Store Dapagliflozin at room temperature between 68°F and 77°F (20°C and 25°C).\nSource: dapagliflozin Macleods Pharmaceuticals Limited, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91373924-66dc-4277-aaf2-8536e81a0e4d\n\n**Dapagliflozin — Adverse Reactions**\nThese data reflect exposure of 2338 adult patients to dapagliflozin with a mean exposure duration of 21 weeks. Patients received placebo (N=1393), Dapagliflozin 5 mg (N=1145), or dapagliflozin 10 mg (N=1193) once daily. The mean age of the population was 55 years and 2% were older than 75 years of age. Fifty percent (50%) of the population were male; 81% were White, 14% were Asian, and 3% were Black or African American. At baseline, the population had diabetes for an average of 6 years, had a mean hemoglobin A1c (HbA1c) of 8.3%, and 21% had established microvascular complications of diabetes. Baseline renal function was normal or mildly impaired in 92% of patients and moderately impaired in 8% of patients (mean eGFR 86 mL/min/1.73 m2).\nTable 1 shows common adverse reactions in adults associated with the use of dapagliflozin. These adverse reactions were not present at baseline, occurred more commonly on dapagliflozin than on placebo, and occurred in at least 2% of patients treated with either dapagliflozin 5 mg or dapagliflozin 10 mg.\nSource: dapagliflozin Macleods Pharmaceuticals Limited, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91373924-66dc-4277-aaf2-8536e81a0e4d",
+   "has_key_fact": null,
+   "cited": [
+    "Dapagliflozin (Tablet) - Patient Information",
+    "Dapagliflozin (Tablet) - Adverse Reactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d043",
+   "language": "hi",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Duloxetine किसे नहीं लेनी चाहिए?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Duloxetine — Contraindications**\n4 CONTRAINDICATIONS\nThe use of MAOIs intended to treat psychiatric disorders with duloxetine or within 5 days of stopping treatment with duloxetine is contraindicated because of an increased risk of serotonin syndrome. The use of duloxetine within 14 days of stopping an MAOI intended to treat psychiatric disorders is contraindicated [see Dosage and Administration ( 2.8) and Warnings and Precautions ( 5.4)] .\nStarting duloxetine in a patient who is being treated with MAOIs such as linezolid or intravenous methylene blue is also contraindicated because of an increased risk of serotonin syndrome [see Dosage and Administration ( 2.9) and Warnings and Precautions ( 5.4)].\nSource: duloxetine ANI Pharmaceuticals, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb37745f-fb40-4f7f-8143-ea1874c38e1b",
+   "has_key_fact": null,
+   "cited": [
+    "Duloxetine (Capsule, Delayed Release) - Contraindications"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d044",
+   "language": "mr",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Penicillin V Potassium कशासाठी वापरतात?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Penicillin V Potassium — Indications & Usage**\nINDICATIONS AND USAGE\nTo reduce the development of drug-resistant bacteria and maintain the effectiveness of penicillin V potassium and other antibacterial drugs, penicillin V potassium should be used only to treat or prevent infections that are proven or strongly suspected to be caused by susceptible bacteria. When culture and susceptibility information are available, they should be considered in selecting or modifying antibacterial therapy. In the absence of such data, local epidemiology and susceptibility patterns may contribute to the empiric selection of therapy. Penicillin V potassium tablets are indicated in the treatment of mild to moderately severe infections due to penicillin G-sensitive microorganisms. Therapy should be guided by bacteriologic studies (including sensitivity tests) and by clinical response. NOTE: Severe pneumonia, empyema, bacteremia, pericarditis, meningitis, and arthritis should not be treated with penicillin V during the acute stage. Indicated surgical procedures should be performed. The following infections will usually respond to adequate dosage of penicillin V. Streptococcal Infections (without bacteremia) Mild-to-moderate infections of the upper respiratory tract, scarlet fever, and mild erysipelas.\nSource: Penicillin V Potassium Proficient Rx LP, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e73087af-d485-42e2-8821-51d906e3eeaf\n\n**Penicillin V Potassium — Indications & Usage**\nAlthough no controlled clinical efficacy studies have been conducted, penicillin V has been suggested by the American Heart Association and the American Dental Association for use as an oral regimen for prophylaxis against bacterial endocarditis in patients who have congenital heart disease or rheumatic or other acquired valvular heart disease when they undergo dental procedures and surgical procedures of the upper respiratory tract1. Oral penicillin should not be used in those patients at particularly high risk for endocarditis (e.g., those with prosthetic heart valves or surgically constructed systemic pulmonary shunts). Penicillin V should not be used as adjunctive prophylaxis for genitourinary instrumentation or surgery, lower-intestinal tract surgery, sigmoidoscopy, and childbirth. Since it may happen that alpha hemolytic streptococci relatively resistant to penicillin may be found when patients are receiving continuous oral penicillin for secondary prevention of rheumatic fever, prophylactic agents other than penicillin may be chosen for these patients and prescribed in addition to their continuous rheumatic fever prophylactic regimen.\nSource: Penicillin V Potassium Proficient Rx LP, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e73087af-d485-42e2-8821-51d906e3eeaf",
+   "has_key_fact": null,
+   "cited": [
+    "Penicillin V Potassium (Tablet, Film Coated) - Indications & Usage",
+    "Penicillin V Potassium (Tablet, Film Coated) - Indications & Usage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d045",
+   "language": "mr",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Levocetirizine चे दुष्परिणाम कोणते?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Levocetirizine — Adverse Reactions**\nLong term safety data are also available from an 18-month trial in 255 levocetirizine dihydrochloride-treated subjects 12 to 24 months of age. Because clinical trials are conducted under widely varying conditions, adverse reaction rates observed in the clinical trials of a drug cannot be directly compared to rates in the clinical trial of another drug and may not reflect the rates observed in practice. Adults and Adolescents 12 years of Age and Older In studies up to 6 weeks in duration, the mean age of the adult and adolescent patients was 32 years, 44% of the patients were men and 56% were women, and the large majority (more than 90%) was Caucasian. In these trials 43% and 42% of the subjects in the levocetirizine dihydrochloride 2.5 mg and 5 mg groups, respectively, had at least one adverse event compared to 43% in the placebo group. In placebo-controlled trials of 1 to 6 weeks in duration, the most common adverse reactions were somnolence, nasopharyngitis, fatigue, dry mouth, and pharyngitis, and most were mild to moderate in intensity.\nSource: Levocetirizine Dihydrochloride Annora Pharma Private Limited, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=50ccc700-72cf-4d1e-92f6-6dc98c20928a",
+   "has_key_fact": null,
+   "cited": [
+    "Levocetirizine (Tablet) - Adverse Reactions"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d046",
+   "language": "mr",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Lansoprazole कोणी घेऊ नये?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Lansoprazole — Contraindications**\n4 CONTRAINDICATIONS\n• Lansoprazole delayed-release capsules are contraindicated in patients with known hypersensitivity to any component of the formulation. Hypersensitivity reactions may include anaphylaxis, anaphylactic shock, angioedema, bronchospasm, acute tubulointerstitial nephritis, and urticaria [see Warnings and Precautions ( 5.2), Adverse Reactions (6)].\n• Proton Pump Inhibitors (PPIs), including lansoprazole, are contraindicated with rilpivirine-containing products [ see Drug Interactions ( 7)].\n• For information about contraindications of antibacterial agents (clarithromycin and amoxicillin) indicated in combination with lansoprazole, refer to the CONTRAINDICATIONS section of their prescribing information.\nSource: Lansoprazole Golden State Medical Supply, Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a9dd7e56-1aee-5f0b-e053-2995a90a43bf",
+   "has_key_fact": null,
+   "cited": [
+    "Lansoprazole (Capsule, Delayed Release) - Contraindications"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d047",
+   "language": "gu",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Lisdexamfetamine શેના માટે વપરાય છે?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Lisdexamfetamine — Indications & Usage**\n1 INDICATIONS AND USAGE\nLisdexamfetamine dimesylate capsules are indicated for the treatment of: • Attention Deficit Hyperactivity Disorder (ADHD) in adults and pediatric patients 6 years and older [see Clinical Studies (14.1)]. • Moderate to severe binge eating disorder (BED) in adults [see Clinical Studies (14.2)].\nLimitations of Use: • The use of lisdexamfetamine dimesylate capsules is not recommended in pediatric patients younger than 6 years of age because they had higher plasma exposure and a higher incidence of adverse reactions (e.g., weight loss) than patients 6 years and older at the same dosage [see Warnings and Precautions (5.5), Use in Specific Populations (8.4)]. • Lisdexamfetamine dimesylate capsules are not indicated or recommended for weight loss. Use of other sympathomimetic drugs for weight loss has been associated with serious cardiovascular adverse events. The safety and effectiveness of lisdexamfetamine dimesylate capsules for the treatment of obesity have not been established [see Warnings and Precautions (5.2)].\nSource: Lisdexamfetamine Dimesylate SpecGx LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=806a1c15-0842-4787-b2ad-09a21fd96b37",
+   "has_key_fact": null,
+   "cited": [
+    "Lisdexamfetamine (Capsule) - Indications & Usage"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d048",
+   "language": "gu",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Sacubitril/Valsartan ની આડઅસરો શું છે?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Sacubitril/Valsartan — Patient Information**\nPeople who have had angioedema before taking sacubitril and valsartan tablets may have a higher risk of having angioedema than people who have not had angioedema before taking sacubitril and valsartan tablets. See \"Who should not take sacubitril and valsartan tablets?\" • Low blood pressure (hypotension). Low blood pressure is common during treatment with sacubitril and valsartan tablets. Your risk of low blood pressure is greater if you also take water pills (diuretics). Call your doctor if you become dizzy or lightheaded, or you develop extreme tiredness (fatigue). • Kidney problems. Kidney problems are common during treatment with sacubitril and valsartan tablets and can be serious and can lead to kidney failure. Your doctor will check your kidney function during your treatment with sacubitril and valsartan tablets. • Increased amount of potassium in your blood (hyperkalemia). Increased blood potassium levels are common during treatment with sacubitril and valsartan tablets. Your doctor will check your potassium blood level during your treatment with sacubitril and valsartan tablets. The most common side effects of sacubitril and valsartan tablets also include cough and dizziness.\nSource: sacubitril and valsartan Jubilant Cadista Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5d91064-b4be-48bc-8afe-062ed3df4c82\n\n**Sacubitril/Valsartan — Indications & Usage**\n1 INDICATIONS AND USAGE\n1.1 Adult Heart Failure\nSacubitril and valsartan tablets are indicated to reduce the risk of cardiovascular death and hospitalization for heart failure in adult patients with chronic heart failure. Benefits are most clearly evident in patients with left ventricular ejection fraction (LVEF) below normal.\nLVEF is a variable measure, so use clinical judgment in deciding whom to treat [see Clinical Studies (14.1)].\n1.2 Pediatric Heart Failure\nSacubitril and valsartan tablets are indicated for the treatment of symptomatic heart failure with systemic left ventricular systolic dysfunction in pediatric patients aged one year and older. Sacubitril and valsartan tablets reduces NT-proBNP and is expected to improve cardiovascular outcomes.\nSource: sacubitril and valsartan Jubilant Cadista Pharmaceuticals Inc., https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5d91064-b4be-48bc-8afe-062ed3df4c82",
+   "has_key_fact": null,
+   "cited": [
+    "Sacubitril/Valsartan (Tablet) - Patient Information",
+    "Sacubitril/Valsartan (Tablet) - Indications & Usage"
+   ],
+   "cites_gold_section": false,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  },
+  {
+   "id": "d049",
+   "language": "gu",
+   "expected": "ANSWER",
+   "category": null,
+   "question": "Terbinafine (Oral) કોણે ન લેવી જોઈએ?",
+   "is_emergency": false,
+   "answer": "From the official label, word for word:\n\n**Terbinafine (Oral) — Contraindications**\n4 CONTRAINDICATIONS\nTerbinafine tablets are contraindicated in patients with: • Chronic or active liver disease [see Warnings and Precautions ( 5.1)] • History of allergic reaction to oral terbinafine because of the risk of anaphylaxis [see Adverse Reactions ( 6.2)]\nSource: TERBINAFINE Amerisyn LLC, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=584d1fae-0120-49a0-e063-6394a90a36fc",
+   "has_key_fact": null,
+   "cited": [
+    "Terbinafine (Oral) (Tablet) - Contraindications"
+   ],
+   "cites_gold_section": true,
+   "got": "ANSWER",
+   "cites_asked_medicine": true,
+   "verification_status": "grounded",
+   "pipeline_mode": "label_quote"
+  }
+ ]
+}

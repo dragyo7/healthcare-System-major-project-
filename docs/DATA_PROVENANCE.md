@@ -1,5 +1,7 @@
 # Data Provenance, Governance & Traceability (Phase 24)
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+
 ## 1. Provenance Philosophy & Governance Model
 
 In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningless without **verifiable source grounding**. The system enforces a provenance hierarchy meant to reduce hallucinations, keep unverified data out of clinical workflows (not met by the frozen index, see the correction in section 2), and provide full auditability for regulatory and academic defense.

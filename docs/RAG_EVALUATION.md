@@ -1,5 +1,7 @@
 # RAG + Doctor CDS + Post-Discharge CDS: Adversarial Audit, Performance Benchmark, and Reliability Report
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+
 > **Correction (2026-12-30).** The 2,176 "DailyMed" chunks described here are template summaries, not label text, and their set IDs are not real labels
 > (`docs/DATA_PROVENANCE.md`). Real label text is in `data/corpus_real` (40,368 passages). PASS below means the software
 > behaved as designed, not that answers are medically correct.

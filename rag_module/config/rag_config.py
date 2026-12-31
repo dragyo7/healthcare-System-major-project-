@@ -25,12 +25,21 @@ class RAGConfig:
         default_factory=lambda: os.getenv("RAG_USE_CANDIDATE_INDEX", "0").lower() in ("1", "true", "yes") or
                                 os.getenv("USE_CANDIDATE_CORPUS", "0").lower() in ("1", "true", "yes")
     )
+    # The old 2,204-passage template index. Only for reproducing old tests and measurements; the app never uses it (DEC-106).
+    TEMPLATE_INDEX_ENABLED: bool = field(
+        default_factory=lambda: os.getenv("RAG_USE_TEMPLATE_INDEX", "0").lower() in ("1", "true", "yes")
+    )
     FAISS_INDEX_DIR: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent / "data" / "faiss_index")
     FAISS_INDEX_PATH: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent / "data" / "faiss_index" / "index_v2.bin")
     METADATA_PATH: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent / "data" / "faiss_index" / "meta_v2.pkl")
     METADATA_JSON_PATH: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent / "data" / "faiss_index" / "meta_v2.json")
     BM25_INDEX_PATH: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent / "data" / "faiss_index" / "bm25_index.pkl")
     MANIFEST_PATH: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent / "data" / "manifests" / "production_index_manifest.json")
+
+    @property
+    def USES_REAL_CORPUS(self) -> bool:
+        """The default: retrieval runs on data/corpus_real, loaded by rag_module/retrieval/real_corpus.py."""
+        return not (self.CANDIDATE_INDEX_ENABLED or self.TEMPLATE_INDEX_ENABLED)
 
     def __post_init__(self):
         # Configure candidate corpus paths when explicitly opted in
@@ -49,6 +58,19 @@ class RAGConfig:
         Validates the loaded corpus artifacts fail-closed.
         Ensures index, metadata, BM25, and manifest exist and agree on vector count.
         """
+        if self.USES_REAL_CORPUS:
+            import json
+            from rag_module.retrieval import real_corpus
+            corpus = real_corpus.load()
+            manifest = real_corpus.CORPUS / "candidate_provenance_manifest.json"
+            total = json.loads(manifest.read_text(encoding="utf-8"))["total_chunks"] if manifest.exists() else None
+            count = corpus.dense.index.ntotal if corpus else 0
+            return {
+                "faiss_exists": bool(corpus), "metadata_exists": bool(corpus), "bm25_exists": bool(corpus),
+                "manifest_exists": manifest.exists(), "metadata_count": count, "manifest_count": total,
+                "counts_match": bool(corpus) and count == len(corpus.chunks) == corpus.bm25.corpus_size == total,
+                "corpus_mode": "real_corpus"
+            }
         checks = {
             "faiss_exists": self.FAISS_INDEX_PATH.exists(),
             "metadata_exists": self.METADATA_PATH.exists(),

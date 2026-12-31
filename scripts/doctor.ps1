@@ -128,9 +128,7 @@ Write-Host "`n3. Verifying Clinical Artifacts & Data Provenance..." -ForegroundC
 
 # FAISS Vector Index
 $faissPaths = @(
-    @{ Bin = (Join-Path $RepoRoot "data\faiss_index\index_v2.bin"); Meta = (Join-Path $RepoRoot "data\faiss_index\meta_v2.pkl") },
-    @{ Bin = (Join-Path $RepoRoot "rag_module\data\faiss_index\index_v2.bin"); Meta = (Join-Path $RepoRoot "rag_module\data\faiss_index\meta_v2.pkl") },
-    @{ Bin = (Join-Path $RepoRoot "data\indices\production\index_v2.bin"); Meta = (Join-Path $RepoRoot "data\indices\production\meta_v2.pkl") }
+    @{ Bin = (Join-Path $RepoRoot "data\corpus_real\candidate_index.bin"); Meta = (Join-Path $RepoRoot "data\corpus_real\candidate_index_sha256.json") }
 )
 
 $faissFound = $null
@@ -143,9 +141,9 @@ foreach ($fp in $faissPaths) {
 
 if ($faissFound) {
     $binSize = (Get-Item $faissFound.Bin).Length / 1MB
-    Report-Check "Data" "FAISS Vector Index" $true "Present at $($faissFound.Bin) ($('{0:N2}' -f $binSize) MB, 2,204 chunks)"
+    Report-Check "Data" "FAISS Vector Index" $true "Present at $($faissFound.Bin) ($('{0:N2}' -f $binSize) MB)"
 } else {
-    Report-Check "Data" "FAISS Vector Index" $false "Missing index_v2.bin or meta_v2.pkl in data/faiss_index/ or rag_module/data/faiss_index/"
+    Report-Check "Data" "FAISS Vector Index" $false "Missing candidate_index.bin or candidate_index_sha256.json in data/corpus_real: run scripts/build_real_corpus.py"
 }
 
 # Synthea FHIR Archive

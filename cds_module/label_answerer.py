@@ -1,18 +1,20 @@
 """
 Answers medicine and health-topic questions by quoting the real corpus.
 
-1. Find which drug or health topic the question names. None, or an unknown drug: abstain.
-2. Work out which label sections can answer it (dose, contraindications, ...).
-3. Rank only those passages of only that drug, and quote them word for word.
+1. Find which medicine or health topic the question names. An unknown name: abstain.
+2. A medicine: work out which label sections can answer (dose, contraindications, ...), rank only those passages of
+   only that medicine, and quote them word for word. A passage about another medicine can never be used.
+3. A health topic, or no name at all: hybrid search over every passage, quote the best ones the reranker scores as
+   relevant, and abstain when there are none (DEC-106).
 
-No text is generated, and a passage about another drug can never be used.
-Used by CDSOrchestrator for every question that names a medicine or health topic (DEC-076).
+No text is generated. Used by CDSOrchestrator for every question (DEC-076).
 """
 import difflib
 import json
 import os
 import logging
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Any, Optional
 
@@ -59,6 +61,10 @@ SAFETY = ["Boxed Warning", "Contraindications", "Warnings & Precautions", "Adver
 TOPIC_INTENTS = [(r"symptom|\bsigns?\b", "Symptoms"), (r"treat|cure|manage|therapy", "Treatment"), (r"diagnos|test", "Diagnosis"),
                  (r"prevent|avoid", "Prevention"), (r"cause|spread|transmi", "Causes"), (r"risk", "Risk Factors"),
                  (r"complication", "Complications")]
+# The reranker's score is a logit, so 0 is its own "as likely relevant as not" line. Checked on topic_dev_v1, not on the
+# questions the results are reported for.
+RELEVANT, HYBRID_QUOTES = 0.0, 3
+RARE = 10  # a word in fewer passages than this is a name we know almost nothing about
 SALT = r" (sodium|potassium|calcium|carbonate|sulfate|acetate|succinate|fumarate|decanoate|propionate|bromide|chloride)$"
 # Topic abbreviations and slang that are also everyday words, e.g. ALL = acute lymphocytic leukemia.
 ORDINARY_WORDS = {"all", "art", "ad", "ed", "oi", "pad", "sad", "cam", "dip", "pot", "ice", "snow", "blow", "junk", "coke", "hash"}
@@ -73,9 +79,16 @@ def british_to_us(text: str) -> str:
     return re.sub(r"sulph", "sulf", text)
 
 
+def mentions(chunk: dict[str, Any], word: str) -> bool:
+    """The passage uses the word, another form of it (dehydrated, dehydration) or another spelling (anaemia, anemia)."""
+    words = set(re.findall(r"[a-z]{5,}", chunk["text"].lower()))
+    return any(w.startswith(word[:6]) for w in words) or bool(difflib.get_close_matches(word, words, n=1, cutoff=0.88))
+
+
 class LabelAnswerer:
     def __init__(self, chunks: list[dict[str, Any]], reranker, brands: Optional[dict[str, str]] = None,
-                 common_words: frozenset = frozenset()):
+                 common_words: frozenset = frozenset(), hybrid=None):
+        self.hybrid = hybrid  # HybridRetriever over the same passages; None: topics are answered by their own sections only
         # common_words: ordinary English ("grandma"), never mistaken for an unknown medicine
         self.chunks, self.reranker, self.common_words = chunks, reranker, common_words
         self.by_id = {c["chunk_id"]: c for c in chunks}
@@ -117,7 +130,7 @@ class LabelAnswerer:
                     if len(part) >= 4:
                         self.names.setdefault(part.strip(), ("drug", key[5:]))
         # Every word the sources use. A word found nowhere in them is something we know nothing about.
-        self.vocabulary = {w for c in chunks for w in re.findall(r"[a-z]{6,}", c["text"].lower())}
+        self.vocabulary = Counter(w for c in chunks for w in set(re.findall(r"[a-z]{6,}", c["text"].lower())))
         self.drug_words = [n for n, (kind, _) in self.names.items() if kind == "drug" and len(n) >= 6 and " " not in n]
         self.pattern = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, self.names), key=len, reverse=True)) + r")(?![\w-])")
 
@@ -144,6 +157,8 @@ class LabelAnswerer:
 
     def answer(self, question: str) -> dict[str, Any]:
         entities, unknown = self.find_entities(question)
+        if self.hybrid and not unknown and (not entities or entities[0][0] == "topic"):
+            return self.search(question, [name for _, name in entities])
         if unknown or not entities:
             what = ", ".join(unknown) if unknown else "this question"
             return {"abstained": True, "reason": "unknown_name" if unknown else "no_entity", "unknown": unknown,
@@ -159,6 +174,25 @@ class LabelAnswerer:
                     "answer": "The verified source does not cover this question.", "quotes": []}
         text = "\n\n".join(f"{c['title']}:\n{c['raw_passage']}\nSource: {c['official_label']} {c['url']}" for c in quotes)
         return {"abstained": False, "reason": "quoted", "unknown": [], "answer": text, "quotes": quotes}
+
+    def search(self, question: str, topics: list[str]) -> dict[str, Any]:
+        """Best passages anywhere: dense and BM25 fused, reranked, and kept only when relevant."""
+        # The sources' own name for the topic: "hypertension" is filed under High Blood Pressure
+        query = " ".join([question] + [t for t in topics if t.lower() not in question.lower()])
+        # A name the sources barely use must be in the passage: gliclazide is not answered from glimepiride's label
+        names = [w for w in re.findall(r"[a-z]{6,}", self.pattern.sub(" ", british_to_us(question.lower())))
+                 if w not in self.common_words and self.vocabulary[w] < RARE]
+        pool = [c for c in self.hybrid.search(query, final_k=40) if all(mentions(c, w) for w in names)]
+        ranked = self.reranker.rerank(question, pool, top_k=len(pool))
+        # No score means the reranker did not run: nothing vouches for the passage, so it is not quoted
+        quotes = [c for c in ranked if c.get("rerank_score", float("-inf")) >= RELEVANT]
+        # Relevant passages from the named topic's own page come first (sort is stable)
+        quotes = sorted(quotes, key=lambda c: c.get("topic_name") not in topics)[:HYBRID_QUOTES]
+        if not quotes:
+            return {"abstained": True, "reason": "nothing_relevant", "unknown": [],
+                    "answer": "No published passage answers this question.", "quotes": []}
+        return {"abstained": False, "reason": "searched", "unknown": [], "quotes": quotes,
+                "answer": "\n\n".join(f"{c['title']}:\n{c['raw_passage']}\nSource: {c['official_label']} {c['url']}" for c in quotes)}
 
     def label_uses(self, key: str, word: str) -> bool:
         return any(re.search(rf"\b{re.escape(word)}\b", self.chunks[i]["text"].lower()) for i in self.by_name[key])
@@ -244,13 +278,16 @@ def load(reranker=None) -> Optional[LabelAnswerer]:
         return None
     from transformers import AutoTokenizer
     from rag_module.config.rag_config import RAGConfig
+    from rag_module.retrieval import real_corpus
     if reranker is None:
         from rag_module.reranking.cross_encoder_reranker import CrossEncoderReranker
         reranker = CrossEncoderReranker()
     brands = json.loads((CORPUS / "candidate_provenance_manifest.json").read_text(encoding="utf-8"))["brands"]
     brands = {**brands, **name_aliases()}
-    with open(path, encoding="utf-8") as f:
-        chunks = json.load(f)
+    corpus = real_corpus.load(CORPUS)
+    # Without the index: medicines are still quoted from their labels, topics from their own sections
+    chunks = corpus.chunks if corpus else json.loads(path.read_text(encoding="utf-8"))
     # Whole words of the embedding model's English vocabulary: ordinary words, not medicine names
     vocab = AutoTokenizer.from_pretrained(RAGConfig().EMBEDDING_MODEL_NAME).vocab
-    return LabelAnswerer(chunks, reranker, brands, frozenset(w for w in vocab if w.isalpha() and len(w) >= 4))
+    return LabelAnswerer(chunks, reranker, brands, frozenset(w for w in vocab if w.isalpha() and len(w) >= 4),
+                         corpus.hybrid if corpus else None)

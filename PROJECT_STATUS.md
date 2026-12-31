@@ -1,11 +1,13 @@
 # PROJECT_STATUS.md — Living State & Verification Snapshot
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+
 > **Status Reference**: Authoritative Living Project Status
 > **Repository**: `dragyo7/healthcare-System-major-project-`
 > **Current Branch**: `main`
 > **Snapshot Timing**: header and §1 to §2 history from 2026-12-02; latest check 2026-12-22, below. (2026-12-02: Primary `rag_healthcare:5000` migrated `000`–`013` & seeded with Synthea FHIR R4 cohort; isolated `rag_healthcare_test:5001` cleanly reset; CDS DDI isolation + missed-dose fail-closed gate + Saved History + OCR E2E fixes applied)
 > **Active Services Status**: Runtime configured for MySQL (`3306`, `rag_healthcare`), FastAPI (`8000`), Express (`5000` default / `5001` isolated test), and Vite (`5173`).
-> **Frozen RAG Implementation Baseline**: Commit `497a547` (V2.10 Hard-Frozen, 2,204 chunks, 193 pass, 2 skip, 0 fail). Default system routing is 100% hard-frozen baseline.
+> **Frozen RAG Implementation Baseline**: Commit `497a547` (V2.10 Hard-Frozen, 2,204 chunks, 193 pass, 2 skip, 0 fail). Since DEC-106 the app searches the 40,368 real passages instead.
 > **Candidate Bundle Target**: Opt-in candidate bundle `candidate-v2.12.4-batch2-amox-suspension-548` (548 chunks) activated strictly via `x-cds-corpus-target: candidate`.
 > **Architecture Note**: Single-port unified entry on port 5173 (`/doctor`, `/patient`, `/receptionist`, `/activate`, `/reset-password`) per DEC-013, DEC-034, DEC-046.
 > **Engineering Governance**: Governed by DEC-001 through DEC-104 and `FINAL-CDSS-VERIFICATION-008`.

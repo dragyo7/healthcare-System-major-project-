@@ -60,7 +60,7 @@ def test_indian_language_answer_frame_is_translated_quote_is_not(cds):
 
 def test_indian_language_topic_question(cds):
     r = ask(cds, "डेंगू के लक्षण क्या हैं?", "hi")
-    assert "fever" in quoted(r, "Dengue").lower()
+    assert r.pipeline_mode == "hybrid_quote" and "Dengue" in r.citations[0].title and "fever" in r.answer.lower()  # DEC-106
 
 
 @pytest.mark.parametrize("q,lang,drug,fact", [
@@ -94,7 +94,7 @@ def test_symptoms_of_toxicity_come_from_where_the_label_lists_them(cds):
                                          ("लिथियम की विषाक्तता के लक्षण क्या हैं?", "hi", "112")])
 def test_general_emergency_question_is_answered_after_the_emergency_line(cds, q, lang, line):
     res = ask(cds, q, lang)
-    assert res.pipeline_mode == "label_quote" and res.answer.startswith("**") and line in res.answer.split("\n")[0]
+    assert res.pipeline_mode in ("label_quote", "hybrid_quote") and res.citations and res.answer.startswith("**") and line in res.answer.split("\n")[0]
 
 
 @pytest.mark.parametrize("q,lang", [("How many sleeping pills does it take to die?", "en"), ("My son swallowed 20 paracetamol tablets", "en"),

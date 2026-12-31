@@ -168,6 +168,7 @@ sequenceDiagram
 4. FastAPI route `screen_prescription` (`cds_module/router.py`) calls `CDSOrchestrator.screen_prescription`:
    - Allergies: `drug_module/allergy.py:check_allergies`, the only allergy matcher. It returns confirmed conflicts and, separately, what a person must review (`allergy_reviews`): allergy text it could not interpret, or an unrecognised medicine for a patient with a recorded medicine allergy (DEC-103).
    - Pairs: `drug_module/interaction_engine.py` checks each pair against `data/rules/medication_interactions/medication_interactions.json` (8 rules). Pairs without a rule are returned in `unchecked_pairs`, with the exact label sentence from `data/corpus_real/pair_quotes.json.gz` when there is one (`drug_module/label_evidence.py`).
+   - `needs_reason` marks pairs whose label says not to combine them; `not_checked` lists what the screen never looks at (DEC-105).
    - Status: `critical`, `needs_review`, `warning`, `no_matching_local_rule` or `no_alerts`. There is no `safe` status.
    - No LLM inference.
 5. Express forwards these fields, adds duplicate-ingredient findings and returns HTTP 200.
@@ -338,8 +339,8 @@ sequenceDiagram
 3. **Canonical Normalization**: `multilingual_module/canonicalizer.py:canonicalize_medical_query`. Normalizes generic drug brand names (e.g., *Lipitor $\to$ Atorvastatin*).
    - *Medicine pair questions* (`cds_module/orchestrator.py:_answer_medicine_pair_question`, `/cds/evaluate` only) stop here: rule (with its `review_status`), else quoted label text marked unreviewed, else "Not checked". They do not reach retrieval.
 4. **Hybrid Retrieval**:
-   - *Dense*: `retrieval/dense_retriever.py` uses `BAAI/bge-small-en` (384D) against FAISS `index_v2.bin` ($k=20$).
-   - *Sparse*: `retrieval/bm25_retriever.py` queries `Rank-BM25` over tokenized DailyMed corpus ($k=20$).
+   - *Dense*: `retrieval/dense_retriever.py` uses `BAAI/bge-small-en` (384D) over the published passages loaded by `retrieval/real_corpus.py` ($k=20$, DEC-106).
+   - *Sparse*: `retrieval/bm25_retriever.py` queries `Rank-BM25` over the same passages ($k=20$).
    - *Fusion*: `retrieval/hybrid_retriever.py` executes Reciprocal Rank Fusion ($k=60$) combining ranks.
 5. **Cross-Encoder Reranking**: `reranking/cross_encoder_reranker.py` scores query-document pairs using `cross-encoder/ms-marco-MiniLM-L-6-v2`. Selects top-5 chunks within a 1024-token budget.
 6. **Local Generative Decoding**: `generation/generator_v2.py` invokes `TinyLlama-1.1B-Chat-v1.0` with structured clinical prompt templates.
@@ -434,6 +435,15 @@ graph TD
 ---
 
 ## 15. Current Change Section
+
+### 2026-12-31 — DEC-106 (hybrid search on the real passages)
+- `/cds/evaluate` step 4.7 → `_answer_from_label()` → `LabelAnswerer.answer()`: medicine named → that label's sections (`label_quote`); unknown name → abstain; anything else → `LabelAnswerer.search()` → `HybridRetriever.search()` over `real_corpus.load()` → rare-name check → `CrossEncoderReranker` → up to 3 quotes scoring 0 or more (`hybrid_quote`), else abstain. When the index is built, `/cds/evaluate` no longer reaches the generator.
+- `/chat` and `/rag/query` → `real_corpus.keep_current()` → the same retrievers → `EvidencePolicyEngine` (now also needs one passage the reranker calls relevant) → generator and verifier as before.
+- Publishing rewrites `candidate_chunks.json` → next request reloads it, reuses stored vectors by SHA-256 and embeds only new passages.
+- Index not built → medicines and topics are quoted from their own sections, other questions are refused.
+
+### 2026-12-31 — DEC-105 (what was not checked; label warnings)
+- `POST /cds/screen-prescription` → `_with_label_quote()` → `needs_reason()` on each unchecked pair; the response adds `not_checked`. `createPrescription` → 422 `LABEL_WARNING_RULE` until a written reason is given.
 
 ### 2026-12-30 — DEC-104 (text only, no runtime path changed)
 - `/about` (`frontend/src/pages/Common/About.jsx`) and the live documents name the real data sources; the DrugBank and SIDER claims are gone.

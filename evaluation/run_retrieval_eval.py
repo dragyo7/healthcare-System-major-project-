@@ -144,10 +144,12 @@ def decision_layer(items):
 
 
 def main():
-    which = "v2" if "v2" in sys.argv else "v1"
-    data = json.loads(Path(f"evaluation/datasets/retrieval_gold_{which}.json").read_text(encoding="utf-8"))
-    retrieval_items = [i for i in data["items"] if i["layer"] in ("retrieval", "both")]
-    decision_items = [i for i in data["items"] if i["layer"] in ("decision", "both")]
+    # topic_dev: questions for choosing settings (DEC-106), decision layer only. v1 and v2 are for reporting.
+    which = next((w for w in ("v2", "topic_dev") if w in sys.argv), "v1")
+    name = "topic_dev_v1" if which == "topic_dev" else f"retrieval_gold_{which}"
+    data = json.loads(Path(f"evaluation/datasets/{name}.json").read_text(encoding="utf-8"))
+    retrieval_items = [i for i in data["items"] if i.get("layer") in ("retrieval", "both")]
+    decision_items = [dict(i, language=i.get("language", "en")) for i in data["items"] if i.get("layer") in (None, "decision", "both")]
     date = datetime.date.today().isoformat()
     if "--decision-only" in sys.argv:
         summary, rows = decision_layer(decision_items)
@@ -182,9 +184,8 @@ def main():
            "| Dense | BM25 | Fused Hit@3 | Fused MRR@10 | Reranked Hit@3 | Reranked Hit@5 | Reranked MRR@10 |", "|---|---|---|---|---|---|---|"]
     md += [f"| {r['dense']} | {r['bm25']} | {r['fused_hit@3']} | {r['fused_mrr@10']} | {r['reranked_hit@3']} | "
            f"{r['reranked_hit@5']} | {r['reranked_mrr@10']} |" for r in sweep]
-    md += ["", "This layer measures the frozen FAISS/BM25 index. In production it serves questions that do NOT name a medicine;",
-           "since DEC-076 a question naming a medicine is answered by quoting data/corpus_real (pipeline_mode label_quote).",
-           "When the frozen RAG answers, it passes the top 3 after reranking to the generator, so Hit@3 of rrf_rerank is its figure.",
+    md += ["", "This layer measures the old template index, which the app stopped using in DEC-106. It is kept for comparison only.",
+           "The app's own answers are measured by the answer / abstain layer.",
            "", "| Section or category (rrf_rerank) | n | Hit@3 | MRR@10 |", "|---|---|---|---|"]
     md += [f"| {s} | {v['n']} | {v['hit@3']} | {v['mrr@10']} |" for s, v in sections.items()]
     if "decision" in result:
