@@ -20,6 +20,7 @@ const {
     getDoctorFollowups,
     evaluateDoctorCDS,
     screenPrescriptionSafety,
+    updatePatientClinicalStatus,
     createOrUpdateDischarge,
     getDoctorPatientDischarge,
     uploadAndProcessPrescriptionOcr,
@@ -58,6 +59,11 @@ router.get(
     "/patients/:patientId",
     authenticateDoctor,
     getPatientDetails
+);
+router.put(
+    "/patients/:patientId/clinical-status",
+    authenticateDoctor,
+    updatePatientClinicalStatus
 );
 router.get(
     "/schedule",

@@ -168,7 +168,8 @@ sequenceDiagram
 4. FastAPI route `screen_prescription` (`cds_module/router.py`) calls `CDSOrchestrator.screen_prescription`:
    - Allergies: `drug_module/allergy.py:check_allergies`, the only allergy matcher. It returns confirmed conflicts and, separately, what a person must review (`allergy_reviews`): allergy text it could not interpret, or an unrecognised medicine for a patient with a recorded medicine allergy (DEC-103).
    - Pairs: `drug_module/interaction_engine.py` checks each pair against `data/rules/medication_interactions/medication_interactions.json` (8 rules). Pairs without a rule are returned in `unchecked_pairs`, with the exact label sentence from `data/corpus_real/pair_quotes.json.gz` when there is one (`drug_module/label_evidence.py`).
-   - `needs_reason` marks pairs whose label says not to combine them; `not_checked` lists what the screen never looks at (DEC-105).
+   - `needs_reason` marks pairs whose label says not to combine them; `not_checked` lists what was not compared (DEC-105).
+   - `same_class` lists medicines sharing an FDA class (DEC-109). `patient_notes` quotes the label against the recorded pregnancy status, eGFR and daily dose (`drug_module/patient_checks.py`, DEC-110).
    - Status: `critical`, `needs_review`, `warning`, `no_matching_local_rule` or `no_alerts`. There is no `safe` status.
    - No LLM inference.
 5. Express forwards these fields, adds duplicate-ingredient findings and returns HTTP 200.
@@ -435,6 +436,11 @@ graph TD
 ---
 
 ## 15. Current Change Section
+
+### 2026-12-31 — DEC-109, DEC-110 (same class; pregnancy, kidney function, dose)
+- `/doctor/prescriptions` → `PUT /api/doctor/patients/:patientId/clinical-status` (doctor with access to the patient) → `patients.pregnancy_status`, `egfr` and the date of each.
+- `screenPrescriptionSafety` and `createPrescription` → `screeningFacts()` + dosage and frequency → `POST /cds/screen-prescription` → `label_evidence.classes_of()` → `same_class`; `patient_checks.check()` → `patient_notes` and `not_checked`.
+- `createPrescription` → a note with `needs_reason` → 422 `PATIENT_LABEL_RULE` until a written reason is given. `same_class` never blocks.
 
 ### 2026-12-31 — DEC-107 (Government of India guidelines; allergy display)
 - `add_knowledge_source.py URL@file.pdf#8-20 --title` → `pdftotext -layout` → `pdf_blocks()` (paragraphs and list items; table pages dropped) → `pdf_sections()` (incomplete or damaged text dropped) → `data/knowledge_sources/<topic>.json` → `build_real_corpus.py --sources` → same search as every other passage. No answering code changed.

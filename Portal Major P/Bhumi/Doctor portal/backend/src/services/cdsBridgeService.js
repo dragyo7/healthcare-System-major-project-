@@ -198,7 +198,8 @@ const forwardToFastAPICDS = async (payload) => {
  * @param {object} payload
  * @param {Array<string>} payload.allergies
  * @param {Array<string>} payload.active_conditions
- * @param {Array<string|object>} payload.candidate_medications
+ * @param {Array<string|object>} payload.candidate_medications names, or {medicine_name, dosage, frequency}
+ * @param {object} payload.patient {pregnancy, egfr, gender}; null = never recorded
  * @returns {Promise<object>}
  */
 const forwardToFastAPIPrescriptionScreen = async (payload) => {
@@ -217,7 +218,8 @@ const forwardToFastAPIPrescriptionScreen = async (payload) => {
                 allergies: payload.allergies || [],
                 active_conditions: payload.active_conditions || [],
                 candidate_medications: payload.candidate_medications || [],
-                active_medications: payload.active_medications || []
+                active_medications: payload.active_medications || [],
+                patient: payload.patient || {}
             }),
             signal: controller.signal
         });

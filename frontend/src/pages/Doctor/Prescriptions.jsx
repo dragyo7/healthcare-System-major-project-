@@ -20,6 +20,9 @@ export default function DoctorPrescriptions() {
   const [patientAllergies, setPatientAllergies] = useState([]);
   const [allergiesRecorded, setAllergiesRecorded] = useState(false);
   const [recordedMedications, setRecordedMedications] = useState(null);
+  const [clinicalStatus, setClinicalStatus] = useState(null); // pregnancy and eGFR as saved, null while loading
+  const [statusDraft, setStatusDraft] = useState({ pregnancy_status: "", egfr: "" });
+  const [statusSaving, setStatusSaving] = useState(false);
   const [patientContextLoading, setPatientContextLoading] = useState(false);
   const patientContextRequest = useRef(0);
 
@@ -109,6 +112,7 @@ export default function DoctorPrescriptions() {
     setPatientContextLoading(true);
     setPatientAllergies([]);
     setRecordedMedications(null);
+    setClinicalStatus(null);
     try {
       const details = await doctorApi.getPatientDetails(pId);
       if (request !== patientContextRequest.current) return;
@@ -121,6 +125,11 @@ export default function DoctorPrescriptions() {
           .filter((a) => a && a.toLowerCase() !== "none" && a.toLowerCase() !== "nil");
         setPatientAllergies(parsedAllergies);
         setAllergiesRecorded(Boolean(allergyStr.trim()));
+        setClinicalStatus(details.patient);
+        setStatusDraft({
+          pregnancy_status: details.patient.pregnancy_status || "",
+          egfr: details.patient.egfr == null ? "" : String(Number(details.patient.egfr))
+        });
       }
 
       const medicines = (details.prescriptions || [])
@@ -140,6 +149,32 @@ export default function DoctorPrescriptions() {
       if (request === patientContextRequest.current) setPatientContextLoading(false);
     }
   };
+
+  const handleSaveClinicalStatus = async () => {
+    const request = patientContextRequest.current;
+    setStatusSaving(true);
+    setError("");
+    try {
+      const pregnancy = statusDraft.pregnancy_status || null;
+      const egfr = statusDraft.egfr === "" ? null : Number(statusDraft.egfr);
+      // Only what changed, so an untouched value keeps the date it was recorded
+      await doctorApi.updateClinicalStatus(selectedPatientId, {
+        pregnancy_status: pregnancy === (clinicalStatus.pregnancy_status || null) ? undefined : pregnancy,
+        egfr: egfr === (clinicalStatus.egfr == null ? null : Number(clinicalStatus.egfr)) ? undefined : egfr
+      });
+      // Another patient may have been picked meanwhile; reloading would show this one's record under their name
+      if (request === patientContextRequest.current) await loadPatientContext(selectedPatientId);
+    } catch (err) {
+      setError(err?.message || t("Could not save the patient details."));
+    } finally {
+      setStatusSaving(false);
+    }
+  };
+
+  const statusChanged = clinicalStatus !== null && (
+    statusDraft.pregnancy_status !== (clinicalStatus.pregnancy_status || "") ||
+    statusDraft.egfr !== (clinicalStatus.egfr == null ? "" : String(Number(clinicalStatus.egfr)))
+  );
 
   useEffect(() => {
     if (selectedPatientId) {
@@ -221,6 +256,7 @@ export default function DoctorPrescriptions() {
       const res = await doctorApi.screenPrescription({
         patientId: selectedPatientId,
         candidateMedications: medNames,
+        medicines: medicines.filter((m) => m.medicine_name.trim()).map((m) => ({ ...m, medicine_name: m.medicine_name.trim() })),
       });
 
       setSafetyData(res);
@@ -631,6 +667,54 @@ export default function DoctorPrescriptions() {
                 )}
               </div>
             </div>
+
+            {clinicalStatus && (
+              <div className="sm:col-span-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 flex flex-wrap items-end gap-3">
+                {!["male", "m"].includes((clinicalStatus.gender || "").trim().toLowerCase()) && (
+                  <label className="space-y-1">
+                    <span className="font-bold text-slate-800 dark:text-slate-200 block">{t("Pregnancy status")}</span>
+                    <select
+                      value={statusDraft.pregnancy_status}
+                      onChange={(e) => setStatusDraft({ ...statusDraft, pregnancy_status: e.target.value })}
+                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                    >
+                      <option value="">{t("Not recorded")}</option>
+                      <option value="not_pregnant">{t("Not pregnant")}</option>
+                      <option value="pregnant">{t("Pregnant")}</option>
+                      <option value="breastfeeding">{t("Breastfeeding")}</option>
+                    </select>
+                    {clinicalStatus.pregnancy_recorded_at && (
+                      <span className="block text-[11px] text-slate-500">{t("Recorded")} {new Date(clinicalStatus.pregnancy_recorded_at).toLocaleDateString("en-IN")}</span>
+                    )}
+                  </label>
+                )}
+                <label className="space-y-1">
+                  <span className="font-bold text-slate-800 dark:text-slate-200 block">{t("eGFR (mL/min/1.73 m²)")}</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="250"
+                    step="0.1"
+                    placeholder={t("Not recorded")}
+                    value={statusDraft.egfr}
+                    onChange={(e) => setStatusDraft({ ...statusDraft, egfr: e.target.value })}
+                    className="w-36 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                  />
+                  {clinicalStatus.egfr_recorded_at && (
+                    <span className="block text-[11px] text-slate-500">{t("Recorded")} {new Date(clinicalStatus.egfr_recorded_at).toLocaleDateString("en-IN")}</span>
+                  )}
+                </label>
+                <button
+                  type="button"
+                  onClick={handleSaveClinicalStatus}
+                  disabled={!statusChanged || statusSaving}
+                  className="px-3 py-1.5 rounded-lg bg-primary-600 hover:bg-primary-700 disabled:opacity-50 text-white font-semibold cursor-pointer disabled:cursor-not-allowed"
+                >
+                  {statusSaving ? t("Saving…") : t("Save patient details")}
+                </button>
+                {statusChanged && <span className="text-amber-700 dark:text-amber-400">{t("Not saved yet: the safety check uses the saved values.")}</span>}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -879,7 +963,7 @@ export default function DoctorPrescriptions() {
                       {t("Safety Verification Complete") || "Safety Verification Complete"}:{" "}
                     </span>
                     <span>
-                      {safetyData?.interactions?.length || 0} {t("interactions") || "interactions"}, {safetyData?.contraindications?.length || 0} {t("contraindications") || "contraindications"}, {safetyData?.unchecked_pairs?.length || 0} {t("pairs not checked")}.
+                      {safetyData?.interactions?.length || 0} {t("interactions") || "interactions"}, {safetyData?.contraindications?.length || 0} {t("contraindications") || "contraindications"}, {safetyData?.same_class?.length || 0} {t("same type of medicine")}, {safetyData?.patient_notes?.length || 0} {t("label notes for this patient")}, {safetyData?.unchecked_pairs?.length || 0} {t("pairs not checked")}.
                     </span>
                     {safetyOverrideReason && (
                       <span className="block mt-0.5 text-rose-600 dark:text-rose-400 font-medium">

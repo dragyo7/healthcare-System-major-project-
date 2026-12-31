@@ -235,6 +235,58 @@ const getDoctorDashboard = async (req, res) => {
         });
     }
 };
+/** What the prescription screen compares with the labels. null = never recorded. */
+const screeningFacts = (row) => ({
+    pregnancy: row?.pregnancy_status || null,
+    egfr: row?.egfr == null ? null : Number(row.egfr),
+    gender: row?.gender || null
+});
+
+/**
+ * PUT /api/doctor/patients/:patientId/clinical-status
+ * Records pregnancy status and eGFR with today's date. A field left out is not changed; null clears it.
+ */
+const updatePatientClinicalStatus = async (req, res) => {
+    try {
+        const { patientId } = req.params;
+        const { pregnancy_status, egfr } = req.body || {};
+        if (pregnancy_status === undefined && egfr === undefined) {
+            return res.status(400).json({ message: "pregnancy_status or egfr is required" });
+        }
+        if (pregnancy_status != null && !["not_pregnant", "pregnant", "breastfeeding"].includes(pregnancy_status)) {
+            return res.status(400).json({ message: "pregnancy_status must be not_pregnant, pregnant, breastfeeding or null" });
+        }
+        if (egfr != null && !(typeof egfr === "number" && egfr >= 1 && egfr <= 250)) {
+            return res.status(400).json({ message: "egfr must be a number from 1 to 250 mL/min/1.73 m2, or null" });
+        }
+
+        const doctor = await getDoctorByUserId(req.user.user_id);
+        if (!doctor) {
+            return res.status(404).json({ message: "Doctor not found" });
+        }
+        if (!(await isDoctorAuthorizedForPatient(doctor.doctor_id, patientId))) {
+            return res.status(403).json({ message: "You do not have access to this patient" });
+        }
+
+        const today = "CURDATE()";
+        const sets = [];
+        const params = [];
+        if (pregnancy_status !== undefined) {
+            sets.push(`pregnancy_status = ?, pregnancy_recorded_at = ${pregnancy_status === null ? "NULL" : today}`);
+            params.push(pregnancy_status);
+        }
+        if (egfr !== undefined) {
+            sets.push(`egfr = ?, egfr_recorded_at = ${egfr === null ? "NULL" : today}`);
+            params.push(egfr);
+        }
+        await db.execute(`UPDATE patients SET ${sets.join(", ")} WHERE patient_id = ?`, [...params, patientId]);
+        return res.status(200).json({ message: "Patient details saved" });
+    } catch (error) {
+        console.error("Update patient clinical status error:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+};
+
 const getPatients = async (req, res) => {
     try {
         const search = (req.query.search || "").trim();
@@ -316,7 +368,11 @@ const getPatientDetails = async (req, res) => {
                 p.blood_group,
                 p.address,
                 p.emergency_contact,
-                p.allergies
+                p.allergies,
+                p.pregnancy_status,
+                p.pregnancy_recorded_at,
+                p.egfr,
+                p.egfr_recorded_at
              FROM patients p
              JOIN users u ON p.user_id = u.user_id
              WHERE p.patient_id = ?`,
@@ -718,7 +774,7 @@ async function executePrescriptionSafetyGateAndPersist({
 
         // Safety Boundary: screen candidate medicines against documented patient allergies
         const [patientAllergyRows] = await connection.execute(
-            `SELECT allergies FROM patients WHERE patient_id = ?`,
+            `SELECT allergies, gender, pregnancy_status, egfr FROM patients WHERE patient_id = ?`,
             [patientId]
         );
         // Sent as recorded; Python decides what it means. null = never recorded, which is not "no allergies".
@@ -730,6 +786,7 @@ async function executePrescriptionSafetyGateAndPersist({
         let contraindications = [];
         let allergyReviews = [];
         let labelWarnings = [];
+        let patientWarnings = [];
 
         // Server-Side Safety Revalidation: Screen candidate medicines against patient's active prescriptions for severe DDIs
         let severeInteractions = [];
@@ -751,13 +808,15 @@ async function executePrescriptionSafetyGateAndPersist({
                 const screenRes = await forwardToFastAPIPrescriptionScreen({
                     allergies: patientAllergies,
                     active_conditions: [],
-                    candidate_medications: candidateMedNames,
-                    active_medications: activeMeds
+                    candidate_medications: medicines.filter(m => m.medicine_name).map(({ medicine_name, dosage, frequency }) => ({ medicine_name, dosage, frequency })),
+                    active_medications: activeMeds,
+                    patient: screeningFacts(patientAllergyRows[0])
                 });
 
                 contraindications = screenRes.contraindications || [];
                 allergyReviews = screenRes.allergy_reviews || [];
                 labelWarnings = (screenRes.unchecked_pairs || []).filter(p => p.needs_reason);
+                patientWarnings = (screenRes.patient_notes || []).filter(n => n.needs_reason);
 
                 // Major/critical interactions that involve at least one medicine being prescribed now
                 const candidateNames = new Set(candidateMedNames.map(n => n.trim()));
@@ -799,8 +858,8 @@ async function executePrescriptionSafetyGateAndPersist({
         }
 
         // STRICT SAFETY INVARIANT 3: Severe DDIs, allergies nobody could interpret and pairs whose FDA label says
-        // not to combine them require a documented clinician reason
-        if (severeInteractions.length > 0 || allergyReviews.length > 0 || labelWarnings.length > 0) {
+        // not to combine them, or not to use the medicine in this patient, require a documented clinician reason
+        if (severeInteractions.length > 0 || allergyReviews.length > 0 || labelWarnings.length > 0 || patientWarnings.length > 0) {
             const hasValidOverride = safetyOverride === true &&
                 typeof safetyOverrideReason === "string" &&
                 safetyOverrideReason.trim().length >= 5;
@@ -813,13 +872,16 @@ async function executePrescriptionSafetyGateAndPersist({
                             ? "Prescription rejected by clinical safety boundary due to severe drug interaction."
                             : allergyReviews.length > 0
                             ? `Prescription not saved: a documented allergy needs review first. ${allergyReviews.join(" ")}`
+                            : labelWarnings.length === 0
+                            ? `Prescription not saved. ${patientWarnings.map(n => `${n.medication}: ${n.finding} FDA label: "${n.label_quote}"`).join(" ")} Write a reason to continue.`
                             : `Prescription not saved: an FDA label warns against combining ${labelWarnings.map(p => p.drug_pair.join(" + ")).join("; ")}. Write a reason to continue.`,
                         rule_id: severeInteractions.length > 0
                             ? severeInteractions[0].rule_id || "SEVERE_DDI_RULE"
-                            : allergyReviews.length > 0 ? "ALLERGY_REVIEW_RULE" : "LABEL_WARNING_RULE",
+                            : allergyReviews.length > 0 ? "ALLERGY_REVIEW_RULE" : labelWarnings.length > 0 ? "LABEL_WARNING_RULE" : "PATIENT_LABEL_RULE",
                         severe_interactions: severeInteractions,
                         allergy_reviews: allergyReviews,
                         label_warnings: labelWarnings,
+                        patient_warnings: patientWarnings,
                         safety_override_required: true,
                         requires_clinician_reason: true
                     }
@@ -1904,6 +1966,8 @@ const screenPrescriptionSafety = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const { patient_id, candidate_medications } = req.body;
+        // The same names with dosage and frequency, one per row of the form
+        const medicines = (Array.isArray(req.body.medicines) ? req.body.medicines : []).filter(m => candidate_medications?.includes?.(m?.medicine_name));
 
         if (!candidate_medications || !Array.isArray(candidate_medications) || candidate_medications.length === 0) {
             return res.status(400).json({
@@ -1913,6 +1977,7 @@ const screenPrescriptionSafety = async (req, res) => {
 
         let allergies = null;  // null = never recorded
         let activeConditions = [];
+        let patientFacts = {};
         let allMedicationsToScreen = [...candidate_medications];
 
         if (patient_id) {
@@ -1928,9 +1993,10 @@ const screenPrescriptionSafety = async (req, res) => {
 
             // Fetch patient allergies
             const [patientRows] = await db.execute(
-                `SELECT allergies FROM patients WHERE patient_id = ?`,
+                `SELECT allergies, gender, pregnancy_status, egfr FROM patients WHERE patient_id = ?`,
                 [patient_id]
             );
+            patientFacts = screeningFacts(patientRows[0]);
             if (patientRows.length > 0 && patientRows[0].allergies) {
                 allergies = [patientRows[0].allergies];
             }
@@ -1967,8 +2033,12 @@ const screenPrescriptionSafety = async (req, res) => {
         const screenResponse = await forwardToFastAPIPrescriptionScreen({
             allergies,
             active_conditions: activeConditions,
-            candidate_medications: candidate_medications,
-            active_medications: activeMedsList
+            candidate_medications: [
+                ...medicines.map(({ medicine_name, dosage, frequency }) => ({ medicine_name, dosage, frequency })),
+                ...candidate_medications.filter(name => !medicines.some(m => m.medicine_name === name))
+            ],
+            active_medications: activeMedsList,
+            patient: patientFacts
         });
 
         // Shape response to supply both detailed screening contract and backward-compatible safety_findings
@@ -2013,6 +2083,8 @@ const screenPrescriptionSafety = async (req, res) => {
             allergy_status: screenResponse.allergy_status,
             unchecked_pairs: screenResponse.unchecked_pairs || [],
             duplicate_ingredients: screenResponse.duplicate_ingredients || [],
+            same_class: screenResponse.same_class || [],
+            patient_notes: screenResponse.patient_notes || [],
             candidate_alternatives: screenResponse.candidate_alternatives || [],
             evaluated_drugs: screenResponse.evaluated_drugs || [],
             unindexed_drugs: screenResponse.unindexed_drugs || [],
@@ -2509,6 +2581,7 @@ module.exports = {
     getDoctorFollowups,
     evaluateDoctorCDS,
     screenPrescriptionSafety,
+    updatePatientClinicalStatus,
     createOrUpdateDischarge,
     getDoctorPatientDischarge,
     uploadAndProcessPrescriptionOcr,

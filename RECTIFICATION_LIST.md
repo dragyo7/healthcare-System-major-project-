@@ -22,7 +22,7 @@ project's own documents, not re-checked. Test suites were not run (no app code c
   is among the 711 set IDs of the real label corpus.
   - Medicine questions in the app now quote the real label (warfarin: "BLEEDING RISK", correct). The frozen pipeline still gives the
     wrong warfarin warning, with a DailyMed link that item A found does not exist. Express `/chat` exposes it to any logged-in user (N9).
-- [ ] **N3. [2026-12-31: DEC-105: the app now says these are not checked. Checking them is still to do.] Conditions, pregnancy, kidney function and dose are never checked (Verified).** `active_conditions` is declared in
+- [ ] **N3. [2026-12-31: DEC-110 checks pregnancy, eGFR and daily dose against the label, where it states them. Still open: medical conditions, liver, age and weight, duration.] Conditions, pregnancy, kidney function and dose are never checked (Verified).** `active_conditions` is declared in
   `cds_module/models.py` and read nowhere; the save route sends `[]`. All of these return `no_alerts` with coverage `FULL`: metformin with
   eGFR 10, lisinopril in pregnancy, ibuprofen with a bleeding ulcer, metformin 50,000 mg, methotrexate 15 mg daily.
   - `data/rules/contraindications/` and `data/rules/duplicate_ingredients/` are empty folders.

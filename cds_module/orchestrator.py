@@ -4153,16 +4153,22 @@ class CDSOrchestrator:
         """
         from drug_module.interaction_engine import screen_medications_detailed
         from drug_module.alternative_engine import find_candidate_alternatives
+        from cds_module.models import PatientNote, SameClass
         from drug_module.allergy import allergy_status, check_allergies
+        from drug_module import patient_checks
+        from drug_module.label_evidence import classes_of
 
         candidate_med_names = []
+        rows: List[Dict[str, str]] = []  # one per prescribed row, so the same medicine written twice keeps both doses
         for med in request.candidate_medications:
             if isinstance(med, str):
                 candidate_med_names.append(med.strip())
+                rows.append({"name": med.strip(), "dosage": "", "frequency": ""})
             elif isinstance(med, dict):
                 name = med.get("name") or med.get("medicine_name") or med.get("drug")
                 if name:
                     candidate_med_names.append(str(name).strip())
+                    rows.append({"name": str(name).strip(), **{k: str(med.get(k) or "") for k in ("dosage", "frequency")}})
 
         active_med_names = []
         for med in (request.active_medications or []):
@@ -4210,6 +4216,28 @@ class CDSOrchestrator:
             if set(p["involved_medications"]) & set(candidate_med_names)
         ]
 
+        by_class: Dict[str, Dict[str, List[str]]] = {}  # FDA class -> medicine as written -> its ingredients of that class
+        no_class = []
+        for drug in evaluated_drugs:
+            classes = {c for i in drug["active_ingredients"] for c in classes_of(i)}
+            if not classes:
+                no_class.append(drug["raw_name"])
+            for i in drug["active_ingredients"]:
+                for c in classes_of(i):
+                    by_class.setdefault(c, {}).setdefault(drug["raw_name"], []).append(i)
+        shared: Dict[tuple, List[str]] = {}  # the same medicines often share a broad and a narrow class: one line, not two
+        for c, meds in sorted(by_class.items()):
+            if len({i for found in meds.values() for i in found}) > 1 and len(meds) > 1 and set(meds) & set(candidate_med_names):
+                shared.setdefault(tuple(meds), []).append(c)
+        same_class = [SameClass(fda_class=" / ".join(c), involved_medications=list(meds)) for meds, c in shared.items()]
+
+        facts = request.patient
+        ingredients = {d["raw_name"]: d["active_ingredients"] for d in evaluated_drugs}
+        patient = patient_checks.check(
+            [{**row, "active_ingredients": ingredients.get(row["name"], [])} for row in rows],
+            facts.pregnancy, facts.egfr, facts.gender)
+        patient_notes = [PatientNote(**n) for n in patient["notes"]]
+
         # Compute evidence-backed alternative candidates if interactions detected
         candidate_alternatives = []
         if interactions:
@@ -4225,7 +4253,9 @@ class CDSOrchestrator:
         rule_coverage = "PARTIAL"  # never full: nothing below looks at what not_checked lists
         if len(unindexed_drugs) == len(all_med_names) and len(all_med_names) > 0:
             rule_coverage = "NO_MATCHING_LOCAL_RULE"
-        not_checked = ["Dose, frequency and duration", "Pregnancy and breastfeeding", "Kidney and liver function", "Age and weight"]
+        not_checked = patient["not_checked"]
+        if no_class and len(evaluated_drugs) > 1:
+            not_checked.append(f"Same type of medicine, no class on record for: {', '.join(no_class)}")
         conditions = [c.strip() for c in request.active_conditions if c.strip()]
         not_checked.append(f"Recorded conditions: {', '.join(conditions)}" if conditions else "Medical conditions")
 
@@ -4235,9 +4265,9 @@ class CDSOrchestrator:
             screen_status = "critical"
         elif any(i.severity.lower() in ["high", "critical", "major"] for i in interactions):
             screen_status = "critical"
-        elif allergy_reviews or any(p.needs_reason for p in unchecked_pairs):
+        elif allergy_reviews or any(p.needs_reason for p in [*unchecked_pairs, *patient_notes]):
             screen_status = "needs_review"
-        elif interactions or duplicate_ingredients:
+        elif interactions or duplicate_ingredients or same_class or patient_notes:
             screen_status = "warning"
         elif unindexed_drugs or unchecked_pairs:
             screen_status = "no_matching_local_rule"
@@ -4256,6 +4286,8 @@ class CDSOrchestrator:
             allergy_reviews=allergy_reviews,
             unchecked_pairs=unchecked_pairs,
             duplicate_ingredients=duplicate_ingredients,
+            same_class=same_class,
+            patient_notes=patient_notes,
             candidate_alternatives=candidate_alternatives,
             evaluated_drugs=evaluated_drugs,
             unindexed_drugs=unindexed_drugs,

@@ -2953,3 +2953,43 @@
 - **Considered**: dropping quotes that score well below the best one. On `describe_dev_v1` it also dropped right medicines, and most of the "extra" ones were of the right kind, so it was not added.
 - **Evidence**: `cds_module` 219, `rag_module` 196 (2 skipped) and `multilingual_module` 44 passed. MySQL suites: 19 of 21 in a run sharing the CPU with two Python suites; the Knowledge suite hit its 180 s limit there and passed alone (81 checks), so only the Supabase host check fails (project paused by the owner). Through the running API, `retrieval_gold_v2` gives 28 of 56 key facts, 9 only wrong, 19 refused, 0 of 40 unanswerable answered. Answers took about 2 to 3.5 s on the CPU. Seen in the browser: warfarin quoted for the vitamin K question; tadalafil for a patient already on nitroglycerin shows the label warning and is refused without a reason. Results: `evaluation/results/described_*_dec108.json`, `decision_eval_v2_2026-12-31_after_dec108.json`.
 - **Rollback**: remove the `described` branch in `LabelAnswerer.answer`.
+
+## DEC-109: Two medicines of the same class (2026-12-31)
+
+- **Context**: tadalafil for a patient already on sildenafil raised nothing. The duplicate check only compares active ingredients.
+- **Decision**: compare the FDA class of each medicine (NIH RxClass, FDASPL "EPC" classes, already stored in `data/corpus_real/pair_quotes.json.gz`). Medicines that share a class are listed as "Same type of medicine". A medicine with no class on record is named under "not checked".
+- **It warns and never blocks**: two medicines of one class are sometimes intended, for example two insulins.
+- **Coverage**: 657 medicines, 85 of them with no class.
+- **Alternatives**: a hand-written class list (rejected: no source); asking for a written reason (rejected: too many intended pairs, so doctors would learn to click through).
+- **Rollback**: remove the `same_class` block in `CDSOrchestrator.screen_prescription`.
+
+## DEC-110: Pregnancy, kidney function and daily dose, from the medicine's own label (2026-12-31)
+
+- **Context**: N3 in `RECTIFICATION_LIST.md`. Metformin with eGFR 10, lisinopril in pregnancy and metformin 50,000 mg raised nothing. DEC-105 only made the app say so.
+- **Decision**: record pregnancy status and eGFR for each patient, with the date. Compare them, and the prescribed daily dose, with sentences taken from the medicine's DailyMed label. Quote the sentence and link the label.
+
+| Check | Needs a written reason to save | Quoted only |
+|---|---|---|
+| Pregnant or breastfeeding | the label says not to use it, or warns of harm to the baby | any other label advice |
+| Kidney function | eGFR is below the limit in the label's contraindications | eGFR below 60 |
+| Daily dose, added up over every row of the same ingredient | above the highest daily amount the label's dosing section names for any use | above the quoted maximum, but the label names more elsewhere |
+
+- **Nothing is guessed**: a fact not recorded, a label without clear advice, or a dose such as "as needed" is listed under "not checked".
+- **Label sentences found** for 672 medicines: pregnancy 600 (128 need a reason), breastfeeding 455 (7 need a reason), kidney 418, a kidney limit 23, a daily maximum 119. So the dose check covers under a fifth of the medicines.
+- **Data path**: `scripts/build_patient_quotes.py` writes `data/corpus_real/patient_quotes.json.gz`; `drug_module/patient_checks.py` compares. Pregnancy, eGFR and gender are sent to the gateway without name or date of birth.
+- **Database**: migration 016 adds four columns to `patients`. The backend refuses to start without it. Applied to `rag_healthcare_test` only.
+- **Limits**:
+  - The sentences were picked by text rules and read by the developer, not by a clinician.
+  - Labels are US labels. Some Indian strengths differ: fenofibrate 160 mg is above the 145 mg in the stored label, so it asks for a reason.
+  - Of the 23 kidney limits, 8 are given by the label as creatinine clearance and some only as "severe". They are compared with the recorded eGFR all the same, which is an approximation.
+  - The pregnancy rule reads fixed wording. Some plain advice is only quoted, without asking for a reason: tetracycline ("should not be used during pregnancy unless absolutely necessary"), fluconazole, methimazole.
+  - 26 of the 119 maximums have a higher amount named elsewhere in the label, so an ordinary dose such as rosuvastatin 20 mg shows a note.
+  - Frequencies outside a fixed list ("morning, evening") are reported as not readable.
+  - The dose of a combination tablet is not compared. The label may be for another form of the medicine.
+  - The recorded date is shown but does not expire: an old "not pregnant" is still used.
+  - Indian brand names the system does not know get none of these checks (N1).
+- **Alternatives**: a hand-written table of limits (rejected: no source); a language model reading the label at run time (rejected: slower, not repeatable, and it can invent a limit).
+- **Corrected after review (2027-01-01)**, each with a test that failed first: vial sizes, whole courses and weekly doses were stored as daily maximums (erythromycin 40,000 mg); a second row of the same medicine replaced the first; "5 times daily" was read as once; an eGFR of 0.04 was stored as 0 and blocked screening. In the browser, one patient's details could appear under another picked during a slow save. The migration runner no longer reports a file as modified when only its line endings differ.
+- **Evidence after the corrections**: `drug_module` with the two screening test files of `cds_module` 190 passed; save safety 17 of 17; migration checksum test passed; the 8 MySQL suites that prescribe or screen passed; frontend build passed.
+- **Evidence before them (2026-12-31)**: `cds_module` 219 passed; `tests/test_prescription_save_safety.js` 16 of 16; MySQL suites 19 of 21 (Supabase host check: project paused by the owner; Knowledge suite: over the runner's 180 s limit; alone it passes, 81 checks in 186 s, so the limit is now 300 s). `drug_module` 42 passed. Frontend build passed. Migration 016 and its rollback were run both ways on the test database. Seen in the browser: metformin 1000 mg TDS and tadalafil for a pregnant patient with eGFR 25 already on sildenafil show the class, kidney and dose warnings, are refused without a reason, and are saved with one. `rag_module` and `multilingual_module` were not run: nothing they use changed.
+- **Rollback**: remove the `patient_checks.check` call; `migrations/016_rollback.sql` refuses while any value is stored.

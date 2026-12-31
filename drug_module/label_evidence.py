@@ -66,11 +66,19 @@ def drugs_in_class(fda_class: str) -> List[str]:
     return [d for d, classes in load()["fda_classes"].items() if fda_class in classes]
 
 
+def keys(drug: str) -> List[str]:
+    """The names a drug may be stored under."""
+    drug = "acetaminophen" if drug == "paracetamol" else drug
+    return list(dict.fromkeys([drug, label_names().get(drug, drug)]))
+
+
+def classes_of(drug: str) -> List[str]:
+    """FDA pharmacologic classes (EPC, from NIH RxClass). Empty: no class on record, which says nothing about the drug."""
+    return next((c for k in keys(drug) if (c := load()["fda_classes"].get(k))), [])
+
+
 def label_quotes(drug_a: str, drug_b: str) -> List[Dict[str, str]]:
     """Best quotes about taking drug_a with drug_b (each has drug, section, quote, url, chunk_id)."""
-    def keys(drug: str) -> List[str]:
-        drug = "acetaminophen" if drug == "paracetamol" else drug
-        return list(dict.fromkeys([drug, label_names().get(drug, drug)]))
     for a in keys(drug_a):
         for b in keys(drug_b):
             found = load()["pairs"].get("|".join(sorted((a, b))))

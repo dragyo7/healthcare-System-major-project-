@@ -26,6 +26,13 @@ export const doctorApi = {
     return await resilientFetch(`/doctor/patients/${patientId}`);
   },
 
+  updateClinicalStatus: async (patientId, { pregnancy_status, egfr }) => {
+    return await resilientFetch(`/doctor/patients/${patientId}/clinical-status`, {
+      method: "PUT",
+      body: JSON.stringify({ pregnancy_status, egfr }),
+    });
+  },
+
   getPatientPrescriptions: async (patientId) => {
     const data = await resilientFetch(`/doctor/patients/${patientId}/prescriptions`);
     return data.prescriptions || [];
@@ -118,12 +125,13 @@ export const doctorApi = {
     });
   },
 
-  screenPrescription: async ({ patientId, candidateMedications = [] }) => {
+  screenPrescription: async ({ patientId, candidateMedications = [], medicines = [] }) => {
     return await resilientFetch("/doctor/prescriptions/screen", {
       method: "POST",
       body: JSON.stringify({
         patient_id: patientId,
         candidate_medications: candidateMedications,
+        medicines,
       }),
     });
   },

@@ -1,6 +1,6 @@
 # DATA MODEL SPECIFICATION — APPLICATION DATABASE
 
-> **Correction (2026-12-22).** Sections 1 to 3 describe the original 10-table dump and are kept as history. The source of truth is now `migrations/000`–`015`. With all 16 applied there are **22 tables** (counted on `rag_healthcare_test`); the primary `rag_healthcare` is recorded at `013` (18 tables).
+> **Correction (2026-12-22).** Sections 1 to 3 describe the original 10-table dump and are kept as history. The source of truth is now `migrations/000`–`016` (016 adds pregnancy and eGFR columns to `patients`). With all of them applied there are **22 tables** (counted on `rag_healthcare_test`); the primary `rag_healthcare` is recorded at `013` (18 tables).
 >
 > | Added since the dump | Migration |
 > | :--- | :--- |

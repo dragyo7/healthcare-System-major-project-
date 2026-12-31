@@ -255,7 +255,7 @@ The Node suites print pass or fail per suite; their per-assertion counts were no
 * **Android Mobile Client (Capacitor)**: `com.abhyudaya.medai` on Pixel 8 (`emulator-5554`, Android 15 API 35)
 * **Express API Gateway**: `http://localhost:5000`
 * **FastAPI CDS Gateway**: `http://127.0.0.1:8000`
-* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`; migrations `000`–`013` applied, 18 tables; `014` and `015` still to be applied by the owner)
+* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`; migrations `000`–`013` applied, 18 tables; `014`, `015` and `016` still to be applied by the owner)
 
 ---
 

@@ -60,6 +60,8 @@ export default function SafetyAnalysisModal({
     unchecked_pairs = [],
     not_checked = [],
     duplicate_ingredients = [],
+    same_class = [],
+    patient_notes = [],
     candidate_alternatives = [],
     unindexed_drugs = [],
     candidate_medications = [],
@@ -68,10 +70,10 @@ export default function SafetyAnalysisModal({
   } = safetyData;
 
   const isCritical = screen_status === "critical" || contraindications.length > 0;
-  const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || unchecked_pairs.some((p) => p.needs_reason) || interactions.length > 0 || duplicate_ingredients.length > 0;
+  const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || unchecked_pairs.some((p) => p.needs_reason) || interactions.length > 0 || duplicate_ingredients.length > 0 || same_class.length > 0 || patient_notes.length > 0;
   const isNoMatchingRule = screen_status === "no_matching_local_rule" || rule_coverage === "NO_MATCHING_LOCAL_RULE" || unchecked_pairs.length > 0;
   const needsAllergyReview = allergy_reviews.length > 0;
-  const hasLabelWarning = unchecked_pairs.some((p) => p.needs_reason);
+  const hasLabelWarning = [...unchecked_pairs, ...patient_notes].some((p) => p.needs_reason);
 
   const requiresOverride = isCritical || needsAllergyReview || hasLabelWarning || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
 
@@ -273,6 +275,43 @@ export default function SafetyAnalysisModal({
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* Different medicines of one class. Sometimes intended, so it never blocks */}
+          {same_class.length > 0 && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <p className="font-bold text-sm mb-1">{t("Same type of medicine")}</p>
+              <ul className="pl-6 list-disc space-y-1">
+                {same_class.map((s) => (
+                  <li key={s.involved_medications.join("+")}><span className="font-semibold">{s.involved_medications.join(" + ")}</span>: {s.fda_class}</li>
+                ))}
+              </ul>
+              <p className="mt-2">{t("These belong to the same FDA class. Confirm that using them together is intended.")}</p>
+            </div>
+          )}
+
+          {/* The medicine's own label against what is recorded for this patient */}
+          {patient_notes.length > 0 && (
+            <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs text-slate-700 dark:text-slate-300 space-y-2.5">
+              <p className="font-bold text-sm text-indigo-900 dark:text-indigo-200">{t("What the label says for this patient")} ({patient_notes.length})</p>
+              <p>{t("Label text is quoted as found and has not been reviewed by a clinician for this system.")}</p>
+              <ul className="space-y-2">
+                {patient_notes.map((n) => (
+                  <li key={`${n.medication}-${n.check}-${n.label_quote}`} className="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-indigo-100 dark:border-indigo-900">
+                    <span className="font-semibold">{n.medication}</span>: {n.finding}
+                    {n.needs_reason && (
+                      <span className="ml-2 px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-bold">
+                        {t("Reason required")}
+                      </span>
+                    )}
+                    <blockquote className="mt-1 pl-2 border-l-2 border-indigo-300 italic">{n.label_quote}</blockquote>
+                    <a href={n.label_url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 hover:underline">
+                      {t("FDA label")}, {n.label_section} <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
