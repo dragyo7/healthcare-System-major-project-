@@ -435,6 +435,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-23 — DEC-101
+
+- Browser opens or refreshes `/login` on Vercel → no such file → `frontend/vercel.json` rewrite → `index.html` → `AppRoutes.jsx` `BrowserRouter` renders the route.
+
 ### 2026-12-22 — DEC-100
 
 - `/cds/evaluate` naming a medicine → `label_answerer.sections_for()`: "serious/important/main warning" → Boxed Warning, then Warnings & Precautions; "prescribe" → Indications. hi/mr/gu queries → `canonicalizer` also maps the localizer's own Contraindications headings.
