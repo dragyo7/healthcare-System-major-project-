@@ -111,6 +111,12 @@ function computeChecksum(content) {
     return crypto.createHash("sha256").update(content, "utf8").digest("hex");
 }
 
+/** True when content is what was applied. Git may have rewritten its line endings since, so either form counts. */
+function matchesChecksum(recorded, content) {
+    const lf = content.replace(/\r\n/g, "\n");
+    return [lf, lf.replace(/\n/g, "\r\n"), content].some(c => computeChecksum(c) === recorded);
+}
+
 async function main() {
     const isStatus = process.argv.includes("--status");
     const isDryRun = process.argv.includes("--dry-run");
@@ -206,7 +212,7 @@ async function main() {
                 if (appliedRecord) {
                     let integrityTag = "";
                     if (appliedRecord.checksum) {
-                        integrityTag = appliedRecord.checksum === currentChecksum
+                        integrityTag = matchesChecksum(appliedRecord.checksum, content)
                             ? " [CHECKSUM VERIFIED]"
                             : " [CHECKSUM MISMATCH - TAMPERED]";
                     } else {
@@ -239,7 +245,7 @@ async function main() {
                 const appliedRecord = appliedMap.get(file);
 
                 if (appliedRecord) {
-                    if (appliedRecord.checksum && appliedRecord.checksum !== currentChecksum) {
+                    if (appliedRecord.checksum && !matchesChecksum(appliedRecord.checksum, content)) {
                         console.warn(`  ⚠️  [INTEGRITY WARNING] ${file} is applied but current file has altered checksum!`);
                     } else {
                         console.log(`  [SKIP]     ${file} (already applied)`);
@@ -305,7 +311,7 @@ async function main() {
 
             if (appliedRecord) {
                 // Cryptographic integrity verification for already applied migrations
-                if (appliedRecord.checksum && appliedRecord.checksum !== currentChecksum) {
+                if (appliedRecord.checksum && !matchesChecksum(appliedRecord.checksum, content)) {
                     throw new Error(
                         `MIGRATION INTEGRITY ERROR: Checksum mismatch for already-applied migration '${file}'!\n` +
                         `  Recorded checksum: ${appliedRecord.checksum}\n` +
@@ -376,5 +382,6 @@ module.exports = {
     validateMigrationTarget,
     getMigrationFiles,
     computeChecksum,
+    matchesChecksum,
     main
 };

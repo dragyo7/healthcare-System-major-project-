@@ -29,6 +29,7 @@ for suite in \
   scratch/test_auth_and_tampering_security.js \
   tests/integration/test_staff_approval_queue.js \
   tests/integration/test_doctor_schedule_hours.js \
+  tests/unit/test_migration_checksum.js \
   tests/integration/test_password_policy_and_lockout.js \
   tests/test_jwt_security_configuration.js \
   tests/test_destructive_guard_rejection.js; do
