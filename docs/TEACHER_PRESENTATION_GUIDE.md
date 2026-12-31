@@ -1,5 +1,5 @@
 # Clinical Decision Support System (CDSS)
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
 
 ## Teacher & Evaluator Presentation Guide
 ### Final Year Major Engineering Project

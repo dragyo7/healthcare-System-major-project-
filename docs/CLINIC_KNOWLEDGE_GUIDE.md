@@ -57,6 +57,17 @@ Some sites, cdc.gov among them, refuse scripted downloads. Save the page from a 
 python scripts/add_knowledge_source.py "https://www.cdc.gov/...index.html@C:/Downloads/page.html" --topic ... 
 ```
 
+A guideline published as a PDF works the same way: save it, then add the page range after `#`. A PDF needs `--title` with its year,
+and `pdftotext` on the PATH (Git for Windows includes it). Repeat the argument to take several ranges.
+
+```powershell
+python scripts/add_knowledge_source.py "https://example.gov.in/guide.pdf@C:/Downloads/guide.pdf#8-20" --title "Guideline name (2017)" --topic ...
+```
+
+Only prose is kept. Tables, flow charts, cut sentences and unreadable text are dropped, so a list or a dose schedule can lose
+steps. Compare every dose, cut-off and "do not" line with the PDF, and leave out pages that lost steps. Check that the advice is
+still current: DEC-107 lists seven official guidelines that were left out for these reasons.
+
 This writes `data/knowledge_sources/<topic>.json`, with the page text split at its headings into
 sections (Symptoms, Treatment, Diagnosis, Prevention, Causes, Risk Factors, Complications, Overview), the
 page's own published/updated dates, the retrieval date and a fingerprint (SHA-256) of the text.

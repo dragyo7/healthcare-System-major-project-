@@ -1,6 +1,6 @@
 # Modular AI-Powered Multilingual Clinical Decision Support (CDS) System
 
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Node 20](https://img.shields.io/badge/Node-20.x-green.svg)](https://nodejs.org/)
@@ -85,7 +85,7 @@ The platform operates through five decoupled, specialized subsystems that divide
 - **Allergy Contraindication Gate**: Compares candidate drugs against the patient's documented allergy list (e.g., `Penicillin`). If a conflict exists, the Express gateway intercepts the request and rejects it with HTTP 422. An unrecognised medicine name needs a written reason (DEC-103). Dose, pregnancy, kidney function and existing conditions are not checked.
 
 ### 2. Frozen Evidence-Grounded Medical RAG Pipeline (`rag_module`)
-- **Knowledge Base**: 2,204 pre-indexed knowledge chunks (`meta_v2.pkl`, `index_v2.bin`). **Correction (2026-12-20):** the 2,176 chunks labelled DailyMed are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Questions that name a medicine or health topic are now answered by quoting real FDA labels and MedlinePlus pages in `data/corpus_real` (40,368 passages, 711 labels; DEC-076, DEC-086); this index answers the rest.
+- **Knowledge Base**: 2,204 pre-indexed knowledge chunks (`meta_v2.pkl`, `index_v2.bin`). **Correction (2026-12-20):** the 2,176 chunks labelled DailyMed are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Questions that name a medicine or health topic are now answered by quoting real FDA labels and MedlinePlus pages in `data/corpus_real` (40,490 passages, 711 labels; DEC-076, DEC-086); this index answers the rest.
 - **Hybrid Retrieval**:
   - *Dense Semantic*: `BAAI/bge-small-en` (384-dimensional vector embeddings in FAISS).
   - *Sparse Lexical*: Rank-BM25 with token-level clinical matching ($k_1=1.5, b=0.75$).

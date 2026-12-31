@@ -144,9 +144,9 @@ def decision_layer(items):
 
 
 def main():
-    # topic_dev: questions for choosing settings (DEC-106), decision layer only. v1 and v2 are for reporting.
-    which = next((w for w in ("v2", "topic_dev") if w in sys.argv), "v1")
-    name = "topic_dev_v1" if which == "topic_dev" else f"retrieval_gold_{which}"
+    # topic_dev: questions for choosing settings (DEC-106); guideline: the Indian guidelines (DEC-107). Decision layer only. v1 and v2 are for reporting.
+    which = next((w for w in ("v2", "topic_dev", "guideline") if w in sys.argv), "v1")
+    name = f"{which}_v1" if which in ("topic_dev", "guideline") else f"retrieval_gold_{which}"
     data = json.loads(Path(f"evaluation/datasets/{name}.json").read_text(encoding="utf-8"))
     retrieval_items = [i for i in data["items"] if i.get("layer") in ("retrieval", "both")]
     decision_items = [dict(i, language=i.get("language", "en")) for i in data["items"] if i.get("layer") in (None, "decision", "both")]

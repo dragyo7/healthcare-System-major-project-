@@ -1,6 +1,6 @@
 # Data Provenance, Governance & Traceability (Phase 24)
 
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
 
 ## 1. Provenance Philosophy & Governance Model
 
@@ -59,7 +59,7 @@ In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningle
 > **Correction (2026-12-20, DEC-076).** These 2,176 "DailyMed" chunks are not label text. Each is a one-paragraph
 > summary per label section (median 293 characters), written by `scratch/build_dailymed_200_dataset.py` from a
 > template with computed set IDs (see the docstring of `scripts/build_real_corpus.py`). The real label text is in
-> `data/corpus_real` (40,368 passages: 711 FDA labels, 1,014 MedlinePlus topics, 5 CDC pages), and medicine and topic questions
+> `data/corpus_real` (40,490 passages: 711 FDA labels, 1,014 MedlinePlus topics, 5 CDC pages, 5 Government of India guidelines), and medicine and topic questions
 > are answered from it (DEC-076). The frozen index above is kept for the questions that name neither.
 
 ---

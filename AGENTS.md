@@ -1,6 +1,6 @@
 # AGENTS.md — Developer & AI Agent Operations Manual
 
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
 
 > **Authoritative Root Guide for Developers and AI Coding Agents**
 > **Project**: Modular AI-Powered Clinical Decision Support (CDS) System (4th-Year Major Project)
@@ -37,7 +37,7 @@ This project is a **Modular Clinical Decision Support (CDS) System** designed to
           ▼                          ▼                          ▼
      rag_module                 drug_module            label answerer
 (Evidence RAG v2.10)        (Drug Safety Engine)     (cds_module, DEC-076)
-   • FAISS (40,368 passages)   • 8 Interaction Rules       • Quotes DailyMed /
+   • FAISS (40,490 passages)   • 8 Interaction Rules       • Quotes DailyMed /
    • BM25 Lexical Search       • Label pair quotes           MedlinePlus text
    • RRF Fusion (k=60)         • Allergy classes           • data/corpus_real
    • Cross-Encoder Rerank
@@ -243,7 +243,7 @@ Last run 2026-12-31 (after DEC-106): 19/21 suites passed. The doctor safety suit
 
 * [`FINAL_GOAL.md`](file:///E:/Major%20Project%20Code/FINAL_GOAL.md): Authoritative product completion contract & acceptance criteria.
 * [`PROJECT_STATUS.md`](file:///E:/Major%20Project%20Code/PROJECT_STATUS.md): Living reality snapshot (verified vs reported functionality, test results).
-* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-106 as of 2026-12-31).
+* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-107 as of 2026-12-31).
 * [`FLOW.md`](file:///E:/Major%20Project%20Code/FLOW.md): Function-by-function execution and data-flow map.
 * [`docs/CURRENT_STATE.md`](file:///E:/Major%20Project%20Code/docs/CURRENT_STATE.md): Canonical state inventory and subsystem architecture.
 * [`docs/DO_NOT_BREAK.md`](file:///E:/Major%20Project%20Code/docs/DO_NOT_BREAK.md): Non-negotiable architectural invariants & freeze rules.

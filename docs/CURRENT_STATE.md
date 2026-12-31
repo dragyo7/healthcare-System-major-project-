@@ -1,6 +1,6 @@
 ﻿# CURRENT STATE — CANONICAL PROJECT BASELINE
 
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
 
 > **Document Type**: Authoritative Canonical Project State
 > **Repository Branch**: `main` (Merged Release Baseline `cbee83a`, Hardened `5a03d85`)
@@ -153,7 +153,7 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
   * Browser $\to$ Express (port 5000) $\to$ FastAPI (port 8000) $\to$ Express $\to$ Browser.
   * Zero direct browser calls to port 8000.
 * **Label-Quote Knowledge Base (DEC-076, DEC-086)**:
-  * `data/corpus_real`: 40,368 verbatim passages: 711 FDA labels (708 medicines), 1,014 MedlinePlus topics, and reviewed source files in `data/knowledge_sources/` (5 CDC clinical pages: typhoid, scrub typhus, leptospirosis, Japanese encephalitis, lymphatic filariasis).
+  * `data/corpus_real`: 40,490 verbatim passages: 711 FDA labels (708 medicines), 1,014 MedlinePlus topics, and reviewed source files in `data/knowledge_sources/` (5 CDC clinical pages: typhoid, scrub typhus, leptospirosis, Japanese encephalitis, lymphatic filariasis; 5 Government of India guidelines, DEC-107).
   * Adding to it: other names in `scripts/corpus_drug_names.txt` (read at start-up, no rebuild); medicines via `scripts/build_real_corpus.py`; source pages via `scripts/add_knowledge_source.py` and `build_real_corpus.py --sources`. Procedure: `docs/CLINIC_KNOWLEDGE_GUIDE.md`.
   * Coverage against India's NLEM 2022 (a medicine counts only when every ingredient finds a label): 294 of 365 (primary care 152 of 197); was 273 (141).
 * **Multilingual Foundation Layer (16/16 Verified)**:

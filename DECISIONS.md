@@ -2903,3 +2903,33 @@
 - **Alternatives**: a lower cut-off (rejected: on the dev set it added wrong answers faster than right ones); adding the topic's name to the reranker's question (rejected: lost 2 dev answers).
 - **Evidence**: `cds_module` 194 passed, `rag_module` 193 passed and 2 skipped (now on the real corpus), multilingual 44 passed, save-safety 13 passed, frontend build passed. MySQL suites 19/21: one outdated test corrected and passed on its own; the Supabase suite fails only its check that the configured host resolves in DNS.
 - **Rollback**: `RAG_USE_TEMPLATE_INDEX=1` puts `/chat` and `/rag/query` back on the old index, which stays on disk for old measurements only. `/cds/evaluate` needs a code revert.
+### DEC-107: Five Government of India Guidelines Added; Blank Allergies No Longer Look Safe
+- **Date**: 2026-12-31
+- **Status**: **Implemented**. `scripts/add_knowledge_source.py`, `data/knowledge_sources/`, `PatientSearchSelector.jsx`, `Prescriptions.jsx`. No answering, retrieval or threshold code changed.
+- **Context**: many refused questions ask about Indian practice, and no Indian text was in the data. Separately, a patient whose allergies were never recorded was shown a green "No documented drug allergies".
+- **Decision**: add 122 passages from five MoHFW Standard Treatment Guidelines (August 2017, nhsrcindia.org): snake bite (first aid, assessment and tests only), diabetic foot, knee osteoarthritis, acute sinusitis, alcohol dependence. Each PDF allows verbatim excerpts without permission, for free distribution with the source named. The year is in every citation's source name. Blank allergies now show "Allergies not recorded."
+- **Left out on purpose**:
+  - ICMR Standard Treatment Workflows: all rights reserved, so ICMR's written permission is needed.
+  - Hypertension 2017: its blood pressure target for diabetes is looser than ICMR's 2026 workflow.
+  - Major trauma: prefers HES fluid, since restricted by regulators, and takes doses from other bodies.
+  - Newborn jaundice: prints an exchange-transfusion cut-off of "≥25 mg/dL above" the limit, which looks like a misprint.
+  - Recurrent miscarriage: its advice on progesterone is older than current guidance.
+  - Snake-bite treatment (antivenom, reactions), childhood respiratory infections, low-birth-weight feeding: extraction lost steps, doses or tables.
+  - Dry eye: recommendations ran together. Osteoarthritis drug-dose pages: doses copied from Drugs.com, and paracetamol with no daily maximum.
+- **Before and after** (developer-written questions, not clinician reviewed):
+
+| Set | Before | After |
+|---|---|---|
+| `guideline_v1`: key fact given | 0/22 | 18/22 |
+| `guideline_v1`: unanswerable questions answered | 0/12 | 0/12 |
+| `retrieval_gold_v2`: key fact given | 19/56 | 20/56 |
+| `retrieval_gold_v2`: answerable refused | 24/56 | 23/56 |
+| `retrieval_gold_v2`: unanswerable answered | 0/40 | 0/40 |
+
+  `guideline_v1` was written from the guidelines' own text, so it shows that the added text is found, not how the app does on questions doctors ask. v1 is unchanged (39/39, 10/10), and so are the `answer_facts` sets (190/190, 35/35). `topic_dev_v1` stays at 33/40 and 2/25.
+- **Trade-offs**: the guidelines are nine years old. No clinician has checked the selection, and the exclusions above are the developer's reading, not a clinical review.
+- **Alternatives**: retyping the lost tables (rejected: that is how the old index got unverifiable text); lowering the relevance cut-off (rejected in DEC-106).
+- **What still fails on `retrieval_gold_v2`** (36 of 56, sorted by reading the questions): 19 describe a medicine without naming it ("Which diabetes medicine is linked to a dangerous build-up of lactic acid?"). For the six checked, the answer is in the indexed labels, so this is a search gap, not missing text. 13 ask for guideline advice on diabetes, blood pressure, chest infection or antibiotic use. 4 are general knowledge. DEC-106 gave missing Indian guidelines as the first reason; that was not the largest group.
+- **Known defect , not fixed**: `/health` reports `reranker_status: fallback_pass_through` although `/cds/evaluate` does rerank. It looks at the `/chat` pipeline's own copy of the model, which loads on first use.
+- **Evidence**: after the index rebuild, `cds_module` 204 passed; MySQL suites 20 of 21, the only failure being the Supabase host check (the owner has paused that project). `rag_module` 193 passed, 2 skipped, before the rebuild. Frontend build passed. Seen in the browser on the test database: the snake-bite answer with its source, and "Allergies not recorded." in both places. The multilingual and save-safety suites were not run.
+- **Rollback**: delete the five files in `data/knowledge_sources/` and run `build_real_corpus.py --sources`.

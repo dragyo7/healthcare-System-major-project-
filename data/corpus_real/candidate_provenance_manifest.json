@@ -1,6 +1,6 @@
 {
  "corpus_version": "real-2026-12-21",
- "total_chunks": 40368,
+ "total_chunks": 40490,
  "missing_drugs": [
   "Acenocoumarol",
   "Acetylsalicylic Acid/Atorvastatin/Ramipril",
@@ -15521,6 +15521,66 @@
  },
  "sources": [
   {
+   "file": "alcohol_dependence.json",
+   "topic": "Alcohol Dependence",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Management%20of%20Alcohol%20Dependence.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "9ee4d630869f273431d4e123ed32a8e902a5ba83c6d1ea6d19a9b69d2ddbcac8"
+  },
+  {
+   "file": "diabetic_foot.json",
+   "topic": "Diabetic Foot",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/The%20Diabetic%20Foot_1.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "dd7e3f340e374b33885b1b27e758490ba6b70d5f9e729d020108e23c032f07d9"
+  },
+  {
+   "file": "diabetic_foot.json",
+   "topic": "Diabetic Foot",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/The%20Diabetic%20Foot_1.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "94b9df169cf2d9f75ca36384ebb1e1a44663f39ae6d902817be2ccce6b7b3a7a"
+  },
+  {
+   "file": "diabetic_foot.json",
+   "topic": "Diabetic Foot",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/The%20Diabetic%20Foot_1.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "2e9b8d4cb8313fd1d010e03f9b4b1fdffb9fcdd3ff9008df5e247a023439891e"
+  },
+  {
+   "file": "diabetic_foot.json",
+   "topic": "Diabetic Foot",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/The%20Diabetic%20Foot_1.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "dc81a2ae05e78ccb3ab9b85dfefde746956aca4b3c4e983c60b2038bd3748b69"
+  },
+  {
+   "file": "diabetic_foot.json",
+   "topic": "Diabetic Foot",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/The%20Diabetic%20Foot_1.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "bcaba98e819330e9994c474ad76266e182ed77bb84689e83d7bcdf798ed988f6"
+  },
+  {
    "file": "japanese_encephalitis.json",
    "topic": "Japanese Encephalitis",
    "publisher": "U.S. Centers for Disease Control and Prevention",
@@ -15561,6 +15621,46 @@
    "text_sha256": "8ca38a8f8e8163aacb78d40d5eb465bf3c56bcbe257521621aba826c3c9a3492"
   },
   {
+   "file": "osteoarthritis.json",
+   "topic": "Osteoarthritis",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Osteoarthritis%20Knee.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "3ff56fbad7981ebc3abbb66960fb2df6eea6871d1fc51430e8bc0ddf2971b8d3"
+  },
+  {
+   "file": "osteoarthritis.json",
+   "topic": "Osteoarthritis",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Osteoarthritis%20Knee.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "c3b2042b8ee8440cd99f8b684060f8ec7bd7faa97c01f5584061b1cbe94a3ca1"
+  },
+  {
+   "file": "osteoarthritis.json",
+   "topic": "Osteoarthritis",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Osteoarthritis%20Knee.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "ac409a05ecab975ae954a2a7f30ce2dd3bf85a332bf145757fe011bb93a606c3"
+  },
+  {
+   "file": "osteoarthritis.json",
+   "topic": "Osteoarthritis",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Osteoarthritis%20Knee.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "7cce9142539366e06eaf017a72f2aa356e9c2d4fd94b67ff8fd39a40954d8af4"
+  },
+  {
    "file": "scrub_typhus.json",
    "topic": "Scrub Typhus",
    "publisher": "U.S. Centers for Disease Control and Prevention",
@@ -15569,6 +15669,36 @@
    "page_updated": "May 15, 2024",
    "retrieved": "2026-12-21",
    "text_sha256": "ebc66e99c32f1946d8c3dff5905fc3ef50d4d2ad9d5a6c555e0e12331d6a892c"
+  },
+  {
+   "file": "sinusitis.json",
+   "topic": "Sinusitis",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Acute%20sinusitis.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "ddff89c9be7e9e0538f91aa8fc4b88cc12bd57cad60e5374e684af34ed29ff4d"
+  },
+  {
+   "file": "snake_bite.json",
+   "topic": "Snake Bite",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Management%20of%20Snake%20Bite.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "bb5cfe359c58c8900c3d467e56e45429f59de3d76e9e82d83e12894ca9c62ba2"
+  },
+  {
+   "file": "snake_bite.json",
+   "topic": "Snake Bite",
+   "publisher": "Ministry of Health & Family Welfare, Government of India (2017)",
+   "license": "Reproduction of excerpts allowed without permission if verbatim, for free distribution and with the source acknowledged (stated in the document)",
+   "url": "https://nhsrcindia.org/sites/default/files/2021-05/Management%20of%20Snake%20Bite.pdf",
+   "page_updated": null,
+   "retrieved": "2026-12-31",
+   "text_sha256": "04a93112872e03bfaad9fd7e4576bf1e169e0b787be08767391902ef5e7ec5ba"
   },
   {
    "file": "typhoid_fever.json",

@@ -436,6 +436,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2026-12-31 — DEC-107 (Government of India guidelines; allergy display)
+- `add_knowledge_source.py URL@file.pdf#8-20 --title` → `pdftotext -layout` → `pdf_blocks()` (paragraphs and list items; table pages dropped) → `pdf_sections()` (incomplete or damaged text dropped) → `data/knowledge_sources/<topic>.json` → `build_real_corpus.py --sources` → same search as every other passage. No answering code changed.
+- `/doctor/prescriptions` and the patient selector: blank `patient.allergies` → "Allergies not recorded."; the green tick shows only when "none" or "nil" was recorded.
+
 ### 2026-12-31 — DEC-106 (hybrid search on the real passages)
 - `/cds/evaluate` step 4.7 → `_answer_from_label()` → `LabelAnswerer.answer()`: medicine named → that label's sections (`label_quote`); unknown name → abstain; anything else → `LabelAnswerer.search()` → `HybridRetriever.search()` over `real_corpus.load()` → rare-name check → `CrossEncoderReranker` → up to 3 quotes scoring 0 or more (`hybrid_quote`), else abstain. When the index is built, `/cds/evaluate` no longer reaches the generator.
 - `/chat` and `/rag/query` → `real_corpus.keep_current()` → the same retrievers → `EvidencePolicyEngine` (now also needs one passage the reranker calls relevant) → generator and verifier as before.

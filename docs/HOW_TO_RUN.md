@@ -1,6 +1,6 @@
 # HOW TO RUN — Comprehensive System Runbook & Operator Guide
 
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
 
 > **Project**: Modular AI-Powered Clinical Decision Support (CDS) System
 > **Target Environment**: Windows 10/11 (PowerShell 5.1 / PowerShell 7+)
@@ -228,7 +228,7 @@ python -m uvicorn rag_module.api:app --host 127.0.0.1 --port 8000
     "version": "2.9.1",
     "service_ready": true,
     "index_ready": true,
-    "indexed_chunks_count": 40368,
+    "indexed_chunks_count": 40490,
     "embedding_model": "BAAI/bge-small-en",
     "dense_ready": true,
     "bm25_ready": true,
@@ -259,7 +259,7 @@ node server.js
       "express_gateway": "active",
       "cds_bridge": "active"
     },
-    "indexed_chunks_count": 40368,
+    "indexed_chunks_count": 40490,
     "version": "2.10"
   }
   ```

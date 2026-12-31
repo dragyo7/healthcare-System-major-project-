@@ -18,6 +18,7 @@ export default function DoctorPrescriptions() {
   const [selectedPatientId, setSelectedPatientId] = useState(1);
   const [selectedPatientName, setSelectedPatientName] = useState("Patient");
   const [patientAllergies, setPatientAllergies] = useState([]);
+  const [allergiesRecorded, setAllergiesRecorded] = useState(false);
   const [recordedMedications, setRecordedMedications] = useState(null);
   const [patientContextLoading, setPatientContextLoading] = useState(false);
   const patientContextRequest = useRef(0);
@@ -119,6 +120,7 @@ export default function DoctorPrescriptions() {
           .map((a) => a.trim())
           .filter((a) => a && a.toLowerCase() !== "none" && a.toLowerCase() !== "nil");
         setPatientAllergies(parsedAllergies);
+        setAllergiesRecorded(Boolean(allergyStr.trim()));
       }
 
       const medicines = (details.prescriptions || [])
@@ -590,6 +592,8 @@ export default function DoctorPrescriptions() {
                       </span>
                     ))}
                   </div>
+                ) : !allergiesRecorded ? (
+                  <span className="text-amber-700 dark:text-amber-400 font-medium text-[11px]">{t("Allergies not recorded.")}</span>
                 ) : (
                   <span className="text-emerald-600 dark:text-emerald-400 font-medium text-[11px] flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />

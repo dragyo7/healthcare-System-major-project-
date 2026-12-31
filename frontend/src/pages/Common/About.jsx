@@ -366,7 +366,12 @@ export default function About() {
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">CDC Clinical Pages</td>
                     <td className="py-2 px-3">U.S. Centers for Disease Control and Prevention (CDC)</td>
-                    <td className="py-2 px-3">46 passages added through the Knowledge module. No Indian guideline (ICMR, MoHFW) is included yet.</td>
+                    <td className="py-2 px-3">46 passages from 5 pages.</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">Standard Treatment Guidelines (August 2017)</td>
+                    <td className="py-2 px-3">Ministry of Health &amp; Family Welfare, Government of India</td>
+                    <td className="py-2 px-3">122 passages from 5 guidelines: snake bite (first aid and assessment only), diabetic foot, knee osteoarthritis, acute sinusitis and alcohol dependence. No ICMR text is included.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">Drug Interaction Rules</td>

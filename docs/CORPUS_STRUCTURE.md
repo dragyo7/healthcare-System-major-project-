@@ -1,9 +1,9 @@
 # Corpus Structure & Data Directory Layout (Phase 25 Reconciled)
 
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,368: DailyMed 36,745, MedlinePlus 3,577, CDC 46). The old index stays on disk only to reproduce earlier measurements.
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
 
 > **Correction (2026-12-30).** The 2,176 "DailyMed" chunks described here are template summaries, not label text, and their set IDs are not real labels
-> (`docs/DATA_PROVENANCE.md`). Real label text is in `data/corpus_real` (40,368 passages).
+> (`docs/DATA_PROVENANCE.md`). Real label text is in `data/corpus_real` (40,490 passages).
 
 ## 1. Overview
 This document specifies the physical and logical structure of the Clinical Decision Support (CDS) RAG knowledge base. The architecture enforces strict separation between the **Active Expanded Production Knowledge Base (2,204 Chunks)** and the **Frozen Golden Baseline (236 Chunks)**.

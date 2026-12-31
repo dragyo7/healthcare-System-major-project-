@@ -65,7 +65,7 @@ export default function Home() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 mt-4 max-w-2xl leading-relaxed">
-            Answers are quoted word for word from 40,368 passages of DailyMed labels, MedlinePlus and CDC pages, found with hybrid search: dense and BM25 retrieval, reciprocal rank fusion and reranking. When no passage is relevant, the assistant says so.
+            Answers are quoted word for word from 40,490 passages of DailyMed labels, MedlinePlus and CDC pages and Government of India guidelines, found with hybrid search: dense and BM25 retrieval, reciprocal rank fusion and reranking. When no passage is relevant, the assistant says so.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 mt-8 w-full">
