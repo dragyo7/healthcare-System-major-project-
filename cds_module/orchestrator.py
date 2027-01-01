@@ -2914,7 +2914,7 @@ class CDSOrchestrator:
             line = f"**{brand.title()}** = {' + '.join(known)}"
             if known and line not in res.answer:
                 lines.append(line)
-            if d["note"]:
+            if d.get("note"):
                 lines.append(get_localized_safety_alert("brand_not_certain", res.language, brand=brand.title(), note=d["note"]))
             missing = [i for i in known if not any(k.split()[0] in titles for k in keys(i))]
             if res.pipeline_mode == "label_quote" and res.citations and missing:

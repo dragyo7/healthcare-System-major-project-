@@ -437,6 +437,12 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-114 (chat never answers about a similar-sounding medicine)
+
+- **Brand names**: `normalizer.brands_named` now also finds the brands in our own short lists (Dolo, Crocin, Brufen, Combiflam), so `spell_out_brands` searches their ingredients. `indian_brands.mentioned` reads a three-letter brand (Mox) where a medicine name goes, or alone.
+- **Unknown short names**: `LabelAnswerer.find_entities` -> `SHORT_NAME` -> a 3 to 5 letter word in a medicine's place that our sources hardly use is refused by name. Before, only words of 6 letters or more were checked.
+- **Iron tablets**: an other name of Ferrous Sulfate in `scripts/corpus_drug_names.txt`.
+
 ### 2027-01-01 — DEC-113 (no dose from another product's label; all recorded medicines shown)
 
 - **Label answer for an Indian brand**: `_answer_from_label` -> `_without_another_products_dose` removes the dose sections when the label is not for the same medicines, counts tablets without mg, or is an injection nobody asked about -> `brand_dose_not_shown` message. A question that is not about dose gets Warnings and Contraindications for a medicine left with no quote.

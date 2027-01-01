@@ -3047,9 +3047,30 @@
   - A brand of an injection-only medicine (Monocef) gets no dose unless the question says "injection".
   - Asked by generic name ("Dose of aspirin?"), the painkiller label is still quoted with its tablet counts.
   - Passages from other sections can still mention how often to take a medicine.
-  - **Open, older than this change**: chat label answers fail for some common brands. "Side effects of Dolo 650?" quotes eszopiclone and "Mox" without a strength quotes moxifloxacin. Combiflam, Crocin, Calpol, Brufen, Ecosprin 75 and Galvus Met are told there is no source.
+  - **Open, older than this change (fixed in DEC-114)**: chat label answers fail for some common brands. "Side effects of Dolo 650?" quotes eszopiclone and "Mox" without a strength quotes moxifloxacin. Combiflam, Crocin, Calpol, Brufen, Ecosprin 75 and Galvus Met are told there is no source.
   - Prescription screening sends the latest 20 medicines; the chat sends all. A patient with more than 20 is not fully screened.
   - Hindi, Marathi and Gujarati wording was not reviewed by a native speaker.
 - **Alternatives**: a warning above the quoted dose (rejected: the wrong number is still on the screen); refusing every brand dose (rejected: "500 mg twice a day" from the same medicine is useful).
 - **Evidence**: tests failed first. `test_medicine_pair_safety.py` 121 passed; label answerer, label route and described medicine 52 passed; `drug_module` and `multilingual_module` 177 passed; the other `cds_module` files 62 passed. Without the brand list: `test_medicine_pair_safety.py` and `drug_module` 249 passed, 5 skipped. `tests/unit/test_recorded_medicines.mjs` passes and the frontend builds. Both checked in the browser, as doctor and patient. Not run: the MySQL suites (no backend change) and `rag_module`.
+- **Rollback**: revert the commit.
+
+---
+
+## DEC-114: Chat never answers about a similar-sounding medicine (2027-01-01)
+
+- **Context**: "Side effects of Dolo 650?" quoted eszopiclone, a sleeping pill, and "Mox" quoted moxifloxacin. Combiflam, Crocin, Calpol, Brufen and Ecosprin 75 were told there is no source.
+- **Cause**: two gaps together.
+  1. Brands in our own short lists were known to the safety check but not replaced by their ingredients before the label search.
+  2. An unknown word was refused only from 6 letters up. "Dolo" was ignored, and the search returned the closest passage about side effects.
+- **Decision**:
+  1. `brands_named` also uses our own lists, so these brands are answered from their ingredients, with the DEC-113 dose rule.
+  2. A 3 to 5 letter word standing where a medicine name goes ("side effects of zify", "What is zify?", "Is zify safe...", or the word alone) is refused by name when fewer than 10 passages use it and it is not ordinary English.
+  3. "Iron tablets" is an other name of ferrous sulfate. It quoted deferasirox, which removes iron.
+- **Limits**:
+  - Short names in other sentence shapes are not caught: "zify lene ke baad chakkar".
+  - "Dolo lene ke baad chakkar aa raha hai" is refused for "chakkar" (dizzy), which we do not know.
+  - "Is pan safe in pregnancy?" is refused, because "pan" is an ordinary word. "Pan 40" works.
+  - Galvus Met has no answer: we hold no vildagliptin label. It now says so by name.
+- **Alternatives**: never quoting a medicine label when no medicine is named (rejected: 3 of the 49 benchmark questions that name nothing are answered from labels, such as "What reverses the slowed breathing caused by an opioid?"); refusing every unknown short word (rejected: Hindi words and typing mistakes).
+- **Evidence**: tests failed first. On the final code `test_medicine_pair_safety.py` 148 passed (also 148 without the brand list), label answerer, label route, described medicine, `drug_module` and `multilingual_module` 229 passed, the other `cds_module` files 62 passed. None of 1,329 texts from our evaluation files and a few Hindi and Marathi questions is refused for a short word. Not run: the MySQL suites, the browser and `rag_module`.
 - **Rollback**: revert the commit.

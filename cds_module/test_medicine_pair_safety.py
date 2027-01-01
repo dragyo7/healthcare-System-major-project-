@@ -237,7 +237,7 @@ def few_brands(monkeypatch):
         "ecosprin gold": [["aspirin", "atorvastatin calcium", "clopidogrel bisulfate"]],
         "meftal spas": [["dicycloverine hydrochloride", "mefenamic acid"], ["dicycloverine hydrochloride"]],
         "telma h": [["hydrochlorothiazide", "telmisartan"]], "sinarest": [["oxymetazoline hydrochloride"]],
-        "moxikind cv": [["amoxicillin trihydrate", "clavulanic acid"]], "pacimol": [["paracetamol"]], "glycomet": [["metformin hydrochloride"]],
+        "moxikind cv": [["amoxicillin trihydrate", "clavulanic acid"]], "pacimol": [["paracetamol"]], "dolo": [["paracetamol"]], "mox": [["amoxicillin"]], "glycomet": [["metformin hydrochloride"]],
         "fourall": [["atorvastatin", "cetirizine", "omeprazole", "paracetamol"]]})
 
 
@@ -297,6 +297,42 @@ def test_a_kidney_question_gets_the_warnings_when_the_dose_is_left_out(few_brand
 def test_a_dose_stays_when_the_label_is_for_the_same_medicines_in_mg(few_brands, cds, question):
     r = ask(cds, question)
     assert "Dosage & Administration" in {c.section for c in r.citations} and "No dose is shown" not in r.answer
+
+
+@pytest.mark.parametrize("brand_list", ["few_brands", "no_brand_list"])
+@pytest.mark.parametrize("question,medicines", [
+    ("What are the side effects of Dolo 650?", ["acetaminophen"]),  # quoted eszopiclone, a sleeping pill (DEC-114)
+    ("What are the side effects of Combiflam?", ["acetaminophen", "ibuprofen"]),
+    ("crocin ke side effects kya hai", ["acetaminophen"]), ("What is Brufen used for?", ["ibuprofen"]),
+    ("What are the side effects of Ecosprin 75?", ["aspirin"])])
+def test_a_well_known_brand_is_answered_from_its_own_medicines(request, cds, brand_list, question, medicines):
+    request.getfixturevalue(brand_list)
+    r = ask(cds, question)
+    assert {c.title.split(" (")[0].lower() for c in r.citations} == set(medicines)
+
+
+@pytest.mark.parametrize("question", ["What are the side effects of Mox?", "side effects of mox", "mox ke side effects",
+                                      "What is mox?", "Is mox safe in pregnancy?", "Mox"])
+def test_a_three_letter_brand_is_read_where_a_medicine_name_goes(few_brands, cds, question):
+    """Quoted moxifloxacin, a different antibiotic."""
+    assert {c.title.split(" (")[0].lower() for c in ask(cds, question).citations} == {"amoxicillin"}
+
+
+def test_iron_tablets_are_not_the_medicine_that_removes_iron(no_brand_list, cds):
+    """Quoted deferasirox, for iron overload."""
+    assert {c.title.split(" (")[0].lower() for c in ask(cds, "Side effects of iron tablets?").citations} == {"ferrous sulfate"}
+
+
+def test_vildagliptin_has_no_label_and_is_named(few_brands, cds):
+    r = ask(cds, "What are the side effects of Galvus Met?")
+    assert r.abstained and "vildagliptin" in r.answer
+
+
+@pytest.mark.parametrize("question", ["What are the side effects of Xyzol?", "xyza side effects", "Dose of Zolfy 10?", "Can I take Xyza daily?",
+                                      "zify side effects", "What is zify?", "Is zify safe in pregnancy?", "side effects of mox", "Zify?"])
+def test_a_short_unknown_name_is_never_answered_from_another_label(no_brand_list, cds, question):
+    r = ask(cds, question)
+    assert r.abstained and not r.citations
 
 
 def test_three_medicines_show_the_rule_and_the_rest(cds):

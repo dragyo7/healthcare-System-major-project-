@@ -140,11 +140,22 @@ def _generic_first_words() -> frozenset:
     return frozenset(n.split()[0] for n in {*label_names().values(), *KNOWN_CANONICAL_INGREDIENTS} if n)
 
 
+@lru_cache(maxsize=1)
+def _own_brands() -> re.Pattern:
+    names = sorted((n for n in {*FALLBACK_SYNONYMS, *COMBINATION_DRUGS} if not n.endswith(" acid")), key=len, reverse=True)
+    return re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![\w-])", re.IGNORECASE)
+
+
 def brands_named(text: str) -> Dict[str, dict]:
-    """{Indian brand as written in a question: its identity}"""
-    found = {b: get_drug_identity(b) for b in indian_brands.mentioned(text) if indian_brands.words(b)[0] not in _generic_first_words()}
-    return {b: d for b, d in found.items() if d["provenance"].startswith("INDIAN_BRAND_LIST") and d["active_ingredients"] != [b.lower()]
-            or d["status"] == "UNRECOGNIZED"}
+    """{brand as written in a question: its identity}, from the Indian list and from our own short lists (Dolo, Combiflam)"""
+    names = indian_brands.mentioned(text)
+    rest = text
+    for n in names:
+        rest = _replace_name(n, " ", rest)
+    names += dict.fromkeys(m.group() for m in _own_brands().finditer(rest))
+    found = {b: get_drug_identity(b) for b in names if indian_brands.words(b)[0] not in _generic_first_words()}
+    return {b: d for b, d in found.items() if d["provenance"].startswith(("INDIAN_BRAND_LIST", "FALLBACK_SYNONYM", "VERIFIED_COMBINATION"))
+            and d["active_ingredients"] != [b.lower()] or d["status"] == "UNRECOGNIZED"}
 
 
 def _replace_name(name: str, new: str, text: str) -> str:

@@ -91,6 +91,9 @@ DRUG_LIKE = re.compile(
 # "1 to 2 tablets every 4 hours" with no mg means nothing for a tablet of another strength (DEC-113)
 TABLETS = re.compile(r"\b(\d+|one|two|three|four) (tablet|caplet|capsule|softgel|gelcap)s?\b", re.IGNORECASE)
 MG = re.compile(r"\d\s?(mg|mcg|g)\b", re.IGNORECASE)
+SHORT_NAME = re.compile(
+    r"\b(?:of|take|taking|what is|is(?= \w+ safe))\s+(?!the\b|this\b)([a-z]{3,5})\b"
+    r"|\b(?!the\b|this\b)([a-z]{3,5})\s+(?:\d+\s*(?:mg)?\s+)?(?:k[eia]\s+)?(?:side effects?|dos(?:e|age)|tablets?|uses)\b|^\W*([a-z]{3,5})\W*$")
 INJECTION = re.compile(r"\binj|infusion|intravenous|\biv\b", re.IGNORECASE)
 
 
@@ -160,6 +163,7 @@ class LabelAnswerer:
                         self.names.setdefault(part.strip(), ("drug", key[5:]))
         # Every word the sources use. A word found nowhere in them is something we know nothing about.
         self.vocabulary = Counter(w for c in chunks for w in set(re.findall(r"[a-z]{6,}", c["text"].lower())))
+        self.short_words = Counter(w for c in chunks for w in set(re.findall(r"(?<![a-z])[a-z]{3,5}(?![a-z])", c["text"].lower())))
         self.drug_words = [n for n, (kind, _) in self.names.items() if kind == "drug" and len(n) >= 6 and " " not in n]
         self.pattern = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, self.names), key=len, reverse=True)) + r")(?![\w-])")
 
@@ -176,6 +180,12 @@ class LabelAnswerer:
                 found.append(self.names[close[0]])
             elif DRUG_LIKE.search(word) or (word not in self.vocabulary and word not in self.common_words
                                             and not difflib.get_close_matches(word, self.vocabulary, n=1, cutoff=0.88)):
+                unknown.append(word)
+        # Short words are often Hindi or typing mistakes, so only where a medicine name goes: "side effects of dolo" (DEC-114)
+        for m in SHORT_NAME.finditer(q):
+            word = m.group(1) or m.group(2) or m.group(3)
+            # Labels spell names by sound, "mox i flox a sin", so a few uses do not make it a word
+            if self.short_words[word] < RARE and word not in self.common_words and word not in self.names:
                 unknown.append(word)
         found = list(dict.fromkeys(found))
         # "hydrocodone with paracetamol" is the combination, not also plain paracetamol

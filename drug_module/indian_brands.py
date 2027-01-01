@@ -76,6 +76,11 @@ def find(name: str) -> Optional[Tuple[str, List[str]]]:
     return partly
 
 
+# Around a medicine name: "side effects of mox", "mox 500", "mox ke side effects"
+BEFORE_NAME = re.compile(r"\b(of|take|taking|what is)\s+$", re.IGNORECASE)
+AFTER_NAME = re.compile(r"\s+(\d|side effect|dos(e|age)\b|tablet|capsule|k[eia]\b|safe\b)", re.IGNORECASE)
+
+
 def mentioned(text: str) -> List[str]:
     """Brands named in free text, as written. A brand that is also an ordinary word counts only when written like a name
     ("Pan D", "Pan 40") and not at the start of a sentence."""
@@ -94,7 +99,8 @@ def mentioned(text: str) -> List[str]:
                 continue
             if " ".join(seq) not in load() and (NOT_AN_INGREDIENT.fullmatch(seq[-1]) or " ".join(unread(seq)) not in load()):
                 continue
-            if len(seq[0]) == 3 or seq[0] in ordinary_words():  # three letters are often an abbreviation
+            in_place = len(spots) == 1 or BEFORE_NAME.search(text[:spots[i].start()]) or AFTER_NAME.match(text[spots[j].end():])
+            if seq[0] in ordinary_words() or len(seq[0]) == 3 and not in_place:  # three letters are often an abbreviation
                 written = text[spots[i].start():spots[min(j + 1, end) if j == i else j].end()]
                 if not re.fullmatch(r"[A-Z][a-z]+([\s-]*([A-Z]+|\d+))+", written) or re.search(r"(^|[.?!])\s*$", text[:spots[i].start()]):
                     continue
