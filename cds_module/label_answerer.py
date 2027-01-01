@@ -184,6 +184,9 @@ class LabelAnswerer:
         # Short words are often Hindi or typing mistakes, so only where a medicine name goes: "side effects of dolo" (DEC-114)
         for m in SHORT_NAME.finditer(q):
             word = m.group(1) or m.group(2) or m.group(3)
+            # Beside a named medicine it is mostly Hindi grammar ("sertraline ... ki jati hai"), except in "can I take zify"
+            if any(kind == "drug" for kind, _ in found) and not m.group().startswith("tak"):
+                continue
             # Labels spell names by sound, "mox i flox a sin", so a few uses do not make it a word
             if self.short_words[word] < RARE and word not in self.common_words and word not in self.names:
                 unknown.append(word)

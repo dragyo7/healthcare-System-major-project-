@@ -3065,6 +3065,7 @@
 - **Decision**:
   1. `brands_named` also uses our own lists, so these brands are answered from their ingredients, with the DEC-113 dose rule.
   2. A 3 to 5 letter word standing where a medicine name goes ("side effects of zify", "What is zify?", "Is zify safe...", or the word alone) is refused by name when fewer than 10 passages use it and it is not ordinary English.
+     When a known medicine is also named, only "take zify" counts: in rewritten Hindi and Marathi a leftover grammar word can stand in that place. The first version (`8e9637f`) refused "सर्ट्रालीन किसके लिए प्रयोग की जाती है?" for "jati"; the multilingual benchmark caught it (59/60).
   3. "Iron tablets" is an other name of ferrous sulfate. It quoted deferasirox, which removes iron.
 - **Limits**:
   - Short names in other sentence shapes are not caught: "zify lene ke baad chakkar".
@@ -3072,5 +3073,5 @@
   - "Is pan safe in pregnancy?" is refused, because "pan" is an ordinary word. "Pan 40" works.
   - Galvus Met has no answer: we hold no vildagliptin label. It now says so by name.
 - **Alternatives**: never quoting a medicine label when no medicine is named (rejected: 3 of the 49 benchmark questions that name nothing are answered from labels, such as "What reverses the slowed breathing caused by an opioid?"); refusing every unknown short word (rejected: Hindi words and typing mistakes).
-- **Evidence**: tests failed first. On the final code `test_medicine_pair_safety.py` 148 passed (also 148 without the brand list), label answerer, label route, described medicine, `drug_module` and `multilingual_module` 229 passed, the other `cds_module` files 62 passed. None of 1,329 texts from our evaluation files and a few Hindi and Marathi questions is refused for a short word. Not run: the MySQL suites, the browser and `rag_module`.
+- **Evidence**: tests failed first. On the final code `test_medicine_pair_safety.py` 151 passed (148 without the brand list, before the Hindi fix), label answerer, label route, described medicine, `drug_module` and `multilingual_module` 229 passed, the other `cds_module` files 62 passed. None of 1,329 texts from our evaluation files and a few Hindi and Marathi questions is refused for a short word. The four `answer_facts` sets pass 190/190 answerable and 35/35 refusals. Run on `8e9637f`, before the Hindi fix: MySQL suites 20 of 21 (only the paused Supabase host fails), `rag_module` 196 passed and 2 skipped, `retrieval_gold_v2` 28 of 56 key facts, 19 refused, 0 of 40 unanswerable answered. Not run: the browser.
 - **Rollback**: revert the commit.

@@ -318,6 +318,18 @@ def test_a_three_letter_brand_is_read_where_a_medicine_name_goes(few_brands, cds
     assert {c.title.split(" (")[0].lower() for c in ask(cds, question).citations} == {"amoxicillin"}
 
 
+@pytest.mark.parametrize("question,medicine", [
+    ("सर्ट्रालीन किसके लिए प्रयोग की जाती है?", "sertraline"), ("Levocetirizine चे दुष्परिणाम कोणते?", "levocetirizine")])
+def test_a_leftover_hindi_or_marathi_word_is_not_an_unknown_medicine(no_brand_list, cds, question, medicine):
+    """Refused for "jati" and "che", which only belong to the grammar."""
+    assert {c.title.split(" (")[0].lower() for c in ask(cds, question).citations} == {medicine}
+
+
+def test_an_unknown_short_name_beside_a_known_medicine_is_still_refused(no_brand_list, cds):
+    r = ask(cds, "Can I take zify with warfarin?")
+    assert not r.citations or "zify" in r.answer.lower()
+
+
 def test_iron_tablets_are_not_the_medicine_that_removes_iron(no_brand_list, cds):
     """Quoted deferasirox, for iron overload."""
     assert {c.title.split(" (")[0].lower() for c in ask(cds, "Side effects of iron tablets?").citations} == {"ferrous sulfate"}
