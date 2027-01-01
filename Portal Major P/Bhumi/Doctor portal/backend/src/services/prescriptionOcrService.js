@@ -128,7 +128,7 @@ const NOT_PRESCRIBED = /\ballerg|^(?:stop|avoid|discontinue|hold)\b/i;
 
 const readLine = (raw) => {
     // "1." and "Rx" in front; "T.D.S." -> "TDS"
-    const line = raw.replace(/^[^\w]+/, "").replace(/^(?:Rx\b[:.]?|R\/|\d{1,2}[.)]|[Il][.)](?=\s))\s*/, "")
+    const line = raw.replace(/^[^\w]+/, "").replace(/^(?:[Tt]ake\b|R[Xx]\b[:.]?|R\/|\d{1,2}[.)]|[Il][.)](?=\s))\s*/, "")
         .replace(/\b(?:[A-Za-z]\.){2,3}(?![A-Za-z])/g, (m) => m.replace(/\./g, ""));
     const form = line.match(FORM);
     const text = form ? line.slice(form[0].length) : line;
@@ -165,11 +165,12 @@ const readLine = (raw) => {
  * Extracts candidate prescription fields from raw text using regex rules.
  * A field that is not written stays empty for the doctor to fill in; it is never guessed.
  * @param {string} rawText
+ * @param {{typed?: boolean}} [options] typed: written by the doctor, so every line is meant as a medicine
  * @returns {Array<object>}
  */
-const extractCandidateFields = (rawText) => {
+const extractCandidateFields = (rawText, { typed = false } = {}) => {
     const medicines = [];
-    for (const raw of (rawText || "").split("\n").map((l) => l.trim()).filter(Boolean)) {
+    for (const raw of (rawText || "").split(typed ? /[\n;]|,\s/ : "\n").map((l) => l.trim()).filter(Boolean)) {
         if (NOT_PRESCRIBED.test(raw)) continue;
         const { form, schedule, ...read } = readLine(raw);
         if (!read.name) {
@@ -179,7 +180,7 @@ const extractCandidateFields = (rawText) => {
             continue;
         }
         const known = KNOWN_DRUGS.some((d) => new RegExp(`\\b${d}\\b`, "i").test(read.name));
-        if (/[a-z]{2}/i.test(read.name) && (form || schedule || known || (read.dosage && /^[A-Z]/.test(read.name)))) {
+        if (/[a-z]{2}/i.test(read.name) && (typed || form || schedule || known || (read.dosage && /^[A-Z]/.test(read.name)))) {
             medicines.push(read);
         }
     }

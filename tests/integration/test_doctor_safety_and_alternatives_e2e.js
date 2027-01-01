@@ -190,6 +190,11 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
       if (res.status !== expected) throw new Error(`Stop medicine (${what}): expected ${expected}, got ${res.status}`);
     }
     if (await warfarinAlert()) throw new Error("A stopped medicine must not be checked");
+    const screenAfterStop = await httpRequest({ path: "/api/doctor/prescriptions/screen", method: "POST", headers: { Authorization: `Bearer ${docToken}` } },
+      { patient_id: synthPatientId, candidate_medications: ["Ibuprofen"] });
+    if (!(screenAfterStop.data.stopped_medicines || []).some(m => m.medicine_name === "Warfarin" && m.stopped_on)) {
+      throw new Error("The screen must name Warfarin as stopped and not checked");
+    }
     const afterStop = await httpRequest({ path: `/api/doctor/patients/${synthPatientId}`, method: "GET", headers: { Authorization: `Bearer ${docToken}` } });
     const stoppedRow = (afterStop.data.prescriptions || []).flatMap(p => p.medicines).find(m => m.medicine_name === "Warfarin");
     if (!stoppedRow?.stopped_on) throw new Error("The record must keep Warfarin with the date it was stopped");

@@ -49,7 +49,19 @@ for (const [text, ...expected] of CASES) {
     console.log(`[FAIL] ${JSON.stringify(text)}\n   expected ${JSON.stringify(expected)}\n   got      ${JSON.stringify(read(text))}`);
   }
 }
+// Typed by the doctor: every line is meant as a medicine, in any case, several on one line
+const TYPED = [
+  ["Methotrexate 7.5 mg once weekly", [["Methotrexate", "7.5 mg", "ONCE WEEKLY", "", "", ""]]],
+  ["Rx: Metformin 500mg twice daily with meals for 30 days, Lisinopril 10mg once daily in the morning for 30 days",
+    [["Metformin", "500mg", "TWICE DAILY", "30 days", "", "with meals"], ["Lisinopril", "10mg", "ONCE DAILY", "30 days", "", ""]]],
+  ["take dolo 650 1-0-1; digoxin 0.25 mg od", [["dolo 650", "", "1-0-1", "", "", ""], ["digoxin", "0.25 mg", "OD", "", "", ""]]],
+  ["warfarin", [["warfarin", "", "", "", "", ""]]]
+];
+for (const [text, expected] of TYPED) {
+  const got = extractCandidateFields(text, { typed: true }).map((c) => FIELDS.map((f) => c[f]));
+  if (JSON.stringify(got) !== JSON.stringify(expected)) { failed++; console.log(`[FAIL] typed ${JSON.stringify(text)}\n   got ${JSON.stringify(got)}`); }
+}
 const unsure = extractCandidateFields("Tab. Crocin 650 1-0-1 x 5 days")[0];
 if (!unsure?.is_ambiguous) { failed++; console.log("[FAIL] a line without a written dose must be marked for checking"); }
-console.log(`${CASES.length + 1 - failed} of ${CASES.length + 1} passed`);
+console.log(`${CASES.length + TYPED.length + 1 - failed} of ${CASES.length + TYPED.length + 1} passed`);
 process.exit(failed ? 1 : 0);

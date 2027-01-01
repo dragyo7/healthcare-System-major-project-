@@ -317,7 +317,7 @@ sequenceDiagram
 
 ## 5. Concise API Route Matrix
 
-The system exposes 36 verified endpoints across Express and FastAPI:
+The system exposes 38 verified endpoints across Express and FastAPI:
 
 | Method | Endpoint Path | Owning Service | Auth / Token | Role Scope | Ownership & Safety Policy | Verification Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -345,6 +345,8 @@ The system exposes 36 verified endpoints across Express and FastAPI:
 | `POST` | `/api/doctor/discharge` | Express (5000) | JWT | `doctor` | Authorize post-discharge instructions & care plan | Verified Pass |
 | `GET` | `/api/doctor/patients/:id/discharge` | Express (5000) | JWT | `doctor` | View patient discharge plan | Verified Pass |
 | `POST` | `/api/doctor/prescriptions/upload-ocr` | Express (5000) | JWT | `doctor` | Multer magic-byte validation, Tesseract OCR | Verified Pass |
+| `POST` | `/api/doctor/prescriptions/read-text` | Express (5000) | JWT | `doctor` | Typed text to medicine rows; nothing is saved | Verified Pass |
+| `PUT` | `/api/doctor/patients/:patientId/medicine-stopped` | Express (5000) | JWT | `doctor` | Mark a medicine as stopped, or undo it | Verified Pass |
 | `GET` | `/api/doctor/prescriptions/ocr-jobs/:id` | Express (5000) | JWT | `doctor` | Review extracted entities (`needs_review: true`)| Verified Pass |
 | `POST` | `/api/doctor/prescriptions/confirm-ocr`| Express (5000) | JWT | `doctor` | Mandatory human clinician sign-off & save | Verified Pass |
 | `GET` | `/api/patient/profile` | Express (5000) | JWT | `patient` | Self profile data | Verified Pass |

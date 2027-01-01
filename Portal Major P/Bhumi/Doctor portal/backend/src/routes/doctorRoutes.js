@@ -22,6 +22,7 @@ const {
     screenPrescriptionSafety,
     updatePatientClinicalStatus,
     setMedicineStopped,
+    readPrescriptionText,
     createOrUpdateDischarge,
     getDoctorPatientDischarge,
     uploadAndProcessPrescriptionOcr,
@@ -151,6 +152,12 @@ router.post(
     "/prescriptions/screen",
     authenticateDoctor,
     screenPrescriptionSafety
+);
+
+router.post(
+    "/prescriptions/read-text",
+    authenticateDoctor,
+    readPrescriptionText
 );
 
 // Post-Discharge Clinical Care

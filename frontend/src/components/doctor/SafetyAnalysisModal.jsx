@@ -69,6 +69,7 @@ export default function SafetyAnalysisModal({
     candidate_medications = [],
     existing_active_medications = [],
     earlier_medicines = [],
+    stopped_medicines = [],
     clinical_disclaimer = ""
   } = safetyData;
 
@@ -587,6 +588,14 @@ export default function SafetyAnalysisModal({
           {!isCritical && !isWarning && !isNoMatchingRule && (
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
               {t("No allergy conflict was found and there was no other medicine to compare. This is not a confirmation that the prescription is safe.")}
+            </div>
+          )}
+
+          {stopped_medicines.length > 0 && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <p className="font-bold text-sm mb-1">{t("Recorded as stopped, so not checked:")}</p>
+              <p>{stopped_medicines.map((m) => `${m.medicine_name} (${formatDate(m.stopped_on)})`).join(", ")}</p>
+              <p className="mt-1">{t("Some medicines keep acting for days or weeks after the last dose. Check yourself if one was stopped recently.")}</p>
             </div>
           )}
 

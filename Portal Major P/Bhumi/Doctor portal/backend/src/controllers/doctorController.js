@@ -2029,6 +2029,7 @@ const screenPrescriptionSafety = async (req, res) => {
         let patientFacts = {};
         let allMedicationsToScreen = [...candidate_medications];
         let earlier = [];
+        let stopped = [];
 
         if (patient_id) {
             const doctor = await getDoctorByUserId(userId);
@@ -2060,6 +2061,15 @@ const screenPrescriptionSafety = async (req, res) => {
 
             // Fetch active prescriptions to screen candidates against existing medications
             earlier = await earlierMedicines(db, patient_id);
+            const current = new Set([...earlier.map(m => m.medicine_name), ...candidate_medications].map(n => String(n).trim().toLowerCase()));
+            const [stoppedRows] = await db.execute(
+                `SELECT pm.medicine_name, MAX(pm.stopped_on) AS stopped_on
+                 FROM prescription_medicines pm JOIN prescriptions pr ON pr.prescription_id = pm.prescription_id
+                 WHERE pr.patient_id = ? AND pm.stopped_on IS NOT NULL
+                 GROUP BY pm.medicine_name ORDER BY stopped_on DESC`,
+                [patient_id]
+            );
+            stopped = stoppedRows.filter(m => !current.has(m.medicine_name.trim().toLowerCase()));
             for (const rx of earlier) {
                 if (rx.medicine_name && !allMedicationsToScreen.includes(rx.medicine_name)) {
                     allMedicationsToScreen.push(rx.medicine_name);
@@ -2134,6 +2144,7 @@ const screenPrescriptionSafety = async (req, res) => {
             candidate_medications: candidate_medications,
             existing_active_medications: activeMedsList,
             earlier_medicines: earlier,
+            stopped_medicines: stopped,
             clinical_disclaimer: screenResponse.clinical_disclaimer || "Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe.",
             safety_findings: safetyFindings
         });
@@ -2144,6 +2155,15 @@ const screenPrescriptionSafety = async (req, res) => {
             message: error.message || "Failed to screen prescription safety"
         });
     }
+};
+
+/** POST /api/doctor/prescriptions/read-text  { text }: medicines typed as free text, read like a scan. Nothing is saved. */
+const readPrescriptionText = (req, res) => {
+    const { text } = req.body || {};
+    if (typeof text !== "string" || !text.trim() || text.length > 5000) {
+        return res.status(400).json({ message: "text is required (at most 5000 characters)" });
+    }
+    return res.status(200).json({ medicines: extractCandidateFields(text, { typed: true }) });
 };
 
 /**
@@ -2608,6 +2628,7 @@ const getDoctorConsultationToken = async (req, res) => {
 };
 
 module.exports = {
+    readPrescriptionText,
     setMedicineStopped,
     getDoctorProfile,
     getDoctorDashboard,

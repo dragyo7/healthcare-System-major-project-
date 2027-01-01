@@ -143,6 +143,14 @@ export const doctorApi = {
     });
   },
 
+  readPrescriptionText: async (text) => {
+    const data = await resilientFetch("/doctor/prescriptions/read-text", {
+      method: "POST",
+      body: JSON.stringify({ text }),
+    });
+    return data.medicines || [];
+  },
+
   uploadPrescriptionOcr: async (formData) => {
     const token = localStorage.getItem("cdss_token") || localStorage.getItem("token");
     const targetUrl = `${getApiBase()}/doctor/prescriptions/upload-ocr`;

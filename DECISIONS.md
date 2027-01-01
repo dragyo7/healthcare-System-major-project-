@@ -3116,3 +3116,24 @@
 - **Alternatives**: dropping medicines past their duration (rejected in DEC-115); guessing 650 mg from "Crocin 650" (rejected: the number is not always the dose); enlarging without smoothing (rejected: clean images 144 of 144 fields, but every medicine on the noisy ones was missed).
 - **Evidence**: tests failed first. `scratch/measure_indian_prescription_ocr.js`, correct fields: on the images used for tuning 141 of 144 (clean) and 133 of 144 (simulated phone photo, 2 of 36 medicines missed); on new medicines and fonts 96 of 96 and 94 of 96. No wrong dose, frequency or duration in any of them; the wrong fields are names. `test_prescription_line_reading.js` 28 of 28. The old set is 108 of 108 after its expected values were corrected: they had asked for "Oral" and "As directed" where neither is written. MySQL suites 20 of 21 (only the paused Supabase host fails); `rag_module` 198 passed, 2 skipped; `cds_module` 265 passed; `drug_module` and `multilingual_module` passed. The suites ran before the smoothing step was loaded; the four that touch scanning were repeated on the final code and passed. Stop, undo, the scan and the patient's list were checked in the browser on the test database.
 - **Rollback**: revert the commit; `migrations/017_rollback.sql` refuses while any stop is recorded.
+
+---
+
+## DEC-117: Safety check and written reason for scanned prescriptions, one text reader (2027-01-01)
+
+- **Context**:
+  1. The scan screen saved without showing the safety result. If the server asked for a written reason, there was no box for it and the prescription could not be saved there.
+  2. The text drafter had its own reader. It read "Methotrexate 7.5 mg once weekly" as "5 mg" with no frequency.
+  3. Since DEC-116 a stopped medicine left the check without a word, although some act for weeks after the last dose.
+  4. The recorded medicines on the page were not refreshed after saving.
+- **Decision**:
+  1. Scanned medicines go through the same safety window as the direct form, with the same reason box. They are saved only after the doctor proceeds. A scan is discarded when another patient is selected.
+  2. The drafter uses the scanner's line reader on the server (`POST /api/doctor/prescriptions/read-text`, nothing is saved).
+  3. The safety window names every medicine recorded as stopped, with its date, and says it was not checked.
+  4. Both save paths reload the patient's recorded medicines.
+- **Trade-offs**: one more window before a scanned prescription is saved. The stopped list has no cut-off, because how long a medicine acts differs by medicine and we have no reviewed table for it.
+- **Limits**: stopped medicines are named, not checked. The new texts are in English only.
+- **Alternatives**: a reason box on the scan form alone (rejected: the doctor would give a reason without seeing the finding); still checking medicines stopped in the last N days (rejected: no reviewed value for N).
+- **Search, not changed**: 28 of 56 on `retrieval_gold_v2` stays. Tried offline on recorded answers: quote a medicine only if its label uses a word of the kind asked for. On `describe_dev_v1` it removed 1 wrong and 2 right medicines, on `describe_test_v1` 3 wrong and 2 right. Not added. 18 of the 28 misses ask for guideline advice, 10 describe a medicine without naming it.
+- **Evidence**: `test_prescription_line_reading.js` 32 of 32 (4 new typed cases); scan accuracy unchanged from DEC-116. In the browser on the test database: a scan changed to sildenafil for a patient on nitroglycerin was refused without a reason and saved with one; the methotrexate line gave 7.5 mg, once weekly; a stopped tadalafil was named. MySQL suites: 20 of 21, only the paused Supabase host fails. `test_doctor_portal_e2e.js` first failed because its own connection lacked the setting in `src/config/db.js`, so it passed only while MySQL had the login cached; fixed in the test. No Python code changed, so the Python suites were not rerun.
+- **Rollback**: revert the commit; no database change.

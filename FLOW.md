@@ -437,6 +437,13 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-117 (safety check and reason for scanned prescriptions, one text reader)
+
+- **Scan**: "Check Safety & Sign" -> `runScreen(list, "ocr")` -> `/prescriptions/screen` -> `SafetyAnalysisModal` (reason if required) -> `saveOcrPrescription` -> `/prescriptions/confirm-ocr`. The direct form uses the same `runScreen`.
+- **Typed text**: `handleParseAssistantDraft` -> `POST /api/doctor/prescriptions/read-text` -> `extractCandidateFields(text, { typed: true })`, the same reader as scans.
+- **Stopped medicines**: `screenPrescriptionSafety` returns `stopped_medicines`; the safety window names them as not checked.
+- **After saving**: both paths call `loadPatientContext`, so the recorded medicines are current.
+
 ### 2027-01-01 — DEC-116 (no invented values, stopped medicines, Indian prescription scans, visible ranking failure)
 
 - **Stop a medicine**: `Prescriptions.jsx` "Stop" / "Undo" -> `PUT /api/doctor/patients/:id/medicine-stopped` -> `setMedicineStopped` -> `prescription_medicines.stopped_on` (migration 017). `earlierMedicines`, both chat contexts and the patient's active list leave stopped rows out; prescriptions stay as written.
