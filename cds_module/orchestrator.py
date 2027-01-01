@@ -4054,7 +4054,12 @@ class CDSOrchestrator:
         elif found["reason"] == "not_covered":
             answer = get_localized_safety_alert("label_not_covered", lang)
         else:
-            answer = render_label_answer(found["quotes"], lang, request.mode)
+            quotes = self._without_another_products_dose(request.clinical_query, question, found["quotes"])
+            answer = render_label_answer(quotes, lang, request.mode) if quotes else ""
+            if quotes != found["quotes"]:
+                note = get_localized_safety_alert("brand_dose_not_shown", lang)
+                answer = f"{note}\n\n{answer}".strip()
+                found = {**found, "quotes": quotes, "abstained": not quotes, "answer": note}
         citations = [
             CDSCitation(
                 source_index=i, title=c["title"], source_name=c.get("source_name", ""), publisher=c.get("publisher", ""),
@@ -4086,6 +4091,31 @@ class CDSOrchestrator:
             canonical_query=canon_info["canonical_query"] if canon_info.get("was_canonicalized") else None,
             corpus_target="label_corpus",
         )
+
+    def _without_another_products_dose(self, asked: str, question: str, quotes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Quotes for an Indian brand, without the dose when the label is for another product: only one of the
+        brand's medicines, tablets counted without their strength, or an injection nobody asked about (DEC-113)."""
+        from cds_module.label_answerer import DOSE, DOSE_SECTIONS, INJECTION, MG, TABLETS
+        from drug_module.label_evidence import keys
+        mixes = [d["active_ingredients"] for d in brands_named(asked).values() if d["status"] != "UNRECOGNIZED"]
+        if not mixes:
+            return quotes
+        asks_dose = DOSE_SECTIONS in self.label_answerer.sections_for(question, "label")
+
+        def same_product(c):
+            title, text = c["title"].lower(), c["raw_passage"]
+            return (any(all(any(k.split()[0] in title for k in keys(i)) for i in mix) for mix in mixes)
+                    and not (TABLETS.search(text) and not MG.search(text))
+                    and (INJECTION.search(asked) or not INJECTION.search(c.get("formulation") or "")))
+
+        other = {c["section"] for c in quotes if c["section"] in (DOSE_SECTIONS if asks_dose else [DOSE]) and not same_product(c)}
+        kept = [c for c in quotes if c["section"] not in other]  # the whole section: half a dose is misleading too
+        if other and not asks_dose:  # "safe in kidney disease?": a medicine left with nothing still has its warnings
+            answerer, ids = self.label_answerer, {c["chunk_id"] for c in kept}
+            for kind, name in answerer.find_entities(question)[0][:3]:
+                if not any(answerer.chunks[i]["chunk_id"] in ids for i in answerer.by_name[f"{kind}:{name}"]):
+                    kept += answerer.best_passages(question, f"{kind}:{name}", ["Warnings & Precautions", "Contraindications"])
+        return kept
 
     def _answer_medicine_pair_question(
         self,

@@ -29,6 +29,8 @@ DRUG_LIST = Path(_DATA) / "corpus_drug_names.txt" if _DATA else Path(__file__).r
 FOOD = r"\b(alcohol|drink(ing)?|food|meals?|milk|breakfast|grapefruit|empty stomach|juice)\b"
 FOOD_SECTIONS = ["Dosage & Administration", "Drug Interactions", "Patient Counseling Information", "Patient Information",
                  "Warnings & Precautions"]
+DOSE = "Dosage & Administration"
+DOSE_SECTIONS = [DOSE, "Patient Counseling Information"]
 MISSED_DOSE = r"\bmiss(ed|ing|es)?\b.*\bdose|forg[eo]t"
 # First match wins for each rule; a question can match several rules.
 INTENTS: list[tuple[str, list[str]]] = [
@@ -43,7 +45,7 @@ INTENTS: list[tuple[str, list[str]]] = [
     (r"side effect|adverse|reaction", ["Adverse Reactions", "Patient Information", "Warnings & Precautions"]),
     (r"renal|kidney|hepatic impair|creatinine|egfr|dialysis", ["Dosage & Administration", "Use in Specific Populations", "Contraindications"]),
     (r"\bdos(e|es|age|ing)\b|how (often|much|many|frequently)|once daily|twice daily|when (should|to)\b|be taken|administer|administration timing|monitor",
-     ["Dosage & Administration", "Patient Counseling Information"]),
+     DOSE_SECTIONS),
     (r"how does .*work|mechanism|pharmacolog", ["Clinical Pharmacology"]),
     (r"stor(e|age|ed)\b|refrigerat", ["Storage & Handling", "How Supplied & Storage", "Patient Counseling Information"]),
     (r"used (for|to)|\buses?\b|indicat|prescrib|\btreats?\b|approved|^what (is|are) [\w/ -]+\??$", ["Indications & Usage"]),
@@ -84,6 +86,12 @@ ORDINARY_WORDS = {"all", "art", "ad", "ed", "oi", "pad", "sad", "cam", "dip", "p
 DRUG_LIKE = re.compile(
     r"[a-z]{2}(azole|mycin|cillin|statin|pril|sartan|olol|dipine|floxacin|prazole|gliflozin|gliptin|glutide|"
     r"tinib|ciclib|aban|oxetine|azepam|cycline|profen|parin|triptan|setron|zodone|vudine|navir|tegravir)$")
+
+
+# "1 to 2 tablets every 4 hours" with no mg means nothing for a tablet of another strength (DEC-113)
+TABLETS = re.compile(r"\b(\d+|one|two|three|four) (tablet|caplet|capsule|softgel|gelcap)s?\b", re.IGNORECASE)
+MG = re.compile(r"\d\s?(mg|mcg|g)\b", re.IGNORECASE)
+INJECTION = re.compile(r"\binj|infusion|intravenous|\biv\b", re.IGNORECASE)
 
 
 def british_to_us(text: str) -> str:

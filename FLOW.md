@@ -437,6 +437,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-113 (no dose from another product's label; all recorded medicines shown)
+
+- **Label answer for an Indian brand**: `_answer_from_label` -> `_without_another_products_dose` removes the dose sections when the label is not for the same medicines, counts tablets without mg, or is an injection nobody asked about -> `brand_dose_not_shown` message. A question that is not about dose gets Warnings and Contraindications for a medicine left with no quote.
+- **Doctor chat panel**: `CDS.jsx` -> `formatters.recordedMedicines(prescriptions)`: every medicine once, latest dose first, the same list as `cdsBridgeService.sanitizePatientContext`.
+
 ### 2027-01-01 — DEC-112 (Indian brands in chat; brands listed only for nose or skin)
 
 - **Question with a brand**: `orchestrator._evaluate` -> `normalizer.brands_named` (-> `indian_brands.mentioned`, skips `ordinary_words`) keeps "Ecosprin Gold" whole -> `find_medicines` -> interaction rules, allergies, `_answer_medicine_pair_question`.

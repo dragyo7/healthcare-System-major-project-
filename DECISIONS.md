@@ -3023,7 +3023,7 @@
 - **Decision, form**: the build script stores the 3,370 brands listed only for the nose, skin, eye, ear or mouth. Such a name gets a note to check the pack, unless the form is written too ("Volini gel"). In a prescription this makes it `PARTIAL`.
 - **Ordinary words are not brands**: many brands are everyday words ("can" is ketoconazole, "taap", fever in Marathi, is paracetamol). Words of English, of our own sources and a short list of romanised Hindi, Marathi and Gujarati words are skipped. So are three-letter names. They count only when written like a name inside a sentence: "Pan 40", "Pan D".
 - **Never answered from a similar medicine**: with no label for an ingredient, the whole question is refused and the ingredient is named. Before this, oxymetazoline was answered from xylometazoline's label.
-- **Result**: 48 of the same 50 brands are read as in a prescription. "Mox" needs its strength ("Mox 500"), and Levitra is sold in India with a different medicine and is reported as not certain. These 50 were used while building, so this is not an independent score. In 1,329 texts from `evaluation/datasets` no question names a brand by mistake.
+- **Result**: 48 of the same 50 brands are read as in a prescription. (Correction, DEC-113: this counts how the name is read for interactions and allergies. It does not mean the label answer is right.) "Mox" needs its strength ("Mox 500"), and Levitra is sold in India with a different medicine and is reported as not certain. These 50 were used while building, so this is not an independent score. In 1,329 texts from `evaluation/datasets` no question names a brand by mistake.
 - **Limits**:
   - "pan 40" in small letters, "Pan 40" as the first words, and "mox" without a strength are not read.
   - "Crocin Cold" in chat is read as Crocin: the word after a brand is not questioned in a sentence. The "=" line shows it.
@@ -3034,3 +3034,22 @@
 - **Alternatives**: reading every list name in a question (rejected: "Which tablet can cause gout?" became ketoconazole); answering the ingredients we know and leaving out the rest (rejected: looks complete when it is not).
 - **Evidence**: tests failed first. With the list: `drug_module` and `test_medicine_pair_safety.py` 244 passed; the other `cds_module` files 114 passed; `multilingual_module` 44 passed. Without it, as in CI: `drug_module` and `test_medicine_pair_safety.py` 239 passed, 5 skipped. Not run: the MySQL suites, `rag_module` and a browser check of chat.
 - **Rollback**: delete `data/indian_brands.json.gz`; questions are then read as before DEC-111.
+
+---
+
+## DEC-113: No dose from another product's label, and every recorded medicine shown (2027-01-01)
+
+- **Context**: found in the browser check of DEC-112. A patient asking "Dose of Ecosprin Gold?" was shown the US aspirin painkiller label: "1 to 2 tablets every 4 hours ... not to exceed 12 tablets". And the doctor's chat panel listed the medicines of the last three prescriptions as "Active Medications", so a warfarin and aspirin prescribed earlier were missing, while the safety alert used them.
+- **Decision, dose**: for an Indian brand, the dose is quoted only from a label for the same medicines. It is left out when the label covers only part of the mix, counts tablets with no mg (an Indian tablet can have another strength), or is an injection and the question does not say so. The answer says no dose is shown and to follow the prescription or ask. The rule looks at what would be quoted, not only at the word "dose": "with food?" and "when should I take it?" quoted the same text.
+- **Decision, other questions**: "Is Telma H safe in kidney disease?" took its answer from the dose section. A medicine left with no quote now gets its Warnings and Contraindications.
+- **Decision, panel**: it lists every prescribed medicine once, by the same rule as the safety check. A unit test compares the two lists. The title is now "Medicines in all prescriptions": prescriptions have no stop date, so "active" was not known.
+- **Limits**:
+  - A brand of an injection-only medicine (Monocef) gets no dose unless the question says "injection".
+  - Asked by generic name ("Dose of aspirin?"), the painkiller label is still quoted with its tablet counts.
+  - Passages from other sections can still mention how often to take a medicine.
+  - **Open, older than this change**: chat label answers fail for some common brands. "Side effects of Dolo 650?" quotes eszopiclone and "Mox" without a strength quotes moxifloxacin. Combiflam, Crocin, Calpol, Brufen, Ecosprin 75 and Galvus Met are told there is no source.
+  - Prescription screening sends the latest 20 medicines; the chat sends all. A patient with more than 20 is not fully screened.
+  - Hindi, Marathi and Gujarati wording was not reviewed by a native speaker.
+- **Alternatives**: a warning above the quoted dose (rejected: the wrong number is still on the screen); refusing every brand dose (rejected: "500 mg twice a day" from the same medicine is useful).
+- **Evidence**: tests failed first. `test_medicine_pair_safety.py` 121 passed; label answerer, label route and described medicine 52 passed; `drug_module` and `multilingual_module` 177 passed; the other `cds_module` files 62 passed. Without the brand list: `test_medicine_pair_safety.py` and `drug_module` 249 passed, 5 skipped. `tests/unit/test_recorded_medicines.mjs` passes and the frontend builds. Both checked in the browser, as doctor and patient. Not run: the MySQL suites (no backend change) and `rag_module`.
+- **Rollback**: revert the commit.

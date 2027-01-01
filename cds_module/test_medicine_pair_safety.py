@@ -237,6 +237,7 @@ def few_brands(monkeypatch):
         "ecosprin gold": [["aspirin", "atorvastatin calcium", "clopidogrel bisulfate"]],
         "meftal spas": [["dicycloverine hydrochloride", "mefenamic acid"], ["dicycloverine hydrochloride"]],
         "telma h": [["hydrochlorothiazide", "telmisartan"]], "sinarest": [["oxymetazoline hydrochloride"]],
+        "moxikind cv": [["amoxicillin trihydrate", "clavulanic acid"]], "pacimol": [["paracetamol"]], "glycomet": [["metformin hydrochloride"]],
         "fourall": [["atorvastatin", "cetirizine", "omeprazole", "paracetamol"]]})
 
 
@@ -266,6 +267,36 @@ def test_one_brand_is_not_a_pair_with_itself(few_brands, cds):
 def test_a_brand_is_never_answered_from_a_similar_medicine(few_brands, cds):
     r = ask(cds, "Sinarest side effects")  # was answered from xylometazoline's label
     assert r.abstained and not r.citations and "oxymetazoline" in r.answer
+
+
+@pytest.mark.parametrize("question", ["Dose of Ecosprin Gold?", "How many Ecosprin Gold tablets a day?", "When should I take Ecosprin Gold?",
+                                      "Ecosprin Gold की खुराक क्या है?", "Dose of Pacimol 650?"])
+def test_a_brand_never_gets_the_dose_of_another_product(few_brands, cds, question):
+    """A patient was shown the aspirin painkiller's "1 to 2 tablets every 4 hours" as the dose of Ecosprin Gold (DEC-113)."""
+    r = ask(cds, question)
+    assert not [c for c in r.citations if c.section == "Dosage & Administration"] and "tablets every" not in r.answer
+    assert "**" in r.answer and ("No dose is shown" in r.answer or "खुराक नहीं दिखाई" in r.answer)
+
+
+@pytest.mark.parametrize("question,kept", [("Can I take Ecosprin Gold with food?", "Patient Information"),
+                                           ("What is Ecosprin Gold used for and what is the dose?", "Indications & Usage")])
+def test_the_rest_of_the_answer_stays_when_the_dose_is_left_out(few_brands, cds, question, kept):
+    r = ask(cds, question)
+    sections = {c.section for c in r.citations}
+    assert kept in sections and "Dosage & Administration" not in sections and "No dose is shown" in r.answer and not r.abstained
+    assert not [c for c in r.citations if "Clopidogrel" in c.title and c.section == "Warnings & Precautions"]  # it still had its own answer
+
+
+def test_a_kidney_question_gets_the_warnings_when_the_dose_is_left_out(few_brands, cds):
+    r = ask(cds, "Is Telma H safe in kidney disease?")
+    text = " ".join(c.title + c.text for c in r.citations).lower()
+    assert "severe renal disease" in text and "impaired renal function" in text and "dosage & administration" not in text
+
+
+@pytest.mark.parametrize("question", ["Dose of Moxikind CV 625?", "Dose of Glycomet 500?"])
+def test_a_dose_stays_when_the_label_is_for_the_same_medicines_in_mg(few_brands, cds, question):
+    r = ask(cds, question)
+    assert "Dosage & Administration" in {c.section for c in r.citations} and "No dose is shown" not in r.answer
 
 
 def test_three_medicines_show_the_rule_and_the_rest(cds):
