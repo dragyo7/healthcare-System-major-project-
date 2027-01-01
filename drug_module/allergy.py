@@ -47,6 +47,9 @@ def _covered_by(allergy: str) -> Dict[str, str]:
         if re.search(rf"\b(?:{written})\b", allergy):
             covered.update({m: f"cross-reactive with '{name}' class" for m in _members(name)})
     named = {i for n in find_medicines(allergy)[0] for i in get_drug_identity(n)["active_ingredients"]}
+    brand = get_drug_identity(" ".join(w for w in allergy.split() if w not in FILLER))
+    if brand["provenance"] == "INDIAN_BRAND_LIST":  # every ingredient is known
+        named.update(brand["active_ingredients"])
     for ingredient in named:
         for name in CLASSES:
             if CLASSES[name][3] and ingredient in _members(name):
@@ -99,7 +102,11 @@ def check_allergies(medicines: List[str], allergies: Optional[List[str]]) -> Dic
                         f"ALLERGY CONTRAINDICATION: Patient has documented allergy to '{allergy}', matching proposed drug "
                         f"'{medicine}' (active ingredient '{hit}', {covered[hit]}).")
                     continue
-                if get_drug_identity(medicine)["status"] == "UNRECOGNIZED":
+                identity = get_drug_identity(medicine)
+                if identity.get("note"):
+                    reviews.append(f"ALLERGY NEEDS REVIEW: '{medicine}' {identity['note']}. It could not be fully checked against the "
+                                   f"documented allergy to '{allergy}'. Confirm it is safe for this patient.")
+                elif identity["status"] == "UNRECOGNIZED":
                     guess = next((g for g in map(closest_drug_name, re.findall(r"[a-z]{6,}", medicine.lower())) if g in covered), None)
                     reviews.append(f"ALLERGY NEEDS REVIEW: '{medicine}' is not a medicine name we know"
                                    + (f". If it means '{guess}', it conflicts with the documented allergy to '{allergy}'. Correct the name."

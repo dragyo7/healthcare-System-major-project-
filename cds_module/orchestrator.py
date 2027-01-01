@@ -20,7 +20,7 @@ from cds_module.models import (
 )
 from cds_module.citation_verifier import CitationProvenanceVerifier
 from drug_module.label_evidence import label_quotes, needs_reason
-from drug_module.normalizer import find_medicines, get_drug_identity, unknown_medicine_words
+from drug_module.normalizer import brands_named, find_medicines, get_drug_identity, spell_out_brands, unknown_medicine_words
 from rag_module.retrieval.entity_normalizer import ClinicalEntityNormalizer
 from multilingual_module.canonicalizer import CORPUS_DRUGS
 
@@ -2898,7 +2898,28 @@ class CDSOrchestrator:
                 self.rag_pipeline.guardrails.mentions_emergency(q) or mentions_indic_emergency(q)):
             lang = res.language if res.language in ("en", "hi", "mr", "gu") else "en"
             res.answer = get_localized_safety_alert("emergency_topic_note", lang) + "\n\n" + res.answer
+        elif res.pipeline_mode not in ("emergency_triage", "prompt_injection_blocked"):
+            res.answer = "\n\n".join([*self._how_brands_were_read(q, res), res.answer])
         return res
+
+    @staticmethod
+    def _how_brands_were_read(question: str, res: CDSEvaluateResponse) -> List[str]:
+        """What each Indian brand in the question was taken to contain, and what is not certain or not quoted (DEC-112)."""
+        from drug_module.label_evidence import keys
+        from multilingual_module.safety_templates import get_localized_safety_alert
+        titles = " ".join(c.title for c in res.citations).lower()
+        lines = []
+        for brand, d in brands_named(question).items():
+            known = d["active_ingredients"] if d["status"] != "UNRECOGNIZED" else []
+            line = f"**{brand.title()}** = {' + '.join(known)}"
+            if known and line not in res.answer:
+                lines.append(line)
+            if d["note"]:
+                lines.append(get_localized_safety_alert("brand_not_certain", res.language, brand=brand.title(), note=d["note"]))
+            missing = [i for i in known if not any(k.split()[0] in titles for k in keys(i))]
+            if res.pipeline_mode == "label_quote" and res.citations and missing:
+                lines.append(get_localized_safety_alert("brand_not_quoted", res.language, names=", ".join(missing)))
+        return lines
 
     def _evaluate(self, request: CDSEvaluateRequest) -> CDSEvaluateResponse:
         """
@@ -2942,7 +2963,10 @@ class CDSOrchestrator:
         # Resolve commercial brand names (e.g. Lipitor -> Atorvastatin) for retriever alignment
         from rag_module.retrieval.entity_normalizer import ClinicalEntityNormalizer
         _brand_norm = ClinicalEntityNormalizer()
+        in_brands = " ".join(brands_named(retrieval_query))  # "Ecosprin Gold" is more than Ecosprin (DEC-112)
         for word in re.findall(r'\b[A-Za-z0-9-]+\b', retrieval_query):
+            if word in in_brands.split():
+                continue
             _res = _brand_norm.normalize_term(word)
             if _res and _res.canonical_name and _res.canonical_name.lower() != word.lower():
                 retrieval_query = re.sub(r'\b' + re.escape(word) + r'\b', _res.canonical_name, retrieval_query, flags=re.IGNORECASE)
@@ -3086,6 +3110,7 @@ class CDSOrchestrator:
         # A patient's rule answer is already worded for them by the discharge care step below
         if pair_res is not None and not (request.mode == "patient" and pair_res.is_grounded):
             return pair_res
+        retrieval_query = spell_out_brands(retrieval_query)  # labels are filed by ingredient
 
         # Step 3.6: Ambiguous Query Check (Focused Clarification)
         # Prevents ambiguous queries without drug entities, conditions, or patient context from
@@ -4004,13 +4029,18 @@ class CDSOrchestrator:
         safety_alerts: List[str],
     ) -> Optional[CDSEvaluateResponse]:
         """Verbatim passages: the named medicine's label, else hybrid search over every source (DEC-076, DEC-106)."""
+        from drug_module.label_evidence import keys
         from multilingual_module.localizer import render_label_answer
         from multilingual_module.safety_templates import get_localized_safety_alert
 
         answerer = self.label_answerer
         if answerer is None:
             return None
-        found = answerer.answer(question)
+        # A brand's ingredient with no label: never answered from a similar name (oxymetazoline is not xylometazoline)
+        no_label = [i for d in brands_named(request.clinical_query).values() if d["status"] != "UNRECOGNIZED"
+                    for i in d["active_ingredients"] if not any(k in answerer.names for k in keys(i))]
+        found = {"reason": "unknown_name", "unknown": no_label, "abstained": True, "quotes": [],
+                 "answer": f"No verified source for {', '.join(no_label)}."} if no_label else answerer.answer(question)
         if found["reason"] == "no_entity":
             return None
         if found["reason"] == "unknown_name":
@@ -4074,12 +4104,12 @@ class CDSOrchestrator:
         q = question.lower()
         if not PAIR_CUE.search(q) or NOT_A_PAIR_QUESTION.search(q):
             return None
-        found, guesses, unknown = find_medicines(q)
+        found, guesses, unknown = find_medicines(question)
         named = list(dict.fromkeys([*found, *guesses.values(), *unknown, *map(str.lower, canon_info.get("extracted_drugs", []))]))
         if not named:
             return None
         if len(named) == 1 and not canon_info["was_canonicalized"]:
-            named += unknown_medicine_words(q)
+            named += [w for w in unknown_medicine_words(q) if w not in re.findall(r"[a-z]+", named[0])]  # not "telma" again after "telma h"
         # "What is hydrocodone with paracetamol?" asks what a product is
         leftover = set(re.findall(r"[a-z]+", q)) - {w for n in named for w in re.findall(r"[a-z]+", n)}
         if leftover <= {"what", "is", "are", "the", "a", "with", "and", "tablet", "tablets"} and "what" in leftover:
@@ -4112,6 +4142,8 @@ class CDSOrchestrator:
         ) for n, (p, q) in enumerate(pair_quotes, len(rules) + 1)]
 
         parts = [get_localized_safety_alert("pair_spelling_guess", lang, typed=w, meant=g) for w, g in guesses.items()]
+        parts += [f"**{d['raw_name'].title()}** = {' + '.join(d['active_ingredients'])}" for d in screened["evaluated_drugs"]
+                  if d["provenance"].startswith("INDIAN_BRAND_LIST") and d["status"] != "UNRECOGNIZED"]
         for r in rules:
             text = get_localized_interaction_alert(*r.drug_pair, r.severity, r.clinical_action, lang)
             parts.append(f"**{text['title']}** [{r.rule_id}]\n\n{r.explanation}\n\n{text['action']}")
@@ -4219,8 +4251,7 @@ class CDSOrchestrator:
         by_class: Dict[str, Dict[str, List[str]]] = {}  # FDA class -> medicine as written -> its ingredients of that class
         no_class = []
         for drug in evaluated_drugs:
-            classes = {c for i in drug["active_ingredients"] for c in classes_of(i)}
-            if not classes:
+            if not all(classes_of(i) for i in drug["active_ingredients"]):
                 no_class.append(drug["raw_name"])
             for i in drug["active_ingredients"]:
                 for c in classes_of(i):
@@ -4253,7 +4284,7 @@ class CDSOrchestrator:
         rule_coverage = "PARTIAL"  # never full: nothing below looks at what not_checked lists
         if len(unindexed_drugs) == len(all_med_names) and len(all_med_names) > 0:
             rule_coverage = "NO_MATCHING_LOCAL_RULE"
-        not_checked = patient["not_checked"]
+        not_checked = [f"Medicine name: '{d['raw_name']}' {d['note']}" for d in evaluated_drugs if d.get("note")] + patient["not_checked"]
         if no_class and len(evaluated_drugs) > 1:
             not_checked.append(f"Same type of medicine, no class on record for: {', '.join(no_class)}")
         conditions = [c.strip() for c in request.active_conditions if c.strip()]

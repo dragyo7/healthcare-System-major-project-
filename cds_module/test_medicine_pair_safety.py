@@ -33,6 +33,12 @@ def ask(cds, question, **extra):
 
 # --- every pair is either covered by a rule or reported as unchecked ---
 
+@pytest.fixture
+def no_brand_list(monkeypatch):
+    """A machine without data/indian_brands.json.gz, such as CI (the file is not in Git)."""
+    monkeypatch.setattr("drug_module.indian_brands.load", dict)
+
+
 @pytest.mark.parametrize("new,active", [("Warfarin", "Clarithromycin"), ("Lisinopril", "Losartan"),
                                         ("Sildenafil", "Nitroglycerin"), ("Viagra 50mg", "Nitroglycerin")])
 def test_pair_without_a_rule_is_never_safe(cds, new, active):
@@ -117,7 +123,7 @@ def test_unrelated_or_absent_allergy_is_quiet(cds, allergy, drug):
     ("penicillin", "Clavam 625"), ("cephalosporin", "Taxim-O 200"), ("nsaids", "Zerodol-P"), ("nsaids", "Voveran 50"),
     ("nsaids", "Meftal Spas"),
 ])
-def test_unknown_medicine_with_a_medicine_allergy_needs_review(cds, allergy, drug):
+def test_unknown_medicine_with_a_medicine_allergy_needs_review(no_brand_list, cds, allergy, drug):
     r = screen(cds, ["Metformin", drug], allergies=[allergy])
     assert r.screen_status == "needs_review" and not r.contraindications
     assert len(r.allergy_reviews) == 1 and drug in r.allergy_reviews[0]
@@ -215,8 +221,51 @@ def test_one_medicine_questions_are_not_pairs(cds, question):
     assert len({c.title.split(" (")[0].split(" - ")[0] for c in res.citations}) == 1  # one medicine; "Julie" is not a brand here
 
 
-def test_unknown_brand_is_named_as_unchecked(cds):
+def test_unknown_brand_is_named_as_unchecked(no_brand_list, cds):
     assert "zerodol" in ask(cds, "Can I take Zerodol with warfarin?").answer
+
+
+def test_known_brand_is_named_with_its_ingredients(monkeypatch, cds):
+    monkeypatch.setattr("drug_module.indian_brands.load", lambda: {"zerodol": [["aceclofenac"]]})
+    answer = ask(cds, "Can I take Zerodol with warfarin?").answer
+    assert "**Zerodol** = aceclofenac" in answer and "does not mean it is safe" in answer
+
+
+@pytest.fixture
+def few_brands(monkeypatch):
+    monkeypatch.setattr("drug_module.indian_brands.load", lambda: {
+        "ecosprin gold": [["aspirin", "atorvastatin calcium", "clopidogrel bisulfate"]],
+        "meftal spas": [["dicycloverine hydrochloride", "mefenamic acid"], ["dicycloverine hydrochloride"]],
+        "telma h": [["hydrochlorothiazide", "telmisartan"]], "sinarest": [["oxymetazoline hydrochloride"]],
+        "fourall": [["atorvastatin", "cetirizine", "omeprazole", "paracetamol"]]})
+
+
+def test_chat_answers_about_every_medicine_in_a_brand(few_brands, cds):
+    r = ask(cds, "What are the side effects of Ecosprin Gold?")
+    titles = " ".join(c.title for c in r.citations).lower()
+    assert all(m in titles for m in ("aspirin", "atorvastatin", "clopidogrel")) and not r.abstained
+    assert r.answer.startswith("**Ecosprin Gold** = aspirin + atorvastatin + clopidogrel")
+
+
+def test_chat_checks_every_medicine_in_a_brand(few_brands, cds):
+    r = ask(cds, "Can I take Ecosprin Gold with warfarin?")
+    assert "RUL-INT-001" in r.answer and "warfarin" in r.answer and "clopidogrel + warfarin" in r.answer.lower().replace("warfarin + clopidogrel", "clopidogrel + warfarin")
+    assert r.answer.count("**Ecosprin Gold** =") == 1
+
+
+def test_chat_says_when_a_brand_is_not_certain_or_not_fully_quoted(few_brands, cds):
+    assert "mefenamic acid" in ask(cds, "What are the side effects of Meftal Spas?").answer
+    assert "Nothing is quoted below for: paracetamol" in ask(cds, "What are the side effects of Fourall?").answer
+
+
+def test_one_brand_is_not_a_pair_with_itself(few_brands, cds):
+    r = ask(cds, "Can I take Telma H while pregnant?")
+    assert "Not checked" not in r.answer and "telmisartan" in " ".join(c.title for c in r.citations).lower()
+
+
+def test_a_brand_is_never_answered_from_a_similar_medicine(few_brands, cds):
+    r = ask(cds, "Sinarest side effects")  # was answered from xylometazoline's label
+    assert r.abstained and not r.citations and "oxymetazoline" in r.answer
 
 
 def test_three_medicines_show_the_rule_and_the_rest(cds):

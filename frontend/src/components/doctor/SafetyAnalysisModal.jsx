@@ -63,11 +63,14 @@ export default function SafetyAnalysisModal({
     same_class = [],
     patient_notes = [],
     candidate_alternatives = [],
+    evaluated_drugs = [],
     unindexed_drugs = [],
     candidate_medications = [],
     existing_active_medications = [],
     clinical_disclaimer = ""
   } = safetyData;
+
+  const brandsRead = evaluated_drugs.filter((d) => d.provenance?.startsWith("INDIAN_BRAND_LIST") && d.status !== "UNRECOGNIZED");
 
   const isCritical = screen_status === "critical" || contraindications.length > 0;
   const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || unchecked_pairs.some((p) => p.needs_reason) || interactions.length > 0 || duplicate_ingredients.length > 0 || same_class.length > 0 || patient_notes.length > 0;
@@ -218,6 +221,17 @@ export default function SafetyAnalysisModal({
               </div>
             </div>
           </div>
+
+          {/* The brand list can be wrong or incomplete, so the doctor sees what each brand was read as */}
+          {brandsRead.length > 0 && (
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
+              <p className="font-semibold mb-1">{t("Brand names were read as follows. Check them against the pack:")}</p>
+              <ul className="pl-5 list-disc space-y-0.5">
+                {brandsRead.map((d) => <li key={d.raw_name}><strong>{d.raw_name}</strong>: {d.active_ingredients.join(" + ")}</li>)}
+              </ul>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t("Source")}: Common Drug Codes for India, C-DAC (CC BY 4.0)</p>
+            </div>
+          )}
 
           {/* Allergy Contraindications Section */}
           {contraindications.length > 0 && (

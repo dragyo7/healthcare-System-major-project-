@@ -63,10 +63,10 @@ const tests = {
     assert.ok(saved.reason.includes("Confirmed: no penicillin allergy"));
     assert.ok(!String(saved.notes).includes("Confirmed"), "the reason must stay out of the notes patients can read (DEC-096)");
   },
-  "unrecognised medicine with a recorded allergy needs a reason": async () => {
-    const r = await save("Septran DS", { allergies: "Sulfa" });
+  "medicine we cannot fully check, with a recorded allergy, needs a reason": async () => {
+    const r = await save("Zerodol-P", { allergies: "NSAIDs" });
     assert.deepStrictEqual([r.status, r.data.rule_id, saved], [422, "ALLERGY_REVIEW_RULE", null]);
-    const again = await save("Septran DS", { allergies: "Sulfa" }, "Checked with the pharmacist");
+    const again = await save("Zerodol-P", { allergies: "NSAIDs" }, "Checked with the pharmacist");
     assert.strictEqual(again.status, 201);
   },
   "major interaction is caught under Indian brand names": async () => {

@@ -437,6 +437,17 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-112 (Indian brands in chat; brands listed only for nose or skin)
+
+- **Question with a brand**: `orchestrator._evaluate` -> `normalizer.brands_named` (-> `indian_brands.mentioned`, skips `ordinary_words`) keeps "Ecosprin Gold" whole -> `find_medicines` -> interaction rules, allergies, `_answer_medicine_pair_question`.
+- **Label answer**: after the pair step, `spell_out_brands` turns the brand into "aspirin/atorvastatin/clopidogrel" -> `_answer_from_label` (an ingredient with no label: refused, named) -> `evaluate` -> `_how_brands_were_read` puts the "=" line and notes first.
+- **Prescription**: `_indian_brand` adds a note when `indian_brands.local_only` lists the name and no form is written.
+
+### 2027-01-01 — DEC-111 (Indian brand names; stricter pregnancy advice)
+- `get_drug_identity(name)` → exact curated names → `indian_brands.find()` (whole name read) → older loose matching, now `PARTIAL` when a word is left over → `indian_brands.find()` (name partly read) → `UNRECOGNIZED`.
+- `screen_prescription` → each identity `note` → `not_checked`; `check_allergies` → a medicine with a `note` → allergy review. `SafetyAnalysisModal` shows what each brand was read as.
+- Offline: `scripts/build_indian_brands.py <folder>` → `data/indian_brands.json.gz` (not in Git). `scripts/build_patient_quotes.py` → `ADVISED_AGAINST` → `pregnancy.against`.
+
 ### 2026-12-31 — DEC-109, DEC-110 (same class; pregnancy, kidney function, dose)
 - `/doctor/prescriptions` → `PUT /api/doctor/patients/:patientId/clinical-status` (doctor with access to the patient) → `patients.pregnancy_status`, `egfr` and the date of each.
 - `screenPrescriptionSafety` and `createPrescription` → `screeningFacts()` + dosage and frequency → `POST /cds/screen-prescription` → `label_evidence.classes_of()` → `same_class`; `patient_checks.check()` → `patient_notes` and `not_checked`.

@@ -4,7 +4,7 @@ import pytest
 from cds_module.models import PatientFacts, PrescriptionScreenRequest
 from cds_module.orchestrator import CDSOrchestrator
 from cds_module.test_medicine_pair_safety import NoRetrieval
-from drug_module.patient_checks import load, mg_per_day
+from drug_module.patient_checks import label_says, load, mg_per_day
 
 
 @pytest.fixture(scope="module")
@@ -112,3 +112,13 @@ def test_dose_that_cannot_be_compared_is_named(cds):
 def test_reading_a_dose(name, dosage, frequency, expected):
     got = mg_per_day(name, dosage, frequency)
     assert got == expected if expected is None else got == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("ingredient", ["tetracycline", "fluconazole", "methimazole", "mycophenolate mofetil", "doxorubicin", "atorvastatin", "glyburide"])
+def test_plain_pregnancy_advice_outside_the_contraindications_needs_a_reason(ingredient):
+    assert label_says(ingredient)["pregnancy"]["against"] is True
+
+
+@pytest.mark.parametrize("ingredient", ["clopidogrel", "epinephrine", "oxycodone", "lamotrigine", "pantoprazole", "metformin", "acetaminophen"])
+def test_advice_not_to_stop_or_leaflet_wording_does_not(ingredient):
+    assert not label_says(ingredient).get("pregnancy", {}).get("against")

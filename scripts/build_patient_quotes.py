@@ -26,6 +26,13 @@ ADVICE = [re.compile(p, re.I) for p in (
 # Some labels keep their boxed warning under another heading (lisinopril), so this wording counts wherever it stands.
 PLAIN_WARNING = re.compile(r"pregnancy is detected,? discontinue|contraindicated (in|during|for use in)[^.;]{0,40}pregnan|"
                            r"cause fetal harm when administered to a pregnant", re.I)
+# The same advice in the label's other professional sections. Leaflets are left out: "may harm your unborn baby" is in most of them.
+ADVISED_AGAINST = re.compile(
+    r"(should|must) not be (used|taken|given|administered)[^.;]{0,60}pregnan|(do not|avoid) (the )?(use|using|taking)[^.;]{0,60}pregnan|"
+    r"(not recommended|should be avoided)[^.;]{0,50}pregnan|use in pregnancy should be avoided|not be given to (a )?pregnan|"
+    r"can cause (embryo-?\s?)?fetal harm|cause (embryo-?\s?)?fetal harm,? when administered[^.;]{0,30}pregnan", re.I)
+NOT_ADVICE_AGAINST = re.compile(r"withheld|delayed|labor|abruptly|extensively|dietary allowance|nonobstetrical|once daily|oral solution|"
+                                r"inform (female )?patients|pyrazinamide", re.I)
 NOT_A_WARNING = re.compile(r"not known|administered with|other cytotoxic", re.I)  # unknown, or about another medicine
 HEADING = re.compile(r"^\d+(\.\d+)*\s")
 KIDNEY_ADVICE = [re.compile(p, re.I) for p in (
@@ -97,6 +104,8 @@ def build() -> dict:
             keep(topic, [r for r in said if r[0]["section"] == "Contraindications"], ADVICE, against=True)
             keep(topic, [r for r in said if r[0]["section"] == "Boxed Warning"], ADVICE[:2], against=True)
             keep(topic, [r for r in said if topic == "pregnancy" and PLAIN_WARNING.search(r[1]) and not NOT_A_WARNING.search(r[1])], ADVICE, against=True)
+            keep(topic, [r for r in said if topic == "pregnancy" and not r[0]["section"].startswith("Patient") and ADVISED_AGAINST.search(r[1])
+                         and not NOT_A_WARNING.search(r[1]) and not NOT_ADVICE_AGAINST.search(r[1])], ADVICE, against=True)
             for section in ("Use in Specific Populations", "Warnings & Precautions"):
                 keep(topic, [r for r in said if r[0]["section"] == section], ADVICE, against=False)
 

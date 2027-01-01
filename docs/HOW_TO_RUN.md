@@ -207,6 +207,13 @@ python scratch/verify_synthea_import.py `
 
 ---
 
+### Indian brand list (optional, not in Git: DEC-111)
+Download `BrandMaster.txt` from `data/source/` of github.com/ohcnetwork/cdci into a folder, then run:
+```powershell
+python scripts/build_indian_brands.py <that folder>
+```
+It needs `data/corpus_real` and the embedding model, and writes `data/indian_brands.json.gz`. A file built before DEC-112 must be built again. Restart the gateway. Without it, Indian brands are reported as not recognised.
+
 ## 6. How to Start the Services
 
 Open three separate PowerShell terminal windows or run the startup scripts.

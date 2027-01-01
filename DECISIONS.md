@@ -2982,14 +2982,55 @@
   - The sentences were picked by text rules and read by the developer, not by a clinician.
   - Labels are US labels. Some Indian strengths differ: fenofibrate 160 mg is above the 145 mg in the stored label, so it asks for a reason.
   - Of the 23 kidney limits, 8 are given by the label as creatinine clearance and some only as "severe". They are compared with the recorded eGFR all the same, which is an approximation.
-  - The pregnancy rule reads fixed wording. Some plain advice is only quoted, without asking for a reason: tetracycline ("should not be used during pregnancy unless absolutely necessary"), fluconazole, methimazole.
+  - The pregnancy rule reads fixed wording. Some plain advice is only quoted, without asking for a reason: tetracycline ("should not be used during pregnancy unless absolutely necessary"), fluconazole, methimazole. (Changed by DEC-111.)
   - 26 of the 119 maximums have a higher amount named elsewhere in the label, so an ordinary dose such as rosuvastatin 20 mg shows a note.
   - Frequencies outside a fixed list ("morning, evening") are reported as not readable.
   - The dose of a combination tablet is not compared. The label may be for another form of the medicine.
   - The recorded date is shown but does not expire: an old "not pregnant" is still used.
-  - Indian brand names the system does not know get none of these checks (N1).
+  - Indian brand names the system does not know get none of these checks (N1; most are known since DEC-111).
 - **Alternatives**: a hand-written table of limits (rejected: no source); a language model reading the label at run time (rejected: slower, not repeatable, and it can invent a limit).
 - **Corrected after review (2027-01-01)**, each with a test that failed first: vial sizes, whole courses and weekly doses were stored as daily maximums (erythromycin 40,000 mg); a second row of the same medicine replaced the first; "5 times daily" was read as once; an eGFR of 0.04 was stored as 0 and blocked screening. In the browser, one patient's details could appear under another picked during a slow save. The migration runner no longer reports a file as modified when only its line endings differ.
 - **Evidence after the corrections**: `drug_module` with the two screening test files of `cds_module` 190 passed; save safety 17 of 17; migration checksum test passed; the 8 MySQL suites that prescribe or screen passed; frontend build passed.
 - **Evidence before them (2026-12-31)**: `cds_module` 219 passed; `tests/test_prescription_save_safety.js` 16 of 16; MySQL suites 19 of 21 (Supabase host check: project paused by the owner; Knowledge suite: over the runner's 180 s limit; alone it passes, 81 checks in 186 s, so the limit is now 300 s). `drug_module` 42 passed. Frontend build passed. Migration 016 and its rollback were run both ways on the test database. Seen in the browser: metformin 1000 mg TDS and tadalafil for a pregnant patient with eGFR 25 already on sildenafil show the class, kidney and dose warnings, are refused without a reason, and are saved with one. `rag_module` and `multilingual_module` were not run: nothing they use changed.
 - **Rollback**: remove the `patient_checks.check` call; `migrations/016_rollback.sql` refuses while any value is stored.
+
+## DEC-111: Indian brand names, and stricter pregnancy advice (2027-01-01)
+
+- **Context**: N1 in `RECTIFICATION_LIST.md`. "Glycomet 500" got none of the checks. Worse, "Ecosprin Gold" was read as aspirin alone, so its clopidogrel and atorvastatin were missed without a word. Separately, DEC-110 only quoted plain pregnancy advice for tetracycline, fluconazole, methimazole and others.
+- **Decision, brands**: read brands from the Common Drug Codes for India (C-DAC, CC BY 4.0): 70,837 names. `drug_module/indian_brands.py` finds the longest brand a name starts with; `get_drug_identity` uses it, so every check gains it at once.
+- **Nothing is guessed**. A new status `PARTIAL`, with a note shown to the doctor, covers:
+  - a word left over that may be another ingredient ("Crocin Cold");
+  - a name sold with different mixes ("Meftal Spas"): only ingredients in every mix are used;
+  - an ingredient with no label here (aceclofenac in "Zerodol-P"). It still asks for an allergy review, as an unknown name did.
+  - A name that means something else on a US label (Levitra: vardenafil in the US, levetiracetam in the Indian list) is treated as a name with different mixes.
+- **The doctor sees what each brand was read as** and is asked to check it against the pack, because the list has gaps.
+- **Decision, pregnancy**: a reason is also needed when the professional sections of the label say not to use the medicine in pregnancy or that it can cause fetal harm. 128 -> 174 medicines; the 46 new sentences were read one by one by the AI assistant (Claude), not by a clinician; the owner should look at them too. Patient leaflets are left out: "may harm your unborn baby" is in most of them, even pantoprazole's.
+- **Licence**: CC BY 4.0, but the licence file also says "within India". So the list is not in Git; the source is named on screen. Without the file brands are "not recognised", as before. CI runs without it.
+- **Limits**:
+  - The list ignores the form: "Sinarest" alone is only listed as an oxymetazoline nose product, so the tablet is misread. The doctor must read the "read as" line. (Flagged since DEC-112.)
+  - In a random 3,000 brands, 31% contain an ingredient or mix we cannot fully check. Vitamins such as Becosules are often missing.
+  - The list was not checked by a pharmacist. Strengths in it are not used, and the dose of a combination tablet is still not compared.
+  - Chat finds brands through the older name search: "Ecosprin Gold" in a chat question is still read as aspirin only. (Fixed by DEC-112.)
+  - NSAID pregnancy advice is about 20 or 30 weeks onwards. The week is not recorded, so a reason is asked throughout pregnancy.
+- **Alternatives**: a hand-typed brand table (rejected: no source, never complete); choosing the most common mix for an ambiguous name (rejected: a guess); fuzzy matching (rejected: similar brands hold different medicines).
+- **Evidence**: tests failed first. `drug_module` and `test_medicine_pair_safety.py` pass with the list and without it; the other `cds_module` files passed; save safety 17 of 17; the 7 MySQL suites that prescribe or screen passed; frontend build passed. In the browser, "Voveran SR 100" for a pregnant test patient was read as diclofenac and asked for a reason.
+- **Rollback**: delete `data/indian_brands.json.gz` for brands; revert `ADVISED_AGAINST` in `scripts/build_patient_quotes.py` and rebuild for pregnancy.
+
+## DEC-112: Indian brand names in chat questions, and brands listed only for the nose or skin (2027-01-01)
+
+- **Context**: two limits of DEC-111. Of 50 common Indian brands asked about in chat, 8 were read as a prescription reads them, 4 differently or incompletely ("Ecosprin Gold" as aspirin alone), 38 not at all. And "Sinarest" was read as an oxymetazoline nose product without a warning.
+- **Decision, chat**: `indian_brands.mentioned` finds the longest brand written in a question, and `find_medicines` returns it, so interactions, allergies and follow-up questions ("its side effects") use it. For the label search, `spell_out_brands` replaces the brand with its ingredients. The answer starts with what the brand was read as, e.g. "**Ecosprin Gold** = aspirin + atorvastatin + clopidogrel", what is not certain, and any ingredient nothing is quoted for.
+- **Decision, form**: the build script stores the 3,370 brands listed only for the nose, skin, eye, ear or mouth. Such a name gets a note to check the pack, unless the form is written too ("Volini gel"). In a prescription this makes it `PARTIAL`.
+- **Ordinary words are not brands**: many brands are everyday words ("can" is ketoconazole, "taap", fever in Marathi, is paracetamol). Words of English, of our own sources and a short list of romanised Hindi, Marathi and Gujarati words are skipped. So are three-letter names. They count only when written like a name inside a sentence: "Pan 40", "Pan D".
+- **Never answered from a similar medicine**: with no label for an ingredient, the whole question is refused and the ingredient is named. Before this, oxymetazoline was answered from xylometazoline's label.
+- **Result**: 48 of the same 50 brands are read as in a prescription. "Mox" needs its strength ("Mox 500"), and Levitra is sold in India with a different medicine and is reported as not certain. These 50 were used while building, so this is not an independent score. In 1,329 texts from `evaluation/datasets` no question names a brand by mistake.
+- **Limits**:
+  - "pan 40" in small letters, "Pan 40" as the first words, and "mox" without a strength are not read.
+  - "Crocin Cold" in chat is read as Crocin: the word after a brand is not questioned in a sentence. The "=" line shows it.
+  - Brands typed in Hindi or Gujarati script are not read from this list. The note's details stay in English.
+  - One ingredient without a label (aceclofenac in Zerodol-P) means no answer on the others. Ask by generic name.
+  - The romanised word list was written by hand and will miss some words.
+  - A genuine skin or eye product written without its form gets a note it does not need.
+- **Alternatives**: reading every list name in a question (rejected: "Which tablet can cause gout?" became ketoconazole); answering the ingredients we know and leaving out the rest (rejected: looks complete when it is not).
+- **Evidence**: tests failed first. With the list: `drug_module` and `test_medicine_pair_safety.py` 244 passed; the other `cds_module` files 114 passed; `multilingual_module` 44 passed. Without it, as in CI: `drug_module` and `test_medicine_pair_safety.py` 239 passed, 5 skipped. Not run: the MySQL suites, `rag_module` and a browser check of chat.
+- **Rollback**: delete `data/indian_brands.json.gz`; questions are then read as before DEC-111.

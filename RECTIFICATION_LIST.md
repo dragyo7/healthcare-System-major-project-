@@ -9,7 +9,7 @@ project's own documents, not re-checked. Test suites were not run (no app code c
 
 ### P0: patient safety
 
-- [ ] **N1. (Allergy part fixed, DEC-103: an unrecognised medicine now needs review when a medicine allergy is recorded. Still open: a sourced
+- [ ] **N1. [2027-01-01: DEC-111 reads 70,837 Indian brands in prescriptions. DEC-112 reads them in chat questions. Still open: pharmacist check of the list.] (Allergy part fixed, DEC-103: an unrecognised medicine now needs review when a medicine allergy is recorded. Still open: a sourced
   Indian brand list, and interactions missed under unknown brands.) The allergy block misses common Indian brands (Verified).** In `screen_prescription`, 9 of 10 brands gave no contraindication and
   no review request: Septran DS (sulfa allergy); Mox, Novamox, Moxikind-CV, Clavam (penicillin); Taxim-O (cephalosporin); Zerodol-P,
   Voveran, Meftal Spas (NSAID). Bactrim was caught. In a separate check, Augmentin was also caught.
