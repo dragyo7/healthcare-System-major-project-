@@ -15,7 +15,7 @@
 This project is a **Modular Clinical Decision Support (CDS) System** designed to assist healthcare professionals and patients with:
 1. **Evidence-Grounded Medical Intelligence (RAG)**: Multi-source, citation-backed answers with strict fail-closed safety.
 2. **Medication Safety & Interaction Engine (`drug_module`)**: Multi-drug interaction screening from 8 curated rules plus quotes from both drugs' DailyMed labels, and allergy-class matching.
-3. **Prescription OCR & Extraction (Express backend)**: Offline Tesseract.js OCR and regex extraction (drug, dose, route, frequency, duration), always confirmed by a clinician.
+3. **Prescription OCR & Extraction (Express backend)**: Offline Tesseract.js OCR and regex extraction (drug, dose, route, frequency, duration), always confirmed by a clinician. Typed text only; handwriting is untested.
 4. **Clinical Web App "CDSS Healthcare" (`frontend`)**: React + Vite app for all three roles (doctor, receptionist, patient), with the doctor CDS assistant and the patient post-discharge assistant.
 
 ---
@@ -243,7 +243,7 @@ Last run 2026-12-31 (after DEC-106): 19/21 suites passed. The doctor safety suit
 
 * [`FINAL_GOAL.md`](file:///E:/Major%20Project%20Code/FINAL_GOAL.md): Authoritative product completion contract & acceptance criteria.
 * [`PROJECT_STATUS.md`](file:///E:/Major%20Project%20Code/PROJECT_STATUS.md): Living reality snapshot (verified vs reported functionality, test results).
-* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-115 as of 2027-01-01).
+* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-116 as of 2027-01-01).
 * [`FLOW.md`](file:///E:/Major%20Project%20Code/FLOW.md): Function-by-function execution and data-flow map.
 * [`docs/CURRENT_STATE.md`](file:///E:/Major%20Project%20Code/docs/CURRENT_STATE.md): Canonical state inventory and subsystem architecture.
 * [`docs/DO_NOT_BREAK.md`](file:///E:/Major%20Project%20Code/docs/DO_NOT_BREAK.md): Non-negotiable architectural invariants & freeze rules.

@@ -242,7 +242,7 @@ const earlierMedicines = async (connection, patientId) => {
         `SELECT pm.medicine_name, pm.duration, DATE_FORMAT(pr.prescription_date, '%Y-%m-%d') AS prescribed_on
          FROM prescriptions pr
          JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
-         WHERE pr.patient_id = ?
+         WHERE pr.patient_id = ? AND pm.stopped_on IS NULL
          ORDER BY pr.prescription_date DESC, pm.medicine_id DESC`,
         [patientId]
     );
@@ -302,6 +302,42 @@ const updatePatientClinicalStatus = async (req, res) => {
         return res.status(200).json({ message: "Patient details saved" });
     } catch (error) {
         console.error("Update patient clinical status error:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+};
+
+/**
+ * PUT /api/doctor/patients/:patientId/medicine-stopped  { medicine_name, stopped }
+ * Records that the patient no longer takes a medicine, or takes that back. A stopped medicine leaves the
+ * safety check and the chat context until it is prescribed again; the prescriptions themselves do not change.
+ */
+const setMedicineStopped = async (req, res) => {
+    try {
+        const patientId = req.params.patientId;
+        const { medicine_name, stopped } = req.body || {};
+        if (typeof medicine_name !== "string" || !medicine_name.trim() || typeof stopped !== "boolean") {
+            return res.status(400).json({ message: "medicine_name and stopped (true or false) are required" });
+        }
+        const doctor = await getDoctorByUserId(req.user.user_id);
+        if (!doctor) {
+            return res.status(404).json({ message: "Doctor profile not found" });
+        }
+        if (!(await isDoctorAuthorizedForPatient(doctor.doctor_id, patientId))) {
+            return res.status(403).json({ message: "You do not have access to this patient" });
+        }
+        const [result] = await db.execute(
+            `UPDATE prescription_medicines pm
+             JOIN prescriptions pr ON pr.prescription_id = pm.prescription_id
+             SET pm.stopped_on = ${stopped ? "CURDATE()" : "NULL"}, pm.stopped_by_doctor_id = ?
+             WHERE pr.patient_id = ? AND TRIM(pm.medicine_name) = ? AND pm.stopped_on IS ${stopped ? "NULL" : "NOT NULL"}`,
+            [stopped ? doctor.doctor_id : null, patientId, medicine_name.trim()]
+        );
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: stopped ? "This medicine is not on the patient's current list" : "This medicine is not recorded as stopped" });
+        }
+        return res.status(200).json({ message: stopped ? "Recorded as stopped" : "Back on the current list" });
+    } catch (error) {
+        console.error("Set medicine stopped error:", error);
         return res.status(500).json({ message: "Server error" });
     }
 };
@@ -452,7 +488,8 @@ const getPatientDetails = async (req, res) => {
                 pm.dosage,
                 pm.frequency,
                 pm.duration,
-                pm.instructions
+                pm.instructions,
+                pm.stopped_on
              FROM prescriptions pr
              LEFT JOIN prescription_medicines pm
                 ON pr.prescription_id = pm.prescription_id
@@ -480,7 +517,8 @@ const getPatientDetails = async (req, res) => {
                     dosage: row.dosage,
                     frequency: row.frequency,
                     duration: row.duration,
-                    instructions: row.instructions
+                    instructions: row.instructions,
+                    stopped_on: row.stopped_on
                 });
             }
         }
@@ -1918,7 +1956,7 @@ const evaluateDoctorCDS = async (req, res) => {
         const [prescriptions] = await db.execute(
             `SELECT pr.diagnosis, pr.prescription_date, pm.medicine_name, pm.dosage, pm.frequency, pm.duration, pm.instructions
              FROM prescriptions pr
-             LEFT JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
+             LEFT JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id AND pm.stopped_on IS NULL
              WHERE pr.patient_id = ?
              ORDER BY pr.prescription_date DESC`,
             [patient_id]
@@ -2433,9 +2471,12 @@ const confirmPrescriptionOcrJob = async (req, res) => {
             safety_override_reason
         } = req.body;
 
-        const medsToConfirm = Array.isArray(confirmed_medicines) && confirmed_medicines.length > 0
+        // There is no route column: a route other than oral ("IV") is kept with the instructions instead of being lost
+        const medsToConfirm = (Array.isArray(confirmed_medicines) && confirmed_medicines.length > 0
             ? confirmed_medicines
-            : (Array.isArray(medicines) && medicines.length > 0 ? medicines : null);
+            : (Array.isArray(medicines) && medicines.length > 0 ? medicines : null)
+        )?.map((m) => m?.route && !/^\s*oral(ly)?\s*$/i.test(m.route)
+            ? { ...m, instructions: [m.route, m.instructions].filter(Boolean).join(", ") } : m);
 
         if (!job_id || !medsToConfirm) {
             return res.status(400).json({
@@ -2567,6 +2608,7 @@ const getDoctorConsultationToken = async (req, res) => {
 };
 
 module.exports = {
+    setMedicineStopped,
     getDoctorProfile,
     getDoctorDashboard,
     getPatients,

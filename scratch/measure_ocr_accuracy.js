@@ -8,7 +8,7 @@ const GROUND_TRUTH = [
     dosage: "500 mg",
     frequency: "BD",
     duration: "30 days",
-    route: "Oral",
+    route: "",
     instructions: "after food"
   },
   {
@@ -17,14 +17,14 @@ const GROUND_TRUTH = [
     frequency: "OD",
     duration: "15 days",
     route: "Oral",
-    instructions: "As directed" // 'oral' in text maps to route: oral, instructions defaults to 'As directed'
+    instructions: "" // not written
   },
   {
     medicine_name: "paracetamol",
     dosage: "650 mg",
     frequency: "TDS",
     duration: "5 days",
-    route: "Oral",
+    route: "",
     instructions: "with water"
   }
 ];

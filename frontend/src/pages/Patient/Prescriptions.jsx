@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { patientApi } from "../../api/patientApi";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { formatDoctorName } from "../../utils/formatters";
+import { formatDate, formatDoctorName } from "../../utils/formatters";
 import { Pill, Calendar, User, AlertTriangle, Loader2, ChevronDown, ChevronUp, Printer, Download } from "lucide-react";
 
 export default function PatientPrescriptions() {
@@ -204,23 +204,24 @@ export default function PatientPrescriptions() {
                                   {m.medicine_name || m.name}
                                 </div>
                                 <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-primary/10 text-primary">
-                                  {m.dosage || "As directed"}
+                                  {m.dosage || t("Not recorded")}
                                 </span>
                               </div>
 
                               <div className="grid grid-cols-2 gap-2 text-muted-foreground pt-1">
                                 <div>
                                   <span className="font-medium">{t("Frequency:") || "Frequency:"}</span>{" "}
-                                  <strong className="text-foreground">{m.frequency || "Daily"}</strong>
+                                  <strong className="text-foreground">{m.frequency || t("Not recorded")}</strong>
                                 </div>
                                 <div>
                                   <span className="font-medium">{t("Duration:") || "Duration:"}</span>{" "}
-                                  <strong className="text-foreground">{m.duration || "7 days"}</strong>
+                                  <strong className="text-foreground">{m.duration || t("Not recorded")}</strong>
                                 </div>
-                                <div>
-                                  <span className="font-medium">{t("Route:") || "Route:"}</span>{" "}
-                                  <strong className="text-foreground">{m.route || "Oral"}</strong>
-                                </div>
+                                {m.stopped_on && (
+                                  <div className="col-span-2 font-bold text-rose-600 dark:text-rose-400">
+                                    {t("Stopped by your doctor on")} {formatDate(m.stopped_on)}
+                                  </div>
+                                )}
                               </div>
 
                               {m.instructions && (
@@ -262,10 +263,10 @@ export default function PatientPrescriptions() {
                     </span>
                   </div>
                   <p className="text-muted-foreground">
-                    {t("Dosage:") || "Dosage:"} <strong className="text-foreground">{med.dosage || "Standard"}</strong>
+                    {t("Dosage:") || "Dosage:"} <strong className="text-foreground">{med.latest_dosage || t("Not recorded")}</strong>
                   </p>
                   <p className="text-muted-foreground">
-                    {t("Frequency:") || "Frequency:"} <strong className="text-foreground">{med.frequency || "Once daily"}</strong>
+                    {t("Frequency:") || "Frequency:"} <strong className="text-foreground">{med.latest_frequency || t("Not recorded")}</strong>
                   </p>
                   {med.instructions && (
                     <p className="p-2 rounded bg-muted/50 text-muted-foreground mt-2 border border-border/60">

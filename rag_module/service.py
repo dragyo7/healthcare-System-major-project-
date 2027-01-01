@@ -202,7 +202,7 @@ class RAGServiceHealth(BaseModel):
     dense_ready: bool = Field(..., description="Whether dense FAISS retriever is ready.")
     bm25_ready: bool = Field(..., description="Whether BM25 retriever is ready.")
     hybrid_ready: bool = Field(..., description="Whether hybrid retriever is ready.")
-    reranker_status: str = Field(..., description="Reranker of the /chat pipeline: 'available', 'loads_on_first_use' or 'disabled'.")
+    reranker_status: str = Field(..., description="Reranker of the /chat pipeline: 'available', 'loads_on_first_use', 'failed' or 'disabled'.")
     corpus_mode: str = Field(default="production_frozen", description="Active corpus mode ('production_frozen' or 'candidate').")
     faiss_index_file: str = Field(default="", description="Active FAISS vector index file.")
     bm25_index_file: str = Field(default="", description="Active BM25 lexical index file.")
@@ -312,11 +312,14 @@ class RAGService:
         service_ready = dense_ready or bm25_ready
         status = "healthy" if (dense_ready and bm25_ready) else ("degraded" if service_ready else "unready")
 
-        if self.reranker and getattr(self.reranker, "use_reranker", False):
+        if getattr(self.reranker, "error", None):
+            reranker_status = "failed"
+            status = "degraded" if service_ready else status
+        elif self.reranker and getattr(self.reranker, "use_reranker", False):
             if getattr(self.reranker, "_model", None) is not None:
                 reranker_status = "available"
             else:
-                reranker_status = "loads_on_first_use"  # a failed load turns use_reranker off
+                reranker_status = "loads_on_first_use"
         else:
             reranker_status = "disabled"
 
@@ -518,12 +521,12 @@ class RAGService:
                 # Let the reranker handle lazy-loading internally via _get_model()
                 candidate_chunks = self.reranker.rerank(sanitized_query, candidate_chunks, top_k=top_k)
                 # Check post-call status: did the model actually load?
-                if getattr(self.reranker, "_model", None) is not None:
+                if getattr(self.reranker, "_model", None) is not None and not getattr(self.reranker, "error", None):
                     reranker_status = "available"
                 else:
                     reranker_status = "fallback_pass_through"
             else:
-                reranker_status = "disabled"
+                reranker_status = "fallback_pass_through" if getattr(self.reranker, "error", None) else "disabled"
                 candidate_chunks = candidate_chunks[:top_k]
         else:
             candidate_chunks = candidate_chunks[:top_k]

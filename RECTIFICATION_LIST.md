@@ -52,13 +52,13 @@ project's own documents, not re-checked. Test suites were not run (no app code c
   - Fix: remove them, or send them through `/cds/evaluate` with the same checks.
 - [x] **N10. [2027-01-01: DEC-115: all earlier medicines are checked, with date and duration shown. Finished courses are kept on purpose.] "Active medicines" means the last 20 medicines ever prescribed (Verified by code reading).** Duration is ignored, so finished courses
   cause false alerts and medicines beyond 20 are missed (`doctorController.js`, around lines 737 and 1940).
-- [ ] **N11. OCR is proven only on one clean printed text (Verified).** `scratch/measure_ocr_accuracy.js` gives 108/108 fields, but all 6 images are
+- [x] **N11. [2027-01-01: DEC-116, Indian typed formats read; handwriting still untested.] OCR is proven only on one clean printed text (Verified).** `scratch/measure_ocr_accuracy.js` gives 108/108 fields, but all 6 images are
   the same three generated lines, including the "noisy" one.
   - Extraction rules on typical Indian lines: "Tab. Crocin 650 1-0-1 x 5 days", "Tab. Pan 40 1-0-0" and "T. Glycomet GP1 SOS" give nothing;
     "Inj. Ceftriaxone 1g IV BD" gives the medicine "Inj." at 0.85, not flagged ambiguous. Only 15 drug names are known.
   - A missing route becomes "Oral" and missing instructions become "As directed". "Confidence" only counts which fields were found.
   - Fix: leave missing fields empty, support 1-0-1 and TID/SOS, reuse the drug normaliser, and measure on real de-identified prescriptions.
-- [ ] **N12. The reranker fails silently (Verified by code reading).** On an error it prints a warning and returns unranked results.
+- [x] **N12. [2027-01-01: DEC-116, reported by /health and nothing unranked is quoted.] The reranker fails silently (Verified by code reading).** On an error it prints a warning and returns unranked results.
 - [ ] **N13. Chunking has no effect in the frozen index (Verified).** Every section is one chunk of 11 to 144 words, so the 250/35 window never splits.
   The "semantic chunker" is a sentence window, not semantic. Real-corpus passages have a median of 152 words and a maximum of 257.
 - [ ] **N14. RRF uses equal, untuned weights (Verified, DEC-101).** Defensible as a default; do not describe it as optimised.
@@ -68,7 +68,7 @@ project's own documents, not re-checked. Test suites were not run (no app code c
 - [ ] **N15. Most v1 retrieval gold is template text (Verified). This corrects DEC-101 and DEC-102.** In 144 of 159 v1 questions with gold, every gold
   chunk is template text; in v2, 7 of 56 (12 have at least one). v1 scores show how well search finds templated sections, not medical accuracy.
   - Fix: rebuild the gold on `corpus_real` when N5 is done.
-- [ ] **N16. Item D is still open (Verified).** `evaluation/runners/run_clinical_benchmark.py` still writes leakage as a constant 0 (lines 283-284) and
+- [x] **N16. [2027-01-01: DEC-116, the constants are removed; hallucination is reported as not measured.] Item D is still open (Verified).** `evaluation/runners/run_clinical_benchmark.py` still writes leakage as a constant 0 (lines 283-284) and
   prints "0.0%" (line 342). Do not quote these numbers in the report, viva or paper.
 - [ ] **N17. Item C is still open.** No answer in the v2 run was generated (Verified). Faithfulness of generated answers has never been measured.
   Call the system extractive question answering, or replace the generator and measure it.

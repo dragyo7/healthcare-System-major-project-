@@ -27,15 +27,15 @@ export function formatDate(value) {
 }
 
 /**
- * Each medicine ever prescribed, once, latest dose first: the list the safety check uses
- * (sanitizePatientContext in cdsBridgeService.js). Prescriptions carry no "stopped" date.
+ * Each medicine not recorded as stopped, once, latest dose first: the list the safety check uses
+ * (sanitizePatientContext in cdsBridgeService.js).
  * @param {Array<{medicines?: Array<{medicine_name: string, dosage?: string}>}>} [prescriptions] newest first
  */
 export function recordedMedicines(prescriptions = []) {
   const byName = new Map();
   for (const m of prescriptions.flatMap((rx) => rx.medicines || [])) {
     const name = m.medicine_name?.toLowerCase();
-    if (name && !byName.has(name)) byName.set(name, m);
+    if (name && !m.stopped_on && !byName.has(name)) byName.set(name, m);
   }
   return [...byName.values()];
 }

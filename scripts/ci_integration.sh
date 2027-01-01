@@ -32,7 +32,8 @@ for suite in \
   tests/unit/test_migration_checksum.js \
   tests/integration/test_password_policy_and_lockout.js \
   tests/test_jwt_security_configuration.js \
-  tests/test_destructive_guard_rejection.js; do
+  tests/test_destructive_guard_rejection.js \
+  tests/test_prescription_line_reading.js; do
   if node "$suite" > ci_suite.log 2>&1; then echo "PASS $suite"; else echo "FAIL $suite"; tail -30 ci_suite.log; failed=1; fi
 done
 rm -f ci_suite.log

@@ -165,6 +165,38 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
       throw new Error(`Expected 422 when saving Ibuprofen after an old Warfarin prescription, got ${longHistorySave.status}`);
     }
     console.log("   ✓ Old Warfarin prescription checked on screen and on save, with its date");
+
+    // -------------------------------------------------------------------------
+    // SCENARIO 1c: A medicine recorded as stopped is no longer checked, until it is taken back (DEC-116)
+    // -------------------------------------------------------------------------
+    console.log("\n► [Scenario 1c] Warfarin recorded as stopped...");
+    const markStopped = (body, patientId = synthPatientId) => httpRequest({
+      path: `/api/doctor/patients/${patientId}/medicine-stopped`,
+      method: "PUT",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, body);
+    const warfarinAlert = async () => ((await httpRequest({
+      path: "/api/doctor/prescriptions/screen",
+      method: "POST",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, { patient_id: synthPatientId, candidate_medications: ["Ibuprofen"] })).data.interactions || []).some(i => i.rule_id === "RUL-INT-002");
+    for (const [what, res, expected] of [
+      ["no medicine name", await markStopped({ stopped: true }), 400],
+      ["stopped is not true or false", await markStopped({ medicine_name: "Warfarin", stopped: "yes" }), 400],
+      ["a medicine the patient never had", await markStopped({ medicine_name: "Digoxin", stopped: true }), 404],
+      ["another doctor's patient", await markStopped({ medicine_name: "Warfarin", stopped: true }, 99999999), 403],
+      ["Warfarin, written in lower case", await markStopped({ medicine_name: " warfarin ", stopped: true }), 200]
+    ]) {
+      if (res.status !== expected) throw new Error(`Stop medicine (${what}): expected ${expected}, got ${res.status}`);
+    }
+    if (await warfarinAlert()) throw new Error("A stopped medicine must not be checked");
+    const afterStop = await httpRequest({ path: `/api/doctor/patients/${synthPatientId}`, method: "GET", headers: { Authorization: `Bearer ${docToken}` } });
+    const stoppedRow = (afterStop.data.prescriptions || []).flatMap(p => p.medicines).find(m => m.medicine_name === "Warfarin");
+    if (!stoppedRow?.stopped_on) throw new Error("The record must keep Warfarin with the date it was stopped");
+    if ((await markStopped({ medicine_name: "Warfarin", stopped: false })).status !== 200) throw new Error("A stop must be reversible");
+    if (!(await warfarinAlert())) throw new Error("Warfarin must be checked again after the stop is taken back");
+    console.log("   ✓ Stopped Warfarin left the check, stayed on record, and came back after undo");
+
     await db.execute(`DELETE FROM prescription_medicines WHERE prescription_id = ?`, [rxNewer.insertId]);
     await db.execute(`DELETE FROM prescriptions WHERE prescription_id = ?`, [rxNewer.insertId]);
 

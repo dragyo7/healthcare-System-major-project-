@@ -437,6 +437,13 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-116 (no invented values, stopped medicines, Indian prescription scans, visible ranking failure)
+
+- **Stop a medicine**: `Prescriptions.jsx` "Stop" / "Undo" -> `PUT /api/doctor/patients/:id/medicine-stopped` -> `setMedicineStopped` -> `prescription_medicines.stopped_on` (migration 017). `earlierMedicines`, both chat contexts and the patient's active list leave stopped rows out; prescriptions stay as written.
+- **Duplicate check**: `screen_medications_detailed` -> `one_medicine(names)`: same name with one strength at most is one medicine.
+- **Scan**: `performOcr` (rotate, enlarge x2, blur) -> `readLine` per line -> `extractCandidateFields` (a line without a name completes the medicine above it). Fields that are not written stay empty.
+- **Ranking failure**: `CrossEncoderReranker.error` -> `/health` `reranker_status: "failed"`; `LabelAnswerer.rank` raises `RankingFailed` -> the answer says the search is not working.
+
 ### 2027-01-01 — DEC-115 (old chat routes removed; every earlier medicine is checked)
 
 - **Express**: `POST /chat` and `POST /rag/query` are gone. Questions reach the gateway only through `/api/doctor/...` and `/api/patient/...` -> `cdsBridgeService` -> `/cds/evaluate`.

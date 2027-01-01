@@ -4049,6 +4049,8 @@ class CDSOrchestrator:
             typed = {transliterate_token(w).lower(): w for w in re.findall(r"[^\s?,.!।]+", request.clinical_query)}
             answer = get_localized_safety_alert(
                 "label_unknown_name", lang, names=", ".join(typed.get(u, u) for u in found["unknown"]))
+        elif found["reason"] == "ranking_failed":
+            answer = get_localized_safety_alert("search_not_working", lang)
         elif found["reason"] == "nothing_relevant":
             answer = get_localized_safety_alert("source_not_found", lang)
         elif found["reason"] == "not_covered":

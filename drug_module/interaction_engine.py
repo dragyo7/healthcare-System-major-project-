@@ -2,6 +2,7 @@
 Rule-Based Drug Interaction Engine with Traceable Clinical Evidence.
 Identifies pairwise drug interactions, assigns severity levels, and attaches DailyMed/FDA SPL citations.
 """
+import re
 from itertools import combinations
 from typing import List, Dict, Any, Tuple
 try:
@@ -24,6 +25,16 @@ def check_interactions(drugs: List[str], interaction_dict: Dict[Tuple[str, str],
     """
     detailed = screen_medications_detailed(drugs, interaction_dict)
     return detailed.get("interactions", [])
+
+
+_STRENGTH = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(mcg|µg|mg|gm?|ml|iu)?(?![\w.])", re.I)
+_FORM_WORD = re.compile(r"^(?:tab(?:let)?s?|cap(?:sule)?s?)\b[.\s]*", re.I)
+
+
+def one_medicine(names: List[str]) -> bool:
+    """"Amlodipine" and "Amlodipine 5mg" are one medicine. Two strengths may mean the patient takes both, so they are not."""
+    strengths = {(float(n), (unit or "mg").lower()) for name in names for n, unit in _STRENGTH.findall(name)}
+    return len({" ".join(_STRENGTH.sub(" ", _FORM_WORD.sub("", name.strip())).lower().split()) for name in names}) == 1 and len(strengths) <= 1
 
 
 def screen_medications_detailed(
@@ -75,7 +86,7 @@ def screen_medications_detailed(
 
     # 1. Detect duplicate active ingredients across distinct prescribed medications
     for ing, source_meds in ingredient_to_sources.items():
-        if len(source_meds) > 1:
+        if len(source_meds) > 1 and not one_medicine(source_meds):
             duplicate_ingredients.append({
                 "ingredient": ing,
                 "source_medications": source_meds,

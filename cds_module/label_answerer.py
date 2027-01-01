@@ -117,6 +117,10 @@ def mentions(chunk: dict[str, Any], word: str) -> bool:
     return any(w.startswith(word[:6]) for w in words) or bool(difflib.get_close_matches(word, words, n=1, cutoff=0.88))
 
 
+class RankingFailed(RuntimeError):
+    pass
+
+
 class LabelAnswerer:
     def __init__(self, chunks: list[dict[str, Any]], reranker, brands: Optional[dict[str, str]] = None,
                  common_words: frozenset = frozenset(), hybrid=None):
@@ -197,7 +201,20 @@ class LabelAnswerer:
         drugs = [e for e in found if e[0] == "drug"]
         return (drugs or found), unknown
 
+    def rank(self, question: str, pool: list[dict[str, Any]], top_k: int) -> list[dict[str, Any]]:
+        ranked = self.reranker.rerank(question, pool, top_k=top_k)
+        if getattr(self.reranker, "error", None):
+            raise RankingFailed(self.reranker.error)
+        return ranked
+
     def answer(self, question: str) -> dict[str, Any]:
+        try:
+            return self._answer(question)
+        except RankingFailed:  # unranked passages may not fit the question, so none is quoted
+            return {"abstained": True, "reason": "ranking_failed", "unknown": [], "quotes": [],
+                    "answer": "The search is not working properly right now. Try again later."}
+
+    def _answer(self, question: str) -> dict[str, Any]:
         entities, unknown = self.find_entities(question)
         parts = described(question) if self.hybrid and not unknown else None
         if parts and not any(kind == "drug" for kind, _ in self.find_entities(parts[0])[0]):
@@ -260,7 +277,7 @@ class LabelAnswerer:
 
     def closest(self, claim: str, ids: list[int]) -> dict[str, Any]:
         """The passage that best supports the claim. No score (nothing to read, or the reranker did not run) never counts."""
-        ranked = self.reranker.rerank(claim, [self.chunks[i] for i in ids], top_k=1)
+        ranked = self.rank(claim, [self.chunks[i] for i in ids], top_k=1)
         return {"rerank_score": float("-inf"), **(ranked[0] if ranked else {})}
 
     def search(self, question: str, topics: list[str], labels: bool = True) -> dict[str, Any]:
@@ -272,7 +289,7 @@ class LabelAnswerer:
                  if w not in self.common_words and self.vocabulary[w] < RARE]
         pool = [c for c in self.hybrid.search(query, final_k=40) if all(mentions(c, w) for w in names)
                 and (labels or not c["drug_name"])]
-        ranked = self.reranker.rerank(question, pool, top_k=len(pool))
+        ranked = self.rank(question, pool, top_k=len(pool))
         # No score means the reranker did not run: nothing vouches for the passage, so it is not quoted
         quotes = [c for c in ranked if c.get("rerank_score", float("-inf")) >= RELEVANT]
         # Relevant passages from the named topic's own page come first (sort is stable)
@@ -303,7 +320,7 @@ class LabelAnswerer:
             pool = mine
         if re.search(MISSED_DOSE, question.lower()):
             pool = [c for c in pool if re.search(r"\bmiss(ed)?\b", c["raw_passage"].lower())]  # never guess this one
-            return self.reranker.rerank(question, pool, top_k=2)
+            return self.rank(question, pool, top_k=2)
         # A short main section is quoted whole: half a list of contraindications is misleading.
         # Not for broad questions ("with food?", "is it safe?"): there the best passage anywhere answers.
         main = [c for c in pool if c["section"] == sections[0]]
@@ -313,13 +330,13 @@ class LabelAnswerer:
         if sections[0] == "Dosage & Administration" and WHEN_TO_TAKE.search(question):
             how = [c for c in pool if ADMINISTRATION.search(c["raw_passage"])]
             if how:
-                return self.reranker.rerank(question, how, top_k=2)
+                return self.rank(question, how, top_k=2)
         # "Side effects?" means the common ones. Rerankers favour any passage saying "side effects",
         # often a list of rare post-marketing reports, so prefer the passages naming the common reactions.
         if sections[0] == "Adverse Reactions":
             common = [c for c in pool if COMMON_REACTIONS.search(c["raw_passage"])]
             if common:
-                best = self.reranker.rerank(question, common, top_k=2)
+                best = self.rank(question, common, top_k=2)
                 following = self.next_passage(best[0])  # "... are as follows:" then the table
                 if following and best[0]["raw_passage"].rstrip().endswith(":"):
                     return [best[0], following]
@@ -331,11 +348,11 @@ class LabelAnswerer:
                 # The usual effects are the ones the label gives a frequency for.
                 stated = [c for c in usual if PERCENT.search(c["raw_passage"])]
                 if stated:
-                    return self.reranker.rerank(question, stated, top_k=2)
+                    return self.rank(question, stated, top_k=2)
                 # No frequencies at all: an unranked list. Ranking its fragments picks arbitrary ones,
                 # so quote it in the label's own order.
                 return usual[:3]
-        return self.reranker.rerank(question, pool, top_k=2)
+        return self.rank(question, pool, top_k=2)
 
     def asks_generally(self, question: str, key: str) -> bool:
         """'What are the side effects of X?' rather than 'Can X cause liver damage?'"""

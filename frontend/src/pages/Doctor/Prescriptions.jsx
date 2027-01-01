@@ -4,6 +4,7 @@ import { Pill, Plus, Trash2, ShieldCheck, ShieldAlert, AlertTriangle, FileText, 
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { APP_CONFIG } from "../../config/appConfig";
+import { formatDate, recordedMedicines } from "../../utils/formatters";
 import PatientSearchSelector from "../../components/doctor/PatientSearchSelector";
 import SafetyAnalysisModal from "../../components/doctor/SafetyAnalysisModal";
 
@@ -20,6 +21,8 @@ export default function DoctorPrescriptions() {
   const [patientAllergies, setPatientAllergies] = useState([]);
   const [allergiesRecorded, setAllergiesRecorded] = useState(false);
   const [recordedMedications, setRecordedMedications] = useState(null);
+  const [stoppedMedications, setStoppedMedications] = useState([]);
+  const [stopSaving, setStopSaving] = useState(false);
   const [clinicalStatus, setClinicalStatus] = useState(null); // pregnancy and eGFR as saved, null while loading
   const [statusDraft, setStatusDraft] = useState({ pregnancy_status: "", egfr: "" });
   const [statusSaving, setStatusSaving] = useState(false);
@@ -132,11 +135,12 @@ export default function DoctorPrescriptions() {
         });
       }
 
-      const medicines = (details.prescriptions || [])
-        .flatMap((prescription) => prescription.medicines ?? [prescription])
-        .map((medicine) => medicine.medicine_name?.trim())
-        .filter(Boolean);
-      setRecordedMedications([...new Set(medicines)]);
+      const current = recordedMedicines(details.prescriptions).map((m) => m.medicine_name.trim());
+      const isCurrent = new Set(current.map((name) => name.toLowerCase()));
+      setRecordedMedications(current);
+      setStoppedMedications([...new Map(details.prescriptions.flatMap((rx) => rx.medicines || [])
+        .filter((m) => m.stopped_on && !isCurrent.has(m.medicine_name.trim().toLowerCase()))
+        .map((m) => [m.medicine_name.trim().toLowerCase(), m])).values()]);
 
       // Invalidate safety checks when patient changes
       setSafetyPassed(false);
@@ -168,6 +172,20 @@ export default function DoctorPrescriptions() {
       setError(err?.message || t("Could not save the patient details."));
     } finally {
       setStatusSaving(false);
+    }
+  };
+
+  const handleMedicineStopped = async (name, stopped) => {
+    const request = patientContextRequest.current;
+    setStopSaving(true);
+    setError("");
+    try {
+      await doctorApi.setMedicineStopped(selectedPatientId, name, stopped);
+      if (request === patientContextRequest.current) await loadPatientContext(selectedPatientId);
+    } catch (err) {
+      setError(err?.message || t("Could not save the patient details."));
+    } finally {
+      setStopSaving(false);
     }
   };
 
@@ -500,9 +518,8 @@ export default function DoctorPrescriptions() {
           }))
         );
       } else {
-        setOcrConfirmedMeds([
-          { medicine_name: "Metformin", dosage: "500 mg", frequency: "BD", duration: "30 days", route: "Oral", instructions: "After food" }
-        ]);
+        setOcrConfirmedMeds([{ ...EMPTY_MEDICINE }]);
+        setError(t("No medicine could be read from this image. Type the medicines in below."));
       }
     } catch (err) {
       console.error("Prescription OCR Error:", err);
@@ -657,6 +674,16 @@ export default function DoctorPrescriptions() {
                         className="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 font-semibold text-[11px] border border-blue-200 dark:border-blue-800"
                       >
                         {med}
+                        <button
+                          type="button"
+                          disabled={stopSaving}
+                          onClick={() => handleMedicineStopped(med, true)}
+                          aria-label={`${t("Mark as stopped")}: ${med}`}
+                          title={t("Mark as stopped")}
+                          className="ml-1.5 underline font-normal cursor-pointer disabled:opacity-50"
+                        >
+                          {t("Stop")}
+                        </button>
                       </span>
                     ))}
                   </div>
@@ -664,6 +691,26 @@ export default function DoctorPrescriptions() {
                   <span className="text-slate-400 dark:text-slate-500 text-[11px] italic">
                     {t("No medications recorded in prescription history")}
                   </span>
+                )}
+                {stoppedMedications.length > 0 && (
+                  <div className="mt-1.5 text-[11px] text-slate-500">
+                    <span className="font-semibold">{t("Stopped, not checked any more")}: </span>
+                    {stoppedMedications.map((m, i) => (
+                      <span key={m.medicine_name}>
+                        {i > 0 && ", "}
+                        {m.medicine_name} ({formatDate(m.stopped_on)}){" "}
+                        <button
+                          type="button"
+                          disabled={stopSaving}
+                          onClick={() => handleMedicineStopped(m.medicine_name, false)}
+                          aria-label={`${t("Undo")}: ${m.medicine_name}`}
+                          className="underline cursor-pointer disabled:opacity-50"
+                        >
+                          {t("Undo")}
+                        </button>
+                      </span>
+                    ))}
+                  </div>
                 )}
               </div>
             </div>
@@ -1133,9 +1180,11 @@ export default function DoctorPrescriptions() {
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     OCR Job #{ocrJob.job_id}
                   </span>
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                    {Math.round((ocrJob.confidence_score || 0.94) * 100)}% Confidence
-                  </span>
+                  {ocrJob.confidence_score != null && (
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      {t("Text reading score")}: {Math.round(ocrJob.confidence_score * 100)}%
+                    </span>
+                  )}
                 </div>
                 <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
                   {t("Awaiting Clinician Confirmation") || "Awaiting Clinician Confirmation"}
@@ -1262,14 +1311,14 @@ export default function DoctorPrescriptions() {
                           </label>
                           <input
                             type="text"
-                            value={med.route || "Oral"}
+                            value={med.route || ""}
                             onChange={(e) => {
                               const copy = [...ocrConfirmedMeds];
                               copy[idx].route = e.target.value;
                               setOcrConfirmedMeds(copy);
                             }}
                             className="w-full p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
-                            placeholder="Oral"
+                            placeholder="e.g. Oral"
                           />
                         </div>
 

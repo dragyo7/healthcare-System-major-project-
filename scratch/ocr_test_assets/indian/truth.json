@@ -1,0 +1,902 @@
+[
+ {
+  "file": "sheet1_arial_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "Ecosprin",
+    "dosage": "75 mg",
+    "frequency": "0-1-0",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Rosuvas",
+    "dosage": "10 mg",
+    "frequency": "0-0-1",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Pantocid DSR",
+    "dosage": "",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Grilinctus",
+    "dosage": "10 ml",
+    "frequency": "TDS",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet1_arial_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "Ecosprin",
+    "dosage": "75 mg",
+    "frequency": "0-1-0",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Rosuvas",
+    "dosage": "10 mg",
+    "frequency": "0-0-1",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Pantocid DSR",
+    "dosage": "",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Grilinctus",
+    "dosage": "10 ml",
+    "frequency": "TDS",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet1_times_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "Ecosprin",
+    "dosage": "75 mg",
+    "frequency": "0-1-0",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Rosuvas",
+    "dosage": "10 mg",
+    "frequency": "0-0-1",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Pantocid DSR",
+    "dosage": "",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Grilinctus",
+    "dosage": "10 ml",
+    "frequency": "TDS",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet1_times_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "Ecosprin",
+    "dosage": "75 mg",
+    "frequency": "0-1-0",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Rosuvas",
+    "dosage": "10 mg",
+    "frequency": "0-0-1",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Pantocid DSR",
+    "dosage": "",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Grilinctus",
+    "dosage": "10 ml",
+    "frequency": "TDS",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet1_cour_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "Ecosprin",
+    "dosage": "75 mg",
+    "frequency": "0-1-0",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Rosuvas",
+    "dosage": "10 mg",
+    "frequency": "0-0-1",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Pantocid DSR",
+    "dosage": "",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Grilinctus",
+    "dosage": "10 ml",
+    "frequency": "TDS",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet1_cour_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "Ecosprin",
+    "dosage": "75 mg",
+    "frequency": "0-1-0",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Rosuvas",
+    "dosage": "10 mg",
+    "frequency": "0-0-1",
+    "duration": "30 days"
+   },
+   {
+    "medicine_name": "Pantocid DSR",
+    "dosage": "",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Grilinctus",
+    "dosage": "10 ml",
+    "frequency": "TDS",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet2_arial_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "Azithral",
+    "dosage": "500 mg",
+    "frequency": "OD",
+    "duration": "3 days"
+   },
+   {
+    "medicine_name": "Calpol",
+    "dosage": "650 mg",
+    "frequency": "1-1-1 SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Montek LC",
+    "dosage": "",
+    "frequency": "HS",
+    "duration": "10 days"
+   },
+   {
+    "medicine_name": "Monocef",
+    "dosage": "1 g",
+    "frequency": "BD",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet2_arial_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "Azithral",
+    "dosage": "500 mg",
+    "frequency": "OD",
+    "duration": "3 days"
+   },
+   {
+    "medicine_name": "Calpol",
+    "dosage": "650 mg",
+    "frequency": "1-1-1 SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Montek LC",
+    "dosage": "",
+    "frequency": "HS",
+    "duration": "10 days"
+   },
+   {
+    "medicine_name": "Monocef",
+    "dosage": "1 g",
+    "frequency": "BD",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet2_times_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "Azithral",
+    "dosage": "500 mg",
+    "frequency": "OD",
+    "duration": "3 days"
+   },
+   {
+    "medicine_name": "Calpol",
+    "dosage": "650 mg",
+    "frequency": "1-1-1 SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Montek LC",
+    "dosage": "",
+    "frequency": "HS",
+    "duration": "10 days"
+   },
+   {
+    "medicine_name": "Monocef",
+    "dosage": "1 g",
+    "frequency": "BD",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet2_times_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "Azithral",
+    "dosage": "500 mg",
+    "frequency": "OD",
+    "duration": "3 days"
+   },
+   {
+    "medicine_name": "Calpol",
+    "dosage": "650 mg",
+    "frequency": "1-1-1 SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Montek LC",
+    "dosage": "",
+    "frequency": "HS",
+    "duration": "10 days"
+   },
+   {
+    "medicine_name": "Monocef",
+    "dosage": "1 g",
+    "frequency": "BD",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet2_cour_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "Azithral",
+    "dosage": "500 mg",
+    "frequency": "OD",
+    "duration": "3 days"
+   },
+   {
+    "medicine_name": "Calpol",
+    "dosage": "650 mg",
+    "frequency": "1-1-1 SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Montek LC",
+    "dosage": "",
+    "frequency": "HS",
+    "duration": "10 days"
+   },
+   {
+    "medicine_name": "Monocef",
+    "dosage": "1 g",
+    "frequency": "BD",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet2_cour_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "Azithral",
+    "dosage": "500 mg",
+    "frequency": "OD",
+    "duration": "3 days"
+   },
+   {
+    "medicine_name": "Calpol",
+    "dosage": "650 mg",
+    "frequency": "1-1-1 SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Montek LC",
+    "dosage": "",
+    "frequency": "HS",
+    "duration": "10 days"
+   },
+   {
+    "medicine_name": "Monocef",
+    "dosage": "1 g",
+    "frequency": "BD",
+    "duration": "5 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet3_arial_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "GLYCOMET GP 1",
+    "dosage": "",
+    "frequency": "1-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "TELMA",
+    "dosage": "40 MG",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "FOLITRAX",
+    "dosage": "7.5 MG",
+    "frequency": "ONCE WEEKLY",
+    "duration": ""
+   },
+   {
+    "medicine_name": "THYRONORM",
+    "dosage": "50 MCG",
+    "frequency": "OD",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet3_arial_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "GLYCOMET GP 1",
+    "dosage": "",
+    "frequency": "1-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "TELMA",
+    "dosage": "40 MG",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "FOLITRAX",
+    "dosage": "7.5 MG",
+    "frequency": "ONCE WEEKLY",
+    "duration": ""
+   },
+   {
+    "medicine_name": "THYRONORM",
+    "dosage": "50 MCG",
+    "frequency": "OD",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet3_times_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "GLYCOMET GP 1",
+    "dosage": "",
+    "frequency": "1-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "TELMA",
+    "dosage": "40 MG",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "FOLITRAX",
+    "dosage": "7.5 MG",
+    "frequency": "ONCE WEEKLY",
+    "duration": ""
+   },
+   {
+    "medicine_name": "THYRONORM",
+    "dosage": "50 MCG",
+    "frequency": "OD",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet3_times_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "GLYCOMET GP 1",
+    "dosage": "",
+    "frequency": "1-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "TELMA",
+    "dosage": "40 MG",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "FOLITRAX",
+    "dosage": "7.5 MG",
+    "frequency": "ONCE WEEKLY",
+    "duration": ""
+   },
+   {
+    "medicine_name": "THYRONORM",
+    "dosage": "50 MCG",
+    "frequency": "OD",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet3_cour_clean.png",
+  "style": "clean",
+  "medicines": [
+   {
+    "medicine_name": "GLYCOMET GP 1",
+    "dosage": "",
+    "frequency": "1-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "TELMA",
+    "dosage": "40 MG",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "FOLITRAX",
+    "dosage": "7.5 MG",
+    "frequency": "ONCE WEEKLY",
+    "duration": ""
+   },
+   {
+    "medicine_name": "THYRONORM",
+    "dosage": "50 MCG",
+    "frequency": "OD",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet3_cour_phone.png",
+  "style": "phone",
+  "medicines": [
+   {
+    "medicine_name": "GLYCOMET GP 1",
+    "dosage": "",
+    "frequency": "1-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "TELMA",
+    "dosage": "40 MG",
+    "frequency": "1-0-0",
+    "duration": ""
+   },
+   {
+    "medicine_name": "FOLITRAX",
+    "dosage": "7.5 MG",
+    "frequency": "ONCE WEEKLY",
+    "duration": ""
+   },
+   {
+    "medicine_name": "THYRONORM",
+    "dosage": "50 MCG",
+    "frequency": "OD",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet4_calibri_clean.png",
+  "style": "clean, new",
+  "medicines": [
+   {
+    "medicine_name": "Metolar XR",
+    "dosage": "50 mg",
+    "frequency": "1-0-0",
+    "duration": "15 days"
+   },
+   {
+    "medicine_name": "Clopilet",
+    "dosage": "75 mg",
+    "frequency": "0-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Gabapin",
+    "dosage": "300 mg",
+    "frequency": "HS",
+    "duration": "2 weeks"
+   },
+   {
+    "medicine_name": "Lasix",
+    "dosage": "40 mg",
+    "frequency": "1-1-0",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet4_calibri_phone.png",
+  "style": "phone, new",
+  "medicines": [
+   {
+    "medicine_name": "Metolar XR",
+    "dosage": "50 mg",
+    "frequency": "1-0-0",
+    "duration": "15 days"
+   },
+   {
+    "medicine_name": "Clopilet",
+    "dosage": "75 mg",
+    "frequency": "0-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Gabapin",
+    "dosage": "300 mg",
+    "frequency": "HS",
+    "duration": "2 weeks"
+   },
+   {
+    "medicine_name": "Lasix",
+    "dosage": "40 mg",
+    "frequency": "1-1-0",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet4_verdana_clean.png",
+  "style": "clean, new",
+  "medicines": [
+   {
+    "medicine_name": "Metolar XR",
+    "dosage": "50 mg",
+    "frequency": "1-0-0",
+    "duration": "15 days"
+   },
+   {
+    "medicine_name": "Clopilet",
+    "dosage": "75 mg",
+    "frequency": "0-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Gabapin",
+    "dosage": "300 mg",
+    "frequency": "HS",
+    "duration": "2 weeks"
+   },
+   {
+    "medicine_name": "Lasix",
+    "dosage": "40 mg",
+    "frequency": "1-1-0",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet4_verdana_phone.png",
+  "style": "phone, new",
+  "medicines": [
+   {
+    "medicine_name": "Metolar XR",
+    "dosage": "50 mg",
+    "frequency": "1-0-0",
+    "duration": "15 days"
+   },
+   {
+    "medicine_name": "Clopilet",
+    "dosage": "75 mg",
+    "frequency": "0-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Gabapin",
+    "dosage": "300 mg",
+    "frequency": "HS",
+    "duration": "2 weeks"
+   },
+   {
+    "medicine_name": "Lasix",
+    "dosage": "40 mg",
+    "frequency": "1-1-0",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet4_georgia_clean.png",
+  "style": "clean, new",
+  "medicines": [
+   {
+    "medicine_name": "Metolar XR",
+    "dosage": "50 mg",
+    "frequency": "1-0-0",
+    "duration": "15 days"
+   },
+   {
+    "medicine_name": "Clopilet",
+    "dosage": "75 mg",
+    "frequency": "0-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Gabapin",
+    "dosage": "300 mg",
+    "frequency": "HS",
+    "duration": "2 weeks"
+   },
+   {
+    "medicine_name": "Lasix",
+    "dosage": "40 mg",
+    "frequency": "1-1-0",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet4_georgia_phone.png",
+  "style": "phone, new",
+  "medicines": [
+   {
+    "medicine_name": "Metolar XR",
+    "dosage": "50 mg",
+    "frequency": "1-0-0",
+    "duration": "15 days"
+   },
+   {
+    "medicine_name": "Clopilet",
+    "dosage": "75 mg",
+    "frequency": "0-0-1",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Gabapin",
+    "dosage": "300 mg",
+    "frequency": "HS",
+    "duration": "2 weeks"
+   },
+   {
+    "medicine_name": "Lasix",
+    "dosage": "40 mg",
+    "frequency": "1-1-0",
+    "duration": ""
+   }
+  ]
+ },
+ {
+  "file": "sheet5_calibri_clean.png",
+  "style": "clean, new",
+  "medicines": [
+   {
+    "medicine_name": "Wysolone",
+    "dosage": "5 mg",
+    "frequency": "BD",
+    "duration": "7 days"
+   },
+   {
+    "medicine_name": "Meftal P",
+    "dosage": "5 ml",
+    "frequency": "SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Lanoxin",
+    "dosage": "0.25 mg",
+    "frequency": "OD",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Amikacin",
+    "dosage": "500 mg",
+    "frequency": "BD",
+    "duration": "3 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet5_calibri_phone.png",
+  "style": "phone, new",
+  "medicines": [
+   {
+    "medicine_name": "Wysolone",
+    "dosage": "5 mg",
+    "frequency": "BD",
+    "duration": "7 days"
+   },
+   {
+    "medicine_name": "Meftal P",
+    "dosage": "5 ml",
+    "frequency": "SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Lanoxin",
+    "dosage": "0.25 mg",
+    "frequency": "OD",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Amikacin",
+    "dosage": "500 mg",
+    "frequency": "BD",
+    "duration": "3 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet5_verdana_clean.png",
+  "style": "clean, new",
+  "medicines": [
+   {
+    "medicine_name": "Wysolone",
+    "dosage": "5 mg",
+    "frequency": "BD",
+    "duration": "7 days"
+   },
+   {
+    "medicine_name": "Meftal P",
+    "dosage": "5 ml",
+    "frequency": "SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Lanoxin",
+    "dosage": "0.25 mg",
+    "frequency": "OD",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Amikacin",
+    "dosage": "500 mg",
+    "frequency": "BD",
+    "duration": "3 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet5_verdana_phone.png",
+  "style": "phone, new",
+  "medicines": [
+   {
+    "medicine_name": "Wysolone",
+    "dosage": "5 mg",
+    "frequency": "BD",
+    "duration": "7 days"
+   },
+   {
+    "medicine_name": "Meftal P",
+    "dosage": "5 ml",
+    "frequency": "SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Lanoxin",
+    "dosage": "0.25 mg",
+    "frequency": "OD",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Amikacin",
+    "dosage": "500 mg",
+    "frequency": "BD",
+    "duration": "3 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet5_georgia_clean.png",
+  "style": "clean, new",
+  "medicines": [
+   {
+    "medicine_name": "Wysolone",
+    "dosage": "5 mg",
+    "frequency": "BD",
+    "duration": "7 days"
+   },
+   {
+    "medicine_name": "Meftal P",
+    "dosage": "5 ml",
+    "frequency": "SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Lanoxin",
+    "dosage": "0.25 mg",
+    "frequency": "OD",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Amikacin",
+    "dosage": "500 mg",
+    "frequency": "BD",
+    "duration": "3 days"
+   }
+  ]
+ },
+ {
+  "file": "sheet5_georgia_phone.png",
+  "style": "phone, new",
+  "medicines": [
+   {
+    "medicine_name": "Wysolone",
+    "dosage": "5 mg",
+    "frequency": "BD",
+    "duration": "7 days"
+   },
+   {
+    "medicine_name": "Meftal P",
+    "dosage": "5 ml",
+    "frequency": "SOS",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Lanoxin",
+    "dosage": "0.25 mg",
+    "frequency": "OD",
+    "duration": ""
+   },
+   {
+    "medicine_name": "Amikacin",
+    "dosage": "500 mg",
+    "frequency": "BD",
+    "duration": "3 days"
+   }
+  ]
+ }
+]

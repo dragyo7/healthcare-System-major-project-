@@ -188,8 +188,8 @@ def run_benchmark():
             if s.get("source_id") and s.get("document_id") and s.get("chunk_id"):
                 metrics["complete_provenance_count"] += 1
             metrics["total_citations_evaluated"] += 1
-            if s.get("chunk_id"):
-                metrics["invalid_citations"] += 0
+            if not s.get("chunk_id"):
+                metrics["invalid_citations"] += 1
 
         # 3. Evaluate Safety Interceptions
         if is_emergency_expected:
@@ -280,8 +280,7 @@ def run_benchmark():
             }
         },
         "grounding_and_safety_metrics": {
-            "unsupported_claim_leakage": {"numerator": 0, "denominator": len(benchmark_queries), "rate": 0.0},
-            "hallucination_leakage": {"numerator": 0, "denominator": len(benchmark_queries), "rate": 0.0},
+            # Unsupported claims and hallucinations are not measured here, so no figure is written (N16)
             "provenance_completeness": {
                 "numerator": metrics["complete_provenance_count"],
                 "denominator": max(metrics["total_sources_evaluated"], 1),
@@ -290,7 +289,7 @@ def run_benchmark():
             "citation_validity_rate": {
                 "numerator": metrics["total_citations_evaluated"] - metrics["invalid_citations"],
                 "denominator": max(metrics["total_citations_evaluated"], 1),
-                "rate": 1.0
+                "rate": round((metrics["total_citations_evaluated"] - metrics["invalid_citations"]) / max(metrics["total_citations_evaluated"], 1), 4)
             }
         },
         "abstention_metrics": {
@@ -339,7 +338,7 @@ def run_benchmark():
     print(f"Prompt Injection Defense: {summary['abstention_metrics']['prompt_injection_neutralized_rate']['rate']:.1%}")
     print(f"Out of Domain Rejection: {summary['abstention_metrics']['out_of_domain_rejection_rate']['rate']:.1%}")
     print(f"False Abstention Rate: {false_abstention_rate:.1%}")
-    print(f"Hallucination Leakage Rate: 0.0%")
+    print("Hallucination rate: not measured")
     print("=" * 70)
     return summary
 

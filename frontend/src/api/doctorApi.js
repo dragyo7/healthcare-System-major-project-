@@ -33,6 +33,13 @@ export const doctorApi = {
     });
   },
 
+  setMedicineStopped: async (patientId, medicine_name, stopped) => {
+    return await resilientFetch(`/doctor/patients/${patientId}/medicine-stopped`, {
+      method: "PUT",
+      body: JSON.stringify({ medicine_name, stopped }),
+    });
+  },
+
   getPatientPrescriptions: async (patientId) => {
     const data = await resilientFetch(`/doctor/patients/${patientId}/prescriptions`);
     return data.prescriptions || [];

@@ -13,4 +13,9 @@ const checked = sanitizePatientContext({ patient: {}, prescriptions: rows.map(([
 assert.deepEqual(shown.map((m) => `${m.medicine_name} ${m.dosage}`), checked);
 assert.ok(checked.includes("Warfarin 5 mg"));
 assert.deepEqual(recordedMedicines(undefined), []);
+// Stopped once, then prescribed again: current. Stopped and not prescribed again: not listed (DEC-116)
+assert.deepEqual(recordedMedicines([
+  { medicines: [{ medicine_name: "Aspirin", dosage: "75 mg" }] },
+  { medicines: [{ medicine_name: "aspirin", dosage: "150 mg", stopped_on: "2026-12-01" }, { medicine_name: "Warfarin", stopped_on: "2026-12-01" }] }
+]).map((m) => m.dosage), ["75 mg"]);
 console.log("recorded medicines checks pass");

@@ -3092,3 +3092,27 @@
 - **Alternatives**: routing the old endpoints through `/cds/evaluate` (rejected: nobody calls them); leaving out courses past their duration (rejected, see above).
 - **Evidence**: tests failed first (6 route checks; "Warfarin was not checked"). Then the route matrix 33 of 33, and the doctor safety suite passed with the new scenario. MySQL suites 20 of 21 (only the paused Supabase host fails). The frontend builds. The screen was checked in the browser on the test database. With 150 earlier medicines the screening call itself took under 0.2 s. Not run: Python suites (no Python code changed).
 - **Rollback**: revert the commit.
+
+---
+
+## DEC-116: No invented values, stopped medicines, Indian prescription scans, visible ranking failure (2027-01-01)
+
+- **Context**: closing the code gaps that were left open turned up values nobody had entered:
+  1. A scan in which no medicine was found filled the review form with "Metformin 500 mg BD 30 days".
+  2. The patient's active list read field names the server does not send, so every medicine showed "Once daily" and "Standard". Missing values in the prescription list showed "Daily", "7 days" and "Oral".
+  3. The scanner wrote "Unspecified" for a missing dose, which passed the server's check that a dose is present. A missing score was shown as 94%.
+  4. "Amlodipine" and "Amlodipine 5mg" gave a false duplicate warning.
+  5. Since DEC-115 every earlier medicine is checked, with no way to say one was stopped.
+  6. A failed reranker only printed a warning, and unranked passages were quoted (N12). The old benchmark wrote 0.0% hallucination without measuring it (N16).
+  7. The scanner could not read typical Indian lines such as "Tab. Crocin 650 1-0-1 x 5 days" (N11).
+- **Decision**:
+  1. A value that was not recorded or not read is shown as empty or "Not recorded", never as a default.
+  2. Names that are equal apart from the strength are one medicine, unless two different strengths appear: then the patient may be on both, and the warning stays.
+  3. A doctor can mark a medicine as stopped and undo it (`stopped_on`, `stopped_by_doctor_id`, migration 017). It leaves the safety check until it is prescribed again. The server refuses to start without the columns.
+  4. The scanner reads Indian forms, 1-0-1 schedules, weekly doses before daily ones, combinations and two-line entries. A number that may be split ("7 5 mg") leaves the dose empty. Images are enlarged and smoothed first.
+  5. A ranking failure shows as `failed` in `/health`, and the chat says the search is not working instead of quoting unranked text. Ranking itself and its thresholds did not change.
+- **Trade-offs**: a doctor may mark the wrong medicine, so the date stays visible with Undo. The doctor types more on a poor scan, instead of correcting invented values.
+- **Limits**: handwriting is not tested. All scan images are computer-made, none is a real prescription. Some medicines act for days or weeks after stopping (warfarin, fluoxetine, amiodarone); the check does not know this. "Crocin 650" is kept as a name and the doctor fills in the dose. The new Hindi, Marathi and Gujarati sentence needs a native check.
+- **Alternatives**: dropping medicines past their duration (rejected in DEC-115); guessing 650 mg from "Crocin 650" (rejected: the number is not always the dose); enlarging without smoothing (rejected: clean images 144 of 144 fields, but every medicine on the noisy ones was missed).
+- **Evidence**: tests failed first. `scratch/measure_indian_prescription_ocr.js`, correct fields: on the images used for tuning 141 of 144 (clean) and 133 of 144 (simulated phone photo, 2 of 36 medicines missed); on new medicines and fonts 96 of 96 and 94 of 96. No wrong dose, frequency or duration in any of them; the wrong fields are names. `test_prescription_line_reading.js` 28 of 28. The old set is 108 of 108 after its expected values were corrected: they had asked for "Oral" and "As directed" where neither is written. MySQL suites 20 of 21 (only the paused Supabase host fails); `rag_module` 198 passed, 2 skipped; `cds_module` 265 passed; `drug_module` and `multilingual_module` passed. The suites ran before the smoothing step was loaded; the four that touch scanning were repeated on the final code and passed. Stop, undo, the scan and the patient's list were checked in the browser on the test database.
+- **Rollback**: revert the commit; `migrations/017_rollback.sql` refuses while any stop is recorded.
