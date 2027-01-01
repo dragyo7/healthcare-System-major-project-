@@ -1,5 +1,7 @@
 # DO NOT BREAK — Critical Architectural Invariants
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Audience**: AI Coding Agents, Teammates, and Future Developers  
 > **Rule**: These are non-negotiable architectural constraints and security invariants.  
 > **Violation Policy**: Any change violating these rules must be rejected immediately.  
@@ -49,7 +51,7 @@
 ## 4. Multilingual Subsystem Invariants
 11. **Do NOT Create Duplicate Vector Indexes Per Language**:
     * Do not build separate Hindi FAISS or Marathi FAISS indices without verified benchmark justification.
-    * The single English DailyMed SPL index (2,204 chunks) is authoritative.
+    * Keep one English index (2,204 chunks). It is frozen, not authoritative: most of it is template summaries (`DATA_PROVENANCE.md`).
     * Multilingual support is an independent cross-cutting translation/canonicalization layer.
 12. **Safety-Critical Translations Must Use Pre-Verified Templates**:
     * Never use unconstrained open-ended LLM translation for emergency advice, contraindications, or drug-drug interaction warnings.

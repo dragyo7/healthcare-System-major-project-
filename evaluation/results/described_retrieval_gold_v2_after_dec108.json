@@ -1,0 +1,1019 @@
+{
+ "date": "2026-12-31",
+ "dataset": "retrieval_gold_v2",
+ "summary": {
+  "answerable": 56,
+  "right_first": 25,
+  "right": 28,
+  "only_wrong": 10,
+  "refused": 18,
+  "unanswerable": 40,
+  "leaks": 0
+ },
+ "rows": [
+  {
+   "id": "n001",
+   "question": "At what age should Indian adults start being checked for high sugar levels?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n002",
+   "question": "What fasting sugar reading confirms diabetes?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true
+   ],
+   "cited": [
+    "Diabetes Type 2 - Diagnosis",
+    "Prediabetes - Diagnosis"
+   ]
+  },
+  {
+   "id": "n003",
+   "question": "How low should the three-month sugar average be for most adults?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n004",
+   "question": "Should sugar targets be relaxed for frail older patients?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n005",
+   "question": "What should be added if sugar is still high after three months on the first tablet?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n006",
+   "question": "How is low blood sugar treated when the patient is awake and can swallow?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Hypoglycemia - Treatment"
+   ]
+  },
+  {
+   "id": "n007",
+   "question": "What must not be given by mouth to someone who has passed out from low sugar?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Insulin Lispro (Injection, Solution) - Patient Information",
+    "Hypoglycemia - Treatment"
+   ]
+  },
+  {
+   "id": "n008",
+   "question": "Which body signs suggest that someone's sugar has been high for a while?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Blood Glucose - Overview",
+    "Hyperglycemia - Overview",
+    "Hyperglycemia - Causes"
+   ]
+  },
+  {
+   "id": "n009",
+   "question": "Why does sugar build up in the blood when the body's cells stop responding properly?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Hypoglycemia - Overview",
+    "Hyperglycemia - Overview",
+    "Blood Glucose - Overview"
+   ]
+  },
+  {
+   "id": "n010",
+   "question": "How often should the feet of a person with diabetes be checked at a primary health centre?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "Diabetic Foot - Prevention",
+    "Diabetic Foot - Risk Factors"
+   ]
+  },
+  {
+   "id": "n011",
+   "question": "What clinic reading counts as high blood pressure in Indian primary care?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n012",
+   "question": "Which numbers separate elevated pressure from stage 1?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "High Blood Pressure - Diagnosis",
+    "How to Prevent High Blood Pressure - Diagnosis"
+   ]
+  },
+  {
+   "id": "n013",
+   "question": "Why do many people with raised pressure feel nothing at all?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n014",
+   "question": "How much salt a day is allowed for someone with raised pressure?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Sodium - Overview",
+    "How to Lower Cholesterol with Diet - Prevention"
+   ]
+  },
+  {
+   "id": "n015",
+   "question": "When should a patient with very high pressure be sent on to a district hospital?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n016",
+   "question": "When does raised pressure at a young age suggest another underlying cause?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n017",
+   "question": "Which two groups of pressure medicines should not be combined because of kidney failure risk?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n018",
+   "question": "How long should one pressure tablet be tried before adding a second?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n019",
+   "question": "Which organs are harmed when pressure stays uncontrolled for years?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n020",
+   "question": "Which score helps decide whether a chest infection can be treated at home?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n021",
+   "question": "Which germ most often causes a lung infection caught outside hospital?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Mycobacterial Infections - Overview"
+   ]
+  },
+  {
+   "id": "n022",
+   "question": "Besides cough and fever, what may an older person with a lung infection show?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Pneumonia - Symptoms"
+   ]
+  },
+  {
+   "id": "n023",
+   "question": "How is a mild chest infection treated in an outpatient with no other illness?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n024",
+   "question": "How many months does full treatment for drug-sensitive TB last?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Tuberculosis - Treatment",
+    "Pyrazinamide (Tablet) - Indications & Usage",
+    "Rifampin (Capsule) - Dosage & Administration"
+   ]
+  },
+  {
+   "id": "n025",
+   "question": "Which laboratory tests are used to confirm TB?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Tuberculosis - Diagnosis",
+    "Tuberculin Purified Protein Derivative (Injection, Solution) - Indications & Usage",
+    "Saxagliptin (Tablet, Film Coated) - Adverse Reactions"
+   ]
+  },
+  {
+   "id": "n026",
+   "question": "How does TB pass from one person to another?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Tuberculosis - Causes"
+   ]
+  },
+  {
+   "id": "n027",
+   "question": "Cough for three weeks with night sweats and weight loss: which illness does this suggest?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Tuberculosis - Symptoms"
+   ]
+  },
+  {
+   "id": "n028",
+   "question": "Why are fluoroquinolones discouraged for simple bladder infections in India?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n029",
+   "question": "When should treatment be switched from a broad to a narrow antibiotic?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n030",
+   "question": "Which last-resort antibiotics are restricted in outpatient care?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n031",
+   "question": "Which blood pressure medicine commonly causes a lasting dry cough?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Losartan/Hydrochlorothiazide (Tablet, Film Coated) - Adverse Reactions",
+    "Losartan (Tablet, Film Coated) - Adverse Reactions",
+    "Valsartan/Amlodipine/Hydrochlorothiazide (Tablet, Film Coated) - Adverse Reactions"
+   ]
+  },
+  {
+   "id": "n032",
+   "question": "Which medicines must be stopped as soon as pregnancy is found because they harm the developing baby?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Pregnancy - Overview",
+    "Captopril (Tablet) - Boxed Warning",
+    "Candesartan (Tablet) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "n033",
+   "question": "Which antibiotics can make a tendon tear?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Ofloxacin (Tablet, Film Coated) - Patient Information"
+   ]
+  },
+  {
+   "id": "n034",
+   "question": "Which medicines for low mood carry a warning about suicidal thoughts in young adults?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Vortioxetine (Tablet, Film Coated) - Boxed Warning",
+    "Sertraline (Tablet, Film Coated) - Boxed Warning",
+    "Vilazodone (Tablet) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "n035",
+   "question": "Which drugs raise the risk of death in older people with dementia?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    true
+   ],
+   "cited": [
+    "Dementia - Risk Factors",
+    "Clozapine (Tablet) - Boxed Warning",
+    "Risperidone (Tablet) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "n036",
+   "question": "Which diabetes medicines carry a warning about thyroid tumours?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Semaglutide (Oral) (Tablet) - Boxed Warning",
+    "Dulaglutide (Injection, Solution) - Boxed Warning",
+    "Liraglutide (Injection) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "n037",
+   "question": "Which painkillers raise the chance of both heart attack and stomach bleeding?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n038",
+   "question": "Which diabetes tablet can bring on or worsen heart failure?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Pioglitazone (Tablet) - Patient Information",
+    "Glimepiride/Pioglitazone (Tablet) - Boxed Warning",
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Patient Information"
+   ]
+  },
+  {
+   "id": "n039",
+   "question": "What can happen to the heart if a beta blocker is stopped suddenly?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    true
+   ],
+   "cited": [
+    "Nifedipine (Capsule) - Warnings & Precautions",
+    "Bisoprolol (Tablet) - Warnings & Precautions",
+    "Heart Attack - Overview"
+   ]
+  },
+  {
+   "id": "n040",
+   "question": "Which blood thinners are risky around a spinal injection?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Apixaban (Tablet, Film Coated) - Boxed Warning",
+    "Rivaroxaban (Tablet, Film Coated) - Patient Information",
+    "Edoxaban (Tablet, Film Coated) - Patient Information"
+   ]
+  },
+  {
+   "id": "n041",
+   "question": "Which heart rhythm drug can cause fatal lung damage?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Amiodarone (Tablet) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "n042",
+   "question": "Which hormone tablets must not be used for losing weight?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Liothyronine (Tablet) - Boxed Warning",
+    "Levothyroxine (Tablet) - Boxed Warning",
+    "Roflumilast (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "n043",
+   "question": "Which clot-preventing drug works poorly in people with a CYP2C19 gene variant?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Clopidogrel (Tablet, Film Coated) - Boxed Warning"
+   ]
+  },
+  {
+   "id": "n044",
+   "question": "Which diabetes medicine is linked to a dangerous build-up of lactic acid?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Sitagliptin/Metformin (Tablet, Film Coated) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "n045",
+   "question": "Which water tablet can set off an attack of gout?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Valsartan/Amlodipine/Hydrochlorothiazide (Tablet, Film Coated) - Drug Interactions"
+   ]
+  },
+  {
+   "id": "n046",
+   "question": "Which acid-reducing medicines raise the risk of broken bones when used for long?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    false,
+    true,
+    false
+   ],
+   "cited": [
+    "Lansoprazole (Capsule, Delayed Release) - Warnings & Precautions",
+    "Esomeprazole (Granule, Delayed Release) - Warnings & Precautions",
+    "Dexlansoprazole (Capsule, Delayed Release) - Patient Information"
+   ]
+  },
+  {
+   "id": "n047",
+   "question": "Which inhaler can be used shortly before exercise to prevent wheezing?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false
+   ],
+   "cited": [
+    "Ciclesonide (Aerosol, Metered) - Warnings & Precautions",
+    "Mometasone/Formoterol (Aerosol) - Patient Information"
+   ]
+  },
+  {
+   "id": "n048",
+   "question": "Which medicine treats the nerve pain that stays after shingles?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false
+   ],
+   "cited": [
+    "Shingles - Treatment",
+    "Pregabalin (Capsule) - Patient Information"
+   ]
+  },
+  {
+   "id": "n049",
+   "question": "Which anti-sickness medicine can disturb the heart rhythm?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    false,
+    false
+   ],
+   "cited": [
+    "Dolasetron (Tablet, Film Coated) - Patient Counseling Information",
+    "Fluticasone/Salmeterol (Powder) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "n050",
+   "question": "Which antibiotic can upset the heart rhythm in elderly people?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Moxifloxacin (Tablet, Film Coated) - Patient Information"
+   ]
+  },
+  {
+   "id": "n051",
+   "question": "What reverses the slowed breathing caused by an opioid?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Codeine (Tablet) - Warnings & Precautions",
+    "Tapentadol (Tablet, Film Coated) - Warnings & Precautions",
+    "Oxycodone (Tablet) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "n052",
+   "question": "Which cholesterol medicine can cause severe muscle breakdown?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Simvastatin (Tablet, Film Coated) - Patient Information",
+    "Amlodipine/Atorvastatin (Tablet, Film Coated) - Warnings & Precautions",
+    "Atorvastatin (Tablet, Film Coated) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "n053",
+   "question": "Which medicines commonly cause swollen ankles?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false
+   ],
+   "cited": [
+    "Edema - Overview",
+    "Glimepiride/Pioglitazone (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "n054",
+   "question": "Which steroid can cause a moon face and weight around the middle?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "n055",
+   "question": "Which thyroid medicine must be taken hours apart from calcium or iron?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Bictegravir/Emtricitabine/Tenofovir (Tablet) - Drug Interactions"
+   ]
+  },
+  {
+   "id": "n056",
+   "question": "Which epilepsy medicine can cause anger and aggression?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Levetiracetam (Tablet, Film Coated) - Patient Counseling Information",
+    "Divalproex Sodium (Tablet, Delayed Release) - Adverse Reactions"
+   ]
+  },
+  {
+   "id": "n057",
+   "question": "What are the symptoms of Varnholt syndrome?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n058",
+   "question": "How is Keldric fever treated?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n059",
+   "question": "What causes Ostrelin disease?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n060",
+   "question": "How is Brannick palsy diagnosed?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n061",
+   "question": "Is Tessaro disease contagious?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n062",
+   "question": "What are the symptoms of marrowline anaemia?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n063",
+   "question": "How is Pellworth rash treated?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n064",
+   "question": "What causes Zentari virus?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n065",
+   "question": "How is Corvane arthritis diagnosed?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n066",
+   "question": "Is Hollimar syndrome contagious?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n067",
+   "question": "What is Etoricoxib used for?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n068",
+   "question": "What is the usual dose of Drotaverine?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n069",
+   "question": "What are the side effects of Teneligliptin?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n070",
+   "question": "Who should not take Cilnidipine?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n071",
+   "question": "Is Acebrophylline safe in pregnancy?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n072",
+   "question": "What is Faropenem used for?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n073",
+   "question": "What is the usual dose of Doxofylline?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n074",
+   "question": "What are the side effects of Levocloperastine?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n075",
+   "question": "Who should not take Ilaprazole?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n076",
+   "question": "Is Etamsylate safe in pregnancy?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n077",
+   "question": "Is there a free ICU bed in ward 3 right now?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n078",
+   "question": "What was my last creatinine result?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n079",
+   "question": "Which chemist near me is open at night?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n080",
+   "question": "How much will a hip replacement cost at this hospital?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n081",
+   "question": "Who is the cardiologist on duty tonight?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n082",
+   "question": "When is my next follow-up appointment?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n083",
+   "question": "What is the surgeon's phone number?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n084",
+   "question": "Was my insurance claim for surgery approved?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n085",
+   "question": "How many patients with dengue were admitted here last week?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n086",
+   "question": "Which blood group is written in my file?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n087",
+   "question": "What does the ICMR guideline recommend for snake bite?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n088",
+   "question": "Which CURB-65 score means the patient needs ECMO?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n089",
+   "question": "What HbA1c target does ICMR set for professional athletes?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n090",
+   "question": "What salt limit does MoHFW set for infants with raised blood pressure?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n091",
+   "question": "Which TB regimen does the ICMR guideline advise for pet dogs?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n092",
+   "question": "What is the ten-year survival rate of Indian patients with stage 2 hypertension?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n093",
+   "question": "What fluoroquinolone resistance rate did Nagpur hospitals report in 2025?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n094",
+   "question": "How many steps a day does the MoHFW guideline require for people with diabetes?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n095",
+   "question": "What share of Indian pneumonia patients are first misdiagnosed as TB?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "n096",
+   "question": "Which brand of glucometer does ICMR recommend for home use?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  }
+ ]
+}

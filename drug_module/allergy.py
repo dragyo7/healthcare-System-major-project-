@@ -2,7 +2,8 @@
 The one allergy check. Reads allergies the way they are typed ("Penicillin allergy", "sulfa drugs (rash)").
 
 contraindications: the allergy clearly covers a proposed medicine. Never overridable.
-reviews: the text is misspelt, negated or not understood. A person must decide; it is never treated as "no allergy".
+reviews: the allergy is misspelt, negated or not understood, or the medicine is not one we know.
+A person must decide; it is never treated as "no allergy".
 """
 import difflib
 import re
@@ -46,6 +47,9 @@ def _covered_by(allergy: str) -> Dict[str, str]:
         if re.search(rf"\b(?:{written})\b", allergy):
             covered.update({m: f"cross-reactive with '{name}' class" for m in _members(name)})
     named = {i for n in find_medicines(allergy)[0] for i in get_drug_identity(n)["active_ingredients"]}
+    brand = get_drug_identity(" ".join(w for w in allergy.split() if w not in FILLER))
+    if brand["provenance"] == "INDIAN_BRAND_LIST":  # every ingredient is known
+        named.update(brand["active_ingredients"])
     for ingredient in named:
         for name in CLASSES:
             if CLASSES[name][3] and ingredient in _members(name):
@@ -98,12 +102,16 @@ def check_allergies(medicines: List[str], allergies: Optional[List[str]]) -> Dic
                         f"ALLERGY CONTRAINDICATION: Patient has documented allergy to '{allergy}', matching proposed drug "
                         f"'{medicine}' (active ingredient '{hit}', {covered[hit]}).")
                     continue
-                for word in re.findall(r"[a-z]{6,}", medicine.lower()):
-                    guess = closest_drug_name(word)
-                    if guess in covered and get_drug_identity(medicine)["status"] == "UNRECOGNIZED":
-                        reviews.append(f"ALLERGY NEEDS REVIEW: '{medicine}' is not a medicine name we know. If it means "
-                                       f"'{guess}', it conflicts with the documented allergy to '{allergy}'. Correct the name.")
-                        break
+                identity = get_drug_identity(medicine)
+                if identity.get("note"):
+                    reviews.append(f"ALLERGY NEEDS REVIEW: '{medicine}' {identity['note']}. It could not be fully checked against the "
+                                   f"documented allergy to '{allergy}'. Confirm it is safe for this patient.")
+                elif identity["status"] == "UNRECOGNIZED":
+                    guess = next((g for g in map(closest_drug_name, re.findall(r"[a-z]{6,}", medicine.lower())) if g in covered), None)
+                    reviews.append(f"ALLERGY NEEDS REVIEW: '{medicine}' is not a medicine name we know"
+                                   + (f". If it means '{guess}', it conflicts with the documented allergy to '{allergy}'. Correct the name."
+                                      if guess else f", so it could not be checked against the documented allergy to '{allergy}'. "
+                                                    "Enter its generic name, or confirm it is safe for this patient."))
             continue
         words = set(re.findall(r"\w+", allergy))
         core = " ".join(w for w in allergy.split() if w not in FILLER)

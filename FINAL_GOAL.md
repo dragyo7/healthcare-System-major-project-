@@ -1,5 +1,7 @@
 # FINAL_GOAL.md — Healthcare CDSS Product Completion Contract
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Document Type**: Authoritative Product Completion Contract  
 > **Project**: Modular AI-Powered Multilingual Clinical Decision Support System (CDSS)  
 > **Academic Context**: 4th-Year Computer Engineering Major Project (2026)  
@@ -46,23 +48,23 @@ The final product is a **locally reproducible, evidence-grounded, multilingual C
             │ SQL Queries (Port 3306)                           │ HTTP POST (Port 8000)
             ▼                                                   ▼ (Zero-PII Context)
     MYSQL DATABASE (8.0)                             FASTAPI CDS GATEWAY
-  • 13 Relational Tables                            • POST /cds/evaluate
-  • Migrations 001–004                              • POST /cds/screen-prescription
+  • 22 Relational Tables                            • POST /cds/evaluate
+  • Migrations 000–015                              • POST /cds/screen-prescription
   • Advisory Lock (rx_lock)                                     │
                                        ┌────────────────────────┼────────────────────────┐
                                        ▼                        ▼                        ▼
                                  DRUG MODULE           MULTILINGUAL MODULE       FROZEN RAG v2.10
-                              • DrugBank (8 rules)    • en / hi / mr / gu      • FAISS (2,204 chunks)
-                              • SIDER (20 profiles)   • Entity Canonicalizer   • BM25 + RRF (k=60)
+                              • DailyMed (8 rules)    • en / hi / mr / gu      • FAISS (2,204 chunks)
+                              • Allergy classes       • Entity Canonicalizer   • BM25 + RRF (k=60)
                               • Rule Lookup (ms)       • Safety Templates       • Cross-Encoder Rerank
                                                                                • TinyLlama-1.1B
                                                                                • Grounding Verifier
 ```
 
 ### Architectural Separation Rationale
-1. **Relational EHR vs. Vector RAG Separation**: Patient PII and relational clinical data live exclusively in MySQL. Clinical knowledge (FDA monographs, treatment guidelines) lives in FAISS. Patient data is **never** vectorized or embedded into the shared knowledge base.
+1. **Relational EHR vs. Vector RAG Separation**: Patient PII and relational clinical data live exclusively in MySQL. Clinical knowledge lives outside MySQL: real FDA label text in `data/corpus_real`, and the frozen FAISS index, whose "DailyMed" chunks are template summaries, not label text. Patient data is **never** vectorized or embedded into the shared knowledge base.
 2. **Node.js Gateway vs. Python AI Engine**: Node.js/Express manages asynchronous HTTP traffic, JWT token verification, BOLA access controls, MySQL transactions, and binary PDF streaming. Python/FastAPI manages heavy PyTorch neural models, tokenizers, vector math, and regex canonicalization.
-3. **Deterministic Safety vs. Generative Reasoning**: Drug-drug interactions and allergy checks execute strictly via deterministic rules (in-process p95 ≤ 8.3 ms on the 2026-12-22 run). The generative RAG pipeline is reserved for open-ended clinical inquiries and patient educational queries.
+3. **Deterministic Safety vs. Generative Reasoning**: Drug-drug interactions and allergy checks execute strictly via deterministic rules (in-process p95 ≤ 8.3 ms on the 2026-12-22 run). The frozen RAG pipeline answers only questions that name no known medicine or topic, mostly by extracting sentences rather than generating text.
 
 ---
 
@@ -71,7 +73,7 @@ The final product is a **locally reproducible, evidence-grounded, multilingual C
 ### Workflow 1: Attending Doctor
 - [x] **Authentication**: Logs in with role `doctor` via `POST /api/auth/doctor/login` and receives a role-scoped JWT.
 - [x] **Patient Dossier**: Opens authorized patient record (`GET /api/doctor/patients/:id`). Views diagnosed conditions and documented allergies (e.g. `Penicillin`).
-- [x] **CDS Assistant Inquiry**: Submits patient-context clinical question. Receives structured answer with explicit DailyMed FDA monograph citations.
+- [x] **CDS Assistant Inquiry**: Submits patient-context clinical question. Questions that name a medicine receive quotes from its real FDA label, with citations. Answers from the frozen index cite template summaries, not label text (`docs/DATA_PROVENANCE.md`).
 - [x] **Deterministic Drug-Drug Interaction Screening**: Submits candidate medications (e.g., `Atorvastatin` + `Clarithromycin`). Receives interactive high-severity alert (`RUL-INT-007`); in-process median 0.6 ms, HTTP median 3.4 ms (2026-12-22).
 - [x] **Allergy Contraindication Interception**: Attempting to prescribe an allergenic drug (e.g., `Penicillin 500mg`) is intercepted by the server-side safety boundary with HTTP 422.
 - [x] **Prescription Persist & Concurrency Idempotency**: Submits safe prescription (`Amlodipine 5mg`). Express acquires MySQL session advisory lock `rx_lock_<docId>_<patId>`. Rapid duplicate submissions deduplicate cleanly (1 created, 4 deduplicated).
@@ -99,7 +101,7 @@ The final product is a **locally reproducible, evidence-grounded, multilingual C
 
 | Dimension | Acceptance Standard | Measured Result | Verification Evidence |
 | :--- | :--- | :---: | :--- |
-| **Retrieval Quality** | Recall@k / MRR@10 against strict single-section gold chunks, 120 developer-written questions (NOT clinician reviewed) | **Frozen index, reranked top 3: R@3 0.967, MRR@10 0.905; dense alone R@3 0.950; BM25 R@3 0.508; RRF fusion R@3 0.800** (2026-12-22, DEC-099). This is a component measurement: in production, questions naming a medicine are answered by label quoting instead (DEC-076), so the frozen index serves only questions that name none. The earlier 98.4% / MRR 0.94 figure had no source and is withdrawn | `python evaluation/run_retrieval_eval.py` → `evaluation/results/retrieval_eval_v1_2026-12-22.json` |
+| **Retrieval Quality** | Hit@k / MRR@10 on the passages the app searches; 178 developer-written questions, gold by text rule (NOT clinician reviewed) | **Right passage in the top 3, reranked: 132/178 (74%)**; dense alone 126, BM25 alone 74 (2027-01-01, DEC-119). Answers of the app with the key fact: 28/56 (`v2`), 18/22 (`guideline`); unanswerable questions refused: 52/52. Older figures (R@3 0.967) were measured on the retired template index | `python evaluation/run_live_corpus_eval.py report`; `docs/RAG_EVALUATION.md` |
 | **Citation Attribution** | Claims backed by authentic DailyMed chunk IDs | **Unverified**: the frozen index's "DailyMed" chunks are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Label-quote answers cite the passage they show (DEC-076) | `rag_module/data/faiss_index/meta_v2.pkl` |
 | **Deterministic Latency**| Medication screening time, 200 runs per case on the development laptop | **In-process median 0.2–6.5 ms, p95 ≤ 8.3 ms; HTTP median 3.4–10.2 ms, p95 12–27 ms** (re-measured 2026-12-22, DEC-098; the earlier 12.59 ms figure came from a removed script) | `python evaluation/measure_screening_latency.py` → `evaluation/results/screening_latency_2026-12-22.json` |
 | **Grounding Verification**| Atomic proposition check on candidate generations | **Not zero (corrected 2026-12-20)**: the verifier checks a sentence against the retrieved text, not that the text is about the right medicine. "Is warfarin safe in pregnancy?" was answered "grounded" from another anticoagulant's warning. Medicine and topic questions are now quoted from the label instead (DEC-076): `evaluation/results/answer_facts_*` | `rag_module/safety/grounding_verifier.py` |

@@ -156,7 +156,7 @@ Chlorpheniramine = chlorphenamine
 Chlorpromazine
 Chlortetracycline
 Chlorthalidone = chlortalidone
-Cholecalciferol = vitamin D3
+Cholecalciferol = vitamin D3; colecalciferol
 Ciclesonide
 Cilostazol
 Ciprofloxacin
@@ -233,7 +233,7 @@ Diltiazem
 Dimercaprol
 Dinoprostone
 Diphenhydramine
-Divalproex Sodium = sodium valproate
+Divalproex Sodium = sodium valproate; valproate
 Dobutamine
 Docetaxel
 Docusate Sodium
@@ -302,7 +302,7 @@ Felodipine
 Fenofibrate
 Fentanyl
 Ferrous Salt/Folic Acid
-Ferrous Sulfate
+Ferrous Sulfate = iron tablet; iron tablets; iron pill; iron pills; iron supplement; iron supplements
 Fexinidazole
 Fexofenadine
 Filgrastim
@@ -683,7 +683,7 @@ Sildenafil
 Silodosin
 Silver Diamine Fluoride
 Silver Sulfadiazine
-Simethicone
+Simethicone = simeticone
 Simvastatin
 Sitagliptin
 Sitagliptin/Metformin

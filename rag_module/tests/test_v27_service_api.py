@@ -125,13 +125,13 @@ class TestRAGV27ServiceLayer(unittest.TestCase):
             query="metformin side effects",
             mode=RetrievalMode.HYBRID,
             top_k=3,
-            domain_filter=["pharmacology"]
+            domain_filter=["pharmacotherapy"]
         )
         res = self.service.retrieve(req)
 
         self.assertGreater(len(res.evidence), 0)
         for item in res.evidence:
-            self.assertEqual(item.medical_domain.lower(), "pharmacology")
+            self.assertEqual(item.medical_domain.lower(), "pharmacotherapy")
 
     def test_08_section_filter(self):
         """Verify section_filter post-filters evidence by clinical section."""

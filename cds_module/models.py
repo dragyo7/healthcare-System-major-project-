@@ -3,7 +3,7 @@ Pydantic Request & Response Models for the CDS Gateway Coordination Layer.
 Enforces request-scoped clinical context minimization, deterministic safety alert schemas,
 and authoritative RAG grounding status preservation.
 """
-from typing import Optional, List, Dict, Any, Union
+from typing import Literal, Optional, List, Dict, Any, Union
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -194,6 +194,13 @@ class CDSEvaluateResponse(BaseModel):
 
 
 # Auxiliary prescription screening models matching docs/archive/phase_audits/API_SURFACE.md Section 3.2
+class PatientFacts(BaseModel):
+    """What is recorded about the patient. None: never recorded, which is reported and not taken as normal."""
+    pregnancy: Optional[Literal["not_pregnant", "pregnant", "breastfeeding"]] = None
+    egfr: Optional[float] = Field(default=None, gt=0, le=250, description="Kidney function, mL/min/1.73 m2.")
+    gender: Optional[str] = None
+
+
 class PrescriptionScreenRequest(BaseModel):
     allergies: Optional[List[str]] = Field(default=None, description="Allergies as recorded, in free text. None: never recorded.")
     active_conditions: List[str] = Field(default_factory=list, description="Active diagnosed conditions.")
@@ -202,6 +209,7 @@ class PrescriptionScreenRequest(BaseModel):
         default_factory=list,
         description="Patient's current active medication regimen."
     )
+    patient: PatientFacts = Field(default_factory=PatientFacts)
 
 
 class UncheckedPair(BaseModel):
@@ -212,20 +220,41 @@ class UncheckedPair(BaseModel):
     label_drug: Optional[str] = None
     label_section: Optional[str] = None
     label_url: Optional[str] = None
+    needs_reason: bool = Field(default=False, description="The quoted label says not to combine the pair: saving needs a written reason.")
+
+
+class SameClass(BaseModel):
+    """Different medicines of one FDA class. Sometimes intended (two insulins), so it is pointed out and never blocks."""
+    fda_class: str
+    involved_medications: List[str]
+
+
+class PatientNote(BaseModel):
+    """What the medicine's own FDA label says about something recorded for this patient, word for word. Not clinician reviewed."""
+    medication: str
+    check: Literal["pregnancy", "breastfeeding", "kidney", "dose"]
+    finding: str
+    needs_reason: bool = Field(description="The label warns against it, or the dose is above any in the label: saving needs a written reason.")
+    label_quote: str
+    label_section: str
+    label_url: str
 
 
 class PrescriptionScreenResponse(BaseModel):
     screen_status: str  # "critical", "needs_review", "warning", "no_matching_local_rule", "no_alerts" (nothing to compare). Never "safe".
     rule_coverage: str = Field(
-        "FULL",
-        description="'FULL' (every drug known and every pair covered by a rule), 'PARTIAL' (some drug or pair is not), 'NO_MATCHING_LOCAL_RULE' (no drug known)."
+        "PARTIAL",
+        description="'PARTIAL' or 'NO_MATCHING_LOCAL_RULE' (no drug known). Never full: see not_checked."
     )
+    not_checked: List[str] = Field(default_factory=list, description="What this screening never looks at, for the prescriber to check.")
     interactions: List[DrugInteractionAlert] = Field(default_factory=list)
     contraindications: List[str] = Field(default_factory=list)
     allergy_reviews: List[str] = Field(default_factory=list, description="Allergy text a person must confirm before saving.")
     allergy_status: str = Field(default="not_recorded", description="'recorded', 'none_known' (recorded as no allergies) or 'not_recorded' (never asked).")
     unchecked_pairs: List[UncheckedPair] = Field(default_factory=list, description="New-medicine pairs that no rule covers.")
     duplicate_ingredients: List[Dict[str, Any]] = Field(default_factory=list)
+    same_class: List[SameClass] = Field(default_factory=list, description="New medicines of the same FDA class as another medicine.")
+    patient_notes: List[PatientNote] = Field(default_factory=list)
     candidate_alternatives: List[Dict[str, Any]] = Field(default_factory=list)
     evaluated_drugs: List[Dict[str, Any]] = Field(default_factory=list)
     unindexed_drugs: List[str] = Field(default_factory=list)

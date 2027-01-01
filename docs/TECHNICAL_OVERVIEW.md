@@ -1,5 +1,7 @@
 # Modular AI-Powered Multilingual Clinical Decision Support (CDS) System
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Node 20](https://img.shields.io/badge/Node-20.x-green.svg)](https://nodejs.org/)
 [![React 19](https://img.shields.io/badge/React-19.0-61dafb.svg)](https://react.dev/)
@@ -10,7 +12,7 @@
 [![Express](https://img.shields.io/badge/Express-5.2%2B-lightgrey.svg)](https://expressjs.com/)
 [![MySQL 8](https://img.shields.io/badge/MySQL-8.0-orange.svg)](https://www.mysql.com/)
 
-A production-grade, evidence-grounded **Clinical Decision Support (CDS) System** engineered for clinicians, hospital front-desk personnel, and patients. Built as an advanced 4th-Year Major Engineering Project in Computer Science & Engineering, the platform combines sub-15ms deterministic drug safety engines with a fail-closed Retrieval-Augmented Generation (RAG) intelligence layer, enforcing strict server-side RBAC, request-scoped patient context isolation, authentic biomedical source attribution, and native Indic language support across English, Hindi, Marathi, and Gujarati.
+A research-prototype, evidence-grounded **Clinical Decision Support (CDS) System** engineered for clinicians, hospital front-desk personnel, and patients. Built as an advanced 4th-Year Major Engineering Project in Computer Science & Engineering, the platform combines sub-15ms deterministic drug safety engines with a fail-closed Retrieval-Augmented Generation (RAG) intelligence layer, enforcing strict server-side RBAC, request-scoped patient context isolation, source citations, and native Indic language support across English, Hindi, Marathi, and Gujarati.
 
 ---
 
@@ -41,13 +43,13 @@ Modern healthcare delivery suffers from four critical bottlenecks:
 4. **Linguistic Exclusion Post-Discharge**: Patients in multilingual regions (e.g., India) frequently receive discharge summaries in English that they cannot fully understand, resulting in improper medication adherence, missed warning signs, and preventable complications.
 
 ### C. What the System IS Intended For
-- **Doctor Workflow**: A rapid clinical copilot that performs sub-15ms deterministic drug-drug interaction and allergy screening, provides citation-backed evidence from FDA monographs, enables safe prescription authoring, and generates patient-specific discharge summaries.
+- **Doctor Workflow**: A rapid clinical copilot that performs sub-15ms deterministic drug-drug interaction and allergy screening, quotes real FDA labels with citations for named medicines, enables safe prescription authoring, and generates patient-specific discharge summaries.
 - **Patient Workflow**: An accessible post-discharge recovery portal where patients can review verified active prescriptions, read follow-up directives in their preferred language (English, Hindi, Marathi, Gujarati), and ask recovery questions grounded strictly in their doctor's authorized care plan.
 - **Receptionist Workflow**: An administrative portal for front-desk patient intake, appointment scheduling, and generation of secure single-use account activation links, with zero access to sensitive clinical records.
 
 ### D. What the System IS NOT (Non-Goals & Safety Boundaries)
 - **NOT an Autonomous Diagnostician**: The system never replaces licensed medical practitioners. All prescription recommendations require explicit human clinician verification.
-- **NOT a Generic Medical Chatbot**: The system will not invent medical answers. If clinical claims cannot be grounded in official DailyMed monographs or the patient's verified discharge plan, it safely abstains (`fail-closed`).
+- **NOT a Generic Medical Chatbot**: The system will not invent medical answers. If an answer does not match its retrieved text or the patient's verified discharge plan, it safely abstains (`fail-closed`).
 - **NOT a Cleared Medical Device**: This platform is an engineering research prototype and has not undergone formal randomized clinical trials or regulatory clearance (e.g., FDA SaMD or CDSCO).
 
 ---
@@ -61,7 +63,7 @@ The platform operates through five decoupled, specialized subsystems that divide
 │                           CORE SUBSYSTEMS OVERVIEW                             │
 ├───────────────────────┬────────────────────────────────────────────────────────┤
 │ 1. Deterministic Rule │ Evaluates multi-drug combinations & patient allergies  │
-│    Safety Engine      │ via DrugBank & SIDER graph lookup in < 15 milliseconds.│
+│    Safety Engine      │ via 8 DailyMed-sourced rules, in-process < 15 ms.      │
 ├───────────────────────┼────────────────────────────────────────────────────────┤
 │ 2. Frozen Medical RAG │ Dual dense/sparse retrieval with RRF, Cross-Encoder    │
 │    v2.10 Pipeline     │ reranking, TinyLlama-1.1B, & AnswerGroundingVerifier.  │
@@ -78,21 +80,21 @@ The platform operates through five decoupled, specialized subsystems that divide
 ```
 
 ### 1. Deterministic Medication Safety Engine (`drug_module`)
-- **Rule Graph Lookup**: When candidate medications are entered, the engine evaluates drug pairs against curated, high-severity DrugBank interaction rules (`data/rules/medication_interactions/rules.json`) and 20 SIDER drug profiles.
+- **Rule Graph Lookup**: When candidate medications are entered, the engine evaluates drug pairs against 8 curated interaction rules that quote DailyMed labels (`data/rules/medication_interactions/medication_interactions.json`). They are not clinician reviewed.
 - **Sub-15ms Latency**: Executes synchronously via in-memory lookup tables, returning severity classifications (`major`, `moderate`), mechanism descriptions, and clinical guidance before any prescription can be persisted.
-- **Allergy Contraindication Gate**: Compares candidate drugs against the patient's documented allergy list (e.g., `Penicillin`). If a conflict exists, the Express gateway intercepts the request and rejects it with HTTP 422.
+- **Allergy Contraindication Gate**: Compares candidate drugs against the patient's documented allergy list (e.g., `Penicillin`). If a conflict exists, the Express gateway intercepts the request and rejects it with HTTP 422. An unrecognised medicine name needs a written reason (DEC-103). Dose, pregnancy, kidney function and existing conditions are not checked.
 
 ### 2. Frozen Evidence-Grounded Medical RAG Pipeline (`rag_module`)
-- **Knowledge Base**: 2,204 pre-indexed knowledge chunks (`meta_v2.pkl`, `index_v2.bin`). **Correction (2026-12-20):** the 2,176 chunks labelled DailyMed are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Questions that name a medicine or health topic are now answered by quoting real FDA labels and MedlinePlus pages in `data/corpus_real` (39,768 passages, 694 labels; DEC-076); this index answers the rest.
+- **Knowledge Base**: 2,204 pre-indexed knowledge chunks (`meta_v2.pkl`, `index_v2.bin`). **Correction (2026-12-20):** the 2,176 chunks labelled DailyMed are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Questions that name a medicine or health topic are now answered by quoting real FDA labels and MedlinePlus pages in `data/corpus_real` (40,490 passages, 711 labels; DEC-076, DEC-086); this index answers the rest.
 - **Hybrid Retrieval**:
   - *Dense Semantic*: `BAAI/bge-small-en` (384-dimensional vector embeddings in FAISS).
   - *Sparse Lexical*: Rank-BM25 with token-level clinical matching ($k_1=1.5, b=0.75$).
   - *Fusion*: Reciprocal Rank Fusion (RRF, $k=60$) combining semantic and lexical ranks.
 - **Second-Stage Reranker**: `cross-encoder/ms-marco-MiniLM-L-6-v2` scores query-document pairs, assembling the top citations into a 1024-token budget.
-- **Local Generation**: `TinyLlama-1.1B-Chat` generates a structured, concise clinical response.
+- **Answer text**: passages quoted word for word. `TinyLlama-1.1B-Chat` is reached only through `/chat`, or when the real corpus is not built (`RAG_EVALUATION.md`, section 5).
 - **Fail-Closed Grounding Verifier (`AnswerGroundingVerifier`)**:
   - Breaks the candidate generation into atomic claims/propositions.
-  - Aligns each proposition against retrieved DailyMed chunk citations.
+  - Aligns each proposition against the retrieved chunks. This checks the match with that text, not whether the text is correct or answers the question.
   - If any claim lacks corroboration in the source text, the answer is withheld safely, returning an `abstained_policy` badge.
 - **Emergency Triage & Prompt-Injection Guards**:
   - Acute red-flag symptoms (e.g., crushing chest pain, anaphylaxis) trigger instant emergency diversion to national hotlines (**108 / 112**), bypassing generation entirely.
@@ -100,7 +102,7 @@ The platform operates through five decoupled, specialized subsystems that divide
 
 ### 3. Indic Multilingual Foundation (`multilingual_module`)
 - **Supported Languages**: English (`en`), Hindi (`hi`), Marathi (`mr`), and Gujarati (`gu`).
-- **Entity-Preserving Canonicalization**: Rather than blindly translating medical text, the pipeline extracts clinical entities (drug name: `Amlodipine`, frequency: `once daily`), temporal modifiers, and intent, mapping them to canonical English representations for retrieval against FDA monographs, and then localizes the response back into the patient's language.
+- **Entity-Preserving Canonicalization**: Rather than blindly translating medical text, the pipeline extracts clinical entities (drug name: `Amlodipine`, frequency: `once daily`), temporal modifiers, and intent, mapping them to canonical English representations for retrieval. Fixed messages are shown in the patient's language; quoted label text stays in English.
 
 ### 4. Prescription Image OCR Pipeline
 - **Offline Processing**: Uses local `tesseract.js` with offline trained language data (`eng.traineddata`).
@@ -153,8 +155,8 @@ graph TB
         CDS_Orch["CDS Orchestrator (/cds/evaluate, /cds/screen-prescription)"]
 
         subgraph Safety_Subsystem ["Safety & Interaction Engine"]
-            DDI_Rules["DrugBank 8 Rule Graph"]
-            SIDER_Prof["SIDER 20 Drug Profiles"]
+            DDI_Rules["8 DailyMed-sourced Rules"]
+            Label_Pairs["Label Quotes for Other Pairs"]
             Allergy_Gate["Allergy Contraindication Checker"]
         end
 
@@ -315,13 +317,12 @@ sequenceDiagram
 
 ## 5. Concise API Route Matrix
 
-The system exposes 37 verified endpoints across Express and FastAPI:
+The system exposes 38 verified endpoints across Express and FastAPI:
 
 | Method | Endpoint Path | Owning Service | Auth / Token | Role Scope | Ownership & Safety Policy | Verification Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
 | `GET` | `/health` | Express (5000) | Public | All | Liveness probe and health report | Verified Pass |
 | `GET` | `/hub` | Express (5000) | Public | All | Service catalog and public gateway directory | Verified Pass |
-| `POST` | `/chat` | Express -> FastAPI (8000) | Public | All | General medical RAG query (Zero PII context) | Verified Pass |
 | `GET` | `/ready` | Express -> FastAPI (8000) | Public | All | FAISS index & reranker readiness check | Verified Pass |
 | `POST` | `/api/auth/doctor/login` | Express (5000) | Public | Doctor | BCrypt credential verification -> JWT issuance | Verified Pass |
 | `POST` | `/api/auth/patient/login` | Express (5000) | Public | Patient | BCrypt credential verification -> JWT issuance | Verified Pass |
@@ -344,6 +345,8 @@ The system exposes 37 verified endpoints across Express and FastAPI:
 | `POST` | `/api/doctor/discharge` | Express (5000) | JWT | `doctor` | Authorize post-discharge instructions & care plan | Verified Pass |
 | `GET` | `/api/doctor/patients/:id/discharge` | Express (5000) | JWT | `doctor` | View patient discharge plan | Verified Pass |
 | `POST` | `/api/doctor/prescriptions/upload-ocr` | Express (5000) | JWT | `doctor` | Multer magic-byte validation, Tesseract OCR | Verified Pass |
+| `POST` | `/api/doctor/prescriptions/read-text` | Express (5000) | JWT | `doctor` | Typed text to medicine rows; nothing is saved | Verified Pass |
+| `PUT` | `/api/doctor/patients/:patientId/medicine-stopped` | Express (5000) | JWT | `doctor` | Mark a medicine as stopped, or undo it | Verified Pass |
 | `GET` | `/api/doctor/prescriptions/ocr-jobs/:id` | Express (5000) | JWT | `doctor` | Review extracted entities (`needs_review: true`)| Verified Pass |
 | `POST` | `/api/doctor/prescriptions/confirm-ocr`| Express (5000) | JWT | `doctor` | Mandatory human clinician sign-off & save | Verified Pass |
 | `GET` | `/api/patient/profile` | Express (5000) | JWT | `patient` | Self profile data | Verified Pass |
@@ -548,11 +551,11 @@ cd frontend; npm run build
 ## 10. Known System Limitations & Ethical Scope
 
 1. **Academic & Engineering Demonstration Scope**: This software is engineered as a research and engineering project for the 4th-Year Major Engineering Project. It has **not** undergone randomized clinical trials or regulatory medical-device clearance (e.g., FDA SaMD or CDSCO approval) and is intended solely to assist and inform, never replace, the clinical judgment of licensed medical practitioners.
-2. **Bounded Deterministic Safety Coverage**: The deterministic interaction engine operates over an auditable set of **8 high-severity DrugBank rules** and **20 SIDER drug profiles** (covering cardiovascular, anticoagulant, NSAID, and antibiotic interactions). Medications outside this curated rule graph are not evaluated by the deterministic engine and rely on RAG retrieval or fail-closed safe abstentions.
-3. **Retrieval Knowledge Boundaries**: The production FAISS vector index contains **2,204 validated chunks** (2,176 DailyMed FDA monographs, MedlinePlus summaries, and ICMR guidelines) focusing on common primary care, hypertension, diabetes, and cardiovascular regimens. Inquiries regarding unindexed, experimental, or fictitious entities are safely intercepted by `AnswerGroundingVerifier` and trigger fail-closed policy abstentions (`abstained_policy`).
+2. **Bounded Deterministic Safety Coverage**: The deterministic interaction engine operates over **8 rules that quote DailyMed labels** (not clinician reviewed). Other pairs are reported as unchecked, with a label quote when one exists, and do not block saving.
+3. **Retrieval Knowledge Boundaries**: The production FAISS vector index contains **2,204 chunks** (2,176 template summaries, not label text; 16 MedlinePlus; 12 ICMR and MoHFW passages not checked against their sources) focusing on common primary care, hypertension, diabetes, and cardiovascular regimens. Inquiries regarding unindexed, experimental, or fictitious entities are safely intercepted by `AnswerGroundingVerifier` and trigger fail-closed policy abstentions (`abstained_policy`).
 4. **Local CPU Cold-Start & Generative Latency**:
    - The Cross-Encoder reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`) requires a lazy-loading cold-start of ~1.5s on its first request after service launch before remaining in-memory.
-   - Generative decoding via `TinyLlama-1.1B` on CPU hardware requires 25–30 seconds for deep multi-turn conversational responses. Routine prescription screening avoids this overhead entirely, executing in **< 15 milliseconds** via compiled deterministic graph evaluation.
+   - The app quotes passages and generates no text. Median answer time at the gateway is about 0.3 s for a named medicine and 1.1 s for a search (`RAG_EVALUATION.md`, section 6). Prescription screening executes in **< 15 milliseconds** via compiled deterministic graph evaluation.
 5. **Prescription Image OCR Review Invariant**: Optical character recognition performed by offline Tesseract.js is treated strictly as an unconfirmed draft (`needs_review: true`). Extracted entities cannot bypass clinician review or be persisted directly to the patient's medical record without explicit confirmation and signature by the attending doctor.
 6. **Concurrent Submission Idempotency**: High-frequency concurrent prescription submissions for the same doctor-patient pair are governed by MySQL session advisory locks (`rx_lock_<docId>_<patId>`). If a duplicate request cannot obtain the lock within 10 seconds, it fails closed with HTTP 503, leaving zero orphaned prescription records.
 

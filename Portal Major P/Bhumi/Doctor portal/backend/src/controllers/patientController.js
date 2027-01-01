@@ -211,7 +211,7 @@ const getPatientPrescriptions = async (req, res) => {
         const [prescriptionRows] = await db.execute(
             `SELECT p.prescription_id, p.prescription_date, p.diagnosis, p.notes,
                     u.full_name AS doctor_name, d.specialization,
-                    pm.medicine_id, pm.medicine_name, pm.dosage, pm.frequency, pm.duration, pm.instructions
+                    pm.medicine_id, pm.medicine_name, pm.dosage, pm.frequency, pm.duration, pm.instructions, pm.stopped_on
              FROM prescriptions p
              JOIN doctors d ON p.doctor_id = d.doctor_id
              JOIN users u ON d.user_id = u.user_id
@@ -243,7 +243,8 @@ const getPatientPrescriptions = async (req, res) => {
                     dosage: row.dosage,
                     frequency: row.frequency,
                     duration: row.duration,
-                    instructions: row.instructions
+                    instructions: row.instructions,
+                    stopped_on: row.stopped_on
                 });
             }
         }
@@ -278,7 +279,7 @@ const getPatientMedications = async (req, res) => {
              JOIN prescriptions p ON pm.prescription_id = p.prescription_id
              JOIN doctors d ON p.doctor_id = d.doctor_id
              JOIN users u ON d.user_id = u.user_id
-             WHERE p.patient_id = ?
+             WHERE p.patient_id = ? AND pm.stopped_on IS NULL
              ORDER BY p.prescription_date DESC`,
             [patientId]
         );
@@ -862,7 +863,7 @@ const evaluatePatientCDS = async (req, res) => {
         const [prescriptions] = await db.execute(
             `SELECT pr.diagnosis, pr.prescription_date, pm.medicine_name, pm.dosage, pm.frequency, pm.duration, pm.instructions
              FROM prescriptions pr
-             LEFT JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
+             LEFT JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id AND pm.stopped_on IS NULL
              WHERE pr.patient_id = ?
              ORDER BY pr.prescription_date DESC`,
             [ownPatientId]

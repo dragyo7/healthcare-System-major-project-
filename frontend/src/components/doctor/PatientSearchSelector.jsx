@@ -323,6 +323,8 @@ export default function PatientSearchSelector({
                     <AlertCircle className="w-3 h-3 text-rose-500" />
                     {t("Documented Allergy")}: {selectedPatient.allergies}
                   </span>
+                ) : !selectedPatient.allergies?.trim() ? (
+                  <span className="text-amber-700 dark:text-amber-400 font-medium">{t("Allergies not recorded.")}</span>
                 ) : (
                   <span className="text-emerald-600 dark:text-emerald-400 font-medium">
                     ✓ {t("No documented drug allergies")}

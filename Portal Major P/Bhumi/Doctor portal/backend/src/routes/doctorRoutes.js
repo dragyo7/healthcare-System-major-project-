@@ -20,6 +20,9 @@ const {
     getDoctorFollowups,
     evaluateDoctorCDS,
     screenPrescriptionSafety,
+    updatePatientClinicalStatus,
+    setMedicineStopped,
+    readPrescriptionText,
     createOrUpdateDischarge,
     getDoctorPatientDischarge,
     uploadAndProcessPrescriptionOcr,
@@ -58,6 +61,16 @@ router.get(
     "/patients/:patientId",
     authenticateDoctor,
     getPatientDetails
+);
+router.put(
+    "/patients/:patientId/clinical-status",
+    authenticateDoctor,
+    updatePatientClinicalStatus
+);
+router.put(
+    "/patients/:patientId/medicine-stopped",
+    authenticateDoctor,
+    setMedicineStopped
 );
 router.get(
     "/schedule",
@@ -139,6 +152,12 @@ router.post(
     "/prescriptions/screen",
     authenticateDoctor,
     screenPrescriptionSafety
+);
+
+router.post(
+    "/prescriptions/read-text",
+    authenticateDoctor,
+    readPrescriptionText
 );
 
 // Post-Discharge Clinical Care

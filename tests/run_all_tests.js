@@ -117,7 +117,7 @@ async function main() {
       cwd: repoRoot,
       env,
       encoding: "utf8",
-      timeout: 180000,
+      timeout: 300000, // the Knowledge suite alone takes about 186 s
     });
 
     const duration = ((Date.now() - start) / 1000).toFixed(1);

@@ -1,5 +1,7 @@
 # SECURITY ARCHITECTURE & VERIFICATION SPECIFICATION
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Authoritative Security Architecture, Threat Model, and Control Specification**  
 > **Project**: Modular AI-Powered Multilingual Clinical Decision Support System (CDSS)  
 > **Scope**: Local Synthetic Demo, Threat Modeling, RBAC Enforcement, BOLA Defenses, Rate Limiting & Data Isolation  
@@ -132,7 +134,7 @@ For clinic-initiated patient intake, an offline activation protocol guarantees s
 
 ## 7. Zero-PII Context Minimization Boundary (EHR to CDS)
 
-To maintain strict compliance with health data governance (HIPAA Safe Harbor context minimization):
+Direct identifiers are removed before clinical context is sent to FastAPI. This has not been assessed against HIPAA, the DPDP Act or any other standard:
 - **Allowed Clinical Data Sent to FastAPI**:
   - Patient Age (computed dynamically from DOB)
   - Gender (`male`, `female`, `other`)
@@ -148,6 +150,9 @@ To maintain strict compliance with health data governance (HIPAA Safe Harbor con
   - Residential Address & Emergency Contacts
   - Database `user_id` and `patient_id`
   - National IDs / Aadhaar numbers
+- **Known gaps**:
+  - Free text (history notes, report summaries, discharge instructions) is sent as typed, so a name written inside it is not removed.
+  - Express no longer has `/chat` or `/rag/query` (DEC-115). The CDS gateway on 8000 still does, without a login: keep that port on localhost.
 
 ---
 

@@ -1,5 +1,7 @@
 # HOW TO RUN — Comprehensive System Runbook & Operator Guide
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Project**: Modular AI-Powered Clinical Decision Support (CDS) System
 > **Target Environment**: Windows 10/11 (PowerShell 5.1 / PowerShell 7+)
 > **Baseline Commit**: `497a547` (RAG v2.10 Frozen Baseline)
@@ -35,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File ./scripts/doctor.ps1
 This diagnostic probe verifies 14 pre-flight readiness criteria:
 - **Runtimes & CLI Tools**: Node.js (>= 18), Python (>= 3.9), Git.
 - **Port Bindings**: Port 3306 (MySQL), Port 8000 (FastAPI), Port 5000/5001 (Express), Port 5173 (Vite).
-- **Clinical Artifacts**: Production FAISS Vector Index (`index_v2.bin`, `meta_v2.pkl` with 2,204 chunks), Synthea FHIR R4 Archive SHA-256 validation (`6D3C5433BCAE4791BC5C30469D1445B430FB4894D5C13BDA15FEE0584BBD7778`), and DrugBank interaction rules.
+- **Clinical Artifacts**: Production FAISS Vector Index (`index_v2.bin`, `meta_v2.pkl` with 2,204 chunks), Synthea FHIR R4 Archive SHA-256 validation (`6D3C5433BCAE4791BC5C30469D1445B430FB4894D5C13BDA15FEE0584BBD7778`), and the 8 interaction rules.
 - **Live HTTP Health Probes**: FastAPI `/health`, Express Dev `/health`, and Express Test `/health`.
 
 ---
@@ -66,7 +68,7 @@ E:\Major Project Code\
 ├── data/                          # Production indices, clinical rules, and Synthea archive
 │   ├── faiss_index/               # 2,204 chunks production index
 │   ├── synthea/                   # synthea_sample_data_fhir_r4_nov2021.zip
-│   └── rules/                     # DrugBank & SIDER interaction rules
+│   └── rules/                     # 8 interaction rules quoting DailyMed labels
 └── audit_evidence/                # Verification reports, screenshots, Synthea manifests
 ```
 
@@ -101,7 +103,7 @@ FASTAPI_URL=http://127.0.0.1:8000
 ```
 
 > [!IMPORTANT]
-> **Migration & Cleanup Safety**: Schema migrations `000`–`015` live in `migrations/`. Never run destructive `*_rollback.sql` scripts or `scripts/run_migrations.js` / `scratch/cleanup_transient_test_records.js` without first taking a `mysqldump` backup. Launchers: `npm start` runs `scripts/start_platform.ps1` (default `-Mode Production` on port `5000` / `rag_healthcare`; pass `-Mode Demo` for isolated `5001` / `rag_healthcare_test`).
+> **Migration & Cleanup Safety**: Schema migrations `000`–`016` live in `migrations/`. Never run destructive `*_rollback.sql` scripts or `scripts/run_migrations.js` / `scratch/cleanup_transient_test_records.js` without first taking a `mysqldump` backup. Launchers: `npm start` runs `scripts/start_platform.ps1` (default `-Mode Production` on port `5000` / `rag_healthcare`; pass `-Mode Demo` for isolated `5001` / `rag_healthcare_test`).
 
 ### Python RAG & CDS Backend Environment
 Set in your PowerShell session or `.env` file at root:
@@ -205,6 +207,13 @@ python scratch/verify_synthea_import.py `
 
 ---
 
+### Indian brand list (optional, not in Git: DEC-111)
+Download `BrandMaster.txt` from `data/source/` of github.com/ohcnetwork/cdci into a folder, then run:
+```powershell
+python scripts/build_indian_brands.py <that folder>
+```
+It needs `data/corpus_real` and the embedding model, and writes `data/indian_brands.json.gz`. A file built before DEC-112 must be built again. Restart the gateway. Without it, Indian brands are reported as not recognised.
+
 ## 6. How to Start the Services
 
 Open three separate PowerShell terminal windows or run the startup scripts.
@@ -226,12 +235,12 @@ python -m uvicorn rag_module.api:app --host 127.0.0.1 --port 8000
     "version": "2.9.1",
     "service_ready": true,
     "index_ready": true,
-    "indexed_chunks_count": 2204,
+    "indexed_chunks_count": 40490,
     "embedding_model": "BAAI/bge-small-en",
     "dense_ready": true,
     "bm25_ready": true,
     "hybrid_ready": true,
-    "reranker_status": "fallback_pass_through"
+    "reranker_status": "loads_on_first_use"
   }
   ```
 
@@ -257,7 +266,7 @@ node server.js
       "express_gateway": "active",
       "cds_bridge": "active"
     },
-    "indexed_chunks_count": 2204,
+    "indexed_chunks_count": 40490,
     "version": "2.10"
   }
   ```
@@ -304,7 +313,7 @@ Evaluates 15 true positives, 5 negative controls, duplicate ingredients, allergy
 ```powershell
 python scripts/evaluate_ddi_comprehensive.py
 ```
-*Expected: 29 / 29 PASSED (100% Sensitivity, 100% Specificity)*
+*Expected: 29 / 29 PASSED (on 29 developer-written cases; not clinical sensitivity or specificity)*
 
 ### 8.3: FastAPI CDS Gateway Pytest Suite
 ```powershell

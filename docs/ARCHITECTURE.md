@@ -11,7 +11,7 @@
 The healthcare platform operates as a secure, three-tier decoupled architecture:
 1. **Clinical Portals**: Role-specific browser interfaces for Doctors, Patients, and Receptionists.
 2. **Express Application Gateway**: Authoritative Node.js/Express + MySQL Electronic Health Record (EHR) gateway enforcing server-side authentication, RBAC, BOLA, and Zero-PII sanitization.
-3. **FastAPI CDS Gateway**: Centralized clinical intelligence backend integrating deterministic medication safety (DrugBank, SIDER), the frozen RAG V2.10 engine (DailyMed SPL), and the cross-cutting multilingual layer (English, Hindi, Marathi).
+3. **FastAPI CDS Gateway**: Centralized clinical intelligence backend integrating deterministic medication safety (8 rules quoting DailyMed labels, allergy classes), label quoting from real FDA labels, the frozen RAG V2.10 engine (template summaries, see `DATA_PROVENANCE.md`), and the cross-cutting multilingual layer (English, Hindi, Marathi).
 
 ```text
                                           CLINICAL FRONTENDS
@@ -56,11 +56,11 @@ The healthcare platform operates as a secure, three-tier decoupled architecture:
                                                                ▼                ▼
                                     ┌─────────────────────────────┐ ┌──────────────────────────┐
                                     │      FROZEN RAG MODULE      │ │   DRUG SAFETY ENGINE     │
-                                    │      (Production V2.10)     │ │   (drug_module on 8001)  │
-                                    │ • DailyMed (2,176 chunks)   │ │ • RxNorm Normalizer      │
-                                    │ • MedlinePlus (16 chunks)   │ │ • 8 Interaction Rules    │
-                                    │ • ICMR (8 chunks)           │ │ • 20 SIDER Profiles      │
-                                    │ • MoHFW STG (4 chunks)      │ │ • openFDA Fallback       │
+                                    │      (Production V2.10)     │ │ (drug_module, in FastAPI)│
+                                    │ • DailyMed (36,745)         │ │ • RxNorm Normalizer      │
+                                    │ • MedlinePlus (3,577)       │ │ • 8 Interaction Rules    │
+                                    │ • CDC (46)                  │ │ • Label Pair Quotes      │
+                                    │ • Govt of India (122)       │ │ • Allergy Classes        │
                                     │ • FAISS + BM25 + RRF (k=60) │ └──────────────────────────┘
                                     │ • Cross-Encoder Reranker    │
                                     │ • Grounding Verifier        │
@@ -86,14 +86,14 @@ The healthcare platform operates as a secure, three-tier decoupled architecture:
 3. **Internal RAG Execution**:
    * The FastAPI CDS Gateway constructs the search prompt using the query and relevant clinical entities.
    * The RAG engine internally performs:
-     $$\text{Query} \longrightarrow \text{Entity Normalization} \longrightarrow \text{Dense (BGE) + Lexical (BM25)} \longrightarrow \text{RRF Fusion} \longrightarrow \text{Cross-Encoder Rerank} \longrightarrow \text{TinyLlama Draft} \longrightarrow \text{Grounding Verifier}$$
+     $$\text{Query} \longrightarrow \text{Entity Normalization} \longrightarrow \text{Dense (BGE) + Lexical (BM25)} \longrightarrow \text{RRF Fusion} \longrightarrow \text{Cross-Encoder Rerank} \longrightarrow \text{Relevance Gate} \longrightarrow \text{Quoted Passages}$$
    * Patient information acts as a **runtime prompt qualifier**, NOT a retrievable vector in the global FAISS index.
 
 ---
 
 ## 3. Why This Multi-Tier Boundary Exists
 
-1. **HIPAA / Data Governance Compliance**:
+1. **Data Separation** (not a HIPAA or DPDP compliance claim):
    * Clinical knowledge (public medical guidelines) and Protected Health Information (private patient charts) have fundamentally different security, retention, and lifecycle requirements. Keeping them physically separated ensures patient data can never leak into vector index artifacts.
 2. **Separation of Concerns**:
    * Node.js/Express excels at asynchronous relational I/O, session tokens, file streaming, and operational CRUD.

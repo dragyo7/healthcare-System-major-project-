@@ -97,7 +97,7 @@ export default function About() {
               <Lock className="h-4 w-4" /> Zero Egress for Health & Clinical Data (100% Local Inference)
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              All natural language generation (TinyLlama-1.1B), dense vector search (BAAI/bge-small-en), lexical search (BM25Okapi), reranking (cross-encoder/ms-marco-MiniLM-L-6-v2), and prescription OCR (Tesseract.js) execute strictly within 127.0.0.1. Zero patient records, clinical prompts, or medical images leave the host machine. Frontend assets are bundled locally with system fonts, avoiding runtime external CDN dependencies.
+              All dense vector search (BAAI/bge-small-en), lexical search (BM25Okapi), reranking (cross-encoder/ms-marco-MiniLM-L-6-v2), and prescription OCR (Tesseract.js) execute strictly within 127.0.0.1. Zero patient records, clinical prompts, or medical images leave the host machine. Frontend assets are bundled locally with system fonts, avoiding runtime external CDN dependencies.
             </p>
           </Card>
 
@@ -124,7 +124,7 @@ export default function About() {
               <ShieldCheck className="h-4 w-4" /> Fail-Closed Grounding Verifier
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              The proprietary grounding verifier verifies atomic claims against 2,204 DailyMed SPL chunks. Unverified claims, entity mismatches, or unsupported queries trigger immediate fail-closed withholding (`withheld_verification_failure`).
+              Answers are passages quoted word for word. A passage is shown only when the reranker scores it as relevant; otherwise the assistant says it found no source. This does not check that the source is medically correct, or that it fully answers the question.
             </p>
           </Card>
         </div>
@@ -337,11 +337,11 @@ export default function About() {
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-5 space-y-3">
           <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-base">
             <BookOpen className="h-5 w-5 text-indigo-600" />
-            <span>Research Datasets & Authoritative Clinical References</span>
+            <span>Data Sources & Models</span>
           </div>
           <div className="text-xs text-slate-600 dark:text-slate-400 space-y-3 leading-relaxed">
             <p>
-              The Clinical Decision Support and RAG knowledge base are grounded in publicly available authoritative scientific corpora:
+              The system uses these sources and models:
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-[11px]">
@@ -356,32 +356,27 @@ export default function About() {
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">DailyMed Structured Product Labels (SPL)</td>
                     <td className="py-2 px-3">U.S. National Library of Medicine (NLM / NIH)</td>
-                    <td className="py-2 px-3">2,176 indexed chunks providing FDA package insert indications, contraindications, and boxed warnings.</td>
+                    <td className="py-2 px-3">711 FDA drug labels, quoted word for word when a question names a medicine.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">MedlinePlus Health Summaries</td>
                     <td className="py-2 px-3">U.S. National Library of Medicine (NLM)</td>
-                    <td className="py-2 px-3">16 indexed chunks for patient-directed medication and lifestyle guidance.</td>
+                    <td className="py-2 px-3">1,014 health topics, found by hybrid search and quoted word for word.</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">ICMR Standard Treatment Workflows</td>
-                    <td className="py-2 px-3">Indian Council of Medical Research (ICMR)</td>
-                    <td className="py-2 px-3">8 indexed clinical workflow chunks for diabetes and cardiovascular protocols in India.</td>
+                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">CDC Clinical Pages</td>
+                    <td className="py-2 px-3">U.S. Centers for Disease Control and Prevention (CDC)</td>
+                    <td className="py-2 px-3">46 passages from 5 pages.</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">MoHFW National Treatment Guidelines</td>
-                    <td className="py-2 px-3">Ministry of Health and Family Welfare (India)</td>
-                    <td className="py-2 px-3">4 indexed clinical guidance chunks (Total Knowledge Corpus: 2,204 FAISS Chunks).</td>
+                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">Standard Treatment Guidelines (August 2017)</td>
+                    <td className="py-2 px-3">Ministry of Health &amp; Family Welfare, Government of India</td>
+                    <td className="py-2 px-3">122 passages from 5 guidelines: snake bite (first aid and assessment only), diabetic foot, knee osteoarthritis, acute sinusitis and alcohol dependence. No ICMR text is included.</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">DrugBank Open Data</td>
-                    <td className="py-2 px-3">OMx Health Inc. / University of Alberta</td>
-                    <td className="py-2 px-3">8 verified bidirectional drug-drug interaction (DDI) rules and severity classifications.</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">SIDER 4.1 Side Effect Resource</td>
-                    <td className="py-2 px-3">European Molecular Biology Laboratory (EMBL)</td>
-                    <td className="py-2 px-3">Adverse drug reaction (ADR) profiles and frequencies for 20 primary medications.</td>
+                    <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">Drug Interaction Rules</td>
+                    <td className="py-2 px-3">Written by the project team from DailyMed labels</td>
+                    <td className="py-2 px-3">8 drug-drug interaction rules, each quoting its label. Not reviewed by a clinician.</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">BAAI/bge-small-en & ms-marco-MiniLM</td>
@@ -391,7 +386,7 @@ export default function About() {
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">TinyLlama-1.1B-Chat-v1.0</td>
                     <td className="py-2 px-3">Singapore University of Technology and Design (SUTD)</td>
-                    <td className="py-2 px-3">Compact local natural language generation governed by fail-closed verifier.</td>
+                    <td className="py-2 px-3">Older answer generator, kept for comparison. Answers shown in this app are quoted from sources, not generated.</td>
                   </tr>
                 </tbody>
               </table>

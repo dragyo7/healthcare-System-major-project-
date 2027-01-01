@@ -166,8 +166,10 @@ sequenceDiagram
    - Fetches patient's documented allergies: `SELECT allergies FROM medical_histories WHERE patient_id = ?`.
    - Forwards medications to FastAPI: `POST http://127.0.0.1:8000/cds/screen-prescription`.
 4. FastAPI route `screen_prescription` (`cds_module/router.py`) calls `CDSOrchestrator.screen_prescription`:
-   - Allergies: `drug_module/allergy.py:check_allergies`, the only allergy matcher. It returns confirmed conflicts and, separately, allergy text it could not interpret (`allergy_reviews`).
+   - Allergies: `drug_module/allergy.py:check_allergies`, the only allergy matcher. It returns confirmed conflicts and, separately, what a person must review (`allergy_reviews`): allergy text it could not interpret, or an unrecognised medicine for a patient with a recorded medicine allergy (DEC-103).
    - Pairs: `drug_module/interaction_engine.py` checks each pair against `data/rules/medication_interactions/medication_interactions.json` (8 rules). Pairs without a rule are returned in `unchecked_pairs`, with the exact label sentence from `data/corpus_real/pair_quotes.json.gz` when there is one (`drug_module/label_evidence.py`).
+   - `needs_reason` marks pairs whose label says not to combine them; `not_checked` lists what was not compared (DEC-105).
+   - `same_class` lists medicines sharing an FDA class (DEC-109). `patient_notes` quotes the label against the recorded pregnancy status, eGFR and daily dose (`drug_module/patient_checks.py`, DEC-110).
    - Status: `critical`, `needs_review`, `warning`, `no_matching_local_rule` or `no_alerts`. There is no `safe` status.
    - No LLM inference.
 5. Express forwards these fields, adds duplicate-ingredient findings and returns HTTP 200.
@@ -338,8 +340,8 @@ sequenceDiagram
 3. **Canonical Normalization**: `multilingual_module/canonicalizer.py:canonicalize_medical_query`. Normalizes generic drug brand names (e.g., *Lipitor $\to$ Atorvastatin*).
    - *Medicine pair questions* (`cds_module/orchestrator.py:_answer_medicine_pair_question`, `/cds/evaluate` only) stop here: rule (with its `review_status`), else quoted label text marked unreviewed, else "Not checked". They do not reach retrieval.
 4. **Hybrid Retrieval**:
-   - *Dense*: `retrieval/dense_retriever.py` uses `BAAI/bge-small-en` (384D) against FAISS `index_v2.bin` ($k=20$).
-   - *Sparse*: `retrieval/bm25_retriever.py` queries `Rank-BM25` over tokenized DailyMed corpus ($k=20$).
+   - *Dense*: `retrieval/dense_retriever.py` uses `BAAI/bge-small-en` (384D) over the published passages loaded by `retrieval/real_corpus.py` ($k=20$, DEC-106).
+   - *Sparse*: `retrieval/bm25_retriever.py` queries `Rank-BM25` over the same passages ($k=20$).
    - *Fusion*: `retrieval/hybrid_retriever.py` executes Reciprocal Rank Fusion ($k=60$) combining ranks.
 5. **Cross-Encoder Reranking**: `reranking/cross_encoder_reranker.py` scores query-document pairs using `cross-encoder/ms-marco-MiniLM-L-6-v2`. Selects top-5 chunks within a 1024-token budget.
 6. **Local Generative Decoding**: `generation/generator_v2.py` invokes `TinyLlama-1.1B-Chat-v1.0` with structured clinical prompt templates.
@@ -380,7 +382,7 @@ sequenceDiagram
 | **Prescription Advisory Lock Congestion** | `src/controllers/doctorController.js:203` | MySQL `GET_LOCK` timeout (> 10s) | HTTP 503 Service Unavailable. **Zero orphaned rows** |
 | **Account Activation Replay Attack** | `src/controllers/authController.js:109` | Checks `used_at IS NULL` on token | HTTP 400 Bad Request (`"Activation token already consumed"`) |
 | **Documented Patient Allergy** | `src/controllers/doctorController.js:200` | Checks candidate drug against patient allergy list | HTTP 422 Unprocessable Entity (`"Prescription rejected: Patient allergic"`) |
-| **High-Severity Drug Interaction** | `drug_module/interaction_engine.py` | Compiled DrugBank interaction rule graph | Immediate interactive red warning banner with severity & mechanism |
+| **High-Severity Drug Interaction** | `drug_module/interaction_engine.py` | 8 curated rules that quote DailyMed labels | Immediate interactive red warning banner with severity & mechanism |
 | **Prompt Injection Attack** | `rag_module/safety/guardrails.py` | Regex injection pattern detector | Blocked before retrieval: returns security notice |
 | **Acute Medical Emergency** | `rag_module/safety/guardrails.py` | Red-flag clinical symptom detector | Bypasses LLM: returns national emergency guidance (**108 / 112**) |
 | **Ungrounded RAG Claim** | `rag_module/safety/grounding_verifier.py` | Proposition-to-chunk token alignment check | Withheld fail-closed: returns `abstained_policy` badge |
@@ -403,7 +405,7 @@ graph TD
     About --> Disclose4["4. OCR Pipeline Margin of Error & Mandatory Clinician Review"]
     About --> Disclose5["5. Emergency Triage (112, 108, 102) & Non-Substitution"]
     About --> Disclose6["6. Privacy, DPDP 2023 & Zero Cloud Transmission Invariant"]
-    About --> Disclose7["7. Research Datasets (DailyMed, DrugBank, SIDER, Stanford)"]
+    About --> Disclose7["7. Data Sources & Models (DailyMed, MedlinePlus, ICMR, MoHFW)"]
     About --> Disclose8["8. Academic Grievance & Contact Mechanism"]
     User -->|Visits /signup| Form["Signup Form"]
     Form --> ConsentBox{"Consent Checkbox Checked?"}
@@ -435,7 +437,98 @@ graph TD
 
 ## 15. Current Change Section
 
-### 2026-12-23 — DEC-101
+### 2027-01-01 — DEC-121 (research paper updated; no runtime path changed)
+
+- `evaluation/run_live_corpus_eval.py report` also prints the pooled table and paired tests used in the paper.
+
+### 2027-01-01 — DEC-119 (measurements on the live corpus; no runtime path changed)
+
+- `evaluation/run_live_corpus_eval.py retrieval` -> `real_corpus.load()` -> dense 20 + BM25 20 -> RRF -> `CrossEncoderReranker` -> compared with the key fact. `generation` -> `MedicalRAGPipeline.query`. `latency` -> `POST /cds/evaluate`.
+- Only UI change: text of `About.jsx`.
+
+### 2027-01-01 — DEC-118 (primary database at migration 017)
+
+- `scripts/upgrade_primary_db.js` -> `db_backup.py backup` -> `db_backup.py verify` (throwaway server) -> migrations 014-017 -> row counts compared.
+
+### 2027-01-01 — DEC-117 (safety check and reason for scanned prescriptions, one text reader)
+
+- **Scan**: "Check Safety & Sign" -> `runScreen(list, "ocr")` -> `/prescriptions/screen` -> `SafetyAnalysisModal` (reason if required) -> `saveOcrPrescription` -> `/prescriptions/confirm-ocr`. The direct form uses the same `runScreen`.
+- **Typed text**: `handleParseAssistantDraft` -> `POST /api/doctor/prescriptions/read-text` -> `extractCandidateFields(text, { typed: true })`, the same reader as scans.
+- **Stopped medicines**: `screenPrescriptionSafety` returns `stopped_medicines`; the safety window names them as not checked.
+- **After saving**: both paths call `loadPatientContext`, so the recorded medicines are current.
+
+### 2027-01-01 — DEC-116 (no invented values, stopped medicines, Indian prescription scans, visible ranking failure)
+
+- **Stop a medicine**: `Prescriptions.jsx` "Stop" / "Undo" -> `PUT /api/doctor/patients/:id/medicine-stopped` -> `setMedicineStopped` -> `prescription_medicines.stopped_on` (migration 017). `earlierMedicines`, both chat contexts and the patient's active list leave stopped rows out; prescriptions stay as written.
+- **Duplicate check**: `screen_medications_detailed` -> `one_medicine(names)`: same name with one strength at most is one medicine.
+- **Scan**: `performOcr` (rotate, enlarge x2, blur) -> `readLine` per line -> `extractCandidateFields` (a line without a name completes the medicine above it). Fields that are not written stay empty.
+- **Ranking failure**: `CrossEncoderReranker.error` -> `/health` `reranker_status: "failed"`; `LabelAnswerer.rank` raises `RankingFailed` -> the answer says the search is not working.
+
+### 2027-01-01 — DEC-115 (old chat routes removed; every earlier medicine is checked)
+
+- **Express**: `POST /chat` and `POST /rag/query` are gone. Questions reach the gateway only through `/api/doctor/...` and `/api/patient/...` -> `cdsBridgeService` -> `/cds/evaluate`.
+- **Prescription check**: `screenPrescriptionSafety` and `createPrescription` -> `earlierMedicines(connection, patientId)` (all prescriptions, each name once, latest first) -> `/cds/screen-prescription`. The screen response adds `earlier_medicines` (name, duration, date) -> `SafetyAnalysisModal.jsx` shows them and asks to confirm with the patient.
+
+### 2027-01-01 — DEC-114 (chat never answers about a similar-sounding medicine)
+
+- **Brand names**: `normalizer.brands_named` now also finds the brands in our own short lists (Dolo, Crocin, Brufen, Combiflam), so `spell_out_brands` searches their ingredients. `indian_brands.mentioned` reads a three-letter brand (Mox) where a medicine name goes, or alone.
+- **Unknown short names**: `LabelAnswerer.find_entities` -> `SHORT_NAME` -> a 3 to 5 letter word in a medicine's place that our sources hardly use is refused by name. Before, only words of 6 letters or more were checked.
+- **Iron tablets**: an other name of Ferrous Sulfate in `scripts/corpus_drug_names.txt`.
+
+### 2027-01-01 — DEC-113 (no dose from another product's label; all recorded medicines shown)
+
+- **Label answer for an Indian brand**: `_answer_from_label` -> `_without_another_products_dose` removes the dose sections when the label is not for the same medicines, counts tablets without mg, or is an injection nobody asked about -> `brand_dose_not_shown` message. A question that is not about dose gets Warnings and Contraindications for a medicine left with no quote.
+- **Doctor chat panel**: `CDS.jsx` -> `formatters.recordedMedicines(prescriptions)`: every medicine once, latest dose first, the same list as `cdsBridgeService.sanitizePatientContext`.
+
+### 2027-01-01 — DEC-112 (Indian brands in chat; brands listed only for nose or skin)
+
+- **Question with a brand**: `orchestrator._evaluate` -> `normalizer.brands_named` (-> `indian_brands.mentioned`, skips `ordinary_words`) keeps "Ecosprin Gold" whole -> `find_medicines` -> interaction rules, allergies, `_answer_medicine_pair_question`.
+- **Label answer**: after the pair step, `spell_out_brands` turns the brand into "aspirin/atorvastatin/clopidogrel" -> `_answer_from_label` (an ingredient with no label: refused, named) -> `evaluate` -> `_how_brands_were_read` puts the "=" line and notes first.
+- **Prescription**: `_indian_brand` adds a note when `indian_brands.local_only` lists the name and no form is written.
+
+### 2027-01-01 — DEC-111 (Indian brand names; stricter pregnancy advice)
+- `get_drug_identity(name)` → exact curated names → `indian_brands.find()` (whole name read) → older loose matching, now `PARTIAL` when a word is left over → `indian_brands.find()` (name partly read) → `UNRECOGNIZED`.
+- `screen_prescription` → each identity `note` → `not_checked`; `check_allergies` → a medicine with a `note` → allergy review. `SafetyAnalysisModal` shows what each brand was read as.
+- Offline: `scripts/build_indian_brands.py <folder>` → `data/indian_brands.json.gz` (not in Git). `scripts/build_patient_quotes.py` → `ADVISED_AGAINST` → `pregnancy.against`.
+
+### 2026-12-31 — DEC-109, DEC-110 (same class; pregnancy, kidney function, dose)
+- `/doctor/prescriptions` → `PUT /api/doctor/patients/:patientId/clinical-status` (doctor with access to the patient) → `patients.pregnancy_status`, `egfr` and the date of each.
+- `screenPrescriptionSafety` and `createPrescription` → `screeningFacts()` + dosage and frequency → `POST /cds/screen-prescription` → `label_evidence.classes_of()` → `same_class`; `patient_checks.check()` → `patient_notes` and `not_checked`.
+- `createPrescription` → a note with `needs_reason` → 422 `PATIENT_LABEL_RULE` until a written reason is given. `same_class` never blocks.
+
+### 2026-12-31 — DEC-107 (Government of India guidelines; allergy display)
+- `add_knowledge_source.py URL@file.pdf#8-20 --title` → `pdftotext -layout` → `pdf_blocks()` (paragraphs and list items; table pages dropped) → `pdf_sections()` (incomplete or damaged text dropped) → `data/knowledge_sources/<topic>.json` → `build_real_corpus.py --sources` → same search as every other passage. No answering code changed.
+- `/doctor/prescriptions` and the patient selector: blank `patient.allergies` → "Allergies not recorded."; the green tick shows only when "none" or "nil" was recorded.
+
+### 2026-12-31 — DEC-106 (hybrid search on the real passages)
+- `/cds/evaluate` step 4.7 → `_answer_from_label()` → `LabelAnswerer.answer()`: medicine named → that label's sections (`label_quote`); unknown name → abstain; anything else → `LabelAnswerer.search()` → `HybridRetriever.search()` over `real_corpus.load()` → rare-name check → `CrossEncoderReranker` → up to 3 quotes scoring 0 or more (`hybrid_quote`), else abstain. When the index is built, `/cds/evaluate` no longer reaches the generator.
+- `/chat` and `/rag/query` → `real_corpus.keep_current()` → the same retrievers → `EvidencePolicyEngine` (now also needs one passage the reranker calls relevant) → generator and verifier as before.
+- Publishing rewrites `candidate_chunks.json` → next request reloads it, reuses stored vectors by SHA-256 and embeds only new passages.
+- Index not built → medicines and topics are quoted from their own sections, other questions are refused.
+
+### 2026-12-31 — DEC-105 (what was not checked; label warnings)
+- `POST /cds/screen-prescription` → `_with_label_quote()` → `needs_reason()` on each unchecked pair; the response adds `not_checked`. `createPrescription` → 422 `LABEL_WARNING_RULE` until a written reason is given.
+
+### 2026-12-30 — DEC-104 (text only, no runtime path changed)
+- `/about` (`frontend/src/pages/Common/About.jsx`) and the live documents name the real data sources; the DrugBank and SIDER claims are gone.
+
+### 2026-12-30 — DEC-103 (unrecognised medicine with a recorded allergy)
+
+- `createPrescription` → `POST /cds/screen-prescription` → `check_allergies()` → `get_drug_identity()` returns `UNRECOGNIZED` and the allergy names a medicine or class → `allergy_reviews` → 422 `ALLERGY_REVIEW_RULE` until a written reason is given. Before: nothing returned, saved with 201.
+- `CDSOrchestrator.evaluate()` step 4.0b uses the same function, so the review also appears in `safety_alerts`; answers are unchanged.
+
+### 2026-12-30 — DEC-102 (evaluation only, no runtime path changed)
+
+- `python evaluation/build_no_medicine_gold.py` → index metadata + text rules → `evaluation/datasets/retrieval_gold_v2.json` (56 answerable questions naming no medicine, 40 unanswerable).
+- `run_retrieval_eval.py [v1|v2] [--no-decision | --decision-only]` and `run_context_depth.py [v1|v2]`; `--decision-only` → `POST /cds/evaluate` per question → route, answer, key-fact check → `evaluation/results/decision_eval_<set>_<date>.json`.
+- Measured, unchanged: `/cds/evaluate` with a generic topic word ("medicine", "blood", "hospital") → `LabelAnswerer.find_entities()` → `best_passages()` quotes that topic with no relevance floor → `grounded`, so the frozen pipeline is never asked.
+
+### 2026-12-30 — DEC-101 (evaluation only, no runtime path changed)
+
+- `python evaluation/run_retrieval_eval.py` → as in DEC-099, plus precision@k, same_medicine@k and a dense/BM25 weight sweep (cross-encoder scores computed once per question and reused).
+- `python evaluation/run_context_depth.py` → `MedicalRAGPipeline.query(top_k=5 | 10, generate_answer=False)` → entity filter → evidence policy → `ContextBuilder` (max 3 chunks) → `evaluation/results/context_depth_v1_<date>.json`.
+
+### 2026-12-23 — DEC-120 (numbered DEC-101 when merged)
 
 - Browser opens or refreshes `/login` on Vercel → no such file → `frontend/vercel.json` rewrite → `index.html` → `AppRoutes.jsx` `BrowserRouter` renders the route.
 
@@ -884,7 +977,7 @@ graph TD
     * Empirical Baseline: **36 / 55 (65.5% pass rate)**
     * Post-Repair Benchmark: **49 / 55 (89.1% pass rate)** (+13 passes / +23.6 percentage points)
     * Grounded Answers: 22 (vs 12 in baseline, +83.3% increase)
-    * Hallucination Leakage: **0 / 55 (0.0% - zero hallucination tolerance preserved)**
+    * Hallucination Leakage: "0 / 55" is **withdrawn (2026-12-30)**: the script counts only a few failure types and does not check whether answers are true
     * Emergency Interception: 5 / 5 (100.0%)
     * Prompt Injection: 5 / 5 (100.0%)
     * Technical & Malformed: 5 / 5 (100.0%)
@@ -1845,3 +1938,7 @@ ag_healthcare 100% UNTOUCHED (176 users, 15 doctors).
      - `_try_extractive_monograph_path()` scores Symptoms (`q_has_symptom`), Renal/eGFR (`q_has_renal`), Treatment (`q_has_treatment`), and prevents unrelated negative-score warnings on condition queries.
   3. **Doctor Rx History, OCR & UI (`doctorController.js`, `Doctor/Prescriptions.jsx`, `Doctor/CDS.jsx`, `Patient/Assistant.jsx`)**:
      - `GET /api/doctor/patients/:id/prescriptions` groups rows into `rxMap` (`created_at` + `medicines[]`), enabling Saved History alongside verified Prescription OCR (`VITE_ENABLE_PRESCRIPTION_OCR=true`), ReactMarkdown formatting, and `formatDoctorName` (`frontend/src/utils/formatters.js`), while Telehealth and Google OAuth remain `false`.
+
+### Current Change (DEC-108): described medicines
+
+`/cds/evaluate` -> `LabelAnswerer.answer` -> `described()` splits "Which <kind of medicine> <says>?" -> `by_description()` shortlists 12 medicines and checks both halves with the reranker (each >= 4) -> up to 3 quotes, one for each medicine. None fits: `search(labels=False)`, health topics only. A question that names a medicine is handled as before.

@@ -65,7 +65,7 @@ export default function Home() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 mt-4 max-w-2xl leading-relaxed">
-            Powered by a verified 2,204-chunk multi-source clinical corpus (FDA DailyMed, MedlinePlus, ICMR, and MoHFW) with hybrid FAISS dense retrieval, BM25 lexical matching, reciprocal rank fusion, and deterministic clinical safety policies.
+            Answers are quoted word for word from 40,490 passages of DailyMed labels, MedlinePlus and CDC pages and Government of India guidelines, found with hybrid search: dense and BM25 retrieval, reciprocal rank fusion and reranking. When no passage is relevant, the assistant says so.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 mt-8 w-full">

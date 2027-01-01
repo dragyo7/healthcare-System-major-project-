@@ -90,6 +90,8 @@ async function runE2E() {
         host: process.env.DB_HOST || "localhost",
         user: process.env.DB_USER || "root",
         password: process.env.DB_PASSWORD !== undefined ? process.env.DB_PASSWORD : "bhumi",
+        // As in src/config/db.js; without it this passes only while MySQL has the login cached
+        allowPublicKeyRetrieval: ["localhost", "127.0.0.1", "::1"].includes(process.env.DB_HOST || "localhost"),
         database: targetDb,
         port: parseInt(process.env.DB_PORT || "3306")
     });

@@ -1,5 +1,7 @@
 # PROJECT CONTEXT — Comprehensive Engineering Manual
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Target Audience**: Senior Software Engineers, Systems Architects, and AI Coding Agents  
 > **Project**: Modular AI-Powered Multilingual Clinical Decision Support (CDS) System (4th-Year Major Project)  
 > **Current Branch**: `feature/cds-gateway`  
@@ -13,8 +15,8 @@
 Modern hospital environments suffer from fragmented clinical data, dangerous polypharmacy drug-drug interactions, and language barriers for patients communicating in regional languages.
 
 This project delivers a **Modular Clinical Decision Support (CDS) System** uniting:
-1. **Evidence-Grounded Clinical Intelligence**: Providing verified medical guideline information from DailyMed SPL monographs with token-level grounding verification.
-2. **Deterministic Drug Safety Screening**: Evaluating candidate prescriptions against rule-based DrugBank interaction matrices and SIDER adverse effect profiles.
+1. **Evidence-Grounded Clinical Intelligence**: Quoting real FDA labels and MedlinePlus for named medicines and topics, and using a frozen index (mostly template summaries) for other questions, with a check that answers match the retrieved text.
+2. **Deterministic Drug Safety Screening**: Evaluating candidate prescriptions against 8 interaction rules that quote DailyMed labels, and allergy classes.
 3. **Electronic Health Record Management**: Enabling role-based workflows for Doctors, Patients, and Receptionists with server-side authorization.
 4. **Multilingual Access**: Enabling non-English clinical inquiries (Hindi, Marathi) via a cross-cutting normalization pipeline that queries the authoritative medical knowledge base without creating duplicate regional vector databases.
 
@@ -111,7 +113,7 @@ E:\Major Project Code\
 │
 ├── data/                             # Production Clinical Knowledge & Rules
 │   ├── faiss_index/                  # Production FAISS vector index (2,204 chunks)
-│   └── rules/medication_interactions/# DrugBank interaction rules & SIDER profiles
+│   └── rules/medication_interactions/# 8 interaction rules quoting DailyMed labels
 │
 ├── docs/                             # Authoritative System Documentation & Archive
 ├── scratch/                          # Verification test scripts & temporary database dumps
@@ -123,7 +125,7 @@ E:\Major Project Code\
 ## 4. What Is Frozen (DO NOT MODIFY)
 
 1. **RAG V2.10 Core**:
-   * FAISS dense index (`index_v2.bin`, 2,204 DailyMed SPL chunks, 384 dimensions)
+   * FAISS dense index (`index_v2.bin`, 2,204 chunks, of which 2,176 are template summaries, not label text; 384 dimensions)
    * `BAAI/bge-small-en` embeddings
    * BM25 sparse lexical index
    * Reciprocal Rank Fusion (`k=60`)
@@ -131,7 +133,7 @@ E:\Major Project Code\
    * `EvidencePolicyEngine` and `AnswerGroundingVerifier`
    * Grounding verification thresholds and fail-closed safety policy
 2. **Deterministic Drug Safety Engine**:
-   * Verified DrugBank rules (`RUL-INT-001` through `RUL-INT-008`)
+   * Rules quoting DailyMed labels, not clinician reviewed (`RUL-INT-001` through `RUL-INT-008`)
 3. **Network Tier Isolation**:
    * Express remains the sole public-facing EHR and RBAC boundary.
 
@@ -167,7 +169,7 @@ User Input (en / hi / mr)
 3. Canonical Medical Representation (Preserves Drugs, Doses, Units, Negations)
        │
        ▼
-4. Frozen RAG V2.10 Core (DailyMed 2,204 Chunks)
+4. Frozen RAG V2.10 Core (2,204 Chunks, mostly template summaries)
        │
        ▼
 5. Response Localization & Safe Template Injection
@@ -177,13 +179,13 @@ Client Receives Verified Grounded Response in Target Language
 ```
 
 * **Trilingual Safety Templates**: Emergency advice (112/108), prompt injection blocks, and drug interactions are formatted from pre-verified deterministic templates.
-* **Corpus Invariant**: The single English DailyMed SPL index remains authoritative.
+* **Corpus Invariant**: Keep one frozen English index. It is not authoritative: most of it is template summaries.
 
 ---
 
 ## 7. Current Test Baseline
 
-All of the following suites pass 100% in the live environment:
+These suites passed when last run (see `AGENTS.md` section 6 for dates):
 
 | Test Suite | Execution Command | Result |
 | :--- | :--- | :---: |

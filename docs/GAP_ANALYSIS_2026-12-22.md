@@ -90,7 +90,7 @@ Final verification (§1 above records the morning run): `node tests/run_all_test
 1. **Pharmacist review**: send `docs/clinical_review/` (8 rules, 73 pairs); a clinician to review `evaluation/datasets/retrieval_gold_v1.json`.
 2. **Translations**: send `docs/translation_review/ui_translation_review.xlsx` to a native speaker per language.
 3. **CDSCO**: write the intended-use statement and check the software classification.
-4. **Primary DB**: back up, then apply migrations 014 and 015 with your credentials (the runner refuses `rag_healthcare`):
+4. **Primary DB** (done 2027-01-01, DEC-118): back up, then apply migrations 014 and 015 with your credentials (the runner refuses `rag_healthcare`):
    `python scripts/db_backup.py backup --db rag_healthcare`, then run the two `.sql` files in `migrations/` with the MySQL client.
 5. **Scheduled backups**: the three one-time steps at the top of `scripts/register_backup_task.ps1` (login path, `keygen`, register).
 6. **HTTPS and release key**: deploy behind TLS (`deploy/`), then the `keytool` step in `docs/ANDROID_WEB_INTEGRATION.md`.
@@ -104,7 +104,7 @@ Final verification (§1 above records the morning run): `node tests/run_all_test
 - Primary `rag_healthcare`: table files unchanged; migrations 014 and 015 **not applied** (owner approval required).
 
 **Remaining, owner only:**
-1. Back up `rag_healthcare`, then apply migrations 014 and 015.
+1. Done 2027-01-01 (DEC-118, migrations 014 to 017): Back up `rag_healthcare`, then apply migrations 014 and 015.
 2. Register the backup task.
 3. Clinical review (pharmacist sheet, retrieval gold set).
 4. Translation review.

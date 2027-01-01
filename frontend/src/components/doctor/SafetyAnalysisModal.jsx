@@ -12,6 +12,7 @@ import {
   Pill
 } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDate } from "../../utils/formatters";
 
 /**
  * SafetyAnalysisModal
@@ -58,20 +59,35 @@ export default function SafetyAnalysisModal({
     allergy_reviews = [],
     allergy_status = "not_recorded",
     unchecked_pairs = [],
+    not_checked = [],
     duplicate_ingredients = [],
+    same_class = [],
+    patient_notes = [],
     candidate_alternatives = [],
+    evaluated_drugs = [],
     unindexed_drugs = [],
     candidate_medications = [],
     existing_active_medications = [],
+    earlier_medicines = [],
+    stopped_medicines = [],
     clinical_disclaimer = ""
   } = safetyData;
 
+  // "Warfarin (1/11/2026, 90 days)": the app does not know if an earlier medicine is still taken, so the doctor sees when it was prescribed
+  const prescribed = (name) => {
+    const m = earlier_medicines.find((e) => e.medicine_name === name);
+    return m ? `${name} (${[formatDate(m.prescribed_on), m.duration].filter(Boolean).join(", ")})` : name;
+  };
+
+  const brandsRead = evaluated_drugs.filter((d) => d.provenance?.startsWith("INDIAN_BRAND_LIST") && d.status !== "UNRECOGNIZED");
+
   const isCritical = screen_status === "critical" || contraindications.length > 0;
-  const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || interactions.length > 0 || duplicate_ingredients.length > 0;
+  const isWarning = screen_status === "warning" || allergy_reviews.length > 0 || unchecked_pairs.some((p) => p.needs_reason) || interactions.length > 0 || duplicate_ingredients.length > 0 || same_class.length > 0 || patient_notes.length > 0;
   const isNoMatchingRule = screen_status === "no_matching_local_rule" || rule_coverage === "NO_MATCHING_LOCAL_RULE" || unchecked_pairs.length > 0;
   const needsAllergyReview = allergy_reviews.length > 0;
+  const hasLabelWarning = [...unchecked_pairs, ...patient_notes].some((p) => p.needs_reason);
 
-  const requiresOverride = isCritical || needsAllergyReview || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
+  const requiresOverride = isCritical || needsAllergyReview || hasLabelWarning || interactions.some(i => ["major", "critical", "high"].includes(String(i.severity).toLowerCase()));
 
   // The server refuses any prescription with an allergy contraindication, override or not.
   const blockedByAllergy = contraindications.length > 0;
@@ -137,7 +153,7 @@ export default function SafetyAnalysisModal({
                 <span>{patientName} {patientId ? `(#${patientId})` : ""}</span>
                 <span>•</span>
                 <span className="font-medium">
-                  {candidate_medications.length} {t("Proposed") || "proposed"}, {existing_active_medications.length} {t("Active") || "active"}
+                  {candidate_medications.length} {t("Proposed") || "proposed"}, {existing_active_medications.length} {t("prescribed earlier")}
                 </span>
               </div>
             </div>
@@ -194,7 +210,7 @@ export default function SafetyAnalysisModal({
 
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
               <span className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                {t("Current Active Medications") || "Patient's Current Active Regimen"}:
+                {t("Medicines in all prescriptions")}:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {existing_active_medications.length > 0 ? (
@@ -203,17 +219,28 @@ export default function SafetyAnalysisModal({
                       key={idx}
                       className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium"
                     >
-                      {m}
+                      {prescribed(m)}
                     </span>
                   ))
                 ) : (
                   <span className="text-slate-400 dark:text-slate-500 italic">
-                    {t("No existing active medications recorded") || "No prior active medications recorded in EHR."}
+                    {t("No prescribed medicines on record")}
                   </span>
                 )}
               </div>
             </div>
           </div>
+
+          {/* The brand list can be wrong or incomplete, so the doctor sees what each brand was read as */}
+          {brandsRead.length > 0 && (
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
+              <p className="font-semibold mb-1">{t("Brand names were read as follows. Check them against the pack:")}</p>
+              <ul className="pl-5 list-disc space-y-0.5">
+                {brandsRead.map((d) => <li key={d.raw_name}><strong>{d.raw_name}</strong>: {d.active_ingredients.join(" + ")}</li>)}
+              </ul>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t("Source")}: Common Drug Codes for India, C-DAC (CC BY 4.0)</p>
+            </div>
+          )}
 
           {/* Allergy Contraindications Section */}
           {contraindications.length > 0 && (
@@ -271,6 +298,43 @@ export default function SafetyAnalysisModal({
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* Different medicines of one class. Sometimes intended, so it never blocks */}
+          {same_class.length > 0 && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <p className="font-bold text-sm mb-1">{t("Same type of medicine")}</p>
+              <ul className="pl-6 list-disc space-y-1">
+                {same_class.map((s) => (
+                  <li key={s.involved_medications.join("+")}><span className="font-semibold">{s.involved_medications.join(" + ")}</span>: {s.fda_class}</li>
+                ))}
+              </ul>
+              <p className="mt-2">{t("These belong to the same FDA class. Confirm that using them together is intended.")}</p>
+            </div>
+          )}
+
+          {/* The medicine's own label against what is recorded for this patient */}
+          {patient_notes.length > 0 && (
+            <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs text-slate-700 dark:text-slate-300 space-y-2.5">
+              <p className="font-bold text-sm text-indigo-900 dark:text-indigo-200">{t("What the label says for this patient")} ({patient_notes.length})</p>
+              <p>{t("Label text is quoted as found and has not been reviewed by a clinician for this system.")}</p>
+              <ul className="space-y-2">
+                {patient_notes.map((n) => (
+                  <li key={`${n.medication}-${n.check}-${n.label_quote}`} className="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-indigo-100 dark:border-indigo-900">
+                    <span className="font-semibold">{n.medication}</span>: {n.finding}
+                    {n.needs_reason && (
+                      <span className="ml-2 px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-bold">
+                        {t("Reason required")}
+                      </span>
+                    )}
+                    <blockquote className="mt-1 pl-2 border-l-2 border-indigo-300 italic">{n.label_quote}</blockquote>
+                    <a href={n.label_url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 hover:underline">
+                      {t("FDA label")}, {n.label_section} <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -336,6 +400,12 @@ export default function SafetyAnalysisModal({
                       <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed mb-2">
                         {inter.explanation}
                       </p>
+
+                      {inter.involved_medications?.some((m) => existing_active_medications.includes(m)) && (
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mb-2">
+                          {t("Prescribed earlier")}: {inter.involved_medications.filter((m) => existing_active_medications.includes(m)).map(prescribed).join("; ")}. {t("Ask the patient if they still take it.")}
+                        </p>
+                      )}
 
                       {inter.clinical_action && (
                         <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
@@ -467,7 +537,7 @@ export default function SafetyAnalysisModal({
             </div>
           )}
 
-          {/* Pairs no rule covers: shown, not blocking */}
+          {/* Pairs no rule covers. Blocking only when the label itself says not to combine them */}
           {unchecked_pairs.length > 0 && (
             <div className="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs text-slate-700 dark:text-slate-300 space-y-2.5">
               <p className="font-bold text-sm text-indigo-900 dark:text-indigo-200">
@@ -478,6 +548,11 @@ export default function SafetyAnalysisModal({
                 {unchecked_pairs.map((p, idx) => (
                   <li key={idx} className="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-indigo-100 dark:border-indigo-900">
                     <span className="font-semibold">{p.drug_pair.join(" + ")}</span>
+                    {p.needs_reason && (
+                      <span className="ml-2 px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 font-bold">
+                        {t("Label warns against combining: reason required")}
+                      </span>
+                    )}
                     {p.label_quote ? (
                       <>
                         <blockquote className="mt-1 pl-2 border-l-2 border-indigo-300 italic">{p.label_quote}</blockquote>
@@ -513,6 +588,24 @@ export default function SafetyAnalysisModal({
           {!isCritical && !isWarning && !isNoMatchingRule && (
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
               {t("No allergy conflict was found and there was no other medicine to compare. This is not a confirmation that the prescription is safe.")}
+            </div>
+          )}
+
+          {stopped_medicines.length > 0 && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <p className="font-bold text-sm mb-1">{t("Recorded as stopped, so not checked:")}</p>
+              <p>{stopped_medicines.map((m) => `${m.medicine_name} (${formatDate(m.stopped_on)})`).join(", ")}</p>
+              <p className="mt-1">{t("Some medicines keep acting for days or weeks after the last dose. Check yourself if one was stopped recently.")}</p>
+            </div>
+          )}
+
+          {/* What the screening never looks at */}
+          {not_checked.length > 0 && (
+            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+              <p className="font-bold text-sm mb-1">{t("Not checked by this system. Please check yourself:")}</p>
+              <ul className="pl-6 list-disc space-y-1">
+                {not_checked.map((n) => <li key={n}>{t(n)}</li>)}
+              </ul>
             </div>
           )}
 

@@ -1,5 +1,7 @@
 # Knowledge Management Module — Design and Implementation
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > Status: **implemented and verified on the test database and a scratch data copy** (2026-12-21, DEC-089).
 > Not yet used with real reviewers: no doctor or pharmacist has reviewed real content through it.
 
@@ -98,8 +100,8 @@ Five permissions, held in `knowledge_permission_grants`, separate from clinical 
   from the database on every request.
 - **Pharmacist isolation (verified):** the knowledge suite calls every route in `doctorRoutes.js`,
   `patientRoutes.js` and `receptionistRoutes.js` (47) with a pharmacist token and gets 401/403 on all; staff
-  approval, receptionist provisioning and grants are refused too. Pre-existing gap, not knowledge-specific:
-  `/chat` and `/rag/query` accept any valid JWT (`authenticateAnyUser`), so a pharmacist, or a revoked
+  approval, receptionist provisioning and grants are refused too. Gap found then, closed by removing both routes (DEC-115):
+  `/chat` and `/rag/query` accepted any valid JWT (`authenticateAnyUser`), so a pharmacist, or a revoked
   account until its 1-day token expires, can ask general knowledge questions there (no patient data).
 
 ## 5. Separation of duties (three people)

@@ -126,6 +126,86 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     console.log(`   ✓ Correctly identified rule ${interactions1[0].rule_id} (${interactions1[0].severity}): ${interactions1[0].explanation}`);
 
     // -------------------------------------------------------------------------
+    // SCENARIO 1b: An old medicine is still checked after more than 20 newer ones (DEC-115)
+    // -------------------------------------------------------------------------
+    console.log("\n► [Scenario 1b] Warfarin prescribed before 25 newer medicines...");
+    await db.execute(`UPDATE prescriptions SET prescription_date = '2026-01-15' WHERE prescription_id = ?`, [rxWarfarin.insertId]);
+    const [rxNewer] = await db.execute(
+      `INSERT INTO prescriptions (doctor_id, patient_id, diagnosis, notes) VALUES (1, ?, 'Long history', 'Synthetic')`,
+      [synthPatientId]
+    );
+    for (let i = 1; i <= 25; i++) {
+      await db.execute(
+        `INSERT INTO prescription_medicines (prescription_id, medicine_name, dosage, frequency, duration) VALUES (?, ?, '1 mg', 'Once daily', '5 days')`,
+        [rxNewer.insertId, `Synthetic Medicine ${i}`]
+      );
+    }
+    const longHistory = await httpRequest({
+      path: "/api/doctor/prescriptions/screen",
+      method: "POST",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, { patient_id: synthPatientId, candidate_medications: ["Ibuprofen"] });
+    if (!(longHistory.data.interactions || []).some(i => i.rule_id === "RUL-INT-002")) {
+      throw new Error("Warfarin was not checked: it is older than the latest 20 medicines");
+    }
+    const warfarinRow = (longHistory.data.earlier_medicines || []).find(m => m.medicine_name === "Warfarin");
+    if (!warfarinRow || warfarinRow.duration !== "90 days" || !String(warfarinRow.prescribed_on).startsWith("2026-01-1")) {
+      throw new Error(`The screen must say when Warfarin was prescribed, got: ${JSON.stringify(warfarinRow)}`);
+    }
+    const longHistorySave = await httpRequest({
+      path: "/api/doctor/prescriptions",
+      method: "POST",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, {
+      patient_id: synthPatientId,
+      diagnosis: "Musculoskeletal Pain",
+      medicines: [{ medicine_name: "Ibuprofen", dosage: "400 mg", frequency: "TDS", duration: "5 days" }]
+    });
+    if (longHistorySave.status !== 422) {
+      throw new Error(`Expected 422 when saving Ibuprofen after an old Warfarin prescription, got ${longHistorySave.status}`);
+    }
+    console.log("   ✓ Old Warfarin prescription checked on screen and on save, with its date");
+
+    // -------------------------------------------------------------------------
+    // SCENARIO 1c: A medicine recorded as stopped is no longer checked, until it is taken back (DEC-116)
+    // -------------------------------------------------------------------------
+    console.log("\n► [Scenario 1c] Warfarin recorded as stopped...");
+    const markStopped = (body, patientId = synthPatientId) => httpRequest({
+      path: `/api/doctor/patients/${patientId}/medicine-stopped`,
+      method: "PUT",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, body);
+    const warfarinAlert = async () => ((await httpRequest({
+      path: "/api/doctor/prescriptions/screen",
+      method: "POST",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, { patient_id: synthPatientId, candidate_medications: ["Ibuprofen"] })).data.interactions || []).some(i => i.rule_id === "RUL-INT-002");
+    for (const [what, res, expected] of [
+      ["no medicine name", await markStopped({ stopped: true }), 400],
+      ["stopped is not true or false", await markStopped({ medicine_name: "Warfarin", stopped: "yes" }), 400],
+      ["a medicine the patient never had", await markStopped({ medicine_name: "Digoxin", stopped: true }), 404],
+      ["another doctor's patient", await markStopped({ medicine_name: "Warfarin", stopped: true }, 99999999), 403],
+      ["Warfarin, written in lower case", await markStopped({ medicine_name: " warfarin ", stopped: true }), 200]
+    ]) {
+      if (res.status !== expected) throw new Error(`Stop medicine (${what}): expected ${expected}, got ${res.status}`);
+    }
+    if (await warfarinAlert()) throw new Error("A stopped medicine must not be checked");
+    const screenAfterStop = await httpRequest({ path: "/api/doctor/prescriptions/screen", method: "POST", headers: { Authorization: `Bearer ${docToken}` } },
+      { patient_id: synthPatientId, candidate_medications: ["Ibuprofen"] });
+    if (!(screenAfterStop.data.stopped_medicines || []).some(m => m.medicine_name === "Warfarin" && m.stopped_on)) {
+      throw new Error("The screen must name Warfarin as stopped and not checked");
+    }
+    const afterStop = await httpRequest({ path: `/api/doctor/patients/${synthPatientId}`, method: "GET", headers: { Authorization: `Bearer ${docToken}` } });
+    const stoppedRow = (afterStop.data.prescriptions || []).flatMap(p => p.medicines).find(m => m.medicine_name === "Warfarin");
+    if (!stoppedRow?.stopped_on) throw new Error("The record must keep Warfarin with the date it was stopped");
+    if ((await markStopped({ medicine_name: "Warfarin", stopped: false })).status !== 200) throw new Error("A stop must be reversible");
+    if (!(await warfarinAlert())) throw new Error("Warfarin must be checked again after the stop is taken back");
+    console.log("   ✓ Stopped Warfarin left the check, stayed on record, and came back after undo");
+
+    await db.execute(`DELETE FROM prescription_medicines WHERE prescription_id = ?`, [rxNewer.insertId]);
+    await db.execute(`DELETE FROM prescriptions WHERE prescription_id = ?`, [rxNewer.insertId]);
+
+    // -------------------------------------------------------------------------
     // SCENARIO 2: Brand/Generic Alias Resolution (Coumadin + Advil)
     // -------------------------------------------------------------------------
     console.log("\n► [Scenario 2] Brand Alias DDI: Active Coumadin + Proposed Advil...");
@@ -145,7 +225,7 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     console.log(`   ✓ Advil resolved to ibuprofen, matching rule ${interactions2[0].rule_id}`);
 
     // -------------------------------------------------------------------------
-    // SCENARIO 3: Unsupported Drug Pair returns 'no_matching_local_rule', NEVER 'safe'
+    // SCENARIO 3: Unknown medicines for a patient with a medicine allergy need review, NEVER 'safe'
     // -------------------------------------------------------------------------
     console.log("\n► [Scenario 3] Unsupported Drug Pair: DrugABC + DrugXYZ...");
     const screenRes3 = await httpRequest({
@@ -162,10 +242,12 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     if (screenRes3.data.screen_status === "safe") {
       throw new Error("VIOLATION: Unsupported drug pair must never return a green 'safe' result!");
     }
-    if (screenRes3.data.screen_status !== "no_matching_local_rule") {
-      throw new Error(`Expected 'no_matching_local_rule', got '${screenRes3.data.screen_status}'`);
+    // This patient has a penicillin allergy, so medicines nobody recognises must be reviewed against it (DEC-103)
+    if (screenRes3.data.screen_status !== "needs_review" || screenRes3.data.allergy_reviews.length !== 2 ||
+        screenRes3.data.interactions.length !== 0) {
+      throw new Error(`Expected 'needs_review' with 2 allergy reviews and no matching rule, got: ${JSON.stringify(screenRes3.data)}`);
     }
-    console.log("   ✓ Unsupported pair correctly returned 'no_matching_local_rule' with explicit unindexed warning.");
+    console.log("   ✓ Unknown medicines returned 'needs_review', never safe.");
 
     // -------------------------------------------------------------------------
     // SCENARIO 4: Documented Allergy Contraindication

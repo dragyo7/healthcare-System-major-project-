@@ -56,7 +56,7 @@
 
 The repository contains two distinct web application surfaces:
 1. **`frontend/`**: The original unified single-SPA prototype containing patient and doctor layouts, client-side routing, mock fallback services, and Capacitor configuration for Android packaging.
-2. **`Portal Major P/`**: The production-grade, 3-role clinical portal ecosystem built during subsequent phases:
+2. **`Portal Major P/`**: The 3-role clinical portal ecosystem built during subsequent phases:
    * **Doctor Portal (`Portal Major P/Bhumi/Doctor portal/frontend`)**: Port 5173, connected to Express Gateway on port 5000.
    * **Receptionist Portal (`Portal Major P/Ketki/receptionist_frontend`)**: Port 5174, connected to Express Gateway on port 5000.
    * **Patient Portal (`Portal Major P/patient_frontend`)**: Port 5175, connected to Express Gateway on port 5000.
@@ -71,7 +71,7 @@ The repository contains two distinct web application surfaces:
 | **Patient Workflows** | Basic records / vitals / mock prescriptions | Self-registration, secure token activation, discharge view | **Hardened in Portal** |
 | **Post-Discharge Instructions** | Not present | Structured orders, educational CDS guardrails | **Exclusive to Portal** |
 | **Prescription OCR Pipeline** | Direct upload stub | Offline Tesseract.js, regex dosing, doctor-only confirmation | **Exclusive to Portal** |
-| **Drug Safety Engine** | SIDER / DrugBank lookups | Integrated CDS Gateway (`/cds/evaluate`, `/cds/screen`) | **Full Parity via Hub** |
+| **Drug Safety Engine** | 8 rules quoting DailyMed labels | Integrated CDS Gateway (`/cds/evaluate`, `/cds/screen`) | **Full Parity via Hub** |
 | **Multilingual Support** | Language dropdown stub | 4-language support (`en`, `hi`, `mr`, `gu`), translation fallback | **Enhanced in Portal** |
 
 ---

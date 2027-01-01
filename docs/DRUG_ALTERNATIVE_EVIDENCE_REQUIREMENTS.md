@@ -33,7 +33,7 @@
 
 ## 2. Currently Verified DailyMed Rules & Alternative Mappings
 
-The interaction engine incorporates 8 verified DailyMed interaction rules (`RUL-INT-001` through `RUL-INT-008`). Of these, 4 rules have verified candidate alternative medication suggestions in `data/rules/medication_interactions/candidate_alternatives.json`:
+The interaction engine incorporates 8 interaction rules that quote DailyMed labels, not clinician reviewed (`RUL-INT-001` through `RUL-INT-008`). Of these, 4 rules have candidate alternative medication suggestions in `data/rules/medication_interactions/candidate_alternatives.json`:
 
 | Rule ID | Interacting Pair | Target Drug | Candidate Alternative | Evidence Strength | Therapeutic Intent | Source Citation & Rationale |
 |---|---|---|---|---|---|---|

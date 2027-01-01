@@ -67,6 +67,26 @@ async function verifySchemaPreflight() {
             }
         }
 
+        if (existingTables.has("patients")) {
+            const [ptCols] = await db.query(
+                "SELECT column_name FROM information_schema.columns WHERE table_schema = ? AND table_name = 'patients' AND column_name = 'pregnancy_status'",
+                [curDb]
+            );
+            if (ptCols.length === 0) {
+                missing.push("Column 'patients.pregnancy_status' (migration 016)");
+            }
+        }
+
+        if (existingTables.has("prescription_medicines")) {
+            const [medCols] = await db.query(
+                "SELECT column_name FROM information_schema.columns WHERE table_schema = ? AND table_name = 'prescription_medicines' AND column_name = 'stopped_on'",
+                [curDb]
+            );
+            if (medCols.length === 0) {
+                missing.push("Column 'prescription_medicines.stopped_on' (migration 017)");
+            }
+        }
+
         if (missing.length > 0) {
             console.error("\n==========================================================================");
             console.error("  FATAL STARTUP REFUSAL: INCOMPATIBLE DATABASE SCHEMA");

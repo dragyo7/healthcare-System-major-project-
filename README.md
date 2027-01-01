@@ -23,13 +23,13 @@ Final-year major project, Computer Engineering, 2026. A research prototype, not 
 
 ## How it works
 
-- **Deterministic drug safety:** 8 interaction rules, each quoting its DailyMed label passage, and 20 SIDER drug profiles, evaluated in memory. The rules are not yet clinician-reviewed, and the app says so. Medicine pairs with no rule are reported as unchecked, never as safe. Allergy conflicts are rejected before a prescription can be saved.
-- **Label quotes:** a question that names a medicine or health topic is answered by quoting its own FDA label or MedlinePlus page word for word (`data/corpus_real`: 40,368 passages from 711 FDA labels for 708 medicines, 1,014 MedlinePlus topics and 5 CDC clinical pages in `data/knowledge_sources/`), in any of the four languages. An unknown name is refused. Clinics add names, medicines and source pages without code changes: see `docs/CLINIC_KNOWLEDGE_GUIDE.md`.
-- **Fail-closed RAG for everything else:** 2,204 indexed chunks (the 2,176 marked DailyMed are template summaries, not label text; see [data provenance](docs/DATA_PROVENANCE.md)). Retrieval combines dense embeddings (`bge-small-en`, FAISS) with BM25 through reciprocal rank fusion, then a cross-encoder reranks. A local TinyLlama model drafts the answer, and a grounding verifier withholds any answer whose claims aren't backed by the retrieved sources.
+- **Deterministic drug safety:** 8 interaction rules, each quoting its DailyMed label passage, evaluated in memory. The rules are not yet clinician-reviewed, and the app says so. Medicine pairs with no rule are reported as unchecked, never as safe. Recognised allergy conflicts are rejected before a prescription can be saved; a medicine name the system does not know needs a written reason if the patient has a recorded medicine allergy. Pregnancy, kidney function (eGFR) and daily dose are compared with the medicine's own FDA label where the label states a limit, and anything that could not be compared is listed. Medicines of the same FDA class are pointed out. Existing conditions, liver function, age and weight are not checked.
+- **Label quotes:** a question that names a medicine is answered by quoting its own FDA label word for word (`data/corpus_real`: 40,490 passages from 711 FDA labels for 708 medicines, 1,014 MedlinePlus topics, 5 CDC clinical pages and 5 Government of India treatment guidelines (2017) in `data/knowledge_sources/`), in any of the four languages. An unknown name is refused. Clinics add names, medicines and source pages without code changes: see `docs/CLINIC_KNOWLEDGE_GUIDE.md`.
+- **Hybrid search for everything else:** dense embeddings (`bge-small-en`, FAISS) and BM25 search all 40,490 passages, reciprocal rank fusion merges them and a cross-encoder reranks. Up to 3 passages are quoted word for word, only when the reranker scores them as relevant; otherwise the app says it found no source. On 96 developer-written questions (not clinician reviewed) it answered none of the 40 unanswerable ones, but gave the key fact for only 28 of 56 answerable ones, refused 19 and quoted passages without the key fact for 9. Current ICMR guidelines are missing (copying them needs permission), and questions that describe a medicine without naming it are still sometimes answered from the wrong medicine ([DEC-108](DECISIONS.md)). On 34 questions about the five Indian guidelines that are included, it gave the key fact for 18 of 22 and refused all 12 it should ([DEC-107](DECISIONS.md)).
 - **Safety guards:** anyone describing self-harm or an emergency happening now is routed straight to emergency numbers (108 / 112). General questions about an emergency are answered, with a call-108/112 line first. Prompt-injection attempts are rejected.
-- **Multilingual:** clinical entities (drug, dose, frequency) are extracted and kept exact while the rest of the text is translated, so medical terms aren't mistranslated.
-- **Prescription OCR:** offline Tesseract.js reads prescription photos; results stay drafts until a doctor confirms them.
-- **Security:** role-based access on every route, per-user scoping against object-level access attacks, MySQL advisory locks so duplicate submissions create one record, and 48-hour single-use activation tokens.
+- **Multilingual:** questions are understood in all four languages, with drug names, doses and frequencies kept exact. Fixed messages are translated; quoted medical text stays in English.
+- **Prescription OCR:** offline Tesseract.js reads printed prescription images; results stay drafts until a doctor confirms them. Tested only on generated images of one printed prescription, not on handwriting or real prescriptions.
+- **Security:** role-based access on the doctor, patient and front-desk routes, per-user scoping against object-level access attacks, MySQL advisory locks so duplicate submissions create one record, and 48-hour single-use activation tokens.
 
 ## Architecture
 
@@ -37,11 +37,11 @@ Final-year major project, Computer Engineering, 2026. A research prototype, not 
 React 19 + Vite frontend  (5173)
         │
 Express EHR & security gateway  (5000) ── MySQL 8
-        │   patient data stripped before CDS calls
+        │   patient names and IDs removed before CDS calls
 FastAPI CDS gateway  (8000)
    ├── drug_module           deterministic interaction + allergy engine
    ├── rag_module            hybrid retrieval, reranker, grounding verifier
-   └── multilingual_module   entity-preserving translation
+   └── multilingual_module   query understanding + translated fixed messages
 (prescription OCR and extraction run in the Express backend)
 ```
 
@@ -66,14 +66,14 @@ Copy `.env.example` to `.env` and set your MySQL password and JWT secret first. 
 
 ## Tests
 
-The project ships integration and security suites: route authorisation and object-level access checks, prescription locking under concurrent requests, activation-token isolation, RAG regression (190 passing), CDS gateway, multilingual and frontend build checks. See the [technical overview](docs/TECHNICAL_OVERVIEW.md#9-automated-test-suites--empirical-verification) for the commands.
+The project ships integration and security suites: route authorisation and object-level access checks, prescription locking under concurrent requests, activation-token isolation, RAG regression, CDS gateway, multilingual and frontend build checks. See the [technical overview](docs/TECHNICAL_OVERVIEW.md#9-automated-test-suites--empirical-verification) for the commands.
 
 ## Limitations
 
 - Research prototype: no clinical trials or regulatory clearance; it supports, never replaces, a clinician.
-- The deterministic engine covers 8 interaction rules and 20 drug profiles; other pairs are reported as unchecked.
+- The deterministic engine covers 8 interaction rules; other pairs are reported as unchecked.
 - Answer accuracy is measured by `evaluation/run_answer_facts.py` and is not 100%; the question sets were written by the developers, not clinicians, and the Hindi, Marathi and Gujarati text has not been checked by native speakers.
-- Long generated answers take 25–30 s on CPU; drug screening itself is instant.
+- Answers are quoted from sources, not written by a language model. The small local generator was measured and is not good enough to use. Method, results and gaps: [RAG evaluation](docs/RAG_EVALUATION.md).
 
 ## Documentation
 

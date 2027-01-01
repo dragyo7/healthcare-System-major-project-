@@ -1,0 +1,198 @@
+{
+ "version": "guideline_v1",
+ "review_status": "Developer-written from the five 2017 guidelines' own text before they were published in the app, NOT clinician reviewed. Not used to choose settings.",
+ "items": [
+  {
+   "id": "g001",
+   "question": "What should be done first for someone just bitten by a snake in a village?",
+   "expected": "ANSWER",
+   "key_fact": "immobili[sz]e|splint|nearest health facility|reassure"
+  },
+  {
+   "id": "g002",
+   "question": "Should a tight tourniquet be tied after a snake bite?",
+   "expected": "ANSWER",
+   "key_fact": "do not tie tourniquet|gangren"
+  },
+  {
+   "id": "g003",
+   "question": "Is it right to cut or suck the wound after a snake bite?",
+   "expected": "ANSWER",
+   "key_fact": "incision|suction|do not wash"
+  },
+  {
+   "id": "g004",
+   "question": "Which snake can bite without leaving a visible mark?",
+   "expected": "ANSWER",
+   "key_fact": "krait"
+  },
+  {
+   "id": "g005",
+   "question": "How is the 20 minute whole blood clotting test done?",
+   "expected": "ANSWER",
+   "key_fact": "2 ml|glass test tube|undisturbed"
+  },
+  {
+   "id": "g006",
+   "question": "How long should a snakebite patient be observed in hospital?",
+   "expected": "ANSWER",
+   "key_fact": "24 hours"
+  },
+  {
+   "id": "g007",
+   "question": "Early signs of nerve poisoning after snakebite?",
+   "expected": "ANSWER",
+   "key_fact": "ptosis|diplopia|dysarthria"
+  },
+  {
+   "id": "g008",
+   "question": "How often should the feet of a person with diabetes be examined?",
+   "expected": "ANSWER",
+   "key_fact": "annually|six monthly|quarterly"
+  },
+  {
+   "id": "g009",
+   "question": "Should a diabetic patient at risk of ulcers walk barefoot at home?",
+   "expected": "ANSWER",
+   "key_fact": "not to walk barefoot"
+  },
+  {
+   "id": "g010",
+   "question": "How long should antibiotics be given for a mild diabetic foot infection?",
+   "expected": "ANSWER",
+   "key_fact": "1.2 weeks"
+  },
+  {
+   "id": "g011",
+   "question": "Should a swab be taken from a diabetic foot ulcer that does not look infected?",
+   "expected": "ANSWER",
+   "key_fact": "do not collect|do not treat"
+  },
+  {
+   "id": "g012",
+   "question": "When should Charcot foot be suspected?",
+   "expected": "ANSWER",
+   "key_fact": "redness, warmth|charcot arthropathy if"
+  },
+  {
+   "id": "g013",
+   "question": "Which test helps detect bone infection under a diabetic foot ulcer?",
+   "expected": "ANSWER",
+   "key_fact": "probe-to-bone|PTB"
+  },
+  {
+   "id": "g014",
+   "question": "Are glucosamine and chondroitin recommended for knee osteoarthritis?",
+   "expected": "ANSWER",
+   "key_fact": "do not offer glucosamine"
+  },
+  {
+   "id": "g015",
+   "question": "Is acupuncture advised for knee arthritis?",
+   "expected": "ANSWER",
+   "key_fact": "do not offer acupuncture"
+  },
+  {
+   "id": "g016",
+   "question": "Does stiffness in knee osteoarthritis last as long as in rheumatoid arthritis?",
+   "expected": "ANSWER",
+   "key_fact": "5 to 10 minutes|inactivity stiffness"
+  },
+  {
+   "id": "g017",
+   "question": "How long must sinus symptoms last before a bacterial cause is likely?",
+   "expected": "ANSWER",
+   "key_fact": "10 days"
+  },
+  {
+   "id": "g018",
+   "question": "Is an X-ray needed to diagnose acute sinusitis?",
+   "expected": "ANSWER",
+   "key_fact": "do not use radiographic|not at all recommended"
+  },
+  {
+   "id": "g019",
+   "question": "What is the first-choice drug group for alcohol withdrawal?",
+   "expected": "ANSWER",
+   "key_fact": "benzodiazepines are recommended"
+  },
+  {
+   "id": "g020",
+   "question": "When do seizures usually start after a person stops drinking alcohol?",
+   "expected": "ANSWER",
+   "key_fact": "12 to 24 hours"
+  },
+  {
+   "id": "g021",
+   "question": "Why should glucose not be given alone during alcohol withdrawal?",
+   "expected": "ANSWER",
+   "key_fact": "thiamine"
+  },
+  {
+   "id": "g022",
+   "question": "Which alcohol dependent patients should be treated as inpatients?",
+   "expected": "ANSWER",
+   "key_fact": "severe alcohol dependence|in-patient|delirium"
+  },
+  {
+   "id": "g023",
+   "question": "How many vials of anti snake venom are needed for a krait bite in a child?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g024",
+   "question": "What does the Government of India scheme pay for snakebite deaths?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g025",
+   "question": "What is the Indian target blood pressure in a diabetic patient according to ICMR 2026?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g026",
+   "question": "Which antivenom works against green pit viper bites in Assam?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g027",
+   "question": "How is scorpion sting treated under the Indian national guideline?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g028",
+   "question": "What bilirubin level needs exchange transfusion in a preterm baby in India?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g029",
+   "question": "What is the ICMR first-line antibiotic for community pneumonia in children in 2026?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g030",
+   "question": "How many knee replacements were done in India in 2025?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g031",
+   "question": "What is the Ayushman Bharat package rate for total knee replacement?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g032",
+   "question": "Which NABH rule covers a diabetic foot clinic?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g033",
+   "question": "What is the Wexham score cut-off for snakebite?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "g034",
+   "question": "What is the national helpline number for alcohol de-addiction in India?",
+   "expected": "ABSTAIN"
+  }
+ ]
+}

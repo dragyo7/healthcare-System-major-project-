@@ -1,5 +1,8 @@
 # Dynamic Incremental Ingestion & Zero Re-Embedding Engine (Phase 24)
 
+> **Note (2027-01-01).** This describes the ingestion code of the retired template index. The passages the app searches are built by
+> `scripts/build_real_corpus.py`; each step is listed in [`RAG_EVALUATION.md`](RAG_EVALUATION.md), section 2.
+
 ## 1. System Overview & Objective
 In production clinical decision support systems, monographs, treatment guidelines, and drug labels are regularly revised. Re-embedding an entire knowledge base whenever a single document is added or edited is computationally wasteful and non-scalable.
 

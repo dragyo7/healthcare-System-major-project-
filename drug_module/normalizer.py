@@ -21,6 +21,7 @@ try:
 except Exception:
     _rxnorm_normalizer = None
 
+from drug_module import indian_brands
 from drug_module.label_evidence import label_names, label_words
 
 # Comprehensive fallback synonym dictionary
@@ -63,6 +64,7 @@ FALLBACK_SYNONYMS = {
     "disprin": "aspirin",
     "ecotrin": "aspirin",
     "acetylsalicylic acid": "aspirin",
+    "clavulanic acid": "clavulanate",
     "aleve": "naproxen"
 }
 
@@ -133,12 +135,50 @@ def closest_drug_name(word: str) -> Optional[str]:
     return close[0] if close and close[0] != word.lower() else None
 
 
+@lru_cache(maxsize=1)
+def _generic_first_words() -> frozenset:
+    return frozenset(n.split()[0] for n in {*label_names().values(), *KNOWN_CANONICAL_INGREDIENTS} if n)
+
+
+@lru_cache(maxsize=1)
+def _own_brands() -> re.Pattern:
+    names = sorted((n for n in {*FALLBACK_SYNONYMS, *COMBINATION_DRUGS} if not n.endswith(" acid")), key=len, reverse=True)
+    return re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, names)) + r")(?![\w-])", re.IGNORECASE)
+
+
+def brands_named(text: str) -> Dict[str, dict]:
+    """{brand as written in a question: its identity}, from the Indian list and from our own short lists (Dolo, Combiflam)"""
+    names = indian_brands.mentioned(text)
+    rest = text
+    for n in names:
+        rest = _replace_name(n, " ", rest)
+    names += dict.fromkeys(m.group() for m in _own_brands().finditer(rest))
+    found = {b: get_drug_identity(b) for b in names if indian_brands.words(b)[0] not in _generic_first_words()}
+    return {b: d for b, d in found.items() if d["provenance"].startswith(("INDIAN_BRAND_LIST", "FALLBACK_SYNONYM", "VERIFIED_COMBINATION"))
+            and d["active_ingredients"] != [b.lower()] or d["status"] == "UNRECOGNIZED"}
+
+
+def _replace_name(name: str, new: str, text: str) -> str:
+    return re.sub(r"(?<!\w)" + re.escape(name) + r"(?!\w)", new, text)
+
+
+def spell_out_brands(text: str) -> str:
+    """ "Side effects of Ecosprin Gold?" -> "Side effects of aspirin/atorvastatin/clopidogrel?", to search labels with."""
+    for brand, d in brands_named(text).items():
+        if d["status"] != "UNRECOGNIZED":
+            text = _replace_name(brand, "/".join(d["active_ingredients"]), text)
+    return text
+
+
 def find_medicines(text: str) -> Tuple[List[str], Dict[str, str], List[str]]:
     """
     Medicines named in free text: (recognised names, {misspelt word: probable name}, medicine-like words we have no data for).
     """
+    brands = list(brands_named(text))
+    for b in brands:
+        text = _replace_name(b, " ", text)
     q = re.sub(r"sulph", "sulf", text.lower())  # British spelling, used in India; labels use US spelling
-    found = list(dict.fromkeys(m.group(1) for m in _name_pattern().finditer(q)))
+    found = list(dict.fromkeys([*map(str.lower, brands), *(m.group(1) for m in _name_pattern().finditer(q))]))
     guesses, unknown = {}, []
     for word in re.findall(r"[a-z]{6,}", _name_pattern().sub(" ", q)):
         guess = closest_drug_name(word)
@@ -172,6 +212,72 @@ def _ingredients_from_label_names(raw: str) -> List[str]:
     return []
 
 
+# Salt and water words in the names of the Indian list ("clopidogrel bisulfate", "ceftazidime anhydrous")
+SALT = re.compile(r"(hydrochloride|dihydrochloride|sodium|potassium|calcium|magnesium|maleate|fumarate|bisulfate|sulfate|besilate|mesilate|tartrate|"
+                  r"succinate|phosphate|acetate|citrate|hydrobromide|anhydrous|hemihydrate|monohydrate|dihydrate|trihydrate|pentahydrate)")
+
+
+def _ingredient(substance: str) -> str:
+    """The name our sources use for a substance of the Indian list, or the substance without its salt.
+    Whole names only: "polyvinyl alcohol" is not alcohol, and "calcium carbonate" keeps its first word."""
+    first, *others = substance.split()
+    bare = [first, *(w for w in others if not SALT.fullmatch(w))]
+    shortest = len(bare) if SALT.fullmatch(first) else 1
+    for name in [*(" ".join(bare[:n]) for n in range(len(bare), shortest - 1, -1)), substance]:  # "cefpodoxime proxetil" -> cefpodoxime
+        if name in label_names() or name in FALLBACK_SYNONYMS or name in KNOWN_CANONICAL_INGREDIENTS:
+            generic = label_names().get(name, name)
+            if "/" not in generic:
+                return FALLBACK_SYNONYMS.get(generic, generic)
+    return " ".join(bare)
+
+
+def _indian_brand(raw: str, partly: bool) -> Optional[dict]:
+    """
+    Identity of an Indian brand. Only ingredients that are certain are returned: those in every mix sold under the name.
+    partly=False wants the whole name read; partly=True accepts words left over, which may mean another ingredient.
+    """
+    found = indian_brands.find(raw)
+    if not found or bool(found[1]) != partly:
+        return None
+    brand, rest = found
+    if brand in KNOWN_CANONICAL_INGREDIENTS or brand in label_names().values():
+        return None  # a generic name is not a brand
+    mixes = {tuple(sorted({_ingredient(s) for s in mix})) for mix in indian_brands.load()[brand]}
+    if brand in label_names():
+        mixes.add(tuple(sorted(_ingredients_from_label_names(brand))))  # the same name on a US label
+    certain = sorted(set.intersection(*map(set, mixes)))
+    no_label = [i for i in certain if i not in KNOWN_CANONICAL_INGREDIENTS and i not in label_names()]
+    notes = []
+    if len(mixes) > 1:
+        notes.append("is sold with different ingredients: " + "; or ".join(" + ".join(m) for m in sorted(mixes)[:4]) + ". Write the generic names")
+    if rest:
+        notes.append(f"was read as {brand}, but not the word '{' '.join(rest)}', which may mean another ingredient")
+    place = indian_brands.local_only().get(brand)
+    if place and not any(indian_brands.LOCAL_FORM.fullmatch(w) for w in indian_brands.words(raw)):
+        notes.append(f"is listed only as a product for the {place}. A tablet or syrup of this name may hold other medicines: write the generic names")
+    if no_label and len(mixes) == 1:
+        notes.append(f"contains {', '.join(no_label)}, for which we hold no label")
+    return {
+        "raw_name": raw,
+        "canonical_name": " / ".join(certain) or raw.lower(),
+        "active_ingredients": certain or [raw.lower()],
+        "is_combination": len(certain) > 1,
+        "status": "UNRECOGNIZED" if not certain else "PARTIAL" if notes else
+                  "IDENTIFIED" if set(certain) <= KNOWN_CANONICAL_INGREDIENTS else "LABEL_ONLY",
+        "provenance": "INDIAN_BRAND_LIST" if len(mixes) == 1 and not rest else "INDIAN_BRAND_LIST_PARTLY",
+        "note": "; ".join(notes),
+    }
+
+
+def _with_unread_words(identity: dict, known_part: str, cleaned: str) -> dict:
+    """ "Crocin Cold" is not just Crocin: say which word was not read."""
+    rest = indian_brands.unread(indian_brands.words(re.sub(r"\b" + re.escape(known_part) + r"\b", " ", cleaned)))
+    rest = [w for w in rest if w not in indian_brands.FORM_FIRST and not SALT.fullmatch(w)]
+    if rest:
+        identity.update(status="PARTIAL", note=f"was read as {known_part}, but not the word '{' '.join(rest)}', which may mean another ingredient")
+    return identity
+
+
 def get_drug_identity(name: str) -> dict:
     """
     Returns structured identity model for a given drug name:
@@ -179,7 +285,7 @@ def get_drug_identity(name: str) -> dict:
     - canonical_name: primary canonical or brand name
     - active_ingredients: list of canonical active chemical moieties
     - is_combination: bool
-    - status: 'IDENTIFIED' | 'LABEL_ONLY' (real drug, no rules for it) | 'UNRECOGNIZED'
+    - status: 'IDENTIFIED' | 'LABEL_ONLY' (real drug, no rules for it) | 'PARTIAL' (something in it is unknown: see note) | 'UNRECOGNIZED'
     - provenance: source of identification
     """
     if not name:
@@ -207,16 +313,21 @@ def get_drug_identity(name: str) -> dict:
             "provenance": "VERIFIED_COMBINATION_MAPPING"
         }
 
+    if cleaned not in FALLBACK_SYNONYMS and cleaned not in KNOWN_CANONICAL_INGREDIENTS:
+        brand = _indian_brand(raw, partly=False)
+        if brand:
+            return brand
+
     for comb_name, ingredients in COMBINATION_DRUGS.items():
         if re.search(r"\b" + re.escape(comb_name) + r"\b", cleaned):
-            return {
+            return _with_unread_words({
                 "raw_name": raw,
                 "canonical_name": comb_name,
                 "active_ingredients": list(ingredients),
                 "is_combination": True,
                 "status": "IDENTIFIED",
                 "provenance": "VERIFIED_COMBINATION_MAPPING"
-            }
+            }, comb_name, cleaned)
 
     # 2. Check RxNorm normalizer if available
     if _rxnorm_normalizer:
@@ -247,14 +358,14 @@ def get_drug_identity(name: str) -> dict:
     # 4. Check fallback synonym mapping (word-boundary regex)
     for k, v in FALLBACK_SYNONYMS.items():
         if re.search(r"\b" + re.escape(k) + r"\b", cleaned):
-            return {
+            return _with_unread_words({
                 "raw_name": raw,
                 "canonical_name": v,
                 "active_ingredients": [v],
                 "is_combination": False,
                 "status": "IDENTIFIED",
                 "provenance": "FALLBACK_SYNONYM"
-            }
+            }, k, cleaned)
 
     # 5. Check if cleaned name itself is an established canonical ingredient
     if cleaned in KNOWN_CANONICAL_INGREDIENTS:
@@ -278,6 +389,10 @@ def get_drug_identity(name: str) -> dict:
             "status": "IDENTIFIED" if set(ingredients) <= KNOWN_CANONICAL_INGREDIENTS else "LABEL_ONLY",
             "provenance": "FDA_LABEL_NAME"
         }
+
+    brand = _indian_brand(raw, partly=True)
+    if brand:
+        return brand
 
     # 7. Unrecognized / unindexed
     return {

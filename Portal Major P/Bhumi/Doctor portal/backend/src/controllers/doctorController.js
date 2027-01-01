@@ -235,6 +235,113 @@ const getDoctorDashboard = async (req, res) => {
         });
     }
 };
+/** Every medicine ever prescribed to the patient, once, latest first. All of them are screened: a 30-day course may have been
+ *  refilled, and prescriptions have no stop date, so the doctor is shown the date and duration instead (DEC-115). */
+const earlierMedicines = async (connection, patientId) => {
+    const [rows] = await connection.execute(
+        `SELECT pm.medicine_name, pm.duration, DATE_FORMAT(pr.prescription_date, '%Y-%m-%d') AS prescribed_on
+         FROM prescriptions pr
+         JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
+         WHERE pr.patient_id = ? AND pm.stopped_on IS NULL
+         ORDER BY pr.prescription_date DESC, pm.medicine_id DESC`,
+        [patientId]
+    );
+    const byName = new Map();
+    for (const r of rows) {
+        const key = (r.medicine_name || "").trim().toLowerCase();
+        if (key && !byName.has(key)) byName.set(key, r);
+    }
+    return [...byName.values()];
+};
+
+/** What the prescription screen compares with the labels. null = never recorded. */
+const screeningFacts = (row) => ({
+    pregnancy: row?.pregnancy_status || null,
+    egfr: row?.egfr == null ? null : Number(row.egfr),
+    gender: row?.gender || null
+});
+
+/**
+ * PUT /api/doctor/patients/:patientId/clinical-status
+ * Records pregnancy status and eGFR with today's date. A field left out is not changed; null clears it.
+ */
+const updatePatientClinicalStatus = async (req, res) => {
+    try {
+        const { patientId } = req.params;
+        const { pregnancy_status, egfr } = req.body || {};
+        if (pregnancy_status === undefined && egfr === undefined) {
+            return res.status(400).json({ message: "pregnancy_status or egfr is required" });
+        }
+        if (pregnancy_status != null && !["not_pregnant", "pregnant", "breastfeeding"].includes(pregnancy_status)) {
+            return res.status(400).json({ message: "pregnancy_status must be not_pregnant, pregnant, breastfeeding or null" });
+        }
+        if (egfr != null && !(typeof egfr === "number" && egfr >= 1 && egfr <= 250)) {
+            return res.status(400).json({ message: "egfr must be a number from 1 to 250 mL/min/1.73 m2, or null" });
+        }
+
+        const doctor = await getDoctorByUserId(req.user.user_id);
+        if (!doctor) {
+            return res.status(404).json({ message: "Doctor not found" });
+        }
+        if (!(await isDoctorAuthorizedForPatient(doctor.doctor_id, patientId))) {
+            return res.status(403).json({ message: "You do not have access to this patient" });
+        }
+
+        const today = "CURDATE()";
+        const sets = [];
+        const params = [];
+        if (pregnancy_status !== undefined) {
+            sets.push(`pregnancy_status = ?, pregnancy_recorded_at = ${pregnancy_status === null ? "NULL" : today}`);
+            params.push(pregnancy_status);
+        }
+        if (egfr !== undefined) {
+            sets.push(`egfr = ?, egfr_recorded_at = ${egfr === null ? "NULL" : today}`);
+            params.push(egfr);
+        }
+        await db.execute(`UPDATE patients SET ${sets.join(", ")} WHERE patient_id = ?`, [...params, patientId]);
+        return res.status(200).json({ message: "Patient details saved" });
+    } catch (error) {
+        console.error("Update patient clinical status error:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+};
+
+/**
+ * PUT /api/doctor/patients/:patientId/medicine-stopped  { medicine_name, stopped }
+ * Records that the patient no longer takes a medicine, or takes that back. A stopped medicine leaves the
+ * safety check and the chat context until it is prescribed again; the prescriptions themselves do not change.
+ */
+const setMedicineStopped = async (req, res) => {
+    try {
+        const patientId = req.params.patientId;
+        const { medicine_name, stopped } = req.body || {};
+        if (typeof medicine_name !== "string" || !medicine_name.trim() || typeof stopped !== "boolean") {
+            return res.status(400).json({ message: "medicine_name and stopped (true or false) are required" });
+        }
+        const doctor = await getDoctorByUserId(req.user.user_id);
+        if (!doctor) {
+            return res.status(404).json({ message: "Doctor profile not found" });
+        }
+        if (!(await isDoctorAuthorizedForPatient(doctor.doctor_id, patientId))) {
+            return res.status(403).json({ message: "You do not have access to this patient" });
+        }
+        const [result] = await db.execute(
+            `UPDATE prescription_medicines pm
+             JOIN prescriptions pr ON pr.prescription_id = pm.prescription_id
+             SET pm.stopped_on = ${stopped ? "CURDATE()" : "NULL"}, pm.stopped_by_doctor_id = ?
+             WHERE pr.patient_id = ? AND TRIM(pm.medicine_name) = ? AND pm.stopped_on IS ${stopped ? "NULL" : "NOT NULL"}`,
+            [stopped ? doctor.doctor_id : null, patientId, medicine_name.trim()]
+        );
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ message: stopped ? "This medicine is not on the patient's current list" : "This medicine is not recorded as stopped" });
+        }
+        return res.status(200).json({ message: stopped ? "Recorded as stopped" : "Back on the current list" });
+    } catch (error) {
+        console.error("Set medicine stopped error:", error);
+        return res.status(500).json({ message: "Server error" });
+    }
+};
+
 const getPatients = async (req, res) => {
     try {
         const search = (req.query.search || "").trim();
@@ -316,7 +423,11 @@ const getPatientDetails = async (req, res) => {
                 p.blood_group,
                 p.address,
                 p.emergency_contact,
-                p.allergies
+                p.allergies,
+                p.pregnancy_status,
+                p.pregnancy_recorded_at,
+                p.egfr,
+                p.egfr_recorded_at
              FROM patients p
              JOIN users u ON p.user_id = u.user_id
              WHERE p.patient_id = ?`,
@@ -377,7 +488,8 @@ const getPatientDetails = async (req, res) => {
                 pm.dosage,
                 pm.frequency,
                 pm.duration,
-                pm.instructions
+                pm.instructions,
+                pm.stopped_on
              FROM prescriptions pr
              LEFT JOIN prescription_medicines pm
                 ON pr.prescription_id = pm.prescription_id
@@ -405,7 +517,8 @@ const getPatientDetails = async (req, res) => {
                     dosage: row.dosage,
                     frequency: row.frequency,
                     duration: row.duration,
-                    instructions: row.instructions
+                    instructions: row.instructions,
+                    stopped_on: row.stopped_on
                 });
             }
         }
@@ -718,7 +831,7 @@ async function executePrescriptionSafetyGateAndPersist({
 
         // Safety Boundary: screen candidate medicines against documented patient allergies
         const [patientAllergyRows] = await connection.execute(
-            `SELECT allergies FROM patients WHERE patient_id = ?`,
+            `SELECT allergies, gender, pregnancy_status, egfr FROM patients WHERE patient_id = ?`,
             [patientId]
         );
         // Sent as recorded; Python decides what it means. null = never recorded, which is not "no allergies".
@@ -729,20 +842,14 @@ async function executePrescriptionSafetyGateAndPersist({
         // If that call fails, nothing is saved (invariant 2).
         let contraindications = [];
         let allergyReviews = [];
+        let labelWarnings = [];
+        let patientWarnings = [];
 
         // Server-Side Safety Revalidation: Screen candidate medicines against patient's active prescriptions for severe DDIs
         let severeInteractions = [];
         let safetyScreenFailed = false;
         try {
-            const [activeRxRows] = await connection.execute(
-                `SELECT pm.medicine_name, MAX(pr.prescription_date) AS max_date
-                 FROM prescriptions pr
-                 JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
-                 WHERE pr.patient_id = ?
-                 GROUP BY pm.medicine_name
-                 ORDER BY max_date DESC LIMIT 20`,
-                [patientId]
-            );
+            const activeRxRows = await earlierMedicines(connection, patientId);
             const activeMeds = activeRxRows.map(r => r.medicine_name).filter(Boolean);
             const candidateMedNames = medicines.map(m => m.medicine_name).filter(Boolean);
 
@@ -750,12 +857,15 @@ async function executePrescriptionSafetyGateAndPersist({
                 const screenRes = await forwardToFastAPIPrescriptionScreen({
                     allergies: patientAllergies,
                     active_conditions: [],
-                    candidate_medications: candidateMedNames,
-                    active_medications: activeMeds
+                    candidate_medications: medicines.filter(m => m.medicine_name).map(({ medicine_name, dosage, frequency }) => ({ medicine_name, dosage, frequency })),
+                    active_medications: activeMeds,
+                    patient: screeningFacts(patientAllergyRows[0])
                 });
 
                 contraindications = screenRes.contraindications || [];
                 allergyReviews = screenRes.allergy_reviews || [];
+                labelWarnings = (screenRes.unchecked_pairs || []).filter(p => p.needs_reason);
+                patientWarnings = (screenRes.patient_notes || []).filter(n => n.needs_reason);
 
                 // Major/critical interactions that involve at least one medicine being prescribed now
                 const candidateNames = new Set(candidateMedNames.map(n => n.trim()));
@@ -796,8 +906,9 @@ async function executePrescriptionSafetyGateAndPersist({
             };
         }
 
-        // STRICT SAFETY INVARIANT 3: Severe DDIs and allergies nobody could interpret require a documented clinician reason
-        if (severeInteractions.length > 0 || allergyReviews.length > 0) {
+        // STRICT SAFETY INVARIANT 3: Severe DDIs, allergies nobody could interpret and pairs whose FDA label says
+        // not to combine them, or not to use the medicine in this patient, require a documented clinician reason
+        if (severeInteractions.length > 0 || allergyReviews.length > 0 || labelWarnings.length > 0 || patientWarnings.length > 0) {
             const hasValidOverride = safetyOverride === true &&
                 typeof safetyOverrideReason === "string" &&
                 safetyOverrideReason.trim().length >= 5;
@@ -808,12 +919,18 @@ async function executePrescriptionSafetyGateAndPersist({
                     data: {
                         message: severeInteractions.length > 0
                             ? "Prescription rejected by clinical safety boundary due to severe drug interaction."
-                            : `Prescription not saved: a documented allergy needs review first. ${allergyReviews.join(" ")}`,
+                            : allergyReviews.length > 0
+                            ? `Prescription not saved: a documented allergy needs review first. ${allergyReviews.join(" ")}`
+                            : labelWarnings.length === 0
+                            ? `Prescription not saved. ${patientWarnings.map(n => `${n.medication}: ${n.finding} FDA label: "${n.label_quote}"`).join(" ")} Write a reason to continue.`
+                            : `Prescription not saved: an FDA label warns against combining ${labelWarnings.map(p => p.drug_pair.join(" + ")).join("; ")}. Write a reason to continue.`,
                         rule_id: severeInteractions.length > 0
                             ? severeInteractions[0].rule_id || "SEVERE_DDI_RULE"
-                            : "ALLERGY_REVIEW_RULE",
+                            : allergyReviews.length > 0 ? "ALLERGY_REVIEW_RULE" : labelWarnings.length > 0 ? "LABEL_WARNING_RULE" : "PATIENT_LABEL_RULE",
                         severe_interactions: severeInteractions,
                         allergy_reviews: allergyReviews,
+                        label_warnings: labelWarnings,
+                        patient_warnings: patientWarnings,
                         safety_override_required: true,
                         requires_clinician_reason: true
                     }
@@ -1839,7 +1956,7 @@ const evaluateDoctorCDS = async (req, res) => {
         const [prescriptions] = await db.execute(
             `SELECT pr.diagnosis, pr.prescription_date, pm.medicine_name, pm.dosage, pm.frequency, pm.duration, pm.instructions
              FROM prescriptions pr
-             LEFT JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
+             LEFT JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id AND pm.stopped_on IS NULL
              WHERE pr.patient_id = ?
              ORDER BY pr.prescription_date DESC`,
             [patient_id]
@@ -1898,6 +2015,8 @@ const screenPrescriptionSafety = async (req, res) => {
     try {
         const userId = req.user.user_id;
         const { patient_id, candidate_medications } = req.body;
+        // The same names with dosage and frequency, one per row of the form
+        const medicines = (Array.isArray(req.body.medicines) ? req.body.medicines : []).filter(m => candidate_medications?.includes?.(m?.medicine_name));
 
         if (!candidate_medications || !Array.isArray(candidate_medications) || candidate_medications.length === 0) {
             return res.status(400).json({
@@ -1907,7 +2026,10 @@ const screenPrescriptionSafety = async (req, res) => {
 
         let allergies = null;  // null = never recorded
         let activeConditions = [];
+        let patientFacts = {};
         let allMedicationsToScreen = [...candidate_medications];
+        let earlier = [];
+        let stopped = [];
 
         if (patient_id) {
             const doctor = await getDoctorByUserId(userId);
@@ -1922,9 +2044,10 @@ const screenPrescriptionSafety = async (req, res) => {
 
             // Fetch patient allergies
             const [patientRows] = await db.execute(
-                `SELECT allergies FROM patients WHERE patient_id = ?`,
+                `SELECT allergies, gender, pregnancy_status, egfr FROM patients WHERE patient_id = ?`,
                 [patient_id]
             );
+            patientFacts = screeningFacts(patientRows[0]);
             if (patientRows.length > 0 && patientRows[0].allergies) {
                 allergies = [patientRows[0].allergies];
             }
@@ -1937,16 +2060,17 @@ const screenPrescriptionSafety = async (req, res) => {
             activeConditions = historyRows.map(h => h.condition_name).filter(Boolean);
 
             // Fetch active prescriptions to screen candidates against existing medications
-            const [activeRxRows] = await db.execute(
-                `SELECT pm.medicine_name, MAX(pr.prescription_date) AS max_date
-                 FROM prescriptions pr
-                 JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
-                 WHERE pr.patient_id = ?
-                 GROUP BY pm.medicine_name
-                 ORDER BY max_date DESC LIMIT 20`,
+            earlier = await earlierMedicines(db, patient_id);
+            const current = new Set([...earlier.map(m => m.medicine_name), ...candidate_medications].map(n => String(n).trim().toLowerCase()));
+            const [stoppedRows] = await db.execute(
+                `SELECT pm.medicine_name, MAX(pm.stopped_on) AS stopped_on
+                 FROM prescription_medicines pm JOIN prescriptions pr ON pr.prescription_id = pm.prescription_id
+                 WHERE pr.patient_id = ? AND pm.stopped_on IS NOT NULL
+                 GROUP BY pm.medicine_name ORDER BY stopped_on DESC`,
                 [patient_id]
             );
-            for (const rx of activeRxRows) {
+            stopped = stoppedRows.filter(m => !current.has(m.medicine_name.trim().toLowerCase()));
+            for (const rx of earlier) {
                 if (rx.medicine_name && !allMedicationsToScreen.includes(rx.medicine_name)) {
                     allMedicationsToScreen.push(rx.medicine_name);
                 }
@@ -1961,8 +2085,12 @@ const screenPrescriptionSafety = async (req, res) => {
         const screenResponse = await forwardToFastAPIPrescriptionScreen({
             allergies,
             active_conditions: activeConditions,
-            candidate_medications: candidate_medications,
-            active_medications: activeMedsList
+            candidate_medications: [
+                ...medicines.map(({ medicine_name, dosage, frequency }) => ({ medicine_name, dosage, frequency })),
+                ...candidate_medications.filter(name => !medicines.some(m => m.medicine_name === name))
+            ],
+            active_medications: activeMedsList,
+            patient: patientFacts
         });
 
         // Shape response to supply both detailed screening contract and backward-compatible safety_findings
@@ -2000,18 +2128,23 @@ const screenPrescriptionSafety = async (req, res) => {
         return res.status(200).json({
             screen_status: screenResponse.screen_status,
             rule_coverage: screenResponse.rule_coverage,
+            not_checked: screenResponse.not_checked || [],
             interactions: screenResponse.interactions || [],
             contraindications: screenResponse.contraindications || [],
             allergy_reviews: screenResponse.allergy_reviews || [],
             allergy_status: screenResponse.allergy_status,
             unchecked_pairs: screenResponse.unchecked_pairs || [],
             duplicate_ingredients: screenResponse.duplicate_ingredients || [],
+            same_class: screenResponse.same_class || [],
+            patient_notes: screenResponse.patient_notes || [],
             candidate_alternatives: screenResponse.candidate_alternatives || [],
             evaluated_drugs: screenResponse.evaluated_drugs || [],
             unindexed_drugs: screenResponse.unindexed_drugs || [],
             recommendations: screenResponse.recommendations || [],
             candidate_medications: candidate_medications,
             existing_active_medications: activeMedsList,
+            earlier_medicines: earlier,
+            stopped_medicines: stopped,
             clinical_disclaimer: screenResponse.clinical_disclaimer || "Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe.",
             safety_findings: safetyFindings
         });
@@ -2022,6 +2155,15 @@ const screenPrescriptionSafety = async (req, res) => {
             message: error.message || "Failed to screen prescription safety"
         });
     }
+};
+
+/** POST /api/doctor/prescriptions/read-text  { text }: medicines typed as free text, read like a scan. Nothing is saved. */
+const readPrescriptionText = (req, res) => {
+    const { text } = req.body || {};
+    if (typeof text !== "string" || !text.trim() || text.length > 5000) {
+        return res.status(400).json({ message: "text is required (at most 5000 characters)" });
+    }
+    return res.status(200).json({ medicines: extractCandidateFields(text, { typed: true }) });
 };
 
 /**
@@ -2349,9 +2491,12 @@ const confirmPrescriptionOcrJob = async (req, res) => {
             safety_override_reason
         } = req.body;
 
-        const medsToConfirm = Array.isArray(confirmed_medicines) && confirmed_medicines.length > 0
+        // There is no route column: a route other than oral ("IV") is kept with the instructions instead of being lost
+        const medsToConfirm = (Array.isArray(confirmed_medicines) && confirmed_medicines.length > 0
             ? confirmed_medicines
-            : (Array.isArray(medicines) && medicines.length > 0 ? medicines : null);
+            : (Array.isArray(medicines) && medicines.length > 0 ? medicines : null)
+        )?.map((m) => m?.route && !/^\s*oral(ly)?\s*$/i.test(m.route)
+            ? { ...m, instructions: [m.route, m.instructions].filter(Boolean).join(", ") } : m);
 
         if (!job_id || !medsToConfirm) {
             return res.status(400).json({
@@ -2483,6 +2628,8 @@ const getDoctorConsultationToken = async (req, res) => {
 };
 
 module.exports = {
+    readPrescriptionText,
+    setMedicineStopped,
     getDoctorProfile,
     getDoctorDashboard,
     getPatients,
@@ -2502,6 +2649,7 @@ module.exports = {
     getDoctorFollowups,
     evaluateDoctorCDS,
     screenPrescriptionSafety,
+    updatePatientClinicalStatus,
     createOrUpdateDischarge,
     getDoctorPatientDischarge,
     uploadAndProcessPrescriptionOcr,

@@ -359,6 +359,13 @@ class EvidencePolicyEngine:
             )
         )
 
+        # With 40,000 passages, ordinary words overlap by chance ("best", "chip"), so the reranker must also call at least
+        # one passage relevant. Its score is a logit: 0 is its own "as likely relevant as not" line (DEC-106).
+        rerank_scores = [s for s in (getattr(it, "rerank_score", None) if hasattr(it, "chunk_id") else it.get("rerank_score")
+                                     for it in usable_items) if s is not None]
+        if rerank_scores and max(rerank_scores) < 0:
+            is_out_of_domain = True
+
         is_strong = False
         is_weak = False
         is_unsupported = is_out_of_domain or is_unsupported_entity

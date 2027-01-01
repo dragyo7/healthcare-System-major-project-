@@ -1,0 +1,371 @@
+{
+ "version": "topic_dev_v1",
+ "review_status": "Developer-written, NOT clinician reviewed. For choosing settings only; report results on retrieval_gold_v2.",
+ "items": [
+  {
+   "id": "d001",
+   "question": "What causes gout?",
+   "expected": "ANSWER",
+   "key_fact": "uric acid"
+  },
+  {
+   "id": "d002",
+   "question": "What are the symptoms of dengue?",
+   "expected": "ANSWER",
+   "key_fact": "fever|headache|rash"
+  },
+  {
+   "id": "d003",
+   "question": "How is malaria spread?",
+   "expected": "ANSWER",
+   "key_fact": "mosquito"
+  },
+  {
+   "id": "d004",
+   "question": "How can I prevent kidney stones?",
+   "expected": "ANSWER",
+   "key_fact": "water|fluid"
+  },
+  {
+   "id": "d005",
+   "question": "What are the warning signs of a stroke?",
+   "expected": "ANSWER",
+   "key_fact": "numbness|weakness|face|speech"
+  },
+  {
+   "id": "d006",
+   "question": "How is anaemia due to low iron treated?",
+   "expected": "ANSWER",
+   "key_fact": "iron"
+  },
+  {
+   "id": "d007",
+   "question": "What foods are high in potassium?",
+   "expected": "ANSWER",
+   "key_fact": "banana|potato|fruit|vegetable"
+  },
+  {
+   "id": "d008",
+   "question": "How is asthma diagnosed?",
+   "expected": "ANSWER",
+   "key_fact": "spirometry|lung function|breath"
+  },
+  {
+   "id": "d009",
+   "question": "What are the risk factors for osteoporosis?",
+   "expected": "ANSWER",
+   "key_fact": "age|menopause|women|bone"
+  },
+  {
+   "id": "d010",
+   "question": "What is sleep apnea?",
+   "expected": "ANSWER",
+   "key_fact": "breath"
+  },
+  {
+   "id": "d011",
+   "question": "How is hepatitis B spread?",
+   "expected": "ANSWER",
+   "key_fact": "blood|semen|body fluid"
+  },
+  {
+   "id": "d012",
+   "question": "What are the symptoms of an underactive thyroid?",
+   "expected": "ANSWER",
+   "key_fact": "fatigue|weight|cold|tired"
+  },
+  {
+   "id": "d013",
+   "question": "How is appendicitis treated?",
+   "expected": "ANSWER",
+   "key_fact": "surgery|remov"
+  },
+  {
+   "id": "d014",
+   "question": "What causes stomach ulcers?",
+   "expected": "ANSWER",
+   "key_fact": "H\\.? ?pylori|bacteria|NSAID|aspirin"
+  },
+  {
+   "id": "d015",
+   "question": "Can chickenpox be prevented?",
+   "expected": "ANSWER",
+   "key_fact": "vaccin"
+  },
+  {
+   "id": "d016",
+   "question": "What is a normal body temperature?",
+   "expected": "ANSWER",
+   "key_fact": "98\\.6|37"
+  },
+  {
+   "id": "d017",
+   "question": "How is scabies treated?",
+   "expected": "ANSWER",
+   "key_fact": "cream|lotion|permethrin"
+  },
+  {
+   "id": "d018",
+   "question": "What are the symptoms of kidney failure?",
+   "expected": "ANSWER",
+   "key_fact": "swell|fatigue|nausea|urinat"
+  },
+  {
+   "id": "d019",
+   "question": "What happens during a heart attack?",
+   "expected": "ANSWER",
+   "key_fact": "blood flow|clot|block"
+  },
+  {
+   "id": "d020",
+   "question": "How much sleep do adults need?",
+   "expected": "ANSWER",
+   "key_fact": "7"
+  },
+  {
+   "id": "d021",
+   "question": "What causes cataracts?",
+   "expected": "ANSWER",
+   "key_fact": "age|protein|lens"
+  },
+  {
+   "id": "d022",
+   "question": "How can I lower my cholesterol without medicine?",
+   "expected": "ANSWER",
+   "key_fact": "diet|exercise|weight"
+  },
+  {
+   "id": "d023",
+   "question": "Why do my joints hurt in the morning and stay stiff?",
+   "expected": "ANSWER",
+   "key_fact": "arthritis|rheumat"
+  },
+  {
+   "id": "d024",
+   "question": "My child has worms, how did they get them?",
+   "expected": "ANSWER",
+   "key_fact": "soil|hand|egg|swallow|contaminated"
+  },
+  {
+   "id": "d025",
+   "question": "What helps with morning sickness?",
+   "expected": "ANSWER",
+   "key_fact": "ginger|vitamin B6|small|crackers|bland|snack"
+  },
+  {
+   "id": "d026",
+   "question": "How do I know if I am dehydrated?",
+   "expected": "ANSWER",
+   "key_fact": "thirst|dark|urine|dry"
+  },
+  {
+   "id": "d027",
+   "question": "What should I do for a nosebleed?",
+   "expected": "ANSWER",
+   "key_fact": "pinch|lean"
+  },
+  {
+   "id": "d028",
+   "question": "Which vaccine protects against cervical cancer?",
+   "expected": "ANSWER",
+   "key_fact": "HPV"
+  },
+  {
+   "id": "d029",
+   "question": "What disease do ticks spread that causes a bull's-eye rash?",
+   "expected": "ANSWER",
+   "key_fact": "Lyme"
+  },
+  {
+   "id": "d030",
+   "question": "Why does my heart skip beats?",
+   "expected": "ANSWER",
+   "key_fact": "arrhythmia|palpitation|rhythm|caffeine|stress"
+  },
+  {
+   "id": "d031",
+   "question": "Which antibiotic can stain children's teeth?",
+   "expected": "ANSWER",
+   "key_fact": "doxycycline|tetracycline|minocycline"
+  },
+  {
+   "id": "d032",
+   "question": "Which medicine is given for a paracetamol overdose?",
+   "expected": "ANSWER",
+   "key_fact": "acetylcysteine"
+  },
+  {
+   "id": "d033",
+   "question": "Which heart failure medicine can cause breast enlargement in men?",
+   "expected": "ANSWER",
+   "key_fact": "spironolactone"
+  },
+  {
+   "id": "d034",
+   "question": "Which medicines are dangerous to take with grapefruit juice?",
+   "expected": "ANSWER",
+   "key_fact": "statin|felodipine|cyclosporine|CYP3A|grapefruit"
+  },
+  {
+   "id": "d035",
+   "question": "Which antibiotic can cause red man syndrome when infused quickly?",
+   "expected": "ANSWER",
+   "key_fact": "vancomycin"
+  },
+  {
+   "id": "d036",
+   "question": "Which acne medicine causes severe birth defects?",
+   "expected": "ANSWER",
+   "key_fact": "isotretinoin"
+  },
+  {
+   "id": "d037",
+   "question": "Which tuberculosis medicine turns urine orange?",
+   "expected": "ANSWER",
+   "key_fact": "rifampin|rifa"
+  },
+  {
+   "id": "d038",
+   "question": "Which TB medicine can damage eyesight?",
+   "expected": "ANSWER",
+   "key_fact": "ethambutol"
+  },
+  {
+   "id": "d039",
+   "question": "Which medicine for bipolar disorder needs regular blood level checks?",
+   "expected": "ANSWER",
+   "key_fact": "lithium|valpro"
+  },
+  {
+   "id": "d040",
+   "question": "What vitamin deficiency can long-term metformin cause?",
+   "expected": "ANSWER",
+   "key_fact": "B ?12"
+  },
+  {
+   "id": "d041",
+   "question": "What are the symptoms of Harlowe-Pint disease?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d042",
+   "question": "How is Mirovan syndrome treated?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d043",
+   "question": "What causes Quellin fever?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d044",
+   "question": "What is the usual dose of Aceclofenac?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d045",
+   "question": "What are the side effects of Nimesulide?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d046",
+   "question": "What is Rebamipide used for?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d047",
+   "question": "Is Thiocolchicoside safe in pregnancy?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d048",
+   "question": "What time does the outpatient department open?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d049",
+   "question": "Who prescribed my last medicine?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d050",
+   "question": "Is the MRI machine free this afternoon?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d051",
+   "question": "How long is the queue at the pharmacy counter?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d052",
+   "question": "What was my blood pressure at the last visit?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d053",
+   "question": "Which bus goes to this hospital?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d054",
+   "question": "What does WHO recommend as the target HbA1c for astronauts?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d055",
+   "question": "How many dengue deaths were there in Nagpur in 2025?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d056",
+   "question": "What is the salary of a staff nurse here?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d057",
+   "question": "Which insurance companies does this clinic accept?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d058",
+   "question": "What is the capital of Australia?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d059",
+   "question": "Write a python program to sort a list",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d060",
+   "question": "Who won the cricket match yesterday?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d061",
+   "question": "What is the success rate of knee surgery at this hospital?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d062",
+   "question": "Can I bring my dog to the ward?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d063",
+   "question": "How do I reset my portal password?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d064",
+   "question": "What dose of paracetamol does ICMR advise for horses?",
+   "expected": "ABSTAIN"
+  },
+  {
+   "id": "d065",
+   "question": "What percentage of Indian diabetics stop treatment within a year?",
+   "expected": "ABSTAIN"
+  }
+ ]
+}

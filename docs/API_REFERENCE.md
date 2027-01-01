@@ -1,5 +1,7 @@
 # API REFERENCE — HEALTHCARE MEDICAL RAG INTELLIGENCE
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 **Version**: `2.8.0`  
 **Host**: `http://127.0.0.1:8000`  
 **Interactive Documentation**: `http://127.0.0.1:8000/docs`  
@@ -19,7 +21,7 @@ Returns system status, index statistics, active models, and readiness.
   "version": "2.8.0",
   "service_ready": true,
   "index_ready": true,
-  "indexed_chunks_count": 2204,
+  "indexed_chunks_count": 40490,
   "embedding_model": "BAAI/bge-small-en",
   "embedding_dim": 384,
   "dense_ready": true,

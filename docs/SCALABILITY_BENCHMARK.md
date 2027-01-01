@@ -1,5 +1,9 @@
 # Clinical RAG Scalability & Multi-Tier Benchmarking Architecture
 
+> **Correction (2026-12-30).** The 2,176 "DailyMed" chunks described here are template summaries, not label text, and their set IDs are not real labels
+> (`docs/DATA_PROVENANCE.md`). Real label text is in `data/corpus_real` (40,490 passages). Recall figures below are for
+> small developer-written sets, not medical accuracy.
+
 ## 1. System Overview & Objective
 This document details the multi-scale performance, memory footprint, and latency profile of the Clinical Decision Support RAG system across expanding corpus tiers (236, 311, 1,000, and 5,000 chunks).
 

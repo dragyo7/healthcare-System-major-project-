@@ -4,6 +4,7 @@ import { Pill, Plus, Trash2, ShieldCheck, ShieldAlert, AlertTriangle, FileText, 
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { APP_CONFIG } from "../../config/appConfig";
+import { formatDate, recordedMedicines } from "../../utils/formatters";
 import PatientSearchSelector from "../../components/doctor/PatientSearchSelector";
 import SafetyAnalysisModal from "../../components/doctor/SafetyAnalysisModal";
 
@@ -18,7 +19,13 @@ export default function DoctorPrescriptions() {
   const [selectedPatientId, setSelectedPatientId] = useState(1);
   const [selectedPatientName, setSelectedPatientName] = useState("Patient");
   const [patientAllergies, setPatientAllergies] = useState([]);
+  const [allergiesRecorded, setAllergiesRecorded] = useState(false);
   const [recordedMedications, setRecordedMedications] = useState(null);
+  const [stoppedMedications, setStoppedMedications] = useState([]);
+  const [stopSaving, setStopSaving] = useState(false);
+  const [clinicalStatus, setClinicalStatus] = useState(null); // pregnancy and eGFR as saved, null while loading
+  const [statusDraft, setStatusDraft] = useState({ pregnancy_status: "", egfr: "" });
+  const [statusSaving, setStatusSaving] = useState(false);
   const [patientContextLoading, setPatientContextLoading] = useState(false);
   const patientContextRequest = useRef(0);
 
@@ -34,6 +41,7 @@ export default function DoctorPrescriptions() {
   const [safetyChecking, setSafetyChecking] = useState(false);
   const [safetyPassed, setSafetyPassed] = useState(false);
   const [safetyData, setSafetyData] = useState(null);
+  const [safetyFor, setSafetyFor] = useState("direct"); // "direct" | "ocr"
   const [isSafetyModalOpen, setIsSafetyModalOpen] = useState(false);
   const [staleAnalysis, setStaleAnalysis] = useState(true);
   const [safetyOverrideReason, setSafetyOverrideReason] = useState("");
@@ -108,6 +116,7 @@ export default function DoctorPrescriptions() {
     setPatientContextLoading(true);
     setPatientAllergies([]);
     setRecordedMedications(null);
+    setClinicalStatus(null);
     try {
       const details = await doctorApi.getPatientDetails(pId);
       if (request !== patientContextRequest.current) return;
@@ -119,13 +128,20 @@ export default function DoctorPrescriptions() {
           .map((a) => a.trim())
           .filter((a) => a && a.toLowerCase() !== "none" && a.toLowerCase() !== "nil");
         setPatientAllergies(parsedAllergies);
+        setAllergiesRecorded(Boolean(allergyStr.trim()));
+        setClinicalStatus(details.patient);
+        setStatusDraft({
+          pregnancy_status: details.patient.pregnancy_status || "",
+          egfr: details.patient.egfr == null ? "" : String(Number(details.patient.egfr))
+        });
       }
 
-      const medicines = (details.prescriptions || [])
-        .flatMap((prescription) => prescription.medicines ?? [prescription])
-        .map((medicine) => medicine.medicine_name?.trim())
-        .filter(Boolean);
-      setRecordedMedications([...new Set(medicines)]);
+      const current = recordedMedicines(details.prescriptions).map((m) => m.medicine_name.trim());
+      const isCurrent = new Set(current.map((name) => name.toLowerCase()));
+      setRecordedMedications(current);
+      setStoppedMedications([...new Map(details.prescriptions.flatMap((rx) => rx.medicines || [])
+        .filter((m) => m.stopped_on && !isCurrent.has(m.medicine_name.trim().toLowerCase()))
+        .map((m) => [m.medicine_name.trim().toLowerCase(), m])).values()]);
 
       // Invalidate safety checks when patient changes
       setSafetyPassed(false);
@@ -139,7 +155,49 @@ export default function DoctorPrescriptions() {
     }
   };
 
+  const handleSaveClinicalStatus = async () => {
+    const request = patientContextRequest.current;
+    setStatusSaving(true);
+    setError("");
+    try {
+      const pregnancy = statusDraft.pregnancy_status || null;
+      const egfr = statusDraft.egfr === "" ? null : Number(statusDraft.egfr);
+      // Only what changed, so an untouched value keeps the date it was recorded
+      await doctorApi.updateClinicalStatus(selectedPatientId, {
+        pregnancy_status: pregnancy === (clinicalStatus.pregnancy_status || null) ? undefined : pregnancy,
+        egfr: egfr === (clinicalStatus.egfr == null ? null : Number(clinicalStatus.egfr)) ? undefined : egfr
+      });
+      // Another patient may have been picked meanwhile; reloading would show this one's record under their name
+      if (request === patientContextRequest.current) await loadPatientContext(selectedPatientId);
+    } catch (err) {
+      setError(err?.message || t("Could not save the patient details."));
+    } finally {
+      setStatusSaving(false);
+    }
+  };
+
+  const handleMedicineStopped = async (name, stopped) => {
+    const request = patientContextRequest.current;
+    setStopSaving(true);
+    setError("");
+    try {
+      await doctorApi.setMedicineStopped(selectedPatientId, name, stopped);
+      if (request === patientContextRequest.current) await loadPatientContext(selectedPatientId);
+    } catch (err) {
+      setError(err?.message || t("Could not save the patient details."));
+    } finally {
+      setStopSaving(false);
+    }
+  };
+
+  const statusChanged = clinicalStatus !== null && (
+    statusDraft.pregnancy_status !== (clinicalStatus.pregnancy_status || "") ||
+    statusDraft.egfr !== (clinicalStatus.egfr == null ? "" : String(Number(clinicalStatus.egfr)))
+  );
+
   useEffect(() => {
+    setOcrJob(null); // a scan belongs to the patient it was uploaded for
+    setIsSafetyModalOpen(false);
     if (selectedPatientId) {
       loadPatientContext(selectedPatientId);
     }
@@ -206,22 +264,31 @@ export default function DoctorPrescriptions() {
       return;
     }
 
-    const medNames = medicines.map((m) => m.medicine_name.trim()).filter(Boolean);
-    if (medNames.length === 0) {
+    await runScreen(medicines, "direct");
+  };
+
+  // One safety window for both ways of writing a prescription; safetyFor says which list it is about
+  const runScreen = async (list, source) => {
+    const named = list.filter((m) => m.medicine_name.trim()).map((m) => ({ ...m, medicine_name: m.medicine_name.trim() }));
+    if (named.length === 0) {
       setError("Please add at least one medication to screen.");
       return;
     }
 
+    const request = patientContextRequest.current;
     setSafetyChecking(true);
     setError("");
 
     try {
       const res = await doctorApi.screenPrescription({
         patientId: selectedPatientId,
-        candidateMedications: medNames,
+        candidateMedications: named.map((m) => m.medicine_name),
+        medicines: named,
       });
+      if (request !== patientContextRequest.current) return; // another patient was picked meanwhile
 
       setSafetyData(res);
+      setSafetyFor(source);
       setIsSafetyModalOpen(true);
     } catch (err) {
       setError(err?.message || "Safety analysis failed. Please check network.");
@@ -233,7 +300,8 @@ export default function DoctorPrescriptions() {
   // Replace interacting medicine with verified candidate alternative
   const handleApplyAlternative = (originalDrug, candidateDrug) => {
     let matchFound = false;
-    const updated = medicines.map((m) => {
+    const [list, setList] = safetyFor === "ocr" ? [ocrConfirmedMeds, setOcrConfirmedMeds] : [medicines, setMedicines];
+    const updated = list.map((m) => {
       const currentLower = m.medicine_name.toLowerCase().trim();
       const origLower = (originalDrug || "").toLowerCase().trim();
       if (currentLower === origLower || (currentLower && origLower && (currentLower.includes(origLower) || origLower.includes(currentLower)))) {
@@ -256,7 +324,7 @@ export default function DoctorPrescriptions() {
       return;
     }
 
-    setMedicines(updated);
+    setList(updated);
     setIsSafetyModalOpen(false);
     setSafetyPassed(false);
     setStaleAnalysis(true);
@@ -265,12 +333,14 @@ export default function DoctorPrescriptions() {
 
   // Clinician confirms and acknowledges safety findings from modal
   const handleAcknowledgeAndProceed = ({ overrideApplied, overrideReason }) => {
-    if (overrideApplied) {
-      setSafetyOverrideReason(overrideReason || "");
+    setIsSafetyModalOpen(false);
+    if (safetyFor === "ocr") {
+      saveOcrPrescription(overrideApplied ? overrideReason : "");
+      return;
     }
+    setSafetyOverrideReason(overrideApplied ? overrideReason || "" : "");
     setSafetyPassed(true);
     setStaleAnalysis(false);
-    setIsSafetyModalOpen(false);
     setSuccessMessage("Safety analysis findings acknowledged. You may now persist the prescription.");
   };
 
@@ -292,6 +362,7 @@ export default function DoctorPrescriptions() {
       return;
     }
 
+    const request = patientContextRequest.current;
     setSubmitting(true);
     setError("");
     setSuccessMessage("");
@@ -323,6 +394,7 @@ export default function DoctorPrescriptions() {
       setStaleAnalysis(true);
       setSafetyPassed(false);
       setSafetyOverrideReason("");
+      if (request === patientContextRequest.current) loadPatientContext(selectedPatientId); // show the new medicines as recorded
     } catch (err) {
       const contraMsg =
         err?.contraindications?.join(" ") ||
@@ -360,50 +432,32 @@ export default function DoctorPrescriptions() {
   };
 
   // CDS-Assisted Natural Text Parser
-  const handleParseAssistantDraft = () => {
+  const handleParseAssistantDraft = async () => {
     if (!naturalText.trim()) return;
     setAssistantLoading(true);
+    setError("");
 
     try {
-      // Rule-based structured extraction from free-text
-      const lines = naturalText.split(/[,;\n]+/).map((l) => l.trim()).filter(Boolean);
-      const extracted = [];
-
-      for (const line of lines) {
-        const doseMatch = line.match(/(\d+\s*(?:mg|g|ml|mcg|tablets?|capsules?))/i);
-        const freqMatch = line.match(/(once\s*daily|twice\s*daily|thrice\s*daily|bd|tds|od|qds|bedtime|every\s*\d+\s*hours?)/i);
-        const durMatch = line.match(/(\d+\s*(?:days?|weeks?|months?))/i);
-
-        let medName = line;
-        if (doseMatch) medName = medName.replace(doseMatch[0], "");
-        if (freqMatch) medName = medName.replace(freqMatch[0], "");
-        if (durMatch) medName = medName.replace(durMatch[0], "");
-        medName = medName
-          .replace(/\b(?:take|for|tab|tablet|cap|rx|capsule)\b\s*:?/gi, "")
-          .replace(/^[\s:\-.,]+|[\s:\-.,]+$/g, "")
-          .trim();
-
-        if (medName) {
-          extracted.push({
-            medicine_name: medName,
-            dosage: doseMatch ? doseMatch[0] : "",
-            frequency: freqMatch ? freqMatch[0] : "",
-            duration: durMatch ? durMatch[0] : "",
-            instructions: ""
-          });
-        }
-      }
-
-      if (extracted.length > 0) {
-        setMedicines(extracted);
+      const read = await doctorApi.readPrescriptionText(naturalText);
+      if (read.length > 0) {
+        // This form has no route field, so a route other than oral goes with the instructions
+        setMedicines(read.map((m) => ({
+          ...EMPTY_MEDICINE,
+          medicine_name: m.medicine_name,
+          dosage: m.dosage,
+          frequency: m.frequency,
+          duration: m.duration,
+          instructions: [m.route !== "Oral" && m.route, m.instructions].filter(Boolean).join(", ")
+        })));
         setActiveTab("direct");
         setSafetyPassed(false);
+        setStaleAnalysis(true);
         setSuccessMessage("Extracted structured prescription medicines! Please review and run safety check.");
       } else {
         setError("Could not extract structured medicines. Please enter them directly.");
       }
-    } catch {
-      setError("Failed to parse prescription text.");
+    } catch (err) {
+      setError(err?.message || "Failed to parse prescription text.");
     } finally {
       setAssistantLoading(false);
     }
@@ -437,6 +491,7 @@ export default function DoctorPrescriptions() {
       return;
     }
 
+    const request = patientContextRequest.current;
     setOcrUploading(true);
     setOcrJob(null);
 
@@ -447,6 +502,7 @@ export default function DoctorPrescriptions() {
 
       const res = await doctorApi.uploadPrescriptionOcr(formData);
       const jobData = res.job || res;
+      if (request !== patientContextRequest.current) return; // read for a patient no longer on screen
       setOcrJob(jobData);
 
       const candidates = jobData.candidate_fields || jobData.parsed_medicines || [];
@@ -462,9 +518,8 @@ export default function DoctorPrescriptions() {
           }))
         );
       } else {
-        setOcrConfirmedMeds([
-          { medicine_name: "Metformin", dosage: "500 mg", frequency: "BD", duration: "30 days", route: "Oral", instructions: "After food" }
-        ]);
+        setOcrConfirmedMeds([{ ...EMPTY_MEDICINE }]);
+        setError(t("No medicine could be read from this image. Type the medicines in below."));
       }
     } catch (err) {
       console.error("Prescription OCR Error:", err);
@@ -482,7 +537,15 @@ export default function DoctorPrescriptions() {
       setError(t("Please specify at least one medication before confirming.") || "Please specify at least one medication before confirming.");
       return;
     }
+    if (ocrConfirmedMeds.some((m) => !m.medicine_name?.trim() || !m.dosage?.trim() || !m.frequency?.trim())) {
+      setError(t("Every medicine needs a name, a dose and a frequency."));
+      return;
+    }
+    await runScreen(ocrConfirmedMeds, "ocr"); // saved once the doctor has read the result
+  };
 
+  const saveOcrPrescription = async (overrideReason) => {
+    const request = patientContextRequest.current;
     setSubmitting(true);
     setError("");
     setSuccessMessage("");
@@ -493,7 +556,9 @@ export default function DoctorPrescriptions() {
         diagnosis: diagnosis || "Prescription via Verified Clinical OCR",
         notes: notes || `Verified OCR job #${ocrJob.job_id}`,
         confirmed_medicines: ocrConfirmedMeds,
-        medicines: ocrConfirmedMeds
+        medicines: ocrConfirmedMeds,
+        safety_override: !!overrideReason,
+        safety_override_reason: overrideReason
       });
 
       setSuccessMessage(
@@ -503,6 +568,7 @@ export default function DoctorPrescriptions() {
       setOcrJob(null);
       setOcrFile(null);
       loadHistory(selectedPatientId);
+      if (request === patientContextRequest.current) loadPatientContext(selectedPatientId);
     } catch (err) {
       console.error("Confirm OCR Error:", err);
       setError(err?.message || "Failed to confirm OCR prescription.");
@@ -590,6 +656,8 @@ export default function DoctorPrescriptions() {
                       </span>
                     ))}
                   </div>
+                ) : !allergiesRecorded ? (
+                  <span className="text-amber-700 dark:text-amber-400 font-medium text-[11px]">{t("Allergies not recorded.")}</span>
                 ) : (
                   <span className="text-emerald-600 dark:text-emerald-400 font-medium text-[11px] flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -617,6 +685,16 @@ export default function DoctorPrescriptions() {
                         className="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 font-semibold text-[11px] border border-blue-200 dark:border-blue-800"
                       >
                         {med}
+                        <button
+                          type="button"
+                          disabled={stopSaving}
+                          onClick={() => handleMedicineStopped(med, true)}
+                          aria-label={`${t("Mark as stopped")}: ${med}`}
+                          title={t("Mark as stopped")}
+                          className="ml-1.5 underline font-normal cursor-pointer disabled:opacity-50"
+                        >
+                          {t("Stop")}
+                        </button>
                       </span>
                     ))}
                   </div>
@@ -625,8 +703,76 @@ export default function DoctorPrescriptions() {
                     {t("No medications recorded in prescription history")}
                   </span>
                 )}
+                {stoppedMedications.length > 0 && (
+                  <div className="mt-1.5 text-[11px] text-slate-500">
+                    <span className="font-semibold">{t("Stopped, not checked any more")}: </span>
+                    {stoppedMedications.map((m, i) => (
+                      <span key={m.medicine_name}>
+                        {i > 0 && ", "}
+                        {m.medicine_name} ({formatDate(m.stopped_on)}){" "}
+                        <button
+                          type="button"
+                          disabled={stopSaving}
+                          onClick={() => handleMedicineStopped(m.medicine_name, false)}
+                          aria-label={`${t("Undo")}: ${m.medicine_name}`}
+                          className="underline cursor-pointer disabled:opacity-50"
+                        >
+                          {t("Undo")}
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
+
+            {clinicalStatus && (
+              <div className="sm:col-span-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 flex flex-wrap items-end gap-3">
+                {!["male", "m"].includes((clinicalStatus.gender || "").trim().toLowerCase()) && (
+                  <label className="space-y-1">
+                    <span className="font-bold text-slate-800 dark:text-slate-200 block">{t("Pregnancy status")}</span>
+                    <select
+                      value={statusDraft.pregnancy_status}
+                      onChange={(e) => setStatusDraft({ ...statusDraft, pregnancy_status: e.target.value })}
+                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                    >
+                      <option value="">{t("Not recorded")}</option>
+                      <option value="not_pregnant">{t("Not pregnant")}</option>
+                      <option value="pregnant">{t("Pregnant")}</option>
+                      <option value="breastfeeding">{t("Breastfeeding")}</option>
+                    </select>
+                    {clinicalStatus.pregnancy_recorded_at && (
+                      <span className="block text-[11px] text-slate-500">{t("Recorded")} {new Date(clinicalStatus.pregnancy_recorded_at).toLocaleDateString("en-IN")}</span>
+                    )}
+                  </label>
+                )}
+                <label className="space-y-1">
+                  <span className="font-bold text-slate-800 dark:text-slate-200 block">{t("eGFR (mL/min/1.73 m²)")}</span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="250"
+                    step="0.1"
+                    placeholder={t("Not recorded")}
+                    value={statusDraft.egfr}
+                    onChange={(e) => setStatusDraft({ ...statusDraft, egfr: e.target.value })}
+                    className="w-36 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                  />
+                  {clinicalStatus.egfr_recorded_at && (
+                    <span className="block text-[11px] text-slate-500">{t("Recorded")} {new Date(clinicalStatus.egfr_recorded_at).toLocaleDateString("en-IN")}</span>
+                  )}
+                </label>
+                <button
+                  type="button"
+                  onClick={handleSaveClinicalStatus}
+                  disabled={!statusChanged || statusSaving}
+                  className="px-3 py-1.5 rounded-lg bg-primary-600 hover:bg-primary-700 disabled:opacity-50 text-white font-semibold cursor-pointer disabled:cursor-not-allowed"
+                >
+                  {statusSaving ? t("Saving…") : t("Save patient details")}
+                </button>
+                {statusChanged && <span className="text-amber-700 dark:text-amber-400">{t("Not saved yet: the safety check uses the saved values.")}</span>}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -875,7 +1021,7 @@ export default function DoctorPrescriptions() {
                       {t("Safety Verification Complete") || "Safety Verification Complete"}:{" "}
                     </span>
                     <span>
-                      {safetyData?.interactions?.length || 0} {t("interactions") || "interactions"}, {safetyData?.contraindications?.length || 0} {t("contraindications") || "contraindications"}, {safetyData?.unchecked_pairs?.length || 0} {t("pairs not checked")}.
+                      {safetyData?.interactions?.length || 0} {t("interactions") || "interactions"}, {safetyData?.contraindications?.length || 0} {t("contraindications") || "contraindications"}, {safetyData?.same_class?.length || 0} {t("same type of medicine")}, {safetyData?.patient_notes?.length || 0} {t("label notes for this patient")}, {safetyData?.unchecked_pairs?.length || 0} {t("pairs not checked")}.
                     </span>
                     {safetyOverrideReason && (
                       <span className="block mt-0.5 text-rose-600 dark:text-rose-400 font-medium">
@@ -1045,9 +1191,11 @@ export default function DoctorPrescriptions() {
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     OCR Job #{ocrJob.job_id}
                   </span>
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                    {Math.round((ocrJob.confidence_score || 0.94) * 100)}% Confidence
-                  </span>
+                  {ocrJob.confidence_score != null && (
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      {t("Text reading score")}: {Math.round(ocrJob.confidence_score * 100)}%
+                    </span>
+                  )}
                 </div>
                 <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60">
                   {t("Awaiting Clinician Confirmation") || "Awaiting Clinician Confirmation"}
@@ -1174,14 +1322,14 @@ export default function DoctorPrescriptions() {
                           </label>
                           <input
                             type="text"
-                            value={med.route || "Oral"}
+                            value={med.route || ""}
                             onChange={(e) => {
                               const copy = [...ocrConfirmedMeds];
                               copy[idx].route = e.target.value;
                               setOcrConfirmedMeds(copy);
                             }}
                             className="w-full p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
-                            placeholder="Oral"
+                            placeholder="e.g. Oral"
                           />
                         </div>
 
@@ -1220,7 +1368,7 @@ export default function DoctorPrescriptions() {
                 <button
                   type="button"
                   onClick={handleConfirmOcr}
-                  disabled={submitting}
+                  disabled={submitting || safetyChecking}
                   className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md disabled:opacity-50 transition-all"
                 >
                   {submitting ? (
@@ -1231,7 +1379,7 @@ export default function DoctorPrescriptions() {
                   ) : (
                     <>
                       <CheckCircle2 className="h-4 w-4" />
-                      <span>{t("Confirm & Sign Prescription") || "Confirm & Sign Prescription"}</span>
+                      <span>{t("Check Safety & Sign")}</span>
                     </>
                   )}
                 </button>
@@ -1325,7 +1473,7 @@ export default function DoctorPrescriptions() {
       )}
 
       {/* Safety Analysis & Candidate Alternatives Modal Dialogue */}
-      <SafetyAnalysisModal
+      {isSafetyModalOpen && <SafetyAnalysisModal
         isOpen={isSafetyModalOpen}
         onClose={() => setIsSafetyModalOpen(false)}
         safetyData={safetyData}
@@ -1333,7 +1481,7 @@ export default function DoctorPrescriptions() {
         onAcknowledgeAndProceed={handleAcknowledgeAndProceed}
         patientName={selectedPatientName}
         patientId={selectedPatientId}
-      />
+      />}
     </div>
   );
 }

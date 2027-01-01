@@ -34,7 +34,7 @@ The Doctor Prescription Safety Workflow provides deterministic, fail-closed clin
   │             FastAPI CDS Gateway (Port 8000)            │
   │       (cds_module/orchestrator.py + drug_module)       │
   │    • Multi-ingredient decomposition (Combiflam, etc.)  │
-  │    • Verified DailyMed SPL interaction rules (RUL-001) │
+  │    • 8 rules quoting DailyMed labels (RUL-INT-001..8)  │
   │    • Class-level allergy cross-sensitivity check       │
   │    • Deterministic candidate alternative suggestion    │
   └────────────────────────────────────────────────────────┘
@@ -64,7 +64,7 @@ The Doctor Prescription Safety Workflow provides deterministic, fail-closed clin
      - `Combiflam` $\rightarrow$ `['ibuprofen', 'paracetamol']`
      - `Augmentin` $\rightarrow$ `['amoxicillin', 'clavulanate']`
      - `Bactrim` / `Septra` $\rightarrow$ `['trimethoprim', 'sulfamethoxazole']`
-   - Pairwise screening matches constituent ingredients against active medications using verified DailyMed SPL rules (`RUL-INT-001` through `RUL-INT-008`).
+   - Pairwise screening matches constituent ingredients against active medications using 8 rules that quote DailyMed labels (`RUL-INT-001` through `RUL-INT-008`).
    - Co-prescribed or active duplicate ingredients are flagged (e.g. `Combiflam` + `Crocin` both delivering `paracetamol`).
 
 5. **Allergy & Cross-Reactivity Screening**:

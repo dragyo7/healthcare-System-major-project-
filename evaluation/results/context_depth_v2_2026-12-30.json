@@ -1,0 +1,1424 @@
+{
+ "date": "2026-12-30",
+ "dataset": "retrieval_gold_v2",
+ "context_builder_max_chunks": 3,
+ "summary": {
+  "top_k=5": {
+   "answerable": 56,
+   "refused_before_generation": 18,
+   "gold_in_context": 33,
+   "max_chunks_in_context": 3,
+   "chunks_in_context": 113,
+   "other_medicine_chunks": null,
+   "unanswerable": 40,
+   "unanswerable_not_refused": 14
+  },
+  "top_k=10": {
+   "answerable": 56,
+   "refused_before_generation": 13,
+   "gold_in_context": 37,
+   "max_chunks_in_context": 3,
+   "chunks_in_context": 129,
+   "other_medicine_chunks": null,
+   "unanswerable": 40,
+   "unanswerable_not_refused": 14
+  }
+ },
+ "rows": [
+  {
+   "top_k": 5,
+   "id": "n001",
+   "context": [
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0",
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0",
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n002",
+   "context": [
+    "mplus_type2_diabetes_diagnosis-c0",
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0",
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n003",
+   "context": [
+    "mplus_type2_diabetes_management_and_treatment-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mohfw_mohfw_stg_diabetes_screening_and_initial_management-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n004",
+   "context": [
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_use_in_specific_populations-c0",
+    "mplus_type2_diabetes_management_and_treatment-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n005",
+   "context": [
+    "icmr_icmr_t2dm_2023_stepwise_pharmacotherapy-c0",
+    "mplus_type2_diabetes_overview-c0",
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n006",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0",
+    "mplus_type2_diabetes_overview-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n007",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "dailymed_81829a2b-3841-4820-94d3-7d84a1e948ca_overdosage-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n008",
+   "context": [
+    "mplus_type2_diabetes_overview-c0",
+    "mplus_hypertension_symptoms-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n009",
+   "context": [
+    "mplus_type2_diabetes_overview-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n010",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_screening_and_initial_management-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n011",
+   "context": [
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n012",
+   "context": [
+    "mplus_hypertension_classification_and_thresholds-c0",
+    "mplus_hypertension_overview-c0",
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n013",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n014",
+   "context": [
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mplus_hypertension_treatment_and_lifestyle-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n015",
+   "context": [
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0",
+    "mplus_hypertension_overview-c0",
+    "mplus_hypertension_symptoms-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n016",
+   "context": [
+    "mplus_hypertension_overview-c0",
+    "mplus_hypertension_symptoms-c0",
+    "dailymed_b1829a2b-3841-4820-94d3-7d84a1e948cd_contraindications-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n017",
+   "context": [
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_drug_interactions-c0",
+    "mplus_hypertension_overview-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n018",
+   "context": [
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_dosage___administration-c0",
+    "dailymed_a1829a2b-3841-4820-94d3-7d84a1e948cc_overdosage-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n019",
+   "context": [
+    "mplus_hypertension_symptoms-c0",
+    "mplus_hypertension_overview-c0",
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n020",
+   "context": [
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0",
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "mplus_tuberculosis_diagnosis-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n021",
+   "context": [
+    "mplus_community_acquired_pneumonia_overview-c0",
+    "mplus_tuberculosis_overview-c0",
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n022",
+   "context": [
+    "mplus_community_acquired_pneumonia_symptoms-c0",
+    "mplus_community_acquired_pneumonia_overview-c0",
+    "mplus_tuberculosis_symptoms-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n023",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n024",
+   "context": [
+    "mplus_tuberculosis_treatment_regimen-c0",
+    "mplus_tuberculosis_symptoms-c0",
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n025",
+   "context": [
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0",
+    "mplus_type2_diabetes_diagnosis-c0",
+    "dailymed_43a03dc9-514a-536f-a71f-4b96e4156fe5_warnings___precautions-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n026",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n027",
+   "context": [
+    "mplus_tuberculosis_symptoms-c0",
+    "mplus_type2_diabetes_symptoms-c0",
+    "mplus_community_acquired_pneumonia_symptoms-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n028",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_urinary_tract_infections-c0",
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_indications___usage-c0",
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n029",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0",
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_clinical_pharmacology-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n030",
+   "context": [
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0",
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n031",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n032",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n033",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n034",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n035",
+   "context": [
+    "dailymed_f2210832-d850-5d02-8ea6-1b299e84cd77_boxed_warning-c0",
+    "dailymed_e938bf11-7392-4112-9844-32b8a7df1942_indications___usage-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n036",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n037",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n038",
+   "context": [
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_warnings___precautions-c0",
+    "dailymed_e938bf11-7392-4112-9844-32b8a7df1942_indications___usage-c0",
+    "dailymed_50bc2633-321c-5caf-80c8-92b520e8e32c_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n039",
+   "context": [
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_warnings___precautions-c0",
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_boxed_warning-c0",
+    "dailymed_1fed9547-3600-547f-a029-9129e9929acc_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n040",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n041",
+   "context": [
+    "dailymed_a76c8e99-5c6e-575b-ab1b-a27d983dbb49_boxed_warning-c0",
+    "dailymed_7823f03b-18a8-48b6-9bb2-16a7f0521e88_warnings___precautions-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_warnings___precautions-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n042",
+   "context": [
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_boxed_warning-c0",
+    "dailymed_26f5db81-9dba-584a-ba7d-39e3e8500083_boxed_warning-c0",
+    "dailymed_b1829a2b-3841-4820-94d3-7d84a1e948cd_indications___usage-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n043",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n044",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n045",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n046",
+   "context": [
+    "dailymed_81829a2b-3841-4820-94d3-7d84a1e948ca_warnings___precautions-c0",
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_warnings___precautions-c0",
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n047",
+   "context": [
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_dosage___administration-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_warnings___precautions-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_indications___usage-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n048",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n049",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n050",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n051",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n052",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n053",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n054",
+   "context": [
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_overdosage-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_clinical_pharmacology-c0",
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n055",
+   "context": [
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_drug_interactions-c0",
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_drug_interactions-c0",
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n056",
+   "context": [
+    "dailymed_51829a2b-3841-4820-94d3-7d84a1e948c7_warnings___precautions-c0",
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_adverse_reactions-c0",
+    "dailymed_41a2df10-898c-51c7-8cef-b7977fa1ba81_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n057",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n058",
+   "context": [
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0",
+    "mplus_community_acquired_pneumonia_overview-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n059",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n060",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n061",
+   "context": [
+    "mplus_tuberculosis_overview-c0",
+    "mplus_hypertension_overview-c0",
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_warnings___precautions-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n062",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n063",
+   "context": [
+    "mplus_tuberculosis_treatment_regimen-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0",
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_drug_interactions-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n064",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n065",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n066",
+   "context": [
+    "mplus_tuberculosis_overview-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_overdosage-c0",
+    "dailymed_c1829a2b-3841-4820-94d3-7d84a1e948ce_drug_interactions-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n067",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n068",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n069",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n070",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n071",
+   "context": [
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_use_in_specific_populations-c0",
+    "dailymed_3da3ee0f-c13c-5c3c-9102-e3f7468ea9ae_use_in_specific_populations-c0",
+    "dailymed_893c5d67-5511-477a-a43b-748956eb012a_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n072",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n073",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n074",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n075",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n076",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n077",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n078",
+   "context": [
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_use_in_specific_populations-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_warnings___precautions-c0",
+    "dailymed_51829a2b-3841-4820-94d3-7d84a1e948c7_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n079",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n080",
+   "context": [
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_dosage___administration-c0",
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0",
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n081",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n082",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n083",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n084",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n085",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n086",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n087",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n088",
+   "context": [
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0",
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "dailymed_b1829a2b-3841-4820-94d3-7d84a1e948cd_indications___usage-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n089",
+   "context": [
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0",
+    "mplus_type2_diabetes_management_and_treatment-c0",
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n090",
+   "context": [
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n091",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_urinary_tract_infections-c0",
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0",
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n092",
+   "context": [
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0",
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0",
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n093",
+   "context": []
+  },
+  {
+   "top_k": 5,
+   "id": "n094",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_screening_and_initial_management-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n095",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "mplus_community_acquired_pneumonia_overview-c0"
+   ]
+  },
+  {
+   "top_k": 5,
+   "id": "n096",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n001",
+   "context": [
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0",
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0",
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n002",
+   "context": [
+    "mplus_type2_diabetes_diagnosis-c0",
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0",
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n003",
+   "context": [
+    "mplus_type2_diabetes_management_and_treatment-c0",
+    "dailymed_a1829a2b-3841-4820-94d3-7d84a1e948cc_adverse_reactions-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n004",
+   "context": [
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_use_in_specific_populations-c0",
+    "mplus_type2_diabetes_management_and_treatment-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n005",
+   "context": [
+    "icmr_icmr_t2dm_2023_stepwise_pharmacotherapy-c0",
+    "mplus_type2_diabetes_overview-c0",
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n006",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0",
+    "mplus_type2_diabetes_overview-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n007",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mplus_type2_diabetes_overview-c0",
+    "dailymed_81829a2b-3841-4820-94d3-7d84a1e948ca_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n008",
+   "context": [
+    "mplus_type2_diabetes_overview-c0",
+    "mplus_type2_diabetes_diagnosis-c0",
+    "mplus_hypertension_symptoms-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n009",
+   "context": [
+    "mplus_type2_diabetes_overview-c0",
+    "dailymed_e938bf11-7392-4112-9844-32b8a7df1942_warnings___precautions-c0",
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n010",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_screening_and_initial_management-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n011",
+   "context": [
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n012",
+   "context": [
+    "mplus_hypertension_classification_and_thresholds-c0",
+    "mplus_hypertension_overview-c0",
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n013",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n014",
+   "context": [
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mplus_hypertension_treatment_and_lifestyle-c0",
+    "dailymed_893c5d67-5511-477a-a43b-748956eb012a_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n015",
+   "context": [
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0",
+    "mplus_hypertension_overview-c0",
+    "mplus_hypertension_symptoms-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n016",
+   "context": [
+    "mplus_hypertension_overview-c0",
+    "mplus_hypertension_symptoms-c0",
+    "dailymed_b1829a2b-3841-4820-94d3-7d84a1e948cd_contraindications-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n017",
+   "context": [
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_drug_interactions-c0",
+    "mplus_hypertension_overview-c0",
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n018",
+   "context": [
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_dosage___administration-c0",
+    "dailymed_a1829a2b-3841-4820-94d3-7d84a1e948cc_overdosage-c0",
+    "dailymed_c1f7b8a2-9382-4112-9c1e-1284a7df1930_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n019",
+   "context": [
+    "mplus_hypertension_symptoms-c0",
+    "mplus_hypertension_overview-c0",
+    "dailymed_d1829a2b-3841-4820-94d3-7d84a1e948cf_warnings___precautions-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n020",
+   "context": [
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n021",
+   "context": [
+    "mplus_community_acquired_pneumonia_overview-c0",
+    "mplus_tuberculosis_overview-c0",
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n022",
+   "context": [
+    "mplus_community_acquired_pneumonia_symptoms-c0",
+    "mplus_community_acquired_pneumonia_overview-c0",
+    "mplus_tuberculosis_symptoms-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n023",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n024",
+   "context": [
+    "mplus_tuberculosis_treatment_regimen-c0",
+    "mplus_tuberculosis_symptoms-c0",
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n025",
+   "context": [
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0",
+    "mplus_type2_diabetes_diagnosis-c0",
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n026",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n027",
+   "context": [
+    "mplus_tuberculosis_symptoms-c0",
+    "mplus_type2_diabetes_symptoms-c0",
+    "mplus_community_acquired_pneumonia_symptoms-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n028",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_urinary_tract_infections-c0",
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_indications___usage-c0",
+    "dailymed_c24ade38-2ad0-59d8-ac41-61bfbe9a5d13_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n029",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0",
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_clinical_pharmacology-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n030",
+   "context": [
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0",
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n031",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n032",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n033",
+   "context": [
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_boxed_warning-c0",
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_boxed_warning-c0",
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_warnings___precautions-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n034",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n035",
+   "context": [
+    "dailymed_f2210832-d850-5d02-8ea6-1b299e84cd77_boxed_warning-c0",
+    "dailymed_e938bf11-7392-4112-9844-32b8a7df1942_indications___usage-c0",
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n036",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n037",
+   "context": [
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_drug_interactions-c0",
+    "dailymed_5ac5f842-ea50-5ec1-9861-a0f1cac42a2a_boxed_warning-c0",
+    "dailymed_c1829a2b-3841-4820-94d3-7d84a1e948ce_drug_interactions-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n038",
+   "context": [
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_warnings___precautions-c0",
+    "dailymed_e938bf11-7392-4112-9844-32b8a7df1942_indications___usage-c0",
+    "dailymed_50bc2633-321c-5caf-80c8-92b520e8e32c_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n039",
+   "context": [
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_warnings___precautions-c0",
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_boxed_warning-c0",
+    "dailymed_1fed9547-3600-547f-a029-9129e9929acc_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n040",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n041",
+   "context": [
+    "dailymed_a76c8e99-5c6e-575b-ab1b-a27d983dbb49_boxed_warning-c0",
+    "dailymed_7823f03b-18a8-48b6-9bb2-16a7f0521e88_warnings___precautions-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_warnings___precautions-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n042",
+   "context": [
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_boxed_warning-c0",
+    "dailymed_26f5db81-9dba-584a-ba7d-39e3e8500083_boxed_warning-c0",
+    "dailymed_b1829a2b-3841-4820-94d3-7d84a1e948cd_indications___usage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n043",
+   "context": [
+    "dailymed_90cb9bdd-9912-54b9-ac4c-f7287689a879_boxed_warning-c0",
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_drug_interactions-c0",
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n044",
+   "context": [
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_boxed_warning-c0",
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_drug_interactions-c0",
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n045",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n046",
+   "context": [
+    "dailymed_81829a2b-3841-4820-94d3-7d84a1e948ca_warnings___precautions-c0",
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_warnings___precautions-c0",
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n047",
+   "context": [
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_dosage___administration-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_warnings___precautions-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_indications___usage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n048",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n049",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n050",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n051",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n052",
+   "context": [
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_clinical_pharmacology-c0",
+    "dailymed_c1f7b8a2-9382-4112-9c1e-1284a7df1930_clinical_pharmacology-c0",
+    "dailymed_3ef9890e-1992-5c26-b548-af0e261fe46c_contraindications-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n053",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n054",
+   "context": [
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_overdosage-c0",
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_adverse_reactions-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_clinical_pharmacology-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n055",
+   "context": [
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_drug_interactions-c0",
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_drug_interactions-c0",
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n056",
+   "context": [
+    "dailymed_51829a2b-3841-4820-94d3-7d84a1e948c7_warnings___precautions-c0",
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_adverse_reactions-c0",
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_indications___usage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n057",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n058",
+   "context": [
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "mplus_tuberculosis_treatment_regimen-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n059",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n060",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n061",
+   "context": [
+    "mplus_tuberculosis_overview-c0",
+    "mplus_hypertension_overview-c0",
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_warnings___precautions-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n062",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n063",
+   "context": [
+    "mplus_tuberculosis_treatment_regimen-c0",
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n064",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n065",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n066",
+   "context": [
+    "mplus_tuberculosis_overview-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_overdosage-c0",
+    "dailymed_c1829a2b-3841-4820-94d3-7d84a1e948ce_drug_interactions-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n067",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n068",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n069",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n070",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n071",
+   "context": [
+    "dailymed_3b29c54e-4821-4192-bc91-2834b9fa8211_use_in_specific_populations-c0",
+    "dailymed_0b111f66-7852-516b-a1b5-f2fd579f63ce_use_in_specific_populations-c0",
+    "dailymed_893c5d67-5511-477a-a43b-748956eb012a_boxed_warning-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n072",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n073",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n074",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n075",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n076",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n077",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n078",
+   "context": [
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_use_in_specific_populations-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_warnings___precautions-c0",
+    "dailymed_51829a2b-3841-4820-94d3-7d84a1e948c7_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n079",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n080",
+   "context": [
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_dosage___administration-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_dosage___administration-c0",
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n081",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n082",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n083",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n084",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n085",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n086",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n087",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n088",
+   "context": [
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0",
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "dailymed_a1829a2b-3841-4820-94d3-7d84a1e948cc_dosage___administration-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n089",
+   "context": [
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0",
+    "mplus_type2_diabetes_management_and_treatment-c0",
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n090",
+   "context": [
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n091",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_urinary_tract_infections-c0",
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0",
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n092",
+   "context": [
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0",
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0",
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n093",
+   "context": []
+  },
+  {
+   "top_k": 10,
+   "id": "n094",
+   "context": [
+    "mohfw_mohfw_stg_diabetes_screening_and_initial_management-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n095",
+   "context": [
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "mplus_community_acquired_pneumonia_treatment-c0",
+    "mplus_community_acquired_pneumonia_overview-c0"
+   ]
+  },
+  {
+   "top_k": 10,
+   "id": "n096",
+   "context": []
+  }
+ ]
+}

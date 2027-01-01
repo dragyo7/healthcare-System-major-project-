@@ -1,5 +1,7 @@
 # 03_USER_STORIES_AND_WORKFLOWS.md — Healthcare CDSS User Stories & Workflows
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Document Type**: Role-Based User Stories, Acceptance Criteria & Clinical Workflows  
 > **Project**: Modular AI-Powered Multilingual Clinical Decision Support System (CDSS)  
 > **Repository**: `dragyo7/healthcare-System-major-project-`  
@@ -91,7 +93,7 @@
   **so that** I am immediately alerted to drug-drug interactions and patient contraindications.
 - **Acceptance Criteria**:
   1. Entering candidate medications in `/doctor/prescriptions` triggers a debounced call to `POST /api/doctor/prescriptions/screen`.
-  2. The screening engine evaluates 8 verified DrugBank rules, SIDER side-effect profiles, and documented allergies in under 15ms.
+  2. The screening engine evaluates 8 rules quoting DailyMed labels, and documented allergies, in under 15ms.
   3. Interacting drug combinations (e.g., `Aspirin` + `Warfarin` $\rightarrow$ Bleeding Risk `RUL-INT-002`) render an interactive warning card displaying clinical mechanism, severity level, and DailyMed monograph evidence.
 
 #### US-2.3: Allergy Hard-Stop Interception (Cannot Override)
@@ -150,7 +152,7 @@
 #### US-2.8: Querying Clinical CDS Assistant with Evidence Grounding
 - **As an** attending physician,  
   **I want** to ask open-ended clinical questions regarding drug dosing, indications, and guidelines,  
-  **so that** I receive rapid, citation-backed answers verified against DailyMed FDA monographs.
+  **so that** I receive rapid, citation-backed answers quoted from FDA labels.
 - **Acceptance Criteria**:
   1. In `/doctor/cds`, doctor submits a clinical inquiry with optional patient context.
   2. The request routes to FastAPI `/cds/evaluate`, querying the frozen FAISS index (2,204 chunks) via BM25 + Dense hybrid retrieval and Cross-Encoder reranking.

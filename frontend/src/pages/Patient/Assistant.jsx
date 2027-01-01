@@ -237,7 +237,7 @@ export default function PatientAssistant() {
               className="text-xs font-bold text-foreground bg-transparent focus:outline-none cursor-pointer"
               title="Select evidence knowledge base"
             >
-              <option value="baseline">Frozen Baseline (2,204 chunks)</option>
+              <option value="baseline">Published sources (40,490 passages)</option>
               <option value="candidate">Candidate v2.12 (548 chunks)</option>
             </select>
           </div>

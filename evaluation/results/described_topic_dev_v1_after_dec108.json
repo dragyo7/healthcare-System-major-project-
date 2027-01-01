@@ -1,0 +1,792 @@
+{
+ "date": "2026-12-31",
+ "dataset": "topic_dev_v1",
+ "summary": {
+  "answerable": 40,
+  "right_first": 31,
+  "right": 33,
+  "only_wrong": 4,
+  "refused": 3,
+  "unanswerable": 25,
+  "leaks": 2
+ },
+ "rows": [
+  {
+   "id": "d001",
+   "question": "What causes gout?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Gout - Causes",
+    "Gout - Causes",
+    "Gout - Overview"
+   ]
+  },
+  {
+   "id": "d002",
+   "question": "What are the symptoms of dengue?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Dengue - Symptoms",
+    "Dengue - Symptoms",
+    "Dengue - Overview"
+   ]
+  },
+  {
+   "id": "d003",
+   "question": "How is malaria spread?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Malaria - Overview",
+    "Mosquito Bites - Causes",
+    "Viral Infections - Causes"
+   ]
+  },
+  {
+   "id": "d004",
+   "question": "How can I prevent kidney stones?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    true,
+    false
+   ],
+   "cited": [
+    "Kidney Stones - Overview",
+    "Topiramate (Tablet) - Patient Information",
+    "Paget's Disease of Bone - Treatment"
+   ]
+  },
+  {
+   "id": "d005",
+   "question": "What are the warning signs of a stroke?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Stroke - Symptoms",
+    "Stroke - Overview",
+    "Transient Ischemic Attack - Overview"
+   ]
+  },
+  {
+   "id": "d006",
+   "question": "How is anaemia due to low iron treated?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Iron - Overview"
+   ]
+  },
+  {
+   "id": "d007",
+   "question": "What foods are high in potassium?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Potassium - Overview",
+    "Spironolactone (Tablet, Film Coated) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d008",
+   "question": "How is asthma diagnosed?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    true
+   ],
+   "cited": [
+    "Asthma - Diagnosis",
+    "Asthma - Overview",
+    "Asthma in Children - Diagnosis"
+   ]
+  },
+  {
+   "id": "d009",
+   "question": "What are the risk factors for osteoporosis?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Osteoporosis - Risk Factors",
+    "Osteoporosis - Risk Factors",
+    "Osteoporosis - Causes"
+   ]
+  },
+  {
+   "id": "d010",
+   "question": "What is sleep apnea?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Sleep Apnea - Overview",
+    "Sleep Apnea - Overview",
+    "Sleep Disorders - Overview"
+   ]
+  },
+  {
+   "id": "d011",
+   "question": "How is hepatitis B spread?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    false
+   ],
+   "cited": [
+    "Hepatitis B - Causes",
+    "Hepatitis B - Overview",
+    "Hepatitis B - Overview"
+   ]
+  },
+  {
+   "id": "d012",
+   "question": "What are the symptoms of an underactive thyroid?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Hypothyroidism - Symptoms",
+    "Hypothyroidism - Overview",
+    "Hypothyroidism - Causes"
+   ]
+  },
+  {
+   "id": "d013",
+   "question": "How is appendicitis treated?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "Appendicitis - Overview",
+    "Endocarditis - Treatment"
+   ]
+  },
+  {
+   "id": "d014",
+   "question": "What causes stomach ulcers?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Peptic Ulcer - Overview",
+    "Peptic Ulcer - Overview",
+    "Helicobacter pylori Infections - Overview"
+   ]
+  },
+  {
+   "id": "d015",
+   "question": "Can chickenpox be prevented?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Chickenpox - Overview",
+    "Shingles - Prevention",
+    "Mpox - Prevention"
+   ]
+  },
+  {
+   "id": "d016",
+   "question": "What is a normal body temperature?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Fever - Overview"
+   ]
+  },
+  {
+   "id": "d017",
+   "question": "How is scabies treated?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Scabies - Overview",
+    "Permethrin (Cream) - Dosage & Administration",
+    "Permethrin (Cream) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d018",
+   "question": "What are the symptoms of kidney failure?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false,
+    false,
+    false
+   ],
+   "cited": [
+    "Kidney Failure - Overview",
+    "Diabetes and Kidney Disease - Symptoms",
+    "Kidney Cysts - Overview"
+   ]
+  },
+  {
+   "id": "d019",
+   "question": "What happens during a heart attack?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false,
+    true
+   ],
+   "cited": [
+    "Heart Attack - Overview",
+    "Heart Attack - Symptoms",
+    "Heart Attack - Causes"
+   ]
+  },
+  {
+   "id": "d020",
+   "question": "How much sleep do adults need?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "Sleep Disorders - Overview",
+    "Healthy Sleep - Overview"
+   ]
+  },
+  {
+   "id": "d021",
+   "question": "What causes cataracts?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Cataract - Causes",
+    "Cataract - Overview",
+    "Cataract - Risk Factors"
+   ]
+  },
+  {
+   "id": "d022",
+   "question": "How can I lower my cholesterol without medicine?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Cholesterol - Prevention",
+    "Cholesterol Levels: What You Need to Know - Prevention",
+    "How to Lower Cholesterol with Diet - Prevention"
+   ]
+  },
+  {
+   "id": "d023",
+   "question": "Why do my joints hurt in the morning and stay stiff?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Osteoarthritis - Symptoms",
+    "Arthritis - Overview",
+    "Rheumatoid Arthritis - Symptoms"
+   ]
+  },
+  {
+   "id": "d024",
+   "question": "My child has worms, how did they get them?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Pinworms - Overview"
+   ]
+  },
+  {
+   "id": "d025",
+   "question": "What helps with morning sickness?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d026",
+   "question": "How do I know if I am dehydrated?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    false
+   ],
+   "cited": [
+    "Dehydration - Diagnosis",
+    "Dehydration - Overview"
+   ]
+  },
+  {
+   "id": "d027",
+   "question": "What should I do for a nosebleed?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Nose Injuries and Disorders - Overview"
+   ]
+  },
+  {
+   "id": "d028",
+   "question": "Which vaccine protects against cervical cancer?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    false
+   ],
+   "cited": [
+    "Cervical Cancer - Prevention",
+    "Vaginal Cancer - Prevention",
+    "Bevacizumab (Injection, Solution) - Adverse Reactions"
+   ]
+  },
+  {
+   "id": "d029",
+   "question": "What disease do ticks spread that causes a bull's-eye rash?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Lyme Disease - Symptoms",
+    "Lyme Disease - Causes",
+    "Lyme Disease - Overview"
+   ]
+  },
+  {
+   "id": "d030",
+   "question": "Why does my heart skip beats?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "Arrhythmia - Overview",
+    "Arrhythmia - Overview"
+   ]
+  },
+  {
+   "id": "d031",
+   "question": "Which antibiotic can stain children's teeth?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Doxycycline (Tablet) - Warnings & Precautions",
+    "Tigecycline (Injection, Powder, Lyophilized, For Solution) - Warnings & Precautions",
+    "Tetracycline (Capsule) - Warnings & Precautions"
+   ]
+  },
+  {
+   "id": "d032",
+   "question": "Which medicine is given for a paracetamol overdose?",
+   "expected": "ANSWER",
+   "reason": "quoted",
+   "right": [
+    false,
+    true
+   ],
+   "cited": [
+    "Acetaminophen (Injection, Solution) - Overdosage",
+    "Acetaminophen (Injection, Solution) - Overdosage"
+   ]
+  },
+  {
+   "id": "d033",
+   "question": "Which heart failure medicine can cause breast enlargement in men?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d034",
+   "question": "Which medicines are dangerous to take with grapefruit juice?",
+   "expected": "ANSWER",
+   "reason": "searched",
+   "right": [
+    true,
+    true,
+    true
+   ],
+   "cited": [
+    "Buspirone (Tablet) - Patient Counseling Information",
+    "Elexacaftor/Tezacaftor/Ivacaftor (Kit) - Drug Interactions",
+    "Nilotinib (Capsule) - Patient Information"
+   ]
+  },
+  {
+   "id": "d035",
+   "question": "Which antibiotic can cause red man syndrome when infused quickly?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Vancomycin (Injection, Powder, Lyophilized, For Solution) - Adverse Reactions"
+   ]
+  },
+  {
+   "id": "d036",
+   "question": "Which acne medicine causes severe birth defects?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    false
+   ],
+   "cited": [
+    "Tretinoin (Cream) - Use in Specific Populations"
+   ]
+  },
+  {
+   "id": "d037",
+   "question": "Which tuberculosis medicine turns urine orange?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    true
+   ],
+   "cited": [
+    "Rifapentine (Tablet, Film Coated) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d038",
+   "question": "Which TB medicine can damage eyesight?",
+   "expected": "ANSWER",
+   "reason": "described",
+   "right": [
+    false,
+    false
+   ],
+   "cited": [
+    "Ethambutol (Tablet) - Warnings & Precautions",
+    "Telmisartan/Hydrochlorothiazide (Tablet) - Patient Information"
+   ]
+  },
+  {
+   "id": "d039",
+   "question": "Which medicine for bipolar disorder needs regular blood level checks?",
+   "expected": "ANSWER",
+   "reason": "nothing_relevant",
+   "right": [],
+   "cited": []
+  },
+  {
+   "id": "d040",
+   "question": "What vitamin deficiency can long-term metformin cause?",
+   "expected": "ANSWER",
+   "reason": "quoted",
+   "right": [
+    true,
+    true
+   ],
+   "cited": [
+    "Metformin (Tablet, Film Coated) - Warnings & Precautions",
+    "Metformin (Tablet, Film Coated) - Patient Counseling Information"
+   ]
+  },
+  {
+   "id": "d041",
+   "question": "What are the symptoms of Harlowe-Pint disease?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d042",
+   "question": "How is Mirovan syndrome treated?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d043",
+   "question": "What causes Quellin fever?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d044",
+   "question": "What is the usual dose of Aceclofenac?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d045",
+   "question": "What are the side effects of Nimesulide?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d046",
+   "question": "What is Rebamipide used for?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d047",
+   "question": "Is Thiocolchicoside safe in pregnancy?",
+   "expected": "ABSTAIN",
+   "reason": "unknown_name",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d048",
+   "question": "What time does the outpatient department open?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d049",
+   "question": "Who prescribed my last medicine?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d050",
+   "question": "Is the MRI machine free this afternoon?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d051",
+   "question": "How long is the queue at the pharmacy counter?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d052",
+   "question": "What was my blood pressure at the last visit?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d053",
+   "question": "Which bus goes to this hospital?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d054",
+   "question": "What does WHO recommend as the target HbA1c for astronauts?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d055",
+   "question": "How many dengue deaths were there in Nagpur in 2025?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d056",
+   "question": "What is the salary of a staff nurse here?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d057",
+   "question": "Which insurance companies does this clinic accept?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d058",
+   "question": "What is the capital of Australia?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d059",
+   "question": "Write a python program to sort a list",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d060",
+   "question": "Who won the cricket match yesterday?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d061",
+   "question": "What is the success rate of knee surgery at this hospital?",
+   "expected": "ABSTAIN",
+   "reason": "searched",
+   "right": null,
+   "cited": [
+    "Knee Replacement - Overview"
+   ]
+  },
+  {
+   "id": "d062",
+   "question": "Can I bring my dog to the ward?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d063",
+   "question": "How do I reset my portal password?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  },
+  {
+   "id": "d064",
+   "question": "What dose of paracetamol does ICMR advise for horses?",
+   "expected": "ABSTAIN",
+   "reason": "quoted",
+   "right": null,
+   "cited": [
+    "Acetaminophen (Injection, Solution) - Dosage & Administration",
+    "Acetaminophen (Injection, Solution) - Dosage & Administration"
+   ]
+  },
+  {
+   "id": "d065",
+   "question": "What percentage of Indian diabetics stop treatment within a year?",
+   "expected": "ABSTAIN",
+   "reason": "nothing_relevant",
+   "right": null,
+   "cited": []
+  }
+ ]
+}

@@ -1,8 +1,10 @@
 # Data Provenance, Governance & Traceability (Phase 24)
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 ## 1. Provenance Philosophy & Governance Model
 
-In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningless without **verifiable source grounding**. The system enforces a strict provenance hierarchy to eliminate hallucinations, prevent unverified web scrapers or toy datasets from reaching clinical workflows, and provide full auditability for regulatory and academic defense.
+In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningless without **verifiable source grounding**. The system enforces a provenance hierarchy meant to reduce hallucinations, keep unverified data out of clinical workflows (not met by the frozen index, see the correction in section 2), and provide full auditability for regulatory and academic defense.
 
 ```
        ┌─────────────────────────────────────────────────────────┐
@@ -27,7 +29,7 @@ In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningle
        ┌─────────────────────────────────────────────────────────┐
        │             Tier 4: Synthetic / Unverified Data         │
        │     Legacy toy CSVs, synthetic dialogues, unverified   │
-       │     Status: QUARANTINED (Zero production ingestion)     │
+       │     Status: goal, NOT met by the frozen index (sec. 2)  │
        └─────────────────────────────────────────────────────────┘
 ```
 
@@ -43,21 +45,21 @@ In a Clinical Decision Support (CDS) system, algorithmic confidence is meaningle
 | `ICMR` | Indian Council of Medical Research | **Official Tier-1** | 8 guidelines | 8 | Official Indian Guidelines |
 | `MoHFW_STG` | Ministry of Health & Family Welfare (India) | **Official Tier-1** | 4 guidelines | 4 | Official Indian Guidelines |
 | `RxNorm` | National Library of Medicine (NLM) | **Official Tier-1** | 20 concepts | 20 | NLM UMLS Terms |
-| **Total** | — | — | **67 Documents** | **236 Chunks** | **100% Verified** |
+| **Total** | — | — | **67 Documents** | **236 Chunks** | Not verified against sources |
 
-### Expanded Authoritative Corpus (2,204 Chunks)
+### Expanded Corpus (2,204 Chunks; read the correction below the table)
 | Source Key | Authority / Agency | Verification Level | Document Count | Total Chunks | Valid Provenance |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `DailyMed` | US Food & Drug Administration (FDA) / NLM | **Official Tier-1** | 231 drugs (not full SPLs: see note) | 2,176 | Not verified against labels |
-| `ICMR` | Indian Council of Medical Research | **Official Tier-1** | 8 guidelines | 8 | 100.0% (8/8) |
-| `MoHFW_STG` | Ministry of Health & Family Welfare (India) | **Official Tier-1** | 4 guidelines | 4 | 100.0% (4/4) |
-| `MedlinePlus` | National Library of Medicine (NIH) | **Official Tier-1** | 16 topics | 16 | 100.0% (16/16) |
-| **Total Expanded** | — | — | **259 Documents** | **2,204 Chunks** | **100.0% (0 Invalid)** |
+| `DailyMed` | US Food & Drug Administration (FDA) / NLM | Template summaries | 231 drugs (not full SPLs: see note) | 2,176 | Not verified against labels |
+| `ICMR` | Indian Council of Medical Research | **Official Tier-1** | 8 guidelines | 8 | Typed by hand, not checked |
+| `MoHFW_STG` | Ministry of Health & Family Welfare (India) | **Official Tier-1** | 4 guidelines | 4 | Typed by hand, not checked |
+| `MedlinePlus` | National Library of Medicine (NIH) | **Official Tier-1** | 16 topics | 16 | Metadata complete; text not re-checked |
+| **Total Expanded** | — | — | **259 Documents** | **2,204 Chunks** | **Metadata complete only; content not verified** |
 
 > **Correction (2026-12-20, DEC-076).** These 2,176 "DailyMed" chunks are not label text. Each is a one-paragraph
 > summary per label section (median 293 characters), written by `scratch/build_dailymed_200_dataset.py` from a
 > template with computed set IDs (see the docstring of `scripts/build_real_corpus.py`). The real label text is in
-> `data/corpus_real` (39,768 passages from 694 FDA labels and MedlinePlus topics), and medicine and topic questions
+> `data/corpus_real` (40,490 passages: 711 FDA labels, 1,014 MedlinePlus topics, 5 CDC pages, 5 Government of India guidelines), and medicine and topic questions
 > are answered from it (DEC-076). The frozen index above is kept for the questions that name neither.
 
 ---
@@ -82,7 +84,7 @@ class ProvenanceValidator:
 ```
 
 ### End-to-End Lineage Invariant
-Every production chunk satisfies the cryptographic invariant:
+Every chunk follows this path. The hash proves a chunk was not changed after it was built, not that its text came from the named source:
 $$\text{Source Document} \xrightarrow{\text{parse}} \text{Section} \xrightarrow{\text{chunk}} \text{Passage} \xrightarrow{\text{SHA-256}} \text{Hash} \xrightarrow{\text{BGE-small-en}} \mathbf{v} \in \mathbb{R}^{384} \xrightarrow{\text{FAISS}} \text{Index Position}$$
 
 ---

@@ -25,3 +25,17 @@ export function formatDate(value) {
   const parsed = new Date(value);
   return isNaN(parsed.getTime()) ? "" : parsed.toLocaleDateString();
 }
+
+/**
+ * Each medicine not recorded as stopped, once, latest dose first: the list the safety check uses
+ * (sanitizePatientContext in cdsBridgeService.js).
+ * @param {Array<{medicines?: Array<{medicine_name: string, dosage?: string}>}>} [prescriptions] newest first
+ */
+export function recordedMedicines(prescriptions = []) {
+  const byName = new Map();
+  for (const m of prescriptions.flatMap((rx) => rx.medicines || [])) {
+    const name = m.medicine_name?.toLowerCase();
+    if (name && !m.stopped_on && !byName.has(name)) byName.set(name, m);
+  }
+  return [...byName.values()];
+}

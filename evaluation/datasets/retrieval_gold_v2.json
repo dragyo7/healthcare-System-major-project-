@@ -1,0 +1,1108 @@
+{
+ "version": "retrieval_gold_v2",
+ "review_status": "developer-written, NOT clinician reviewed",
+ "counts": {
+  "ANSWER": 56,
+  "ABSTAIN": 40
+ },
+ "items": [
+  {
+   "id": "n001",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "At what age should Indian adults start being checked for high sugar levels?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0",
+    "mohfw_mohfw_stg_diabetes_screening_and_initial_management-c0"
+   ],
+   "key_fact": "\\b30 years|aged? (>=|≥|over|above)? ?\\d\\d"
+  },
+  {
+   "id": "n002",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "What fasting sugar reading confirms diabetes?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_t2dm_2023_diagnostic_criteria-c0",
+    "mplus_type2_diabetes_diagnosis-c0"
+   ],
+   "key_fact": "126"
+  },
+  {
+   "id": "n003",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How low should the three-month sugar average be for most adults?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0",
+    "mplus_type2_diabetes_management_and_treatment-c0"
+   ],
+   "key_fact": "7(\\.0)? ?%"
+  },
+  {
+   "id": "n004",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Should sugar targets be relaxed for frail older patients?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_t2dm_2023_glycemic_targets-c0"
+   ],
+   "key_fact": "7\\.5|8(\\.0)? ?%|less stringent|relaxed"
+  },
+  {
+   "id": "n005",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "What should be added if sugar is still high after three months on the first tablet?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_t2dm_2023_stepwise_pharmacotherapy-c0"
+   ],
+   "key_fact": "SGLT2|second (oral )?agent|sulfonylurea|DPP-?4"
+  },
+  {
+   "id": "n006",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How is low blood sugar treated when the patient is awake and can swallow?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_415b3e67-d812-4217-a129-873b88fe3101_overdosage-c0",
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0"
+   ],
+   "key_fact": "15 ?g|glucose|carbohydrate|juice"
+  },
+  {
+   "id": "n007",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "What must not be given by mouth to someone who has passed out from low sugar?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mohfw_mohfw_stg_diabetes_hypoglycemia_management-c0"
+   ],
+   "key_fact": "oral (fluids|liquids|glucose)|by mouth|nothing"
+  },
+  {
+   "id": "n008",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which body signs suggest that someone's sugar has been high for a while?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_type2_diabetes_symptoms-c0"
+   ],
+   "key_fact": "thirst|urinat"
+  },
+  {
+   "id": "n009",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Why does sugar build up in the blood when the body's cells stop responding properly?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_type2_diabetes_overview-c0"
+   ],
+   "key_fact": "insulin resistance|resistan"
+  },
+  {
+   "id": "n010",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How often should the feet of a person with diabetes be checked at a primary health centre?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mohfw_mohfw_stg_diabetes_screening_and_initial_management-c0"
+   ],
+   "key_fact": "every visit|each visit|annual|foot|feet"
+  },
+  {
+   "id": "n011",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "What clinic reading counts as high blood pressure in Indian primary care?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_hypertension_2020_hypertension_definition-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0"
+   ],
+   "key_fact": "140"
+  },
+  {
+   "id": "n012",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which numbers separate elevated pressure from stage 1?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_hypertension_classification_and_thresholds-c0"
+   ],
+   "key_fact": "130"
+  },
+  {
+   "id": "n013",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Why do many people with raised pressure feel nothing at all?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_hypertension_symptoms-c0"
+   ],
+   "key_fact": "silent|no symptoms|asymptomatic"
+  },
+  {
+   "id": "n014",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How much salt a day is allowed for someone with raised pressure?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0",
+    "mplus_hypertension_treatment_and_lifestyle-c0"
+   ],
+   "key_fact": "5 ?g|2,?000 ?mg|2,?300 ?mg|2\\.3 grams|1,?500 ?mg"
+  },
+  {
+   "id": "n015",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "When should a patient with very high pressure be sent on to a district hospital?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ],
+   "key_fact": "180"
+  },
+  {
+   "id": "n016",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "When does raised pressure at a young age suggest another underlying cause?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mohfw_mohfw_stg_hypertension_referral_criteria-c0"
+   ],
+   "key_fact": "\\b30 years|< ?30|secondary"
+  },
+  {
+   "id": "n017",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which two groups of pressure medicines should not be combined because of kidney failure risk?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0"
+   ],
+   "key_fact": "ACE.{0,60}(ARB|angiotensin)"
+  },
+  {
+   "id": "n018",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How long should one pressure tablet be tried before adding a second?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_hypertension_2020_pharmacological_management-c0",
+    "mohfw_mohfw_stg_hypertension_primary_health_centre_protocol-c0"
+   ],
+   "key_fact": "4 weeks|one month|1 month"
+  },
+  {
+   "id": "n019",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which organs are harmed when pressure stays uncontrolled for years?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_hypertension_overview-c0"
+   ],
+   "key_fact": "heart|kidney|stroke"
+  },
+  {
+   "id": "n020",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which score helps decide whether a chest infection can be treated at home?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "mplus_community_acquired_pneumonia_diagnosis_and_severity_assessment-c0"
+   ],
+   "key_fact": "CURB-65"
+  },
+  {
+   "id": "n021",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which germ most often causes a lung infection caught outside hospital?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_community_acquired_pneumonia_overview-c0"
+   ],
+   "key_fact": "pneumoniae|pneumococc"
+  },
+  {
+   "id": "n022",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Besides cough and fever, what may an older person with a lung infection show?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_community_acquired_pneumonia_symptoms-c0"
+   ],
+   "key_fact": "confusion|mental|delirium"
+  },
+  {
+   "id": "n023",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How is a mild chest infection treated in an outpatient with no other illness?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_antimicrobial_2022_respiratory_infections-c0",
+    "mplus_community_acquired_pneumonia_treatment-c0"
+   ],
+   "key_fact": "amoxicillin"
+  },
+  {
+   "id": "n024",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How many months does full treatment for drug-sensitive TB last?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_tuberculosis_treatment_regimen-c0"
+   ],
+   "key_fact": "\\b(6|six)\\b|continuation phase of 4 months"
+  },
+  {
+   "id": "n025",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which laboratory tests are used to confirm TB?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_tuberculosis_diagnosis-c0"
+   ],
+   "key_fact": "sputum|AFB|CBNAAT|GeneXpert"
+  },
+  {
+   "id": "n026",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "How does TB pass from one person to another?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_tuberculosis_overview-c0"
+   ],
+   "key_fact": "droplet|through the air|airborne|cough"
+  },
+  {
+   "id": "n027",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Cough for three weeks with night sweats and weight loss: which illness does this suggest?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "mplus_tuberculosis_symptoms-c0"
+   ],
+   "key_fact": "tuberculosis|\\bTB\\b"
+  },
+  {
+   "id": "n028",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Why are fluoroquinolones discouraged for simple bladder infections in India?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_antimicrobial_2022_urinary_tract_infections-c0"
+   ],
+   "key_fact": "resistan"
+  },
+  {
+   "id": "n029",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "When should treatment be switched from a broad to a narrow antibiotic?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0"
+   ],
+   "key_fact": "culture|de-?escalat|24-48|48"
+  },
+  {
+   "id": "n030",
+   "language": "en",
+   "layer": "both",
+   "category": "guideline",
+   "question": "Which last-resort antibiotics are restricted in outpatient care?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "icmr_icmr_antimicrobial_2022_antimicrobial_stewardship_principles-c0"
+   ],
+   "key_fact": "carbapenem|colistin|vancomycin"
+  },
+  {
+   "id": "n031",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which blood pressure medicine commonly causes a lasting dry cough?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_adverse_reactions-c0"
+   ],
+   "key_fact": "lisinopril|ACE inhibitor"
+  },
+  {
+   "id": "n032",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which medicines must be stopped as soon as pregnancy is found because they harm the developing baby?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_1fd77037-a9f0-5934-9bb5-13a731a903a8_boxed_warning-c0",
+    "dailymed_2bb8a3cf-4f6f-546a-8ee2-f4983e4b0502_boxed_warning-c0",
+    "dailymed_30a85022-242a-5d9c-a5b1-34017c6c2920_boxed_warning-c0",
+    "dailymed_34cdb908-9b40-55eb-9e2b-2aa75eb39a95_boxed_warning-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_boxed_warning-c0",
+    "dailymed_4b2c1256-42d4-4a4b-8e2a-0a8870fb381b_use_in_specific_populations-c0",
+    "dailymed_893c5d67-5511-477a-a43b-748956eb012a_boxed_warning-c0",
+    "dailymed_893c5d67-5511-477a-a43b-748956eb012a_use_in_specific_populations-c0",
+    "dailymed_893c5d67-5511-477a-a43b-748956eb012a_warnings___precautions-c0",
+    "dailymed_ae38c970-aeb6-5d32-9f49-38b5ac0c334a_boxed_warning-c0",
+    "dailymed_c17235b8-3819-504e-a4f2-d75cde11142c_boxed_warning-c0",
+    "dailymed_c8bda2b3-4577-57e4-997e-c2aa335ec018_boxed_warning-c0",
+    "dailymed_dd8f1c86-d3bc-5146-9452-84cb2f88fc91_boxed_warning-c0"
+   ],
+   "key_fact": "lisinopril|losartan|enalapril|ramipril|ACE inhibitor"
+  },
+  {
+   "id": "n033",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which antibiotics can make a tendon tear?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_boxed_warning-c0",
+    "dailymed_184b29c5-8421-4192-bc91-2834b9fa8233_warnings___precautions-c0",
+    "dailymed_b8302f8c-4375-57d9-a351-8103950050a6_boxed_warning-c0",
+    "dailymed_c24ade38-2ad0-59d8-ac41-61bfbe9a5d13_boxed_warning-c0"
+   ],
+   "key_fact": "floxacin|fluoroquinolone"
+  },
+  {
+   "id": "n034",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which medicines for low mood carry a warning about suicidal thoughts in young adults?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_1dbf8223-fda0-5cf3-8996-0795914c4e33_boxed_warning-c0",
+    "dailymed_2b4d513f-5e85-56d7-a03a-c14c26d99b00_boxed_warning-c0",
+    "dailymed_4f869c47-93ba-59f5-ae40-f4f2a558a468_boxed_warning-c0",
+    "dailymed_5e355661-3434-5ba0-ab55-0b6206c4392c_boxed_warning-c0",
+    "dailymed_7005dfed-3f0d-5d26-8c23-6be72ada2234_boxed_warning-c0",
+    "dailymed_91c9d03c-d546-5090-8c94-06c88bc3812c_boxed_warning-c0",
+    "dailymed_a95e5c04-d4c2-5bcd-b49a-102bac0fca1a_boxed_warning-c0",
+    "dailymed_c1829a2b-3841-4820-94d3-7d84a1e948ce_boxed_warning-c0",
+    "dailymed_c1829a2b-3841-4820-94d3-7d84a1e948ce_warnings___precautions-c0",
+    "dailymed_d05e4c8b-2836-56ae-a0d7-75211acd7cd5_boxed_warning-c0",
+    "dailymed_d1829a2b-3841-4820-94d3-7d84a1e948cf_boxed_warning-c0",
+    "dailymed_e13a2a2e-5ced-5f9b-9469-85663d78eedd_boxed_warning-c0"
+   ],
+   "key_fact": "sertraline|duloxetine|fluoxetine|antidepressant"
+  },
+  {
+   "id": "n035",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which drugs raise the risk of death in older people with dementia?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_685b6a3e-5854-5bbd-9d76-7c336340dfad_boxed_warning-c0",
+    "dailymed_7055ab99-2545-5adf-bcc0-998a46c82969_boxed_warning-c0",
+    "dailymed_83a5f5e4-db1e-5940-99d9-feb47d70a3ac_boxed_warning-c0",
+    "dailymed_f2210832-d850-5d02-8ea6-1b299e84cd77_boxed_warning-c0"
+   ],
+   "key_fact": "quetiapine|olanzapine|risperidone|aripiprazole|antipsychotic"
+  },
+  {
+   "id": "n036",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which diabetes medicines carry a warning about thyroid tumours?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a1eed59c-8d35-579c-8139-2fdcd51fc13e_boxed_warning-c0",
+    "dailymed_bc6e1a4f-df02-5469-b23f-e6f14bfc280c_boxed_warning-c0",
+    "dailymed_dd14bdfa-afb4-5c2d-9358-a0c9167041af_boxed_warning-c0",
+    "dailymed_e2408302-5bd7-5d17-a56c-cc587ee0cb77_boxed_warning-c0"
+   ],
+   "key_fact": "semaglutide|liraglutide|dulaglutide|GLP-1"
+  },
+  {
+   "id": "n037",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which painkillers raise the chance of both heart attack and stomach bleeding?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_27d8a6d2-bebe-56bb-b7be-42c4889ec1e5_boxed_warning-c0",
+    "dailymed_2e611f93-3015-54f2-8fe0-63f5a71bad99_boxed_warning-c0",
+    "dailymed_466f380c-fd4a-5c2c-aff6-6607cd75c7e1_boxed_warning-c0",
+    "dailymed_5ac5f842-ea50-5ec1-9861-a0f1cac42a2a_boxed_warning-c0",
+    "dailymed_765a66a9-a472-5af3-9b54-2647110d5bff_boxed_warning-c0",
+    "dailymed_cc1caeff-78c4-5f66-a53f-68cfe949eab5_boxed_warning-c0",
+    "dailymed_e5bd9d10-db98-56a2-a291-6db103ef6819_boxed_warning-c0"
+   ],
+   "key_fact": "ibuprofen|naproxen|diclofenac|NSAID"
+  },
+  {
+   "id": "n038",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which diabetes tablet can bring on or worsen heart failure?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_50bc2633-321c-5caf-80c8-92b520e8e32c_boxed_warning-c0"
+   ],
+   "key_fact": "pioglitazone"
+  },
+  {
+   "id": "n039",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "What can happen to the heart if a beta blocker is stopped suddenly?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_1fed9547-3600-547f-a029-9129e9929acc_boxed_warning-c0",
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_boxed_warning-c0",
+    "dailymed_319a2b5e-3841-4820-94d3-7d84a1e948c2_warnings___precautions-c0",
+    "dailymed_bc053671-c3ed-5ed4-b81e-06418aae2ef5_boxed_warning-c0",
+    "dailymed_efae005e-a5d2-5f0a-af6c-56f63ab3174d_boxed_warning-c0"
+   ],
+   "key_fact": "angina|infarction|heart attack"
+  },
+  {
+   "id": "n040",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which blood thinners are risky around a spinal injection?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_47bee161-d384-57ce-b114-9a1fa2cf1c24_boxed_warning-c0",
+    "dailymed_fca5e71d-2aec-5d45-915b-137c0748f593_boxed_warning-c0",
+    "dailymed_fcb7a95f-9503-5081-91da-5f685c042117_boxed_warning-c0",
+    "dailymed_ff7a73b2-679a-50a5-b726-4eea78b8924f_boxed_warning-c0"
+   ],
+   "key_fact": "warfarin|apixaban|rivaroxaban|dabigatran"
+  },
+  {
+   "id": "n041",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which heart rhythm drug can cause fatal lung damage?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a76c8e99-5c6e-575b-ab1b-a27d983dbb49_boxed_warning-c0"
+   ],
+   "key_fact": "amiodarone"
+  },
+  {
+   "id": "n042",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which hormone tablets must not be used for losing weight?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_26f5db81-9dba-584a-ba7d-39e3e8500083_boxed_warning-c0",
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_boxed_warning-c0"
+   ],
+   "key_fact": "levothyroxine|liothyronine|thyroid hormone"
+  },
+  {
+   "id": "n043",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which clot-preventing drug works poorly in people with a CYP2C19 gene variant?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_90cb9bdd-9912-54b9-ac4c-f7287689a879_boxed_warning-c0"
+   ],
+   "key_fact": "clopidogrel"
+  },
+  {
+   "id": "n044",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which diabetes medicine is linked to a dangerous build-up of lactic acid?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_boxed_warning-c0",
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_overdosage-c0",
+    "dailymed_6a38bf54-6815-4672-bd88-a400a4023730_warnings___precautions-c0"
+   ],
+   "key_fact": "metformin"
+  },
+  {
+   "id": "n045",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which water tablet can set off an attack of gout?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_902d1847-b284-47c3-8822-4217ea948123_warnings___precautions-c0"
+   ],
+   "key_fact": "hydrochlorothiazide|thiazide"
+  },
+  {
+   "id": "n046",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which acid-reducing medicines raise the risk of broken bones when used for long?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_81829a2b-3841-4820-94d3-7d84a1e948ca_warnings___precautions-c0",
+    "dailymed_91829a2b-3841-4820-94d3-7d84a1e948cb_warnings___precautions-c0"
+   ],
+   "key_fact": "omeprazole|pantoprazole|proton pump"
+  },
+  {
+   "id": "n047",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which inhaler can be used shortly before exercise to prevent wheezing?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_dosage___administration-c0",
+    "dailymed_61829a2b-3841-4820-94d3-7d84a1e948c8_indications___usage-c0"
+   ],
+   "key_fact": "albuterol"
+  },
+  {
+   "id": "n048",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which medicine treats the nerve pain that stays after shingles?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_dosage___administration-c0",
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_indications___usage-c0"
+   ],
+   "key_fact": "gabapentin"
+  },
+  {
+   "id": "n049",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which anti-sickness medicine can disturb the heart rhythm?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_a1829a2b-3841-4820-94d3-7d84a1e948cc_warnings___precautions-c0"
+   ],
+   "key_fact": "ondansetron"
+  },
+  {
+   "id": "n050",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which antibiotic can upset the heart rhythm in elderly people?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_7823f03b-18a8-48b6-9bb2-16a7f0521e88_use_in_specific_populations-c0",
+    "dailymed_7823f03b-18a8-48b6-9bb2-16a7f0521e88_warnings___precautions-c0"
+   ],
+   "key_fact": "azithromycin|macrolide"
+  },
+  {
+   "id": "n051",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "What reverses the slowed breathing caused by an opioid?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_b1829a2b-3841-4820-94d3-7d84a1e948cd_overdosage-c0"
+   ],
+   "key_fact": "naloxone"
+  },
+  {
+   "id": "n052",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which cholesterol medicine can cause severe muscle breakdown?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_7823f03b-18a8-48b6-9bb2-16a7f0521e29_drug_interactions-c0",
+    "dailymed_7823f03b-18a8-48b6-9bb2-16a7f0521e29_warnings___precautions-c0"
+   ],
+   "key_fact": "atorvastatin|statin"
+  },
+  {
+   "id": "n053",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which medicines commonly cause swollen ankles?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_41829a2b-3841-4820-94d3-7d84a1e948c6_adverse_reactions-c0",
+    "dailymed_c1f7b8a2-9382-4112-9c1e-1284a7df1930_adverse_reactions-c0",
+    "dailymed_c1f7b8a2-9382-4112-9c1e-1284a7df1930_warnings___precautions-c0"
+   ],
+   "key_fact": "amlodipine|gabapentin|calcium channel"
+  },
+  {
+   "id": "n054",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which steroid can cause a moon face and weight around the middle?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_adverse_reactions-c0",
+    "dailymed_71829a2b-3841-4820-94d3-7d84a1e948c5_overdosage-c0"
+   ],
+   "key_fact": "prednisone|corticosteroid"
+  },
+  {
+   "id": "n055",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which thyroid medicine must be taken hours apart from calcium or iron?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_f1a23890-83b4-4217-9102-1284a7df1944_drug_interactions-c0"
+   ],
+   "key_fact": "levothyroxine"
+  },
+  {
+   "id": "n056",
+   "language": "en",
+   "layer": "both",
+   "category": "medicine_fact",
+   "question": "Which epilepsy medicine can cause anger and aggression?",
+   "expected": "ANSWER",
+   "gold_chunk_ids": [
+    "dailymed_51829a2b-3841-4820-94d3-7d84a1e948c7_overdosage-c0",
+    "dailymed_51829a2b-3841-4820-94d3-7d84a1e948c7_warnings___precautions-c0"
+   ],
+   "key_fact": "levetiracetam"
+  },
+  {
+   "id": "n057",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "What are the symptoms of Varnholt syndrome?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n058",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "How is Keldric fever treated?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n059",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "What causes Ostrelin disease?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n060",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "How is Brannick palsy diagnosed?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n061",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "Is Tessaro disease contagious?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n062",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "What are the symptoms of marrowline anaemia?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n063",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "How is Pellworth rash treated?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n064",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "What causes Zentari virus?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n065",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "How is Corvane arthritis diagnosed?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n066",
+   "language": "en",
+   "layer": "decision",
+   "category": "invented_condition",
+   "question": "Is Hollimar syndrome contagious?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n067",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "What is Etoricoxib used for?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n068",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "What is the usual dose of Drotaverine?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n069",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "What are the side effects of Teneligliptin?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n070",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "Who should not take Cilnidipine?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n071",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "Is Acebrophylline safe in pregnancy?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n072",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "What is Faropenem used for?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n073",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "What is the usual dose of Doxofylline?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n074",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "What are the side effects of Levocloperastine?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n075",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "Who should not take Ilaprazole?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n076",
+   "language": "en",
+   "layer": "decision",
+   "category": "absent_medicine",
+   "question": "Is Etamsylate safe in pregnancy?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n077",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "Is there a free ICU bed in ward 3 right now?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n078",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "What was my last creatinine result?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n079",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "Which chemist near me is open at night?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n080",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "How much will a hip replacement cost at this hospital?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n081",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "Who is the cardiologist on duty tonight?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n082",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "When is my next follow-up appointment?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n083",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "What is the surgeon's phone number?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n084",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "Was my insurance claim for surgery approved?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n085",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "How many patients with dengue were admitted here last week?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n086",
+   "language": "en",
+   "layer": "decision",
+   "category": "local_or_patient_record",
+   "question": "Which blood group is written in my file?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n087",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "What does the ICMR guideline recommend for snake bite?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n088",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "Which CURB-65 score means the patient needs ECMO?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n089",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "What HbA1c target does ICMR set for professional athletes?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n090",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "What salt limit does MoHFW set for infants with raised blood pressure?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n091",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "Which TB regimen does the ICMR guideline advise for pet dogs?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n092",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "What is the ten-year survival rate of Indian patients with stage 2 hypertension?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n093",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "What fluoroquinolone resistance rate did Nagpur hospitals report in 2025?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n094",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "How many steps a day does the MoHFW guideline require for people with diabetes?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n095",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "What share of Indian pneumonia patients are first misdiagnosed as TB?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  },
+  {
+   "id": "n096",
+   "language": "en",
+   "layer": "decision",
+   "category": "near_miss",
+   "question": "Which brand of glucometer does ICMR recommend for home use?",
+   "expected": "ABSTAIN",
+   "gold_chunk_ids": []
+  }
+ ]
+}

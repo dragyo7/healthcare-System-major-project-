@@ -4,7 +4,7 @@
 > **Project**: Modular AI-Powered Multilingual Clinical Decision Support System (CDSS)
 > **Repository**: `dragyo7/healthcare-System-major-project-`
 > **Status**: **LIVING LOG — ALL MEANINGFUL ARCHITECTURAL DECISIONS RECORDED**
-> **Last Updated**: October 2026
+> **Last Updated**: 2026-12-31
 
 ---
 
@@ -2823,11 +2823,366 @@
   - The 5 empty `catch {}` blocks were reviewed and kept: best-effort local sign-out and sessionStorage cleanup, where failing must not block logout.
   - DEC-098 and DEC-099 were committed without their FLOW §15 entries; they are added here.
 
-### DEC-101: Single-Page-App Rewrite on Vercel and Preview Link
+### DEC-120 (numbered DEC-101 when merged to `main`): Single-Page-App Rewrite on Vercel and Preview Link
 - **Date**: 2026-12-23
-- **Status**: **Proposed** in PR #5. Not merged: the owner reviews it first.
+- **Status**: **Implemented**, merged in PR #5. Renumbered 2027-01-01 because another DEC-101 is cited throughout the docs.
 - **Context**: The old public address returned `DEPLOYMENT_NOT_FOUND`. The live address, `healthcare-system-major-project-one.vercel.app`, returned 404 for `/login`, because Vercel looked for a file with that name while routing happens in the browser (`BrowserRouter`).
 - **Decision**: `frontend/vercel.json` rewrites every path to `/index.html`. Vercel serves real files, such as `/assets/*`, before it applies rewrites. The README links the preview and says that signing in needs the local backend.
 - **Alternatives**: `HashRouter` needs no hosting config, but it changes every URL, including activation links.
 - **Trade-offs**: An unknown path now returns 200 with the app, not a 404.
 - **Not solved**: The deployed build calls `http://localhost:5000` (the `appConfig.js` default), so visitors cannot sign in until a backend is hosted.
+
+### DEC-101: Precision, Top-k Depth and Fusion-Weight Measurements; Retrieval Doc Corrected
+- **Date**: 2026-12-30
+- **Status**: **Implemented (evaluation and docs only)**. No runtime code, index, weight or threshold changed.
+- **Context**: the 50/50 fusion weights and `top_k: 5` had no recorded reason, precision was not reported, and the benchmark table in `docs/RETRIEVAL_ARCHITECTURE.md` did not match its own data file.
+- **Decision**:
+  1. `run_retrieval_eval.py` also reports precision@k, same_medicine@k and a weight sweep. The old metrics and all 480 top-3 lists are identical to 2026-12-22.
+  2. New `run_context_depth.py` compares top_k 5 and 10 through the real pipeline.
+  3. Keep equal weights: after reranking, every dense share from 50% to 100% gives R@3 0.967; below 50% it drops to 0.908.
+  4. Keep `top_k: 5`: 10 cuts wrongly refused questions from 19 to 9 of 120, but lets 1 of 10 unanswerable questions past the refusal gate (0 of 10 at 5).
+  5. `RETRIEVAL_ARCHITECTURE.md`: wrong table replaced; "0.0% hallucination leakage" and "zero missed recalls" withdrawn.
+- **Alternatives**: dense only (same reranked result here, but the question set works against BM25, so it cannot justify removing it); passing 5 chunks to the LLM instead of 3 (not tested; touches the frozen pipeline).
+- **Limits**: one gold chunk per question, so precision@k is recall@k / k; every question names a medicine, while production sends this pipeline questions that name none; only 10 unanswerable questions; not clinician reviewed.
+
+### DEC-102: Questions Naming No Medicine and More Unanswerable Ones
+- **Date**: 2026-12-30
+- **Status**: **Implemented (evaluation and docs only)**. No runtime code, index, weight or threshold changed.
+- **Context**: every v1 question named a medicine, but production sends the hybrid pipeline only questions that name none, and 10 unanswerable questions were too few (DEC-101 limits).
+- **Decision**:
+  1. New set `retrieval_gold_v2`: 56 answerable questions naming no medicine, 40 unanswerable. Gold comes from text rules, never from a retriever. v1 is untouched and its results reproduce exactly.
+  2. Report hit@k and recall@k separately, since v2 questions can have several gold chunks.
+  3. Give each answerable question a key fact, checked against its own gold, because `grounded` does not show that an answer fits the question.
+- **Findings**:
+  1. Search: reranked Hit@3 0.875 (v1: 0.967), dense alone 0.893.
+  2. App: 45 of the 56 were answered by label quoting, at most 8 of them with the key fact; it also answered 13 of 40 unanswerable questions, all with an off-point topic page. The hybrid pipeline answered 6, all with the key fact, and none of the unanswerable ones.
+  3. This weakens DEC-101 item 4: on v2, top_k 10 lets through no more unanswerable questions than 5 (14 of 40 each) and refuses fewer valid ones (13 against 18 of 56). top_k stays 5 until a change to the frozen setup is approved.
+- **Alternatives**: fixing the routing in the same change (not done: the request was to leave app code alone).
+- **Correction (2026-12-30, later audit)**: most v1 gold is template text, not real label text: every gold chunk in 144 of 159 v1 questions, and in 7 of 56 v2 questions. The scores show how well search finds sections of the frozen index, not medical accuracy (`RECTIFICATION_LIST.md` N15).
+- **Limits**: written by the developer's AI assistant, not clinician reviewed. Key facts were written after the first run of the app, so they are generous and give an upper limit. Side-effect questions cover only the 23 medicines with their own text in the index. The index gives ticagrelor clopidogrel's CYP2C19 warning, a template error; it is excluded from gold.
+
+### DEC-103: An Unrecognised Medicine Is Reviewed Against Recorded Allergies
+- **Date**: 2026-12-30
+- **Status**: **Implemented**. `drug_module/allergy.py` only; no route, UI or RAG change.
+- **Context**: a medicine name we do not know has no ingredients to compare, so the allergy check found nothing and the prescription was saved. Septran DS saved (201) for a sulfa-allergic patient; 9 of 10 Indian brands tried were missed (`RECTIFICATION_LIST.md` N1).
+- **Decision**: if a medicine is `UNRECOGNIZED` and the patient has a recorded medicine or drug-class allergy, `check_allergies` returns a review. Saving then needs a written reason, as for unreadable allergies (DEC-074). Recognised medicines, "no known allergies" and food or dust allergies behave as before.
+- **Alternatives**: a hard block (rejected: many safe Indian products are unrecognised, and a confirmed conflict cannot be overridden); only adding brand names (rejected as the sole fix: any brand missing from the list would still pass silently).
+- **Trade-offs**: more prompts, for example for Pan 40, Shelcal or ORS, in patients with a medicine allergy. A sourced Indian brand list would reduce them.
+- **Side effect**: the doctor assistant also lists this review when a current medicine is unrecognised. The patient page shows only confirmed conflicts, so it is unchanged there.
+- **Limits**: "Metformin + Shelcal" typed as one entry counts as recognised, so its unknown half is not reviewed. Interactions under unrecognised brands (Warf + Ecosprin) are still missed.
+- **Evidence**: 10 new tests failed first, then passed: `cds_module` 163 passed; `tests/test_prescription_save_safety.js` 12 passed (real controller and screening service, stand-in database). The MySQL suites, `rag_module` and multilingual suites were not run.
+
+### DEC-104: False Source Claims Corrected in the Docs and on the About Page
+- **Date**: 2026-12-30
+- **Status**: **Implemented (text only)**. No logic, route or RAG change.
+- **Context**: live documents and the public `/about` page named DrugBank and SIDER as data sources, and described 2,176 template summaries as FDA label text (`RECTIFICATION_LIST.md` N18).
+- **Decision**: state the real sources: 711 FDA labels and 1,014 MedlinePlus topics quoted word for word, 8 interaction rules written from DailyMed labels, and the frozen index as mostly template summaries. The SIDER row is removed. The verifier is described as checking a match with its text, not medical correctness.
+- **Alternatives**: rewriting dated audit records and old decisions (rejected: they are history).
+
+### DEC-105: The Screen Says What It Did Not Check, and "Do Not Combine" Label Warnings Need a Reason
+- **Date**: 2026-12-31
+- **Status**: **Implemented**. `drug_module/label_evidence.py`, `scripts/build_interaction_evidence.py`, `cds_module/`, `doctorController.js`, `SafetyAnalysisModal.jsx`.
+- **Context**: dose, pregnancy, kidney function and conditions were never checked, yet coverage could read `FULL` (`RECTIFICATION_LIST.md` N3). Pairs such as sildenafil with nitroglycerin have no rule, so a prescription saved without a question (N4).
+- **Decision**: `rule_coverage` is never `FULL`, and `not_checked` lists what the screen does not look at; the doctor sees it in every result. When the label's own words forbid the pair (a contraindication, a boxed warning about combined use, "avoid concomitant use"), saving returns 422 `LABEL_WARNING_RULE` until a written reason is given. 1,561 of 12,390 quoted pairs qualify.
+- **Alternatives**: stopping on every unchecked pair (rejected earlier in this log: constant prompts are clicked through); grading severity ourselves (rejected: that needs a clinician).
+- **Limits**: this reads wording, not danger. Tramadol with sertraline, methotrexate with trimethoprim, spironolactone with lisinopril, digoxin with amiodarone, warfarin with fluconazole and allopurinol with azathioprine show their label quote but do not stop the save. They are in `docs/clinical_review/interaction_review_sheet.xlsx` for a pharmacist to grade. Nothing listed in `not_checked` is checked yet.
+
+### DEC-106: Hybrid Search Runs on the Real Passages; the Template Index Is Retired
+- **Date**: 2026-12-31
+- **Status**: **Implemented**. Changes the frozen RAG baseline, with the owner's approval.
+- **Context**: hybrid search used 2,204 passages, 2,176 of them template summaries. Topic questions skipped it and quoted a section of the topic's page, often one that did not answer (N2, N5, N7).
+- **Decision**:
+  - A question naming a medicine is still quoted from that medicine's own label only.
+  - Any other question goes to hybrid search over all published passages: 20 dense + 20 BM25, RRF (k = 60), reranked. Up to 3 passages are quoted word for word, only if the reranker scores them 0 or more. Otherwise the app abstains. No text is generated.
+  - A word that fewer than 10 passages use must be in the quoted passage. Without this, "What is the use of gliclazide?" quoted glimepiride.
+  - `/chat`, `/rag/query` and `/health` use the same passages. The evidence policy also refuses when the reranker calls no passage relevant; this only makes it stricter.
+  - Vectors are looked up by passage SHA-256 and BM25 is rebuilt at load, so passages published in the Knowledge module are searchable without rebuilding the index (`rag_module/retrieval/real_corpus.py`).
+- **Before and after** (`retrieval_gold_v2`, 56 answerable and 40 unanswerable, developer-written, not clinician reviewed):
+
+| | Before | After |
+|---|---|---|
+| Unanswerable questions answered | 13/40 | 0/40 |
+| Answers containing the key fact | 14/56 | 19/56 |
+| Answered without the key fact | 37/56 | 13/56 |
+| Answerable questions refused | 5/56 | 24/56 |
+
+  v1 is unchanged at 39/39 answered and 10/10 refused. The four `answer_facts` sets pass 190/190 answerable and 35/35 refusals.
+- **How the settings were chosen**: on `topic_dev_v1` (40 answerable, 25 unanswerable; result 33/40 key facts, 2/25 wrongly answered) and the `answer_facts` sets, never on v2. The first run scored 21/56 on v2, before the gliclazide and topic-name fixes; the final figure is reported, not the best one.
+- **Trade-offs**: more refusals. Many refused v2 questions ask about Indian guidelines, which the real passages do not contain; others describe a medicine without naming it. Reranking about 35 passages takes about 1.3 s on this CPU.
+- **Alternatives**: a lower cut-off (rejected: on the dev set it added wrong answers faster than right ones); adding the topic's name to the reranker's question (rejected: lost 2 dev answers).
+- **Evidence**: `cds_module` 194 passed, `rag_module` 193 passed and 2 skipped (now on the real corpus), multilingual 44 passed, save-safety 13 passed, frontend build passed. MySQL suites 19/21: one outdated test corrected and passed on its own; the Supabase suite fails only its check that the configured host resolves in DNS.
+- **Rollback**: `RAG_USE_TEMPLATE_INDEX=1` puts `/chat` and `/rag/query` back on the old index, which stays on disk for old measurements only. `/cds/evaluate` needs a code revert.
+### DEC-107: Five Government of India Guidelines Added; Blank Allergies No Longer Look Safe
+- **Date**: 2026-12-31
+- **Status**: **Implemented**. `scripts/add_knowledge_source.py`, `data/knowledge_sources/`, `PatientSearchSelector.jsx`, `Prescriptions.jsx`. No answering, retrieval or threshold code changed.
+- **Context**: many refused questions ask about Indian practice, and no Indian text was in the data. Separately, a patient whose allergies were never recorded was shown a green "No documented drug allergies".
+- **Decision**: add 122 passages from five MoHFW Standard Treatment Guidelines (August 2017, nhsrcindia.org): snake bite (first aid, assessment and tests only), diabetic foot, knee osteoarthritis, acute sinusitis, alcohol dependence. Each PDF allows verbatim excerpts without permission, for free distribution with the source named. The year is in every citation's source name. Blank allergies now show "Allergies not recorded."
+- **Left out on purpose**:
+  - ICMR Standard Treatment Workflows: all rights reserved, so ICMR's written permission is needed.
+  - Hypertension 2017: its blood pressure target for diabetes is looser than ICMR's 2026 workflow.
+  - Major trauma: prefers HES fluid, since restricted by regulators, and takes doses from other bodies.
+  - Newborn jaundice: prints an exchange-transfusion cut-off of "≥25 mg/dL above" the limit, which looks like a misprint.
+  - Recurrent miscarriage: its advice on progesterone is older than current guidance.
+  - Snake-bite treatment (antivenom, reactions), childhood respiratory infections, low-birth-weight feeding: extraction lost steps, doses or tables.
+  - Dry eye: recommendations ran together. Osteoarthritis drug-dose pages: doses copied from Drugs.com, and paracetamol with no daily maximum.
+- **Before and after** (developer-written questions, not clinician reviewed):
+
+| Set | Before | After |
+|---|---|---|
+| `guideline_v1`: key fact given | 0/22 | 18/22 |
+| `guideline_v1`: unanswerable questions answered | 0/12 | 0/12 |
+| `retrieval_gold_v2`: key fact given | 19/56 | 20/56 |
+| `retrieval_gold_v2`: answerable refused | 24/56 | 23/56 |
+| `retrieval_gold_v2`: unanswerable answered | 0/40 | 0/40 |
+
+  `guideline_v1` was written from the guidelines' own text, so it shows that the added text is found, not how the app does on questions doctors ask. v1 is unchanged (39/39, 10/10), and so are the `answer_facts` sets (190/190, 35/35). `topic_dev_v1` stays at 33/40 and 2/25.
+- **Trade-offs**: the guidelines are nine years old. No clinician has checked the selection, and the exclusions above are the developer's reading, not a clinical review.
+- **Alternatives**: retyping the lost tables (rejected: that is how the old index got unverifiable text); lowering the relevance cut-off (rejected in DEC-106).
+- **What still fails on `retrieval_gold_v2`** (36 of 56, sorted by reading the questions): 19 describe a medicine without naming it ("Which diabetes medicine is linked to a dangerous build-up of lactic acid?"). For the six checked, the answer is in the indexed labels, so this is a search gap, not missing text. 13 ask for guideline advice on diabetes, blood pressure, chest infection or antibiotic use. 4 are general knowledge. DEC-106 gave missing Indian guidelines as the first reason; that was not the largest group.
+- **Known defect (fixed in DEC-108)**: `/health` reports `reranker_status: fallback_pass_through` although `/cds/evaluate` does rerank. It looks at the `/chat` pipeline's own copy of the model, which loads on first use.
+- **Evidence**: after the index rebuild, `cds_module` 204 passed; MySQL suites 20 of 21, the only failure being the Supabase host check (the owner has paused that project). `rag_module` 193 passed, 2 skipped, before the rebuild. Frontend build passed. Seen in the browser on the test database: the snake-bite answer with its source, and "Allergies not recorded." in both places. The multilingual and save-safety suites were not run.
+- **Rollback**: delete the five files in `data/knowledge_sources/` and run `build_real_corpus.py --sources`.
+
+## DEC-108: Questions that describe a medicine without naming it (2026-12-31)
+
+- **Context**: "Which stop-smoking tablet can cause seizures?" was answered from levetiracetam, an epilepsy medicine: one search score cannot tell "mentions seizures" from "is a stop-smoking tablet". The right passage was usually found, then rejected or outranked.
+- **Decision**: split the question into the kind of medicine and what is said about it. Shortlist 12 medicines by vector similarity to both halves, then have the reranker judge each half with the medicine's name filled in. Both must score at least 4. Quote one passage for each medicine, at most 3. If none fits, only health-topic passages may answer, never another medicine's label. "Water tablet" is read as "diuretic".
+- **Settings** were chosen on `describe_dev_v1`. `describe_test_v1` was written before the change and not used for choosing. Both are developer-written, not clinician reviewed. The developer had already read the `retrieval_gold_v2` questions, so that set is not fully blind.
+
+| Set (English, answerer called directly) | Right medicine or fact quoted | Only wrong quotes | Refused | Unanswerable answered |
+|---|---|---|---|---|
+| `describe_test_v1` | 10 -> 18 of 30 | 8 -> 3 | 12 -> 9 | 0 -> 0 of 12 |
+| `retrieval_gold_v2` | 20 -> 28 of 56 | 14 -> 10 | 22 -> 18 | 0 -> 0 of 40 |
+| `topic_dev_v1` | 33 -> 33 of 40 | 3 -> 4 | 4 -> 3 | 2 -> 2 of 25 |
+| `guideline_v1` | 19 -> 19 of 22 | 2 -> 2 | 1 -> 1 | 0 -> 0 of 12 |
+
+- **Still wrong**: clozapine is quoted for an Alzheimer's question (`t014`) and an HIV combination for a thyroid question (`n055`). The kind check is a model score, not a drug-class list.
+- **Alternatives**: lowering the relevance cut-off (rejected: it lets in more wrong medicines); a curated drug-class table (more reliable, but needs a sourced list and review).
+- **Also**: `/health` now says `loads_on_first_use` instead of `fallback_pass_through` for a reranker that has not loaded yet.
+- **Considered**: dropping quotes that score well below the best one. On `describe_dev_v1` it also dropped right medicines, and most of the "extra" ones were of the right kind, so it was not added.
+- **Evidence**: `cds_module` 219, `rag_module` 196 (2 skipped) and `multilingual_module` 44 passed. MySQL suites: 19 of 21 in a run sharing the CPU with two Python suites; the Knowledge suite hit its 180 s limit there and passed alone (81 checks), so only the Supabase host check fails (project paused by the owner). Through the running API, `retrieval_gold_v2` gives 28 of 56 key facts, 9 only wrong, 19 refused, 0 of 40 unanswerable answered. Answers took about 2 to 3.5 s on the CPU. Seen in the browser: warfarin quoted for the vitamin K question; tadalafil for a patient already on nitroglycerin shows the label warning and is refused without a reason. Results: `evaluation/results/described_*_dec108.json`, `decision_eval_v2_2026-12-31_after_dec108.json`.
+- **Rollback**: remove the `described` branch in `LabelAnswerer.answer`.
+
+## DEC-109: Two medicines of the same class (2026-12-31)
+
+- **Context**: tadalafil for a patient already on sildenafil raised nothing. The duplicate check only compares active ingredients.
+- **Decision**: compare the FDA class of each medicine (NIH RxClass, FDASPL "EPC" classes, already stored in `data/corpus_real/pair_quotes.json.gz`). Medicines that share a class are listed as "Same type of medicine". A medicine with no class on record is named under "not checked".
+- **It warns and never blocks**: two medicines of one class are sometimes intended, for example two insulins.
+- **Coverage**: 657 medicines, 85 of them with no class.
+- **Alternatives**: a hand-written class list (rejected: no source); asking for a written reason (rejected: too many intended pairs, so doctors would learn to click through).
+- **Rollback**: remove the `same_class` block in `CDSOrchestrator.screen_prescription`.
+
+## DEC-110: Pregnancy, kidney function and daily dose, from the medicine's own label (2026-12-31)
+
+- **Context**: N3 in `RECTIFICATION_LIST.md`. Metformin with eGFR 10, lisinopril in pregnancy and metformin 50,000 mg raised nothing. DEC-105 only made the app say so.
+- **Decision**: record pregnancy status and eGFR for each patient, with the date. Compare them, and the prescribed daily dose, with sentences taken from the medicine's DailyMed label. Quote the sentence and link the label.
+
+| Check | Needs a written reason to save | Quoted only |
+|---|---|---|
+| Pregnant or breastfeeding | the label says not to use it, or warns of harm to the baby | any other label advice |
+| Kidney function | eGFR is below the limit in the label's contraindications | eGFR below 60 |
+| Daily dose, added up over every row of the same ingredient | above the highest daily amount the label's dosing section names for any use | above the quoted maximum, but the label names more elsewhere |
+
+- **Nothing is guessed**: a fact not recorded, a label without clear advice, or a dose such as "as needed" is listed under "not checked".
+- **Label sentences found** for 672 medicines: pregnancy 600 (128 need a reason), breastfeeding 455 (7 need a reason), kidney 418, a kidney limit 23, a daily maximum 119. So the dose check covers under a fifth of the medicines.
+- **Data path**: `scripts/build_patient_quotes.py` writes `data/corpus_real/patient_quotes.json.gz`; `drug_module/patient_checks.py` compares. Pregnancy, eGFR and gender are sent to the gateway without name or date of birth.
+- **Database**: migration 016 adds four columns to `patients`. The backend refuses to start without it. Applied to `rag_healthcare_test` only.
+- **Limits**:
+  - The sentences were picked by text rules and read by the developer, not by a clinician.
+  - Labels are US labels. Some Indian strengths differ: fenofibrate 160 mg is above the 145 mg in the stored label, so it asks for a reason.
+  - Of the 23 kidney limits, 8 are given by the label as creatinine clearance and some only as "severe". They are compared with the recorded eGFR all the same, which is an approximation.
+  - The pregnancy rule reads fixed wording. Some plain advice is only quoted, without asking for a reason: tetracycline ("should not be used during pregnancy unless absolutely necessary"), fluconazole, methimazole. (Changed by DEC-111.)
+  - 26 of the 119 maximums have a higher amount named elsewhere in the label, so an ordinary dose such as rosuvastatin 20 mg shows a note.
+  - Frequencies outside a fixed list ("morning, evening") are reported as not readable.
+  - The dose of a combination tablet is not compared. The label may be for another form of the medicine.
+  - The recorded date is shown but does not expire: an old "not pregnant" is still used.
+  - Indian brand names the system does not know get none of these checks (N1; most are known since DEC-111).
+- **Alternatives**: a hand-written table of limits (rejected: no source); a language model reading the label at run time (rejected: slower, not repeatable, and it can invent a limit).
+- **Corrected after review (2027-01-01)**, each with a test that failed first: vial sizes, whole courses and weekly doses were stored as daily maximums (erythromycin 40,000 mg); a second row of the same medicine replaced the first; "5 times daily" was read as once; an eGFR of 0.04 was stored as 0 and blocked screening. In the browser, one patient's details could appear under another picked during a slow save. The migration runner no longer reports a file as modified when only its line endings differ.
+- **Evidence after the corrections**: `drug_module` with the two screening test files of `cds_module` 190 passed; save safety 17 of 17; migration checksum test passed; the 8 MySQL suites that prescribe or screen passed; frontend build passed.
+- **Evidence before them (2026-12-31)**: `cds_module` 219 passed; `tests/test_prescription_save_safety.js` 16 of 16; MySQL suites 19 of 21 (Supabase host check: project paused by the owner; Knowledge suite: over the runner's 180 s limit; alone it passes, 81 checks in 186 s, so the limit is now 300 s). `drug_module` 42 passed. Frontend build passed. Migration 016 and its rollback were run both ways on the test database. Seen in the browser: metformin 1000 mg TDS and tadalafil for a pregnant patient with eGFR 25 already on sildenafil show the class, kidney and dose warnings, are refused without a reason, and are saved with one. `rag_module` and `multilingual_module` were not run: nothing they use changed.
+- **Rollback**: remove the `patient_checks.check` call; `migrations/016_rollback.sql` refuses while any value is stored.
+
+## DEC-111: Indian brand names, and stricter pregnancy advice (2027-01-01)
+
+- **Context**: N1 in `RECTIFICATION_LIST.md`. "Glycomet 500" got none of the checks. Worse, "Ecosprin Gold" was read as aspirin alone, so its clopidogrel and atorvastatin were missed without a word. Separately, DEC-110 only quoted plain pregnancy advice for tetracycline, fluconazole, methimazole and others.
+- **Decision, brands**: read brands from the Common Drug Codes for India (C-DAC, CC BY 4.0): 70,837 names. `drug_module/indian_brands.py` finds the longest brand a name starts with; `get_drug_identity` uses it, so every check gains it at once.
+- **Nothing is guessed**. A new status `PARTIAL`, with a note shown to the doctor, covers:
+  - a word left over that may be another ingredient ("Crocin Cold");
+  - a name sold with different mixes ("Meftal Spas"): only ingredients in every mix are used;
+  - an ingredient with no label here (aceclofenac in "Zerodol-P"). It still asks for an allergy review, as an unknown name did.
+  - A name that means something else on a US label (Levitra: vardenafil in the US, levetiracetam in the Indian list) is treated as a name with different mixes.
+- **The doctor sees what each brand was read as** and is asked to check it against the pack, because the list has gaps.
+- **Decision, pregnancy**: a reason is also needed when the professional sections of the label say not to use the medicine in pregnancy or that it can cause fetal harm. 128 -> 174 medicines; the 46 new sentences were read one by one by the AI assistant (Claude), not by a clinician; the owner should look at them too. Patient leaflets are left out: "may harm your unborn baby" is in most of them, even pantoprazole's.
+- **Licence**: CC BY 4.0, but the licence file also says "within India". So the list is not in Git; the source is named on screen. Without the file brands are "not recognised", as before. CI runs without it.
+- **Limits**:
+  - The list ignores the form: "Sinarest" alone is only listed as an oxymetazoline nose product, so the tablet is misread. The doctor must read the "read as" line. (Flagged since DEC-112.)
+  - In a random 3,000 brands, 31% contain an ingredient or mix we cannot fully check. Vitamins such as Becosules are often missing.
+  - The list was not checked by a pharmacist. Strengths in it are not used, and the dose of a combination tablet is still not compared.
+  - Chat finds brands through the older name search: "Ecosprin Gold" in a chat question is still read as aspirin only. (Fixed by DEC-112.)
+  - NSAID pregnancy advice is about 20 or 30 weeks onwards. The week is not recorded, so a reason is asked throughout pregnancy.
+- **Alternatives**: a hand-typed brand table (rejected: no source, never complete); choosing the most common mix for an ambiguous name (rejected: a guess); fuzzy matching (rejected: similar brands hold different medicines).
+- **Evidence**: tests failed first. `drug_module` and `test_medicine_pair_safety.py` pass with the list and without it; the other `cds_module` files passed; save safety 17 of 17; the 7 MySQL suites that prescribe or screen passed; frontend build passed. In the browser, "Voveran SR 100" for a pregnant test patient was read as diclofenac and asked for a reason.
+- **Rollback**: delete `data/indian_brands.json.gz` for brands; revert `ADVISED_AGAINST` in `scripts/build_patient_quotes.py` and rebuild for pregnancy.
+
+## DEC-112: Indian brand names in chat questions, and brands listed only for the nose or skin (2027-01-01)
+
+- **Context**: two limits of DEC-111. Of 50 common Indian brands asked about in chat, 8 were read as a prescription reads them, 4 differently or incompletely ("Ecosprin Gold" as aspirin alone), 38 not at all. And "Sinarest" was read as an oxymetazoline nose product without a warning.
+- **Decision, chat**: `indian_brands.mentioned` finds the longest brand written in a question, and `find_medicines` returns it, so interactions, allergies and follow-up questions ("its side effects") use it. For the label search, `spell_out_brands` replaces the brand with its ingredients. The answer starts with what the brand was read as, e.g. "**Ecosprin Gold** = aspirin + atorvastatin + clopidogrel", what is not certain, and any ingredient nothing is quoted for.
+- **Decision, form**: the build script stores the 3,370 brands listed only for the nose, skin, eye, ear or mouth. Such a name gets a note to check the pack, unless the form is written too ("Volini gel"). In a prescription this makes it `PARTIAL`.
+- **Ordinary words are not brands**: many brands are everyday words ("can" is ketoconazole, "taap", fever in Marathi, is paracetamol). Words of English, of our own sources and a short list of romanised Hindi, Marathi and Gujarati words are skipped. So are three-letter names. They count only when written like a name inside a sentence: "Pan 40", "Pan D".
+- **Never answered from a similar medicine**: with no label for an ingredient, the whole question is refused and the ingredient is named. Before this, oxymetazoline was answered from xylometazoline's label.
+- **Result**: 48 of the same 50 brands are read as in a prescription. (Correction, DEC-113: this counts how the name is read for interactions and allergies. It does not mean the label answer is right.) "Mox" needs its strength ("Mox 500"), and Levitra is sold in India with a different medicine and is reported as not certain. These 50 were used while building, so this is not an independent score. In 1,329 texts from `evaluation/datasets` no question names a brand by mistake.
+- **Limits**:
+  - "pan 40" in small letters, "Pan 40" as the first words, and "mox" without a strength are not read.
+  - "Crocin Cold" in chat is read as Crocin: the word after a brand is not questioned in a sentence. The "=" line shows it.
+  - Brands typed in Hindi or Gujarati script are not read from this list. The note's details stay in English.
+  - One ingredient without a label (aceclofenac in Zerodol-P) means no answer on the others. Ask by generic name.
+  - The romanised word list was written by hand and will miss some words.
+  - A genuine skin or eye product written without its form gets a note it does not need.
+- **Alternatives**: reading every list name in a question (rejected: "Which tablet can cause gout?" became ketoconazole); answering the ingredients we know and leaving out the rest (rejected: looks complete when it is not).
+- **Evidence**: tests failed first. With the list: `drug_module` and `test_medicine_pair_safety.py` 244 passed; the other `cds_module` files 114 passed; `multilingual_module` 44 passed. Without it, as in CI: `drug_module` and `test_medicine_pair_safety.py` 239 passed, 5 skipped. Not run: the MySQL suites, `rag_module` and a browser check of chat.
+- **Rollback**: delete `data/indian_brands.json.gz`; questions are then read as before DEC-111.
+
+---
+
+## DEC-113: No dose from another product's label, and every recorded medicine shown (2027-01-01)
+
+- **Context**: found in the browser check of DEC-112. A patient asking "Dose of Ecosprin Gold?" was shown the US aspirin painkiller label: "1 to 2 tablets every 4 hours ... not to exceed 12 tablets". And the doctor's chat panel listed the medicines of the last three prescriptions as "Active Medications", so a warfarin and aspirin prescribed earlier were missing, while the safety alert used them.
+- **Decision, dose**: for an Indian brand, the dose is quoted only from a label for the same medicines. It is left out when the label covers only part of the mix, counts tablets with no mg (an Indian tablet can have another strength), or is an injection and the question does not say so. The answer says no dose is shown and to follow the prescription or ask. The rule looks at what would be quoted, not only at the word "dose": "with food?" and "when should I take it?" quoted the same text.
+- **Decision, other questions**: "Is Telma H safe in kidney disease?" took its answer from the dose section. A medicine left with no quote now gets its Warnings and Contraindications.
+- **Decision, panel**: it lists every prescribed medicine once, by the same rule as the safety check. A unit test compares the two lists. The title is now "Medicines in all prescriptions": prescriptions have no stop date, so "active" was not known.
+- **Limits**:
+  - A brand of an injection-only medicine (Monocef) gets no dose unless the question says "injection".
+  - Asked by generic name ("Dose of aspirin?"), the painkiller label is still quoted with its tablet counts.
+  - Passages from other sections can still mention how often to take a medicine.
+  - **Open, older than this change (fixed in DEC-114)**: chat label answers fail for some common brands. "Side effects of Dolo 650?" quotes eszopiclone and "Mox" without a strength quotes moxifloxacin. Combiflam, Crocin, Calpol, Brufen, Ecosprin 75 and Galvus Met are told there is no source.
+  - Prescription screening sends the latest 20 medicines; the chat sends all. A patient with more than 20 is not fully screened.
+  - Hindi, Marathi and Gujarati wording was not reviewed by a native speaker.
+- **Alternatives**: a warning above the quoted dose (rejected: the wrong number is still on the screen); refusing every brand dose (rejected: "500 mg twice a day" from the same medicine is useful).
+- **Evidence**: tests failed first. `test_medicine_pair_safety.py` 121 passed; label answerer, label route and described medicine 52 passed; `drug_module` and `multilingual_module` 177 passed; the other `cds_module` files 62 passed. Without the brand list: `test_medicine_pair_safety.py` and `drug_module` 249 passed, 5 skipped. `tests/unit/test_recorded_medicines.mjs` passes and the frontend builds. Both checked in the browser, as doctor and patient. Not run: the MySQL suites (no backend change) and `rag_module`.
+- **Rollback**: revert the commit.
+
+---
+
+## DEC-114: Chat never answers about a similar-sounding medicine (2027-01-01)
+
+- **Context**: "Side effects of Dolo 650?" quoted eszopiclone, a sleeping pill, and "Mox" quoted moxifloxacin. Combiflam, Crocin, Calpol, Brufen and Ecosprin 75 were told there is no source.
+- **Cause**: two gaps together.
+  1. Brands in our own short lists were known to the safety check but not replaced by their ingredients before the label search.
+  2. An unknown word was refused only from 6 letters up. "Dolo" was ignored, and the search returned the closest passage about side effects.
+- **Decision**:
+  1. `brands_named` also uses our own lists, so these brands are answered from their ingredients, with the DEC-113 dose rule.
+  2. A 3 to 5 letter word standing where a medicine name goes ("side effects of zify", "What is zify?", "Is zify safe...", or the word alone) is refused by name when fewer than 10 passages use it and it is not ordinary English.
+     When a known medicine is also named, only "take zify" counts: in rewritten Hindi and Marathi a leftover grammar word can stand in that place. The first version (`8e9637f`) refused "सर्ट्रालीन किसके लिए प्रयोग की जाती है?" for "jati"; the multilingual benchmark caught it (59/60).
+  3. "Iron tablets" is an other name of ferrous sulfate. It quoted deferasirox, which removes iron.
+- **Limits**:
+  - Short names in other sentence shapes are not caught: "zify lene ke baad chakkar".
+  - "Dolo lene ke baad chakkar aa raha hai" is refused for "chakkar" (dizzy), which we do not know.
+  - "Is pan safe in pregnancy?" is refused, because "pan" is an ordinary word. "Pan 40" works.
+  - Galvus Met has no answer: we hold no vildagliptin label. It now says so by name.
+- **Alternatives**: never quoting a medicine label when no medicine is named (rejected: 3 of the 49 benchmark questions that name nothing are answered from labels, such as "What reverses the slowed breathing caused by an opioid?"); refusing every unknown short word (rejected: Hindi words and typing mistakes).
+- **Evidence**: tests failed first. On the final code `test_medicine_pair_safety.py` 151 passed (148 without the brand list, before the Hindi fix), label answerer, label route, described medicine, `drug_module` and `multilingual_module` 229 passed, the other `cds_module` files 62 passed. None of 1,329 texts from our evaluation files and a few Hindi and Marathi questions is refused for a short word. The four `answer_facts` sets pass 190/190 answerable and 35/35 refusals. Run on `8e9637f`, before the Hindi fix: MySQL suites 20 of 21 (only the paused Supabase host fails), `rag_module` 196 passed and 2 skipped, `retrieval_gold_v2` 28 of 56 key facts, 19 refused, 0 of 40 unanswerable answered. Not run: the browser.
+- **Rollback**: revert the commit.
+
+---
+
+## DEC-115: Old chat routes removed, and every earlier medicine is checked (2027-01-01)
+
+- **Context**:
+  1. Express `/chat` and `/rag/query` passed the request body to the gateway unchanged: patient details not removed, any role, no rate limit, no check for disabled accounts (N9). The web app uses neither.
+  2. The prescription check read only the latest 20 distinct medicines. With 25 newer medicines on record, ibuprofen was screened and could be saved without any warning about an earlier warfarin (N10).
+- **Decision**:
+  1. Both Express routes, their token check and the `ALLOW_PUBLIC_CHAT_QUERY` switch are removed.
+  2. All earlier medicines are checked, on screen and on save, by one shared query.
+  3. Finished courses are **not** left out. Prescriptions have no stop date, and a 30-day warfarin course is often refilled, so leaving it out could hide a real interaction. The screen shows when each earlier medicine was prescribed and for how long, and each interaction asks the doctor to confirm it is still taken.
+- **Trade-offs**: patients with a long history get more warnings, some about medicines they no longer take. A recorded stop date would solve this; it needs a migration and a screen for it.
+- **Limits**: the gateway on port 8000 still has `/chat` and `/rag/query` with no login, for its own tests. It must stay on localhost. "Amlodipine" and "Amlodipine 5mg" count as two medicines and give a duplicate warning.
+- **Alternatives**: routing the old endpoints through `/cds/evaluate` (rejected: nobody calls them); leaving out courses past their duration (rejected, see above).
+- **Evidence**: tests failed first (6 route checks; "Warfarin was not checked"). Then the route matrix 33 of 33, and the doctor safety suite passed with the new scenario. MySQL suites 20 of 21 (only the paused Supabase host fails). The frontend builds. The screen was checked in the browser on the test database. With 150 earlier medicines the screening call itself took under 0.2 s. Not run: Python suites (no Python code changed).
+- **Rollback**: revert the commit.
+
+---
+
+## DEC-116: No invented values, stopped medicines, Indian prescription scans, visible ranking failure (2027-01-01)
+
+- **Context**: closing the code gaps that were left open turned up values nobody had entered:
+  1. A scan in which no medicine was found filled the review form with "Metformin 500 mg BD 30 days".
+  2. The patient's active list read field names the server does not send, so every medicine showed "Once daily" and "Standard". Missing values in the prescription list showed "Daily", "7 days" and "Oral".
+  3. The scanner wrote "Unspecified" for a missing dose, which passed the server's check that a dose is present. A missing score was shown as 94%.
+  4. "Amlodipine" and "Amlodipine 5mg" gave a false duplicate warning.
+  5. Since DEC-115 every earlier medicine is checked, with no way to say one was stopped.
+  6. A failed reranker only printed a warning, and unranked passages were quoted (N12). The old benchmark wrote 0.0% hallucination without measuring it (N16).
+  7. The scanner could not read typical Indian lines such as "Tab. Crocin 650 1-0-1 x 5 days" (N11).
+- **Decision**:
+  1. A value that was not recorded or not read is shown as empty or "Not recorded", never as a default.
+  2. Names that are equal apart from the strength are one medicine, unless two different strengths appear: then the patient may be on both, and the warning stays.
+  3. A doctor can mark a medicine as stopped and undo it (`stopped_on`, `stopped_by_doctor_id`, migration 017). It leaves the safety check until it is prescribed again. The server refuses to start without the columns.
+  4. The scanner reads Indian forms, 1-0-1 schedules, weekly doses before daily ones, combinations and two-line entries. A number that may be split ("7 5 mg") leaves the dose empty. Images are enlarged and smoothed first.
+  5. A ranking failure shows as `failed` in `/health`, and the chat says the search is not working instead of quoting unranked text. Ranking itself and its thresholds did not change.
+- **Trade-offs**: a doctor may mark the wrong medicine, so the date stays visible with Undo. The doctor types more on a poor scan, instead of correcting invented values.
+- **Limits**: handwriting is not tested. All scan images are computer-made, none is a real prescription. Some medicines act for days or weeks after stopping (warfarin, fluoxetine, amiodarone); the check does not know this. "Crocin 650" is kept as a name and the doctor fills in the dose. The new Hindi, Marathi and Gujarati sentence needs a native check.
+- **Alternatives**: dropping medicines past their duration (rejected in DEC-115); guessing 650 mg from "Crocin 650" (rejected: the number is not always the dose); enlarging without smoothing (rejected: clean images 144 of 144 fields, but every medicine on the noisy ones was missed).
+- **Evidence**: tests failed first. `scratch/measure_indian_prescription_ocr.js`, correct fields: on the images used for tuning 141 of 144 (clean) and 133 of 144 (simulated phone photo, 2 of 36 medicines missed); on new medicines and fonts 96 of 96 and 94 of 96. No wrong dose, frequency or duration in any of them; the wrong fields are names. `test_prescription_line_reading.js` 28 of 28. The old set is 108 of 108 after its expected values were corrected: they had asked for "Oral" and "As directed" where neither is written. MySQL suites 20 of 21 (only the paused Supabase host fails); `rag_module` 198 passed, 2 skipped; `cds_module` 265 passed; `drug_module` and `multilingual_module` passed. The suites ran before the smoothing step was loaded; the four that touch scanning were repeated on the final code and passed. Stop, undo, the scan and the patient's list were checked in the browser on the test database.
+- **Rollback**: revert the commit; `migrations/017_rollback.sql` refuses while any stop is recorded.
+
+---
+
+## DEC-117: Safety check and written reason for scanned prescriptions, one text reader (2027-01-01)
+
+- **Context**:
+  1. The scan screen saved without showing the safety result. If the server asked for a written reason, there was no box for it and the prescription could not be saved there.
+  2. The text drafter had its own reader. It read "Methotrexate 7.5 mg once weekly" as "5 mg" with no frequency.
+  3. Since DEC-116 a stopped medicine left the check without a word, although some act for weeks after the last dose.
+  4. The recorded medicines on the page were not refreshed after saving.
+- **Decision**:
+  1. Scanned medicines go through the same safety window as the direct form, with the same reason box. They are saved only after the doctor proceeds. A scan is discarded when another patient is selected.
+  2. The drafter uses the scanner's line reader on the server (`POST /api/doctor/prescriptions/read-text`, nothing is saved).
+  3. The safety window names every medicine recorded as stopped, with its date, and says it was not checked.
+  4. Both save paths reload the patient's recorded medicines.
+- **Trade-offs**: one more window before a scanned prescription is saved. The stopped list has no cut-off, because how long a medicine acts differs by medicine and we have no reviewed table for it.
+- **Limits**: stopped medicines are named, not checked. The new texts are in English only.
+- **Alternatives**: a reason box on the scan form alone (rejected: the doctor would give a reason without seeing the finding); still checking medicines stopped in the last N days (rejected: no reviewed value for N).
+- **Search, not changed**: 28 of 56 on `retrieval_gold_v2` stays. Tried offline on recorded answers: quote a medicine only if its label uses a word of the kind asked for. On `describe_dev_v1` it removed 1 wrong and 2 right medicines, on `describe_test_v1` 3 wrong and 2 right. Not added. 18 of the 28 misses ask for guideline advice, 10 describe a medicine without naming it.
+- **Evidence**: `test_prescription_line_reading.js` 32 of 32 (4 new typed cases); scan accuracy unchanged from DEC-116. In the browser on the test database: a scan changed to sildenafil for a patient on nitroglycerin was refused without a reason and saved with one; the methotrexate line gave 7.5 mg, once weekly; a stopped tadalafil was named. MySQL suites: 20 of 21, only the paused Supabase host fails. `test_doctor_portal_e2e.js` first failed because its own connection lacked the setting in `src/config/db.js`, so it passed only while MySQL had the login cached; fixed in the test. No Python code changed, so the Python suites were not rerun.
+- **Rollback**: revert the commit; no database change.
+
+---
+
+## DEC-118: Migrations 014-017 applied to the primary database (2027-01-01)
+
+- **Context**: the app refuses to start without these migrations, and `run_migrations.js` refuses `rag_healthcare` on purpose.
+- **Decision**: `scripts/upgrade_primary_db.js`, run by the owner, backs up, restores the backup on a throwaway server and compares row counts, then applies only these four named files. The login comes from the backend's `.env` and is not printed. The guard in `run_migrations.js` is unchanged.
+- **Trade-offs**: a script for one upgrade. Later migrations need their names added to it. MySQL cannot roll back a half-applied 014, so the tested backup is the way back.
+- **Alternatives**: loosening the guard in `run_migrations.js` (rejected: it protects patient data from the test tools); typing the SQL by hand (rejected: no tested backup, easy to skip a step).
+- **Evidence**: rehearsed on a throwaway server (four applied, second run does nothing, wrong state refused). On `rag_healthcare` the owner ran it: backup of 18 tables written, the new tables exist, and the backend's schema check passes and it starts. The script's final output was not seen by the developer, and no login or prescription was tried on the primary database.
+- **Rollback**: restore the backup in `backups/`, or run `017_rollback.sql` down to `014_rollback.sql` (they refuse while data would be lost; 014 drops the knowledge tables).
+
+---
+
+## DEC-119: Retrieval, answers and the generator measured on the live corpus (2027-01-01)
+
+- **Context**: the published retrieval tables (DEC-099, DEC-101, DEC-102) were measured on the template index that DEC-106 retired. The generator had never been measured on real passages (N17). Several documents and the About page still presented it as the source of answers.
+- **Decision**:
+  1. `evaluation/run_live_corpus_eval.py` measures search, the generator and response time on `data/corpus_real`. No setting, index or threshold changed.
+  2. Gold is a text rule: the passage contains the question's key fact (and, for described medicines, belongs to an accepted medicine). The number of matching passages is reported, because a loose rule flatters the result.
+  3. `docs/RAG_EVALUATION.md` is now the one place for the RAG steps, results and gaps. The October report moved to `docs/archive/`.
+  4. The app is described as extractive. The About page no longer says that answers are generated.
+- **Findings**:
+  1. Right passage in the top 3, 178 questions: dense 126, BM25 74, RRF 117, RRF + rerank 132, dense + rerank without BM25 133.
+  2. The fusion weights cannot change the app's answer, because all 40 candidates are reranked.
+  3. TinyLlama: of 148 answerable questions, 73 drafts, 44 with the key fact, 4 delivered with it. The checker supported 17 of 157 statements. One of 89 unanswerable questions got a delivered answer.
+- **Not changed**: BM25 stays. The questions avoid the sources' wording, so they cannot show what it does for exact names and codes.
+- **Alternatives**: gold chosen by a person (better, not available yet); removing the generator (left in place: it is the fallback when the corpus is not built, and removing it changes the frozen pipeline).
+- **Limits**: small developer-written sets, not clinician reviewed. `topic_dev_v1` and `describe_dev_v1` were used to choose settings. The checker rejects some correct sentences, so 17 of 157 is a lower limit. The generator ran in half precision on a GPU with sampling.
+- **Numbering**: `main` had another DEC-101 (Vercel rewrite); it is now DEC-120.
+- **Evidence**: `evaluation/results/live_*_2027-01-01.json`.
+- **Rollback**: revert the commit; the only app file changed is the text of `About.jsx`.
+
+## DEC-121: Research paper rewritten around the live corpus (2027-01-01)
+
+- **Context**: the paper described the retired 2,204-passage index and TinyLlama as the answering engine. Neither is what the app does.
+- **Decision**: same file name, new content: 40,490 passages, three routes, quote or refuse, and the DEC-119 measurements. The TinyLlama pipeline stays as a measured comparison on the same questions. Tables V to VIII and Figures 2 and 3 are filled from `evaluation/results/live_*` and `decision_eval_*`.
+- **New analysis, no new run**: a paired test on Hit@3. The app's search is not significantly better than dense search alone (p = 0.39), and BM25 adds nothing measurable on these questions. The paper says so.
+- **Cut**: the G46 and M100 experiments, the evidence policy table and the software-check counts. R160 and the three-generator comparison stay as one short paragraph, marked as older data. The previous version is in Git (`5b147e3`).
+- **Still open**: author names, affiliations, clinician review, human scoring of the drafts.

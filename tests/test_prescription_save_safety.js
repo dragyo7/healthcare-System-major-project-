@@ -15,8 +15,9 @@ let patient = { allergies: "", active: [] };
 let saved = null;
 const execute = async (sql, args = []) => {
   if (sql.includes("GET_LOCK")) return [[{ acquired: 1 }]];
-  if (sql.includes("SELECT allergies")) return [[{ allergies: patient.allergies }]];
+  if (sql.includes("SELECT allergies")) return [[{ gender: null, pregnancy_status: null, egfr: null, ...patient }]];
   if (sql.includes("MAX(pr.prescription_date)")) return [patient.active.map((medicine_name) => ({ medicine_name }))];
+  if (sql.includes("UPDATE patients")) { saved = { sql, args }; return [{ affectedRows: 1 }]; }
   if (sql.includes("INSERT INTO prescriptions")) { saved = { notes: args[3], reason: args[4] }; return [{ insertId: 1 }]; }
   if (/^\s*INSERT|RELEASE_LOCK/.test(sql)) return [{ affectedRows: 1 }];
   if (sql.includes("FROM prescriptions") || sql.includes("medical_history")) return [[]];
@@ -35,11 +36,11 @@ const call = (handler, body) => new Promise((resolve, reject) => {
   const res = { status(c) { this.code = c; return this; }, json(data) { resolve({ status: this.code, data }); } };
   handler({ user: { user_id: 1 }, headers: {}, body }, res).catch(reject);
 });
-const save = (name, p, reason) => {
+const save = (name, p, reason, dose = { dosage: "1 tablet", frequency: "Once daily" }) => {
   patient = { allergies: "", active: [], ...p };
   saved = null;
   return call(controller.createPrescription, {
-    patient_id: 1, medicines: [{ medicine_name: name, dosage: "1 tablet", frequency: "Once daily" }], safety_override: Boolean(reason), safety_override_reason: reason
+    patient_id: 1, medicines: [{ medicine_name: name, ...dose }], safety_override: Boolean(reason), safety_override_reason: reason
   });
 };
 
@@ -62,6 +63,12 @@ const tests = {
     assert.ok(saved.reason.includes("Confirmed: no penicillin allergy"));
     assert.ok(!String(saved.notes).includes("Confirmed"), "the reason must stay out of the notes patients can read (DEC-096)");
   },
+  "medicine we cannot fully check, with a recorded allergy, needs a reason": async () => {
+    const r = await save("Zerodol-P", { allergies: "NSAIDs" });
+    assert.deepStrictEqual([r.status, r.data.rule_id, saved], [422, "ALLERGY_REVIEW_RULE", null]);
+    const again = await save("Zerodol-P", { allergies: "NSAIDs" }, "Checked with the pharmacist");
+    assert.strictEqual(again.status, 201);
+  },
   "major interaction is caught under Indian brand names": async () => {
     for (const name of ["Combiflam", "Ecosprin 75", "Aspirin"]) {
       const r = await save(name, { active: ["Warfarin 5mg"] });
@@ -70,6 +77,56 @@ const tests = {
   },
   "unchecked pair does not block saving": async () => {
     assert.strictEqual((await save("Clarithromycin", { active: ["Warfarin"] })).status, 201);
+  },
+  "pair the label says not to combine needs a written reason": async () => {
+    for (const [name, active] of [["Sildenafil 50mg", "Nitroglycerin"], ["Clarithromycin", "Simvastatin"], ["Rizatriptan", "Selegiline"]]) {
+      const r = await save(name, { active: [active] });
+      assert.deepStrictEqual([r.status, r.data.rule_id, r.data.safety_override_required, saved], [422, "LABEL_WARNING_RULE", true, null], `${name}: ${JSON.stringify(r)}`);
+      assert.ok(r.data.label_warnings[0].label_quote);
+      const again = await save(name, { active: [active] }, "Cardiologist advised, monitoring");
+      assert.strictEqual(again.status, 201);
+      assert.ok(saved.reason.includes("Cardiologist advised"));
+    }
+  },
+  "a label warning about this patient needs a written reason": async () => {
+    for (const [name, p, dose] of [["Warfarin", { gender: "female", pregnancy_status: "pregnant" }], ["Metformin", { egfr: "22.0" }], ["Metformin", {}, { dosage: "1000 mg", frequency: "TDS" }]]) {
+      const r = await save(name, p, undefined, dose);
+      assert.deepStrictEqual([r.status, r.data.rule_id, r.data.safety_override_required, saved], [422, "PATIENT_LABEL_RULE", true, null], `${name}: ${JSON.stringify(r)}`);
+      assert.ok(r.data.message.includes(r.data.patient_warnings[0].label_quote));
+      assert.strictEqual((await save(name, p, "Specialist advised, monitoring", dose)).status, 201);
+    }
+  },
+  "screening uses the recorded facts and the dose on the form": async () => {
+    patient = { allergies: "", active: ["Sildenafil"], gender: "female", egfr: "45.0" };
+    const { data } = await call(controller.screenPrescriptionSafety, {
+      patient_id: 1, candidate_medications: ["Metformin", "Tadalafil"], medicines: [{ medicine_name: "Metformin", dosage: "1000 mg", frequency: "TDS" }]
+    });
+    assert.deepStrictEqual(data.patient_notes.filter((n) => n.medication === "Metformin").map((n) => [n.check, n.needs_reason]), [["kidney", false], ["dose", true]]);
+    assert.deepStrictEqual(data.same_class[0].involved_medications, ["Tadalafil", "Sildenafil"]);
+    assert.ok(data.not_checked.some((n) => n.startsWith("Pregnancy") && n.includes("not recorded")));
+  },
+  "screening adds up the same medicine written on two rows, as saving does": async () => {
+    patient = { allergies: "", active: [] };
+    const medicines = [{ medicine_name: "Metformin", dosage: "500 mg", frequency: "OD" }, { medicine_name: "Metformin", dosage: "1000 mg", frequency: "TDS" }];
+    for (const rows of [medicines, [...medicines].reverse()]) {
+      const { data } = await call(controller.screenPrescriptionSafety, { patient_id: 1, candidate_medications: ["Metformin", "Metformin"], medicines: rows });
+      assert.deepStrictEqual(data.patient_notes.map((n) => [n.check, n.needs_reason]), [["dose", true]], JSON.stringify(data.patient_notes));
+      const r = await call(controller.createPrescription, { patient_id: 1, medicines: rows });
+      assert.deepStrictEqual([r.status, r.data.rule_id], [422, "PATIENT_LABEL_RULE"]);
+    }
+  },
+  "pregnancy and eGFR are validated, and a field left out is not touched": async () => {
+    const put = (body) => { saved = null; return new Promise((resolve) => {
+      const res = { status(c) { this.code = c; return this; }, json(data) { resolve({ status: this.code, data }); } };
+      controller.updatePatientClinicalStatus({ user: { user_id: 1 }, params: { patientId: "1" }, body }, res);
+    }); };
+    for (const bad of [{}, { pregnancy_status: "maybe" }, { egfr: 0 }, { egfr: 0.04 }, { egfr: "40" }, { egfr: 900 }]) {
+      assert.deepStrictEqual([(await put(bad)).status, saved], [400, null], JSON.stringify(bad));
+    }
+    assert.strictEqual((await put({ egfr: 41.5 })).status, 200);
+    assert.deepStrictEqual([saved.args, /pregnancy/.test(saved.sql)], [[41.5, "1"], false]);
+    assert.strictEqual((await put({ pregnancy_status: null })).status, 200);
+    assert.ok(/pregnancy_recorded_at = NULL/.test(saved.sql));
   },
   "no known allergies saves": async () => {
     assert.strictEqual((await save("Amoxicillin", { allergies: "No known drug allergies" })).status, 201);
@@ -83,6 +140,7 @@ const tests = {
     assert.strictEqual(data.screen_status, "needs_review");
     assert.strictEqual(data.allergy_reviews.length, 1);
     assert.ok(data.unchecked_pairs[0].label_quote);
+    assert.ok(data.not_checked.some((n) => /dose/i.test(n)));
   },
   "a medicine without dose or frequency is refused": async () => {
     patient = { allergies: "", active: [] };

@@ -2,8 +2,11 @@
 Cross-Encoder Second-Stage Reranker Module.
 Computes deep token-level cross-attention between query and retrieved candidate passages.
 """
+import logging
 from typing import List, Dict, Any, Optional
 from rag_module.config.rag_config import DEFAULT_CONFIG
+
+logger = logging.getLogger("rag_module.reranker")
 
 
 class CrossEncoderReranker:
@@ -18,6 +21,7 @@ class CrossEncoderReranker:
         self.model_name = model_name
         self.use_reranker = use_reranker
         self._model = None
+        self.error: Optional[str] = None  # why the last ranking failed; reported by /health
 
     def _get_model(self):
         """Lazy-load the cross-encoder model."""
@@ -27,7 +31,8 @@ class CrossEncoderReranker:
                 print(f"Loading Cross-Encoder Reranker: {self.model_name}...")
                 self._model = CrossEncoder(self.model_name)
             except Exception as e:
-                print(f"Warning: Could not load CrossEncoder ({e}). Falling back to pass-through ranking.")
+                logger.error("Reranker model could not be loaded, results are not ranked: %s", e)
+                self.error = f"load failed: {type(e).__name__}"
                 self.use_reranker = False
         return self._model
 
@@ -64,10 +69,12 @@ class CrossEncoderReranker:
                 chunk_copy["rerank_score"] = float(score)
                 scored_candidates.append(chunk_copy)
 
+            self.error = None
             # Sort descending by cross-encoder score
             scored_candidates.sort(key=lambda x: x["rerank_score"], reverse=True)
             return scored_candidates[:top_k]
             
         except Exception as e:
-            print(f"Warning: Reranking failed ({e}). Returning original order.")
+            logger.error("Reranking failed, results are not ranked: %s", e)
+            self.error = f"ranking failed: {type(e).__name__}"
             return candidates[:top_k]

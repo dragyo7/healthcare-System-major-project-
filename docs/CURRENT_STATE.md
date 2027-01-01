@@ -1,5 +1,7 @@
 ﻿# CURRENT STATE — CANONICAL PROJECT BASELINE
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Document Type**: Authoritative Canonical Project State
 > **Repository Branch**: `main` (Merged Release Baseline `cbee83a`, Hardened `5a03d85`)
 > **Status**: **VERIFIED, HARDENED & MERGED ON MAIN (All Phases Complete: Phase 0 RAG, Phase 1 CDS Gateway, Phase 2 Doctor E2E, Phase 3 Multilingual, Phase 4 Receptionist Integration, Phase 5 Patient Portal, Phase 6 Discharge Care, Phase 7 Prescription OCR Pipeline, Phase 8 Full-System Multi-Role E2E, Phase 9 Account Lifecycle & RBAC)**
@@ -14,7 +16,7 @@ This project is a **Modular AI-Powered Multilingual Clinical Decision Support (C
 
 The system serves three roles (Doctor, Patient, Receptionist) from one web app, "CDSS Healthcare" (`frontend/`, port 5173), connected to a centralized clinical intelligence engine:
 1. **Evidence-Grounded Medical Intelligence (RAG)**: Multi-source, citation-backed answers with strict fail-closed verification.
-2. **Deterministic Medication Safety Engine (`drug_module`)**: Multi-drug interaction screening and contraindication detection based on verified clinical rules (DrugBank, SIDER).
+2. **Deterministic Medication Safety Engine (`drug_module`)**: Multi-drug interaction screening and contraindication detection based on 8 rules that quote DailyMed labels (not clinician reviewed) and allergy classes. Dose, pregnancy, kidney function and existing conditions are not checked.
 3. **Prescription Extraction & Safety Flow (Express backend)**: Offline OCR (`tesseract.js`) image scanning, regex entity extraction and safety screening. The old Python `prescription_module` was removed (DEC-081).
 4. **Post-Discharge Care & Follow-Up**: Doctor discharge summaries, red-flag warning signs, and restricted patient post-discharge CDS.
 5. **Multilingual Foundation (`multilingual_module`)**: Cross-cutting language identification, canonical medical normalization, and localized response generation for English, Hindi, Marathi, and Gujarati.
@@ -54,15 +56,15 @@ The system serves three roles (Doctor, Patient, Receptionist) from one web app, 
            │   Receptionist)       │  │  ┌──────────────────────┐    ┌──────────────────────┐  │
            │ • Patients & Profiles │  │  │ Multilingual Layer   │    │  Deterministic Drug  │  │
            │ • Medical Hist & Sym  │  │  │ (en / hi / mr / gu)  │    │     Safety Engine    │  │
-           │ • Prescriptions & Rx  │  │  │ • Detector           │    │ • DrugBank 8 Rules   │  │
-           │ • Discharges (Table)  │  │  │ • Canonicalizer      │    │ • SIDER 20 Profiles  │  │
+           │ • Prescriptions & Rx  │  │  │ • Detector           │    │ • 8 DailyMed Rules   │  │
+           │ • Discharges (Table)  │  │  │ • Canonicalizer      │    │ • Allergy Classes    │  │
            │ • OCR Jobs (Table)    │  │  │ • Safety Templates   │    │ • Severity Rules     │  │
            │ • Activations (Table) │  │  └──────────┬───────────┘    └──────────┬───────────┘  │
            │ • Appointments/Sched  │  │             │                           │              │
            └───────────────────────┘  │             ▼                           ▼              │
                                       │  ┌──────────────────────────────────────────────────┐  │
                                       │  │              FROZEN MEDICAL RAG V2.10            │  │
-                                      │  │ • 2,204 DailyMed SPL Knowledge Chunks            │  │
+                                      │  │ • 2,204 Chunks (2,176 template summaries)        │  │
                                       │  │ • FAISS Dense (BAAI/bge-small-en 384D)           │  │
                                       │  │ • BM25 Lexical Retriever                         │  │
                                       │  │ • Reciprocal Rank Fusion (k=60)                  │  │
@@ -95,7 +97,7 @@ The system serves three roles (Doctor, Patient, Receptionist) from one web app, 
 The following components are **HARD FROZEN** and validated. They must NOT be altered without formal architectural review and regression benchmarks:
 
 1. **RAG V2.10 Knowledge Base**:
-   * FAISS dense index (`data/faiss_index/index_v2.bin`, 2,204 DailyMed SPL chunks, 384 dimensions)
+   * FAISS dense index (`data/faiss_index/index_v2.bin`, 2,204 chunks, of which 2,176 are template summaries, not label text; 384 dimensions)
    * Pre-computed metadata (`meta_v2.pkl`)
    * BAAI/bge-small-en dense embedding model
    * BM25 sparse lexical index
@@ -124,7 +126,7 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
   * Prescription drafting with MySQL transaction commitment and dynamic PDFKit rendering.
   * Appointment lifecycle state machine (`scheduled` $\to$ `completed` $\to$ `cancelled`).
   * Doctor consultation schedule slot CRUD.
-  * In-dossier CDS Assistant (grounded queries, candidate medication screening, DrugBank interaction alerts, emergency diversion, unsupported query fail-closed abstention, prompt injection defense).
+  * In-dossier CDS Assistant (grounded queries, candidate medication screening, interaction alerts, emergency diversion, unsupported query fail-closed abstention, prompt injection defense).
 * **Receptionist Portal Workflows (9/9 Verified)**:
   * Receptionist authentication, JWT verification, and RBAC authorization boundary.
   * Verified endpoints: `GET /api/receptionist/doctors`, `GET /api/receptionist/patients`, `POST /api/receptionist/patients`, `GET /api/receptionist/appointments`, `POST /api/receptionist/appointments`, `PATCH /api/receptionist/appointments/:id/status`.
@@ -151,7 +153,7 @@ The following components are **HARD FROZEN** and validated. They must NOT be alt
   * Browser $\to$ Express (port 5000) $\to$ FastAPI (port 8000) $\to$ Express $\to$ Browser.
   * Zero direct browser calls to port 8000.
 * **Label-Quote Knowledge Base (DEC-076, DEC-086)**:
-  * `data/corpus_real`: 40,368 verbatim passages: 711 FDA labels (708 medicines), 1,014 MedlinePlus topics, and reviewed source files in `data/knowledge_sources/` (5 CDC clinical pages: typhoid, scrub typhus, leptospirosis, Japanese encephalitis, lymphatic filariasis).
+  * `data/corpus_real`: 40,490 verbatim passages: 711 FDA labels (708 medicines), 1,014 MedlinePlus topics, and reviewed source files in `data/knowledge_sources/` (5 CDC clinical pages: typhoid, scrub typhus, leptospirosis, Japanese encephalitis, lymphatic filariasis; 5 Government of India guidelines, DEC-107).
   * Adding to it: other names in `scripts/corpus_drug_names.txt` (read at start-up, no rebuild); medicines via `scripts/build_real_corpus.py`; source pages via `scripts/add_knowledge_source.py` and `build_real_corpus.py --sources`. Procedure: `docs/CLINIC_KNOWLEDGE_GUIDE.md`.
   * Coverage against India's NLEM 2022 (a medicine counts only when every ingredient finds a label): 294 of 365 (primary care 152 of 197); was 273 (141).
 * **Multilingual Foundation Layer (16/16 Verified)**:
@@ -223,7 +225,7 @@ The Node suites print pass or fail per suite; their per-assertion counts were no
 
 * **Supported Languages**: English (`en`), Hindi (`hi`), Marathi (`mr`).
 * **Implementation Mechanism**: Cross-cutting pre-retrieval canonicalization and post-verification response localization.
-* **Authoritative Corpus**: Single English DailyMed SPL index (2,204 chunks). Zero duplicate regional vector indexes.
+* **Authoritative Corpus**: Real English label text in `data/corpus_real`, plus the frozen 2,204-chunk index (mostly template summaries). Zero duplicate regional vector indexes.
 * **Safety Translation**: Controlled localization templates with certified emergency numbers (`112`, `108`).
 
 ---
@@ -233,7 +235,7 @@ The Node suites print pass or fail per suite; their per-assertion counts were no
 1. **Reranker Cold-Start Latency**:
    * The Cross-Encoder model (`cross-encoder/ms-marco-MiniLM-L-6-v2`) loads on the first request (~1.5s cold-start), then switches to warm memory execution.
 2. **Compact Generator Capacity (`TinyLlama-1.1B`)**:
-   * The local 1.1B generator occasionally outputs conversational preambles that fail exact token verification. The `AnswerGroundingVerifier` intercepts these fail-closed (`withheld_verification_failure`).
+   * The older pipeline behind `/chat` can draft an answer with TinyLlama. The app quotes passages instead: on 148 questions only 4 delivered drafts had the key fact (`RAG_EVALUATION.md`).
 3. **Corpus Coverage Boundaries**:
    * The DailyMed corpus covers cardiovascular, metabolic, diabetic, and primary care medications. Inquiries on unindexed entities safely trigger policy abstentions (`abstained_policy`).
 
@@ -253,7 +255,7 @@ The Node suites print pass or fail per suite; their per-assertion counts were no
 * **Android Mobile Client (Capacitor)**: `com.abhyudaya.medai` on Pixel 8 (`emulator-5554`, Android 15 API 35)
 * **Express API Gateway**: `http://localhost:5000`
 * **FastAPI CDS Gateway**: `http://127.0.0.1:8000`
-* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`; migrations `000`–`013` applied, 18 tables; `014` and `015` still to be applied by the owner)
+* **MySQL Server**: `127.0.0.1:3306` (database: `rag_healthcare`; migrations `000`–`013` applied, 18 tables; `014`, `015` and `016` still to be applied by the owner)
 
 ---
 

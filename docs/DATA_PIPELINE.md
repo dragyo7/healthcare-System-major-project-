@@ -1,5 +1,8 @@
 # Clinical Knowledge Ingestion & Normalization Pipeline
 
+> **Note (2027-01-01).** This describes the ingestion code of the retired template index. The passages the app searches are built by
+> `scripts/build_real_corpus.py`; each step is listed in [`RAG_EVALUATION.md`](RAG_EVALUATION.md), section 2.
+
 ## 1. Overview
 The Healthcare Clinical Decision Support (CDS-RAG) ingestion pipeline transforms raw, heterogeneous medical sources into normalized, deduplicated, and provenance-tracked knowledge documents and semantic chunks.
 

@@ -1,5 +1,7 @@
 # Multilingual CDS Architecture Specification
 
+> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+
 > **Document Type**: Cross-Cutting Architectural Specification & Engineering Standard  
 > **Subsystem**: `multilingual_module` (Multilingual Foundation Layer)  
 > **Status**: **IMPLEMENTED & VERIFIED**  
@@ -33,7 +35,7 @@ User Input (en / hi / mr)
                        ▼
 ┌──────────────────────────────────────────┐
 │    4. FROZEN MEDICAL RAG V2.10           │
-│   • 2,204 DailyMed SPL Chunks            │  (AUTHORITATIVE SINGLE SOURCE OF TRUTH)
+│   • 2,204 Chunks (mostly templates)      │  (AUTHORITATIVE SINGLE SOURCE OF TRUTH)
 │   • FAISS + BM25 + RRF + Cross-Encoder   │  (ZERO SEPARATE INDIC INDICES)
 │   • Deterministic Verifier               │
 └──────────────────────┬───────────────────┘
@@ -48,9 +50,9 @@ Localized Grounded Response (en / hi / mr)
 ```
 
 ### Non-Negotiable Invariants
-1. **RAG Is Frozen**: No Hindi or Marathi FAISS vector indices are created. The English DailyMed SPL knowledge base (2,204 chunks) remains the single authoritative source of medical truth.
+1. **RAG Is Frozen**: No Hindi or Marathi FAISS vector indices are created. The frozen English index (2,204 chunks) is mostly template summaries, not label text; real English label text is in `data/corpus_real`.
 2. **Zero Unverified Translations**: The system never translates unverified or hallucinated text into regional languages to present as grounded medical advice.
-3. **Safety-Critical Message Protection**: Emergency instructions, prompt injection blocks, and deterministic drug interaction alerts are rendered from **authoritative, pre-verified multilingual templates** rather than unconstrained generative models.
+3. **Safety-Critical Message Protection**: Emergency instructions, prompt injection blocks, and deterministic drug interaction alerts are rendered from **fixed multilingual templates (not yet checked by native speakers)** rather than unconstrained generative models.
 4. **Preservation of Critical Clinical Tokens**:
    * Drug generic and brand names (`Metformin`, `Lisinopril`, `Aspirin`, `Warfarin`)
    * Dosages and units (`500mg`, `5 mg`, `10ml`, `once daily`)
@@ -88,7 +90,7 @@ The multilingual foundation is cleanly encapsulated within `multilingual_module/
 5. **Frozen RAG Execution**:
    * Retrieves top DailyMed chunks (`fused_score`, Cross-Encoder rerank)
    * Generates grounded English clinical claims
-   * `AnswerGroundingVerifier` verifies token-level attribution against DailyMed SPL chunks
+   * `AnswerGroundingVerifier` checks token-level match against the retrieved chunks
 6. **Localizer**:
    * Attaches Hindi preamble: `"**चिकित्सीय संदर्भ एवं सारांश (दवा मोनोग्राफ के आधार पर):**"`
    * Replaces mapped terminology (`Type 2 Diabetes Mellitus`, `oral administration`)

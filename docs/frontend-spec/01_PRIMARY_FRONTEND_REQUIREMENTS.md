@@ -23,7 +23,7 @@ The **Clinical Decision Support System (CDSS)** frontend is a clinical-grade, hi
 ### 1.1 Core Design Objectives
 1. **Zero Generative Medical Ambiguity**: The UI must visually differentiate between:
    - Verified hospital records (EHR-grounded citations).
-   - Generative clinical evidence (DailyMed FDA monograph citations with grounding verification pills).
+   - Quoted or extracted clinical evidence (source citations with grounding verification pills).
    - Truthful abstentions (honest disclosures when records or knowledge are absent).
    - Urgent triage / red-flag alerts (emergency medical escalation banners).
 2. **Sub-15ms Cognitive Feedback**: Clinical safety gates (Allergy hard-stops, Drug-Drug Interaction alerts) must render immediately upon medication input without blocking the physician's workflow.
@@ -86,7 +86,7 @@ graph LR
   - Severe Drug-Drug Interactions requiring signed clinical justification.
   - OCR extracted prescriptions flagged with `needs_review: true`.
 - **Verified / Safe / Grounded**: `#059669` (`emerald-600`), Background: `#ecfdf5`, Dark Background: `#064e3b`. Used for:
-  - Grounded RAG citations with verified DailyMed monograph links.
+  - Citations that link to the quoted source; chunks from the frozen index are template summaries.
   - Successfully signed prescriptions with immutable PDF hashes.
   - Verified hospital discharge instructions.
 - **Informational / Policy Abstention**: `#3b82f6` (`blue-500`) / `#64748b` (`slate-500`), Background: `#f1f5f9`. Used for:

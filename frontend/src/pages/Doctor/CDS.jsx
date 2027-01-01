@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import { Sparkles, User, AlertTriangle, ShieldCheck, Pill, ArrowRight, Send, AlertOctagon, BookOpen, Globe2, Database } from "lucide-react";
 import { doctorApi } from "../../api/doctorApi";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { recordedMedicines } from "../../utils/formatters";
 import { APP_CONFIG } from "../../config/appConfig";
 
 export default function DoctorCDS() {
@@ -233,7 +234,7 @@ export default function DoctorCDS() {
                   className="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-300 cursor-pointer"
                   title="Select evidence knowledge base"
                 >
-                  <option value="baseline">Frozen Baseline (2,204 chunks)</option>
+                  <option value="baseline">Published sources (40,490 passages)</option>
                   <option value="candidate">Candidate v2.12 (548 chunks)</option>
                 </select>
                 </>)}
@@ -568,24 +569,22 @@ export default function DoctorCDS() {
                 {/* Active Prescriptions */}
                 <div>
                   <span className="font-bold text-slate-500 uppercase text-[10px] block mb-1">
-                    Active Medications
+                    Medicines in all prescriptions
                   </span>
-                  {patientDossier.prescriptions?.length > 0 ? (
+                  {recordedMedicines(patientDossier.prescriptions).length > 0 ? (
                     <div className="space-y-1.5">
-                      {patientDossier.prescriptions.slice(0, 3).map((rx) =>
-                        rx.medicines?.map((m, mIdx) => (
-                          <div
-                            key={mIdx}
-                            className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[11px]"
-                          >
-                            <span className="font-bold text-slate-900 dark:text-white">{m.medicine_name}</span>
-                            <span className="text-slate-500">{m.dosage}</span>
-                          </div>
-                        ))
-                      )}
+                      {recordedMedicines(patientDossier.prescriptions).map((m) => (
+                        <div
+                          key={m.medicine_name}
+                          className="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[11px]"
+                        >
+                          <span className="font-bold text-slate-900 dark:text-white">{m.medicine_name}</span>
+                          <span className="text-slate-500">{m.dosage}</span>
+                        </div>
+                      ))}
                     </div>
                   ) : (
-                    <span className="text-slate-400">No active prescriptions</span>
+                    <span className="text-slate-400">No prescribed medicines on record</span>
                   )}
                 </div>
 
