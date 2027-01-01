@@ -3178,3 +3178,11 @@
 - **Numbering**: `main` had another DEC-101 (Vercel rewrite); it is now DEC-120.
 - **Evidence**: `evaluation/results/live_*_2027-01-01.json`.
 - **Rollback**: revert the commit; the only app file changed is the text of `About.jsx`.
+
+## DEC-121: Research paper rewritten around the live corpus (2027-01-01)
+
+- **Context**: the paper described the retired 2,204-passage index and TinyLlama as the answering engine. Neither is what the app does.
+- **Decision**: same file name, new content: 40,490 passages, three routes, quote or refuse, and the DEC-119 measurements. The TinyLlama pipeline stays as a measured comparison on the same questions. Tables V to VIII and Figures 2 and 3 are filled from `evaluation/results/live_*` and `decision_eval_*`.
+- **New analysis, no new run**: a paired test on Hit@3. The app's search is not significantly better than dense search alone (p = 0.39), and BM25 adds nothing measurable on these questions. The paper says so.
+- **Cut**: the G46 and M100 experiments, the evidence policy table and the software-check counts. R160 and the three-generator comparison stay as one short paragraph, marked as older data. The previous version is in Git (`5b147e3`).
+- **Still open**: author names, affiliations, clinician review, human scoring of the drafts.

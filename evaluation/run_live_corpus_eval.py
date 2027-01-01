@@ -169,6 +169,21 @@ def report():
             print(f"| `{name}` | {a['n']} | {a['n'] - a['generated']} | {a['generated']} | {a['candidate_has_key_fact']} | "
                   f"{a['delivered_has_key_fact']} | {a['claims_supported']}/{a['claims']} | {u['generated']}/{u['n']} | {sent}/{u['n']} |")
 
+    chosen_on, pooled = ("describe_dev_v1", "topic_dev_v1"), {n: newest(f"live_retrieval_{n}_*.json")["rows"] for n in SETS}
+    for label, names in (("All questions", SETS), ("Sets not used to choose settings", [n for n in SETS if n not in chosen_on])):
+        rows = [r for n in names for r in pooled[n]]
+        hits = {m: [any(r[m][:3]) for r in rows] for m in METHODS}
+        print(f"\n{label} (n={len(rows)})\n\n| Method | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR@10 | 95% interval of Hit@3 |\n|" + "---|" * 7)
+        for m in METHODS:
+            mrr = sum(next((1 / (i + 1) for i, x in enumerate(r[m]) if x), 0) for r in rows) / len(rows)
+            print(f"| {m} | " + " | ".join(f"{sum(any(r[m][:k]) for r in rows) / len(rows):.3f}" for k in KS)
+                  + f" | {mrr:.3f} | {interval(sum(hits[m]), len(rows))} |")
+        for a, b in (("rerank", "dense"), ("rerank", "dense_rerank"), ("rerank", "rrf"), ("dense", "rrf")):
+            only_a, only_b = sum(x > y for x, y in zip(hits[a], hits[b])), sum(y > x for x, y in zip(hits[a], hits[b]))
+            n = only_a + only_b  # exact McNemar test on the questions where the two differ
+            p = min(1, 2 * sum(math.comb(n, i) for i in range(min(only_a, only_b) + 1)) / 2 ** n)
+            print(f"- {a} against {b}, Hit@3: {only_a} questions only the first, {only_b} only the second, p = {p:.2f}")
+
 
 if __name__ == "__main__":
     if sys.argv[1:] in (["report"], ["latency"]):

@@ -437,6 +437,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-121 (research paper updated; no runtime path changed)
+
+- `evaluation/run_live_corpus_eval.py report` also prints the pooled table and paired tests used in the paper.
+
 ### 2027-01-01 — DEC-119 (measurements on the live corpus; no runtime path changed)
 
 - `evaluation/run_live_corpus_eval.py retrieval` -> `real_corpus.load()` -> dense 20 + BM25 20 -> RRF -> `CrossEncoderReranker` -> compared with the key fact. `generation` -> `MedicalRAGPipeline.query`. `latency` -> `POST /cds/evaluate`.

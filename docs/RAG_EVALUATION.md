@@ -98,6 +98,17 @@ The `describe_*` rows test this search alone; the app answers those questions by
 |---|---|---|---|---|
 | 126 (71%) | 74 (42%) | 117 (66%) | 132 (74%) | 133 (75%) |
 
+**Is the difference real?** Exact McNemar test on Hit@3, which looks only at questions where two methods differ:
+
+| Comparison | Only the first finds it | Only the second finds it | p, all 178 | p, the 108 not used for tuning |
+|---|---|---|---|---|
+| RRF + rerank against dense | 20 | 14 | 0.39 | 0.68 |
+| RRF + rerank against dense + rerank | 5 | 6 | 1.00 | 0.62 |
+| RRF + rerank against RRF | 23 | 8 | 0.01 | 0.12 |
+| Dense against RRF | 17 | 8 | 0.11 | 0.42 |
+
+So the app's search is **not proven better than dense search alone**. The p-values are not corrected for making four comparisons.
+
 ### What this shows
 
 - **BM25 is the weak half.** Alone it is far behind dense search on every set.
@@ -171,6 +182,15 @@ This is its first measurement on real passages.
 - **Conclusion**: keep quoting. This generator with this checker is not usable. Describe the project as extractive question answering.
 
 Half precision on a 4 GB GPU, sampling seed 0. The median time per generated answer was 4 to 7 s; about 100 s was seen on the CPU (one question).
+
+**Side by side with the app**, on the 118 answerable and 77 unanswerable questions both received (`v2`, `guideline`, `topic_dev`):
+
+| | Quotes (the app) | TinyLlama draft | TinyLlama after the checks |
+|---|---|---|---|
+| Key fact in the text | 80/118 | 33/118 | 4/118 |
+| Unanswerable refused | 75/77 | - | 76/77 |
+
+Not equal in length: a quoted answer has a median of 276 to 358 words, a draft 44 to 50, so a quote has more room to contain the fact.
 
 ## 6. Response time
 
