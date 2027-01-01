@@ -235,7 +235,7 @@ The Node suites print pass or fail per suite; their per-assertion counts were no
 1. **Reranker Cold-Start Latency**:
    * The Cross-Encoder model (`cross-encoder/ms-marco-MiniLM-L-6-v2`) loads on the first request (~1.5s cold-start), then switches to warm memory execution.
 2. **Compact Generator Capacity (`TinyLlama-1.1B`)**:
-   * The local 1.1B generator occasionally outputs conversational preambles that fail exact token verification. The `AnswerGroundingVerifier` intercepts these fail-closed (`withheld_verification_failure`).
+   * The older pipeline behind `/chat` can draft an answer with TinyLlama. The app quotes passages instead: on 148 questions only 4 delivered drafts had the key fact (`RAG_EVALUATION.md`).
 3. **Corpus Coverage Boundaries**:
    * The DailyMed corpus covers cardiovascular, metabolic, diabetic, and primary care medications. Inquiries on unindexed entities safely trigger policy abstentions (`abstained_policy`).
 

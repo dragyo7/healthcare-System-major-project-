@@ -64,7 +64,7 @@ The platform is structured into three cooperating tiers designed with clear sepa
        │  • Allergy Cross-Reactivity│                                      │  • BM25 Lexical Retrieval │
        │  • Prompt-Injection Block │                                       │  • Reciprocal Rank Fusion │
        │  • Grounding Verifier     │                                       │  • Cross-Encoder Rerank   │
-       └───────────────────────────┘                                       │  • TinyLlama Generator   │
+       └───────────────────────────┘                                       │  • Quotes, no generation │
                                                                            └───────────────────────────┘
 ```
 
@@ -141,14 +141,13 @@ To serve diverse patient populations across India, the system supports 4 languag
 
 In academic engineering projects, acknowledging boundaries is as important as presenting capabilities:
 
-1. **Compact Local Generator Capacity (`TinyLlama-1.1B-Chat`)**:
-   * We run a compact 1.1B open-source model locally on consumer hardware without cloud API dependencies.
-   * *Limitation*: Compact models occasionally generate conversational preamble drift.
-   * *Engineering Defense*: Our `AnswerGroundingVerifier` intercepts unverified outputs fail-closed, withholding them safely rather than presenting questionable claims.
-2. **Formulary Coverage (2,204 Production Chunks)**:
-   * Say this openly: the 2,176 chunks marked DailyMed are template summaries, not label text. Questions that name a medicine are answered from real FDA labels instead (`data/corpus_real`).
-   * *Limitation*: Unindexed rare disease entities (e.g. Gorham-Stout disease) are not in the local corpus.
-   * *Engineering Defense*: The system strictly abstains (`abstained_policy`) within < 2 seconds rather than hallucinating answers.
+1. **We quote, we do not generate**:
+   * Answers are passages quoted word for word from FDA labels, MedlinePlus, CDC and Indian guideline pages.
+   * We measured the local generator (TinyLlama 1.1B) on 148 questions: 4 delivered answers had the key fact. So the app does not use it.
+2. **Search finds the right passage for about 3 of 4 questions**:
+   * Right passage in the top 3 for 132 of 178 questions. Answers with the key fact: 28 of 56 on the hardest set, 18 of 22 on Indian guidelines.
+   * It refused 52 of 52 unanswerable questions in those two sets. It prefers refusing to guessing.
+   * Say openly: the questions are ours and no clinician has reviewed them. Full tables: `docs/RAG_EVALUATION.md`.
 3. **Cross-Encoder Lazy Loading**:
    * The second-stage Cross-Encoder reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`) loads on the first inference request (~1.5s cold start), after which inference is sub-second.
 4. **In-Memory OCR Queue**:

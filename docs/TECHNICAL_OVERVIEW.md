@@ -91,7 +91,7 @@ The platform operates through five decoupled, specialized subsystems that divide
   - *Sparse Lexical*: Rank-BM25 with token-level clinical matching ($k_1=1.5, b=0.75$).
   - *Fusion*: Reciprocal Rank Fusion (RRF, $k=60$) combining semantic and lexical ranks.
 - **Second-Stage Reranker**: `cross-encoder/ms-marco-MiniLM-L-6-v2` scores query-document pairs, assembling the top citations into a 1024-token budget.
-- **Answer text**: usually sentences extracted from the chunks. `TinyLlama-1.1B-Chat` drafts an answer only when extraction fails; no answer in the 2026-12-30 evaluation was generated.
+- **Answer text**: passages quoted word for word. `TinyLlama-1.1B-Chat` is reached only through `/chat`, or when the real corpus is not built (`RAG_EVALUATION.md`, section 5).
 - **Fail-Closed Grounding Verifier (`AnswerGroundingVerifier`)**:
   - Breaks the candidate generation into atomic claims/propositions.
   - Aligns each proposition against the retrieved chunks. This checks the match with that text, not whether the text is correct or answers the question.
@@ -555,7 +555,7 @@ cd frontend; npm run build
 3. **Retrieval Knowledge Boundaries**: The production FAISS vector index contains **2,204 chunks** (2,176 template summaries, not label text; 16 MedlinePlus; 12 ICMR and MoHFW passages not checked against their sources) focusing on common primary care, hypertension, diabetes, and cardiovascular regimens. Inquiries regarding unindexed, experimental, or fictitious entities are safely intercepted by `AnswerGroundingVerifier` and trigger fail-closed policy abstentions (`abstained_policy`).
 4. **Local CPU Cold-Start & Generative Latency**:
    - The Cross-Encoder reranker (`cross-encoder/ms-marco-MiniLM-L-6-v2`) requires a lazy-loading cold-start of ~1.5s on its first request after service launch before remaining in-memory.
-   - Generative decoding via `TinyLlama-1.1B` on CPU hardware requires 25–30 seconds for deep multi-turn conversational responses. Routine prescription screening avoids this overhead entirely, executing in **< 15 milliseconds** via compiled deterministic graph evaluation.
+   - The app quotes passages and generates no text. Median answer time at the gateway is about 0.3 s for a named medicine and 1.1 s for a search (`RAG_EVALUATION.md`, section 6). Prescription screening executes in **< 15 milliseconds** via compiled deterministic graph evaluation.
 5. **Prescription Image OCR Review Invariant**: Optical character recognition performed by offline Tesseract.js is treated strictly as an unconfirmed draft (`needs_review: true`). Extracted entities cannot bypass clinician review or be persisted directly to the patient's medical record without explicit confirmation and signature by the attending doctor.
 6. **Concurrent Submission Idempotency**: High-frequency concurrent prescription submissions for the same doctor-patient pair are governed by MySQL session advisory locks (`rx_lock_<docId>_<patId>`). If a duplicate request cannot obtain the lock within 10 seconds, it fails closed with HTTP 503, leaving zero orphaned prescription records.
 

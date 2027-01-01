@@ -10,8 +10,10 @@
 > **Frozen RAG Implementation Baseline**: Commit `497a547` (V2.10 Hard-Frozen, 2,204 chunks, 193 pass, 2 skip, 0 fail). Since DEC-106 the app searches the 40,490 real passages instead.
 > **Candidate Bundle Target**: Opt-in candidate bundle `candidate-v2.12.4-batch2-amox-suspension-548` (548 chunks) activated strictly via `x-cds-corpus-target: candidate`.
 > **Architecture Note**: Single-port unified entry on port 5173 (`/doctor`, `/patient`, `/receptionist`, `/activate`, `/reset-password`) per DEC-013, DEC-034, DEC-046.
-> **Engineering Governance**: Governed by DEC-001 through DEC-104 and `FINAL-CDSS-VERIFICATION-008`.
+> **Engineering Governance**: Governed by DEC-001 through DEC-120 and `FINAL-CDSS-VERIFICATION-008`.
 > **Release Gate Verdict**: **STAGING-READY (SYNTHETIC ENVIRONMENT)**: 12/12 fresh holdout pass (100% phrase/citation assertions), 24/24 regression pass (100%), 8/8 cross-product and DDI isolation pass (100%), 20/20 multi-role E2E pass (100%), 20/20 activation/RBAC pass (100%), 27/27 route auth matrix pass (100%), 4/4 frontend production builds 0 errors. Latencies clearly disambiguated: in-process component and concurrent benchmarks (Reranker p50: 189.28ms, p95: 368.34ms; Concurrent 3-Worker Warm p95: 1.391s in-process) vs authenticated HTTP round-trip times through Express (Single-User Warm p95: 1.402s; Fresh Holdout Warm p95: 2.225s, all well under 5.0s SLA). Networked staging stays blocked pending HTTPS, out-of-band activation delivery, and a least-privilege staging database account.
+
+> **Latest measurements (2027-01-01, DEC-119)**: retrieval, answers, refusals, generator and response time on the live 40,490 passages: `docs/RAG_EVALUATION.md`. Primary `rag_healthcare` is at migration 017 since DEC-118; older lines below that say 013 or "not applied" are history. Not clinical validation.
 
 > **Latest audit (2026-12-21, DEC-087)**: browser test of all three roles on the production build against the test DB, and an operational readiness audit: `docs/HOSPITAL_READINESS_AUDIT.md`. Nine defects fixed. Not clinical validation; the blockers to hospital use are listed there.
 
@@ -32,7 +34,7 @@
 | **Post-Discharge Care Grounding** | Complete | **Verified** | Ordinary recovery questions and paraphrases use the authenticated patient's saved discharge plan first. Missing plans abstain with zero citations; browser verified for one patient with and one without a plan. |
 | **MySQL Database (Port 3306)** | Complete | **Verified** | 22 tables after 16 forward migrations (`000` to `015`; counted on `rag_healthcare_test`, 2026-12-22). Primary is at `013`, 18 tables. Relational EHR data strictly separated from vector storage. Primary DB `rag_healthcare` preserved 100% untouched. |
 | **Label-Quote Knowledge Base** | Complete | **Verified** | `data/corpus_real`: 40,490 verbatim passages (711 FDA labels, 1,014 MedlinePlus topics, 5 CDC clinical pages, 5 Government of India guidelines). Build check verifies every passage against its source file. Clinics add names, medicines and source pages without code changes (`docs/CLINIC_KNOWLEDGE_GUIDE.md`, DEC-086). NLEM 2022 coverage 294/365. |
-| **Frozen Medical RAG v2.10** | Hard Frozen | **Verified** | 2,204 chunks in FAISS; the 2,176 marked DailyMed are template summaries, not label text (`docs/DATA_PROVENANCE.md`). Hybrid BM25+Dense retrieval, Cross-Encoder rerank, TinyLlama-1.1B, and fail-closed grounding verifier. |
+| **Hybrid search and quoting** | Complete | **Measured** | Dense + BM25, RRF and a cross-encoder over 40,490 real passages; quotes up to 3 or refuses (DEC-106). Results and gaps: `docs/RAG_EVALUATION.md`. The older generating pipeline (TinyLlama) remains behind `/chat`, which the web app does not call. |
 | **Deterministic Medication Safety** | Complete | **Verified** | Evaluates 8 interaction rules quoted from DailyMed labels (quote verified against the label; **not clinician reviewed**) and allergy classes. In-process p95 ≤ 8.3 ms (2026-12-22). The SIDER side-effect file is empty and unused. Passes its own deterministic safety suite. |
 | **Decoupled Allergy Hard Stop** | Complete | **Verified** | Documented patient allergies (and cross-reactive classes) return HTTP 422 with `cannot_override: true` across all persistence paths (DEC-016). This applies to recognised medicine names; an unrecognised one needs a written reason (DEC-103). |
 | **Evidence-Backed Alternative Engine**| Complete | **Verified** | DailyMed-backed alternative suggestions with explicit evidence provenance (`FDA_LABEL_EXPLICIT_MENTION` vs `CLINICAL_CONSENSUS_INFERRED`). |
@@ -46,7 +48,7 @@
 
 > **How to read this table (2026-12-30).** Most rows are older runs on developer-written tests and were not re-run on this date.
 > A pass rate shows the software did what its tests expect. It is not medical accuracy.
-> Retrieval figures here use the template index and are replaced by `docs/RETRIEVAL_ARCHITECTURE.md` section 3.
+> Retrieval and generation figures here use the template index and are replaced by `docs/RAG_EVALUATION.md` (2027-01-01).
 
 | Test Suite / Runner | Target Boundary | Pass / Total | Exit Code | Verified Execution Notes |
 | :--- | :--- | :---: | :---: | :--- |

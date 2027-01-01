@@ -2823,6 +2823,15 @@
   - The 5 empty `catch {}` blocks were reviewed and kept: best-effort local sign-out and sessionStorage cleanup, where failing must not block logout.
   - DEC-098 and DEC-099 were committed without their FLOW §15 entries; they are added here.
 
+### DEC-120 (numbered DEC-101 when merged to `main`): Single-Page-App Rewrite on Vercel and Preview Link
+- **Date**: 2026-12-23
+- **Status**: **Implemented**, merged in PR #5. Renumbered 2027-01-01 because another DEC-101 is cited throughout the docs.
+- **Context**: The old public address returned `DEPLOYMENT_NOT_FOUND`. The live address, `healthcare-system-major-project-one.vercel.app`, returned 404 for `/login`, because Vercel looked for a file with that name while routing happens in the browser (`BrowserRouter`).
+- **Decision**: `frontend/vercel.json` rewrites every path to `/index.html`. Vercel serves real files, such as `/assets/*`, before it applies rewrites. The README links the preview and says that signing in needs the local backend.
+- **Alternatives**: `HashRouter` needs no hosting config, but it changes every URL, including activation links.
+- **Trade-offs**: An unknown path now returns 200 with the app, not a 404.
+- **Not solved**: The deployed build calls `http://localhost:5000` (the `appConfig.js` default), so visitors cannot sign in until a backend is hosted.
+
 ### DEC-101: Precision, Top-k Depth and Fusion-Weight Measurements; Retrieval Doc Corrected
 - **Date**: 2026-12-30
 - **Status**: **Implemented (evaluation and docs only)**. No runtime code, index, weight or threshold changed.
@@ -3148,3 +3157,24 @@
 - **Alternatives**: loosening the guard in `run_migrations.js` (rejected: it protects patient data from the test tools); typing the SQL by hand (rejected: no tested backup, easy to skip a step).
 - **Evidence**: rehearsed on a throwaway server (four applied, second run does nothing, wrong state refused). On `rag_healthcare` the owner ran it: backup of 18 tables written, the new tables exist, and the backend's schema check passes and it starts. The script's final output was not seen by the developer, and no login or prescription was tried on the primary database.
 - **Rollback**: restore the backup in `backups/`, or run `017_rollback.sql` down to `014_rollback.sql` (they refuse while data would be lost; 014 drops the knowledge tables).
+
+---
+
+## DEC-119: Retrieval, answers and the generator measured on the live corpus (2027-01-01)
+
+- **Context**: the published retrieval tables (DEC-099, DEC-101, DEC-102) were measured on the template index that DEC-106 retired. The generator had never been measured on real passages (N17). Several documents and the About page still presented it as the source of answers.
+- **Decision**:
+  1. `evaluation/run_live_corpus_eval.py` measures search, the generator and response time on `data/corpus_real`. No setting, index or threshold changed.
+  2. Gold is a text rule: the passage contains the question's key fact (and, for described medicines, belongs to an accepted medicine). The number of matching passages is reported, because a loose rule flatters the result.
+  3. `docs/RAG_EVALUATION.md` is now the one place for the RAG steps, results and gaps. The October report moved to `docs/archive/`.
+  4. The app is described as extractive. The About page no longer says that answers are generated.
+- **Findings**:
+  1. Right passage in the top 3, 178 questions: dense 126, BM25 74, RRF 117, RRF + rerank 132, dense + rerank without BM25 133.
+  2. The fusion weights cannot change the app's answer, because all 40 candidates are reranked.
+  3. TinyLlama: of 148 answerable questions, 73 drafts, 44 with the key fact, 4 delivered with it. The checker supported 17 of 157 statements. One of 89 unanswerable questions got a delivered answer.
+- **Not changed**: BM25 stays. The questions avoid the sources' wording, so they cannot show what it does for exact names and codes.
+- **Alternatives**: gold chosen by a person (better, not available yet); removing the generator (left in place: it is the fallback when the corpus is not built, and removing it changes the frozen pipeline).
+- **Limits**: small developer-written sets, not clinician reviewed. `topic_dev_v1` and `describe_dev_v1` were used to choose settings. The checker rejects some correct sentences, so 17 of 157 is a lower limit. The generator ran in half precision on a GPU with sampling.
+- **Numbering**: `main` had another DEC-101 (Vercel rewrite); it is now DEC-120.
+- **Evidence**: `evaluation/results/live_*_2027-01-01.json`.
+- **Rollback**: revert the commit; the only app file changed is the text of `About.jsx`.

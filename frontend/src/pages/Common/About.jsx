@@ -97,7 +97,7 @@ export default function About() {
               <Lock className="h-4 w-4" /> Zero Egress for Health & Clinical Data (100% Local Inference)
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              All natural language generation (TinyLlama-1.1B), dense vector search (BAAI/bge-small-en), lexical search (BM25Okapi), reranking (cross-encoder/ms-marco-MiniLM-L-6-v2), and prescription OCR (Tesseract.js) execute strictly within 127.0.0.1. Zero patient records, clinical prompts, or medical images leave the host machine. Frontend assets are bundled locally with system fonts, avoiding runtime external CDN dependencies.
+              All dense vector search (BAAI/bge-small-en), lexical search (BM25Okapi), reranking (cross-encoder/ms-marco-MiniLM-L-6-v2), and prescription OCR (Tesseract.js) execute strictly within 127.0.0.1. Zero patient records, clinical prompts, or medical images leave the host machine. Frontend assets are bundled locally with system fonts, avoiding runtime external CDN dependencies.
             </p>
           </Card>
 
@@ -386,7 +386,7 @@ export default function About() {
                   <tr>
                     <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-slate-200">TinyLlama-1.1B-Chat-v1.0</td>
                     <td className="py-2 px-3">Singapore University of Technology and Design (SUTD)</td>
-                    <td className="py-2 px-3">Compact local natural language generation governed by fail-closed verifier.</td>
+                    <td className="py-2 px-3">Older answer generator, kept for comparison. Answers shown in this app are quoted from sources, not generated.</td>
                   </tr>
                 </tbody>
               </table>

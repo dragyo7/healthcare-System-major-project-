@@ -11,6 +11,8 @@ An evidence-grounded clinical decision support (CDS) platform for doctors, front
 
 Final-year major project, Computer Engineering, 2026. A research prototype, not a medical device.
 
+**[Interface preview](https://healthcare-system-major-project-one.vercel.app)**: the web app only. Signing in needs the backend, which runs on your own computer (see [Run it](#run-it)).
+
 ## What it does
 
 | Who | Workflow |
@@ -71,7 +73,7 @@ The project ships integration and security suites: route authorisation and objec
 - Research prototype: no clinical trials or regulatory clearance; it supports, never replaces, a clinician.
 - The deterministic engine covers 8 interaction rules; other pairs are reported as unchecked.
 - Answer accuracy is measured by `evaluation/run_answer_facts.py` and is not 100%; the question sets were written by the developers, not clinicians, and the Hindi, Marathi and Gujarati text has not been checked by native speakers.
-- Long generated answers take 25–30 s on CPU; drug screening itself is instant.
+- Answers are quoted from sources, not written by a language model. The small local generator was measured and is not good enough to use. Method, results and gaps: [RAG evaluation](docs/RAG_EVALUATION.md).
 
 ## Documentation
 

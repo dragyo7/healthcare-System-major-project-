@@ -59,18 +59,18 @@ project's own documents, not re-checked. Test suites were not run (no app code c
   - A missing route becomes "Oral" and missing instructions become "As directed". "Confidence" only counts which fields were found.
   - Fix: leave missing fields empty, support 1-0-1 and TID/SOS, reuse the drug normaliser, and measure on real de-identified prescriptions.
 - [x] **N12. [2027-01-01: DEC-116, reported by /health and nothing unranked is quoted.] The reranker fails silently (Verified by code reading).** On an error it prints a warning and returns unranked results.
-- [ ] **N13. Chunking has no effect in the frozen index (Verified).** Every section is one chunk of 11 to 144 words, so the 250/35 window never splits.
+- [ ] **N13. [2027-01-01: the live corpus is split at about 180 words, median 145, maximum 250, without overlap. Still open: no other size was compared.] Chunking has no effect in the frozen index (Verified).** Every section is one chunk of 11 to 144 words, so the 250/35 window never splits.
   The "semantic chunker" is a sentence window, not semantic. Real-corpus passages have a median of 152 words and a maximum of 257.
-- [ ] **N14. RRF uses equal, untuned weights (Verified, DEC-101).** Defensible as a default; do not describe it as optimised.
+- [x] **N14. [2027-01-01: DEC-119. The app reranks all 40 candidates, so the weights cannot change its answer.] RRF uses equal, untuned weights (Verified, DEC-101).** Defensible as a default; do not describe it as optimised.
 
 ### Evaluation and claims
 
-- [ ] **N15. Most v1 retrieval gold is template text (Verified). This corrects DEC-101 and DEC-102.** In 144 of 159 v1 questions with gold, every gold
+- [ ] **N15. [2027-01-01: DEC-119 measures search on `corpus_real` with gold made by a text rule. Still open: gold chosen by a person.] Most v1 retrieval gold is template text (Verified). This corrects DEC-101 and DEC-102.** In 144 of 159 v1 questions with gold, every gold
   chunk is template text; in v2, 7 of 56 (12 have at least one). v1 scores show how well search finds templated sections, not medical accuracy.
   - Fix: rebuild the gold on `corpus_real` when N5 is done.
 - [x] **N16. [2027-01-01: DEC-116, the constants are removed; hallucination is reported as not measured.] Item D is still open (Verified).** `evaluation/runners/run_clinical_benchmark.py` still writes leakage as a constant 0 (lines 283-284) and
   prints "0.0%" (line 342). Do not quote these numbers in the report, viva or paper.
-- [ ] **N17. Item C is still open.** No answer in the v2 run was generated (Verified). Faithfulness of generated answers has never been measured.
+- [x] **N17. [2027-01-01: DEC-119. Measured: 4 of 148 questions got a delivered answer with the key fact. The docs now call the system extractive.] Item C is still open.** No answer in the v2 run was generated (Verified). Faithfulness of generated answers has never been measured.
   Call the system extractive question answering, or replace the generator and measure it.
 - [x] **N18. Documents claimed things that are not true: live documents corrected 2026-12-30.**
   - Dated records (`docs/archive/`, `audit_evidence/`, old `DECISIONS.md` entries, dated FLOW sections) were left as history.
@@ -87,7 +87,7 @@ project's own documents, not re-checked. Test suites were not run (no app code c
 
 - [ ] Pharmacist or clinician review of the 8 rules, label pairs and severity grades.
 - [ ] Native-speaker review of 400 strings in Hindi, Marathi and Gujarati. Quoted medical answers stay in English.
-- [ ] Migrations 014 and 015 on `rag_healthcare` (back up first; the backend refuses to start without 015).
+- [x] Migrations 014 to 017 on `rag_healthcare` (done by the owner 2027-01-01, DEC-118).
 - [ ] HTTPS host, Android signing key, email/SMS delivery for reset links, scheduled backup task.
 - [ ] LiveKit video and Google sign-in: built, not enabled.
 - [ ] Load test, alerting, external penetration test, regulatory (CDSCO) assessment, checked Indian sources.

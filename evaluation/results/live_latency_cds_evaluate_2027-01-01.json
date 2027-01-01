@@ -1,0 +1,27 @@
+{
+ "date": "2027-01-01",
+ "dataset": "cds_evaluate",
+ "summary": {
+  "emergency_triage": {
+   "n": 2,
+   "median_ms": 10,
+   "max_ms": 16
+  },
+  "hybrid_quote": {
+   "n": 21,
+   "median_ms": 1121,
+   "max_ms": 2697
+  },
+  "label_quote": {
+   "n": 11,
+   "median_ms": 266,
+   "max_ms": 1652
+  },
+  "refused": {
+   "n": 20,
+   "median_ms": 1291,
+   "max_ms": 2039
+  }
+ },
+ "rows": []
+}

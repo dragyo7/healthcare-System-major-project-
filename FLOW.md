@@ -437,6 +437,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-119 (measurements on the live corpus; no runtime path changed)
+
+- `evaluation/run_live_corpus_eval.py retrieval` -> `real_corpus.load()` -> dense 20 + BM25 20 -> RRF -> `CrossEncoderReranker` -> compared with the key fact. `generation` -> `MedicalRAGPipeline.query`. `latency` -> `POST /cds/evaluate`.
+- Only UI change: text of `About.jsx`.
+
 ### 2027-01-01 — DEC-118 (primary database at migration 017)
 
 - `scripts/upgrade_primary_db.js` -> `db_backup.py backup` -> `db_backup.py verify` (throwaway server) -> migrations 014-017 -> row counts compared.
@@ -518,6 +523,10 @@ graph TD
 
 - `python evaluation/run_retrieval_eval.py` → as in DEC-099, plus precision@k, same_medicine@k and a dense/BM25 weight sweep (cross-encoder scores computed once per question and reused).
 - `python evaluation/run_context_depth.py` → `MedicalRAGPipeline.query(top_k=5 | 10, generate_answer=False)` → entity filter → evidence policy → `ContextBuilder` (max 3 chunks) → `evaluation/results/context_depth_v1_<date>.json`.
+
+### 2026-12-23 — DEC-120 (numbered DEC-101 when merged)
+
+- Browser opens or refreshes `/login` on Vercel → no such file → `frontend/vercel.json` rewrite → `index.html` → `AppRoutes.jsx` `BrowserRouter` renders the route.
 
 ### 2026-12-22 — DEC-100
 

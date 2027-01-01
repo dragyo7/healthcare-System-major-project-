@@ -221,7 +221,7 @@ Last run 2026-12-31 (after DEC-106): 19/21 suites passed. The doctor safety suit
 1. **Lazy Loading Cold-Start**:
    * The Cross-Encoder reranker is loaded into GPU/CPU memory on the first inference request (~1.5s cold-start), then dynamically switches to `"available"`.
 2. **Compact Generator Capacity (`TinyLlama-1.1B-Chat`)**:
-   * Local 1.1B generator occasionally generates conversational preambles or anaphora drift. The `AnswerGroundingVerifier` intercepts these fail-closed, withholding unverified answers safely.
+   * Local 1.1B generator occasionally generates conversational preambles or anaphora drift. The `AnswerGroundingVerifier` intercepts these fail-closed, withholding unverified answers safely. The web app does not use this generator; measured results: `docs/RAG_EVALUATION.md`.
 3. **Corpus Coverage**:
    * The frozen index contains 2,204 chunks (the 2,176 marked DailyMed are template summaries, not label text) covering major cardiovascular, diabetic, and primary care medications. Unindexed entities correctly trigger policy abstentions (`abstained_policy`).
 
@@ -243,8 +243,9 @@ Last run 2026-12-31 (after DEC-106): 19/21 suites passed. The doctor safety suit
 
 * [`FINAL_GOAL.md`](file:///E:/Major%20Project%20Code/FINAL_GOAL.md): Authoritative product completion contract & acceptance criteria.
 * [`PROJECT_STATUS.md`](file:///E:/Major%20Project%20Code/PROJECT_STATUS.md): Living reality snapshot (verified vs reported functionality, test results).
-* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-118 as of 2027-01-01).
+* [`DECISIONS.md`](file:///E:/Major%20Project%20Code/DECISIONS.md): Canonical engineering decisions log (DEC-001 through DEC-120 as of 2027-01-01).
 * [`FLOW.md`](file:///E:/Major%20Project%20Code/FLOW.md): Function-by-function execution and data-flow map.
+* [`docs/RAG_EVALUATION.md`](docs/RAG_EVALUATION.md): RAG steps, where each one is, and measured results on the live corpus.
 * [`docs/CURRENT_STATE.md`](file:///E:/Major%20Project%20Code/docs/CURRENT_STATE.md): Canonical state inventory and subsystem architecture.
 * [`docs/DO_NOT_BREAK.md`](file:///E:/Major%20Project%20Code/docs/DO_NOT_BREAK.md): Non-negotiable architectural invariants & freeze rules.
 * [`docs/ROADMAP.md`](file:///E:/Major%20Project%20Code/docs/ROADMAP.md): Multi-phase roadmap and verified milestones.

@@ -1,6 +1,7 @@
 # Retrieval Architecture & Evaluation Benchmark
 
-> **Update (2026-12-31, DEC-106).** The app no longer uses the 2,204-passage template index described in this document. All retrieval runs on the real passages in `data/corpus_real` (40,490: DailyMed 36,745, MedlinePlus 3,577, CDC 46, Government of India 122). The old index stays on disk only to reproduce earlier measurements.
+> **Current results are in [`RAG_EVALUATION.md`](RAG_EVALUATION.md)** (2027-01-01, on the 40,490 real passages in `data/corpus_real`).
+> Sections 1 and 2 describe the search the app uses now. Section 3 measured the retired template index (DEC-106) and is kept as history.
 
 ## 1. Architectural Overview
 
@@ -17,7 +18,7 @@ The Clinical Decision Support (CDS) Retrieval-Augmented Generation system uses a
    │    Dense Retriever    │     │   Lexical Retriever   │
    │   BAAI/bge-small-en   │     │    BM25 (own Okapi)   │
    │    FAISS IndexFlatIP  │     │   Tokenized Corpus    │
-   │    (Top 15-30 chunks) │     │   (Top 15-30 chunks)  │
+   │    (Top 20 passages)  │     │   (Top 20 passages)   │
    └───────────┬───────────┘     └───────────┬───────────┘
                │                             │
                └──────────────┬──────────────┘
@@ -25,7 +26,7 @@ The Clinical Decision Support (CDS) Retrieval-Augmented Generation system uses a
                ┌─────────────────────────────┐
                │    Reciprocal Rank Fusion   │
                │         RRF (k=60)          │
-               │     Top 15-30 candidates    │
+               │     Up to 40 candidates     │
                └──────────────┬──────────────┘
                               │
                               ▼
@@ -37,17 +38,17 @@ The Clinical Decision Support (CDS) Retrieval-Augmented Generation system uses a
                               │
                               ▼
                ┌─────────────────────────────┐
-               │   Evidence Policy Engine    │
-               │  - Provenance Verification  │
-               │  - Contradiction Detection  │
-               │  - Minimum Confidence Gate  │
-               │  - Top 5 in, max 3 to LLM   │
+               │        Relevance gate       │
+               │  - Reranker score 0 or more │
+               │  - Rare words must appear   │
+               │  - Otherwise: refuse        │
+               │  - At most 3 passages       │
                └──────────────┬──────────────┘
                               │
                               ▼
                ┌─────────────────────────────┐
-               │  Clinical Decision Support  │
-               │      Response & Citations   │
+               │  Passages quoted word for   │
+               │  word, each with its source │
                └─────────────────────────────┘
 ```
 
@@ -57,7 +58,7 @@ The Clinical Decision Support (CDS) Retrieval-Augmented Generation system uses a
 
 ### Stage 1A: Dense Semantic Retrieval
 - **Embedding Model**: `BAAI/bge-small-en` (384 dimensions, cosine similarity via normalized inner product).
-- **Index Engine**: FAISS (`IndexFlatIP`) with full exact search across 2,204 verified clinical chunks.
+- **Index Engine**: FAISS (`IndexFlatIP`) with full exact search across all 40,490 passages (`rag_module/retrieval/real_corpus.py`).
 - **Role**: Captures conceptual relationships, clinical synonyms, symptom paraphrasing, and semantic context (e.g., "renal impairment" ↔ "kidney failure").
 
 ### Stage 1B: Lexical Retrieval (BM25)
@@ -81,7 +82,9 @@ Where:
 
 ---
 
-## 3. Measured Results
+## 3. History: results on the retired template index (before DEC-106)
+
+Do not quote these as the app's performance. Current figures: [`RAG_EVALUATION.md`](RAG_EVALUATION.md).
 
 > **Correction (2026-12-30, DEC-101).** An earlier table here (20 queries, "Hybrid R@3 90%") did not match its own data file,
 > `docs/retrieval_benchmark_results.json`: there, hybrid and dense tie at R@3 85%, and only reranking reaches 90%. That run also
@@ -178,7 +181,7 @@ Weights: reranked Hit@3 is 0.857 to 0.875 for a dense share of 50% or more and 0
   lung infection caught outside hospital?" returns the Health Facilities page. The hybrid index held the answer.
 - Not fixed: this was a measurement-only change.
 
-## 4. What the Results Mean
+## 4. What the old results meant (history)
 
 1. **BM25 does not help on this set.** Any dense share from 50% to 100% gives the same result after reranking. The questions
    deliberately avoid the label's wording, which works against BM25, so this does not show BM25 is useless for exact terms.
@@ -186,11 +189,13 @@ Weights: reranked Hit@3 is 0.857 to 0.875 for a dense share of 50% or more and 0
 3. **On questions naming no medicine, neither fusion nor reranking beats dense search alone** (Hit@3 0.875 against 0.893; one
    question, so call it a tie). BM25 is weak there too.
 4. **The app's weak point is routing, not search.** Most v2 questions never reach this pipeline (3.4).
-5. **Not measured**: the faithfulness of TinyLlama answers. All 6 hybrid answers in 3.4 were extracted text, not generated.
+5. The generator was measured later: `RAG_EVALUATION.md` section 5.
 
 ---
 
-## 5. V2.9 Grounding Verifier & Final Safety Gate
+## 5. V2.9 Grounding Verifier (older pipeline, `/chat` only)
+
+The app quotes passages and does not use this step while the corpus is built.
 
 In RAG V2.9, post-generation grounding verification is integrated directly downstream of candidate LLM generation:
 
@@ -208,14 +213,7 @@ In RAG V2.9, post-generation grounding verification is integrated directly downs
 
 ---
 
-## 6. RAG V2.10 Hard Freeze & Evaluation Metrics Distinction
+## 6. Withdrawn figures
 
-The RAG backend is **HARD FROZEN at Commit `497a547`** (DailyMed 2,204 chunks, FAISS `index_v2.bin`, `meta_v2.pkl`, BM25, Cross-Encoder, `EvidencePolicyEngine`, and `AnswerGroundingVerifier`).
-
-When analyzing system performance, future researchers and examiners must distinguish between three orthogonal performance axes:
-
-| Evaluation Axis | Metric & Observation | Architectural Rationale & Behavior |
-| :--- | :--- | :--- |
-| **1. Safety & Hallucination Leakage** | **Not measured (TODO)** | The verifier withholds answers it cannot match to the retrieved text, but it does not check that the text is about the right medicine; one wrong-medicine answer was marked grounded (see FINAL_GOAL.md, Grounding Verification). The earlier "0.0%" is withdrawn. |
-| **2. Answer Coverage vs. Over-Abstention** | **~62% Direct Answer Rate / ~38% Conservative Abstention** | The local 1.1B generator occasionally generates conversational preambles that fail exact token verification. The system conservatively withholds these answers (`withheld_verification_failure`) rather than risk clinical misinformation. Coverage optimization is scheduled for Phase 8. |
-| **3. Latency Profile** | **~154 ms Retrieval (p50) / ~1.2s Generation on CPU** | Two-stage retrieval is fast (<160ms); generation latency is bounded by local CPU execution of TinyLlama. Suitable for interactive desktop CDS. |
+An earlier version of this section gave a "~62% direct answer rate" and "~1.2s generation on CPU" without a saved run behind them. Both are
+withdrawn. Measured values are in `RAG_EVALUATION.md`, sections 4 to 6.

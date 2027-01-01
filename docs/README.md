@@ -43,7 +43,8 @@
 | Document | Classification | Description |
 | :--- | :---: | :--- |
 | [`MULTILINGUAL_ARCHITECTURE.md`](file:///E:/Major%20Project%20Code/docs/MULTILINGUAL_ARCHITECTURE.md) | **ACTIVE / ARCHITECTURE** | Cross-cutting multilingual foundation spec (`en`, `hi`, `mr`, `gu`). |
-| [`RETRIEVAL_ARCHITECTURE.md`](file:///E:/Major%20Project%20Code/docs/RETRIEVAL_ARCHITECTURE.md) | **ACTIVE / ARCHITECTURE** | Hybrid RRF + Cross-Encoder retrieval and RAG V2.10 freeze specifications. |
+| [`RETRIEVAL_ARCHITECTURE.md`](file:///E:/Major%20Project%20Code/docs/RETRIEVAL_ARCHITECTURE.md) | **ACTIVE / ARCHITECTURE** | How hybrid search, RRF and the reranker work, and older results on the retired index. |
+| [`RAG_EVALUATION.md`](RAG_EVALUATION.md) | **ACTIVE / AUTHORITATIVE** | Each RAG step and where it is, with measured retrieval, answers, generator and response times (2027-01-01). |
 | [`CORPUS_STRUCTURE.md`](file:///E:/Major%20Project%20Code/docs/CORPUS_STRUCTURE.md) | **ACTIVE / CONTEXT** | Frozen index structure (2,204 chunks, mostly template summaries). |
 | [`KNOWLEDGE_BASES.md`](file:///E:/Major%20Project%20Code/docs/KNOWLEDGE_BASES.md) | **ACTIVE / CONTEXT** | Data sources: DailyMed, MedlinePlus, ICMR, MoHFW, with corrections. |
 | [`DATA_PIPELINE.md`](file:///E:/Major%20Project%20Code/docs/DATA_PIPELINE.md) | **ACTIVE / CONTEXT** | Ingestion adapters, semantic chunking, and incremental FAISS/BM25 indexing. |
@@ -59,6 +60,7 @@
 The `docs/archive/` directory preserves all historical development records, dated verification snapshots, benchmark runs, and phase closure reports:
 
 * [`archive/DEEP_CDS_SYSTEM_ASSESSMENT.md`](file:///E:/Major%20Project%20Code/docs/archive/DEEP_CDS_SYSTEM_ASSESSMENT.md): Comprehensive system audit of earlier prototype phases.
+* [`archive/RAG_EVALUATION_2026-10.md`](archive/RAG_EVALUATION_2026-10.md): October 2026 latency and adversarial report on the retired index.
 * [`archive/RAG_V2.9_EMPIRICAL_EVALUATION.md`](file:///E:/Major%20Project%20Code/docs/archive/RAG_V2.9_EMPIRICAL_EVALUATION.md): Historical benchmark documenting grounding verification rates.
 * [`archive/MANUAL_RAG_VERIFICATION.md`](file:///E:/Major%20Project%20Code/docs/archive/MANUAL_RAG_VERIFICATION.md): Manual query audit records.
 * [`archive/FUTURE_MULTIMODAL.md`](file:///E:/Major%20Project%20Code/docs/archive/FUTURE_MULTIMODAL.md): Preliminary research notes for vision/multimodal extensions.

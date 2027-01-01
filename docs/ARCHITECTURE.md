@@ -57,10 +57,10 @@ The healthcare platform operates as a secure, three-tier decoupled architecture:
                                     ┌─────────────────────────────┐ ┌──────────────────────────┐
                                     │      FROZEN RAG MODULE      │ │   DRUG SAFETY ENGINE     │
                                     │      (Production V2.10)     │ │ (drug_module, in FastAPI)│
-                                    │ • Templates (2,176 chunks)  │ │ • RxNorm Normalizer      │
-                                    │ • MedlinePlus (16 chunks)   │ │ • 8 Interaction Rules    │
-                                    │ • ICMR (8 chunks)           │ │ • Label Pair Quotes      │
-                                    │ • MoHFW STG (4 chunks)      │ │ • Allergy Classes        │
+                                    │ • DailyMed (36,745)         │ │ • RxNorm Normalizer      │
+                                    │ • MedlinePlus (3,577)       │ │ • 8 Interaction Rules    │
+                                    │ • CDC (46)                  │ │ • Label Pair Quotes      │
+                                    │ • Govt of India (122)       │ │ • Allergy Classes        │
                                     │ • FAISS + BM25 + RRF (k=60) │ └──────────────────────────┘
                                     │ • Cross-Encoder Reranker    │
                                     │ • Grounding Verifier        │
@@ -86,7 +86,7 @@ The healthcare platform operates as a secure, three-tier decoupled architecture:
 3. **Internal RAG Execution**:
    * The FastAPI CDS Gateway constructs the search prompt using the query and relevant clinical entities.
    * The RAG engine internally performs:
-     $$\text{Query} \longrightarrow \text{Entity Normalization} \longrightarrow \text{Dense (BGE) + Lexical (BM25)} \longrightarrow \text{RRF Fusion} \longrightarrow \text{Cross-Encoder Rerank} \longrightarrow \text{Extracted Sentences (TinyLlama if none)} \longrightarrow \text{Grounding Verifier}$$
+     $$\text{Query} \longrightarrow \text{Entity Normalization} \longrightarrow \text{Dense (BGE) + Lexical (BM25)} \longrightarrow \text{RRF Fusion} \longrightarrow \text{Cross-Encoder Rerank} \longrightarrow \text{Relevance Gate} \longrightarrow \text{Quoted Passages}$$
    * Patient information acts as a **runtime prompt qualifier**, NOT a retrievable vector in the global FAISS index.
 
 ---
