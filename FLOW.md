@@ -437,6 +437,10 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-118 (primary database at migration 017)
+
+- `scripts/upgrade_primary_db.js` -> `db_backup.py backup` -> `db_backup.py verify` (throwaway server) -> migrations 014-017 -> row counts compared.
+
 ### 2027-01-01 — DEC-117 (safety check and reason for scanned prescriptions, one text reader)
 
 - **Scan**: "Check Safety & Sign" -> `runScreen(list, "ocr")` -> `/prescriptions/screen` -> `SafetyAnalysisModal` (reason if required) -> `saveOcrPrescription` -> `/prescriptions/confirm-ocr`. The direct form uses the same `runScreen`.

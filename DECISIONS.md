@@ -3137,3 +3137,14 @@
 - **Search, not changed**: 28 of 56 on `retrieval_gold_v2` stays. Tried offline on recorded answers: quote a medicine only if its label uses a word of the kind asked for. On `describe_dev_v1` it removed 1 wrong and 2 right medicines, on `describe_test_v1` 3 wrong and 2 right. Not added. 18 of the 28 misses ask for guideline advice, 10 describe a medicine without naming it.
 - **Evidence**: `test_prescription_line_reading.js` 32 of 32 (4 new typed cases); scan accuracy unchanged from DEC-116. In the browser on the test database: a scan changed to sildenafil for a patient on nitroglycerin was refused without a reason and saved with one; the methotrexate line gave 7.5 mg, once weekly; a stopped tadalafil was named. MySQL suites: 20 of 21, only the paused Supabase host fails. `test_doctor_portal_e2e.js` first failed because its own connection lacked the setting in `src/config/db.js`, so it passed only while MySQL had the login cached; fixed in the test. No Python code changed, so the Python suites were not rerun.
 - **Rollback**: revert the commit; no database change.
+
+---
+
+## DEC-118: Migrations 014-017 applied to the primary database (2027-01-01)
+
+- **Context**: the app refuses to start without these migrations, and `run_migrations.js` refuses `rag_healthcare` on purpose.
+- **Decision**: `scripts/upgrade_primary_db.js`, run by the owner, backs up, restores the backup on a throwaway server and compares row counts, then applies only these four named files. The login comes from the backend's `.env` and is not printed. The guard in `run_migrations.js` is unchanged.
+- **Trade-offs**: a script for one upgrade. Later migrations need their names added to it. MySQL cannot roll back a half-applied 014, so the tested backup is the way back.
+- **Alternatives**: loosening the guard in `run_migrations.js` (rejected: it protects patient data from the test tools); typing the SQL by hand (rejected: no tested backup, easy to skip a step).
+- **Evidence**: rehearsed on a throwaway server (four applied, second run does nothing, wrong state refused). On `rag_healthcare` the owner ran it: backup of 18 tables written, the new tables exist, and the backend's schema check passes and it starts. The script's final output was not seen by the developer, and no login or prescription was tried on the primary database.
+- **Rollback**: restore the backup in `backups/`, or run `017_rollback.sql` down to `014_rollback.sql` (they refuse while data would be lost; 014 drops the knowledge tables).
