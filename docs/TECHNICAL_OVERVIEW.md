@@ -317,13 +317,12 @@ sequenceDiagram
 
 ## 5. Concise API Route Matrix
 
-The system exposes 37 verified endpoints across Express and FastAPI:
+The system exposes 36 verified endpoints across Express and FastAPI:
 
 | Method | Endpoint Path | Owning Service | Auth / Token | Role Scope | Ownership & Safety Policy | Verification Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
 | `GET` | `/health` | Express (5000) | Public | All | Liveness probe and health report | Verified Pass |
 | `GET` | `/hub` | Express (5000) | Public | All | Service catalog and public gateway directory | Verified Pass |
-| `POST` | `/chat` | Express -> FastAPI (8000) | JWT | Any role | Direct query to the frozen RAG. The request body is forwarded as sent; the web app does not use it | Verified Pass |
 | `GET` | `/ready` | Express -> FastAPI (8000) | Public | All | FAISS index & reranker readiness check | Verified Pass |
 | `POST` | `/api/auth/doctor/login` | Express (5000) | Public | Doctor | BCrypt credential verification -> JWT issuance | Verified Pass |
 | `POST` | `/api/auth/patient/login` | Express (5000) | Public | Patient | BCrypt credential verification -> JWT issuance | Verified Pass |

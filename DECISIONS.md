@@ -3075,3 +3075,20 @@
 - **Alternatives**: never quoting a medicine label when no medicine is named (rejected: 3 of the 49 benchmark questions that name nothing are answered from labels, such as "What reverses the slowed breathing caused by an opioid?"); refusing every unknown short word (rejected: Hindi words and typing mistakes).
 - **Evidence**: tests failed first. On the final code `test_medicine_pair_safety.py` 151 passed (148 without the brand list, before the Hindi fix), label answerer, label route, described medicine, `drug_module` and `multilingual_module` 229 passed, the other `cds_module` files 62 passed. None of 1,329 texts from our evaluation files and a few Hindi and Marathi questions is refused for a short word. The four `answer_facts` sets pass 190/190 answerable and 35/35 refusals. Run on `8e9637f`, before the Hindi fix: MySQL suites 20 of 21 (only the paused Supabase host fails), `rag_module` 196 passed and 2 skipped, `retrieval_gold_v2` 28 of 56 key facts, 19 refused, 0 of 40 unanswerable answered. Not run: the browser.
 - **Rollback**: revert the commit.
+
+---
+
+## DEC-115: Old chat routes removed, and every earlier medicine is checked (2027-01-01)
+
+- **Context**:
+  1. Express `/chat` and `/rag/query` passed the request body to the gateway unchanged: patient details not removed, any role, no rate limit, no check for disabled accounts (N9). The web app uses neither.
+  2. The prescription check read only the latest 20 distinct medicines. With 25 newer medicines on record, ibuprofen was screened and could be saved without any warning about an earlier warfarin (N10).
+- **Decision**:
+  1. Both Express routes, their token check and the `ALLOW_PUBLIC_CHAT_QUERY` switch are removed.
+  2. All earlier medicines are checked, on screen and on save, by one shared query.
+  3. Finished courses are **not** left out. Prescriptions have no stop date, and a 30-day warfarin course is often refilled, so leaving it out could hide a real interaction. The screen shows when each earlier medicine was prescribed and for how long, and each interaction asks the doctor to confirm it is still taken.
+- **Trade-offs**: patients with a long history get more warnings, some about medicines they no longer take. A recorded stop date would solve this; it needs a migration and a screen for it.
+- **Limits**: the gateway on port 8000 still has `/chat` and `/rag/query` with no login, for its own tests. It must stay on localhost. "Amlodipine" and "Amlodipine 5mg" count as two medicines and give a duplicate warning.
+- **Alternatives**: routing the old endpoints through `/cds/evaluate` (rejected: nobody calls them); leaving out courses past their duration (rejected, see above).
+- **Evidence**: tests failed first (6 route checks; "Warfarin was not checked"). Then the route matrix 33 of 33, and the doctor safety suite passed with the new scenario. MySQL suites 20 of 21 (only the paused Supabase host fails). The frontend builds. The screen was checked in the browser on the test database. With 150 earlier medicines the screening call itself took under 0.2 s. Not run: Python suites (no Python code changed).
+- **Rollback**: revert the commit.

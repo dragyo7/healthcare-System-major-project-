@@ -152,7 +152,7 @@ Direct identifiers are removed before clinical context is sent to FastAPI. This 
   - National IDs / Aadhaar numbers
 - **Known gaps**:
   - Free text (history notes, report summaries, discharge instructions) is sent as typed, so a name written inside it is not removed.
-  - `/chat` and `/rag/query` on Express forward the request body unchanged. The web app does not use them (`RECTIFICATION_LIST.md` N9).
+  - Express no longer has `/chat` or `/rag/query` (DEC-115). The CDS gateway on 8000 still does, without a login: keep that port on localhost.
 
 ---
 

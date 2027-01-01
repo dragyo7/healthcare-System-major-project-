@@ -100,8 +100,8 @@ Five permissions, held in `knowledge_permission_grants`, separate from clinical 
   from the database on every request.
 - **Pharmacist isolation (verified):** the knowledge suite calls every route in `doctorRoutes.js`,
   `patientRoutes.js` and `receptionistRoutes.js` (47) with a pharmacist token and gets 401/403 on all; staff
-  approval, receptionist provisioning and grants are refused too. Pre-existing gap, not knowledge-specific:
-  `/chat` and `/rag/query` accept any valid JWT (`authenticateAnyUser`), so a pharmacist, or a revoked
+  approval, receptionist provisioning and grants are refused too. Gap found then, closed by removing both routes (DEC-115):
+  `/chat` and `/rag/query` accepted any valid JWT (`authenticateAnyUser`), so a pharmacist, or a revoked
   account until its 1-day token expires, can ask general knowledge questions there (no patient data).
 
 ## 5. Separation of duties (three people)

@@ -9,7 +9,6 @@ const patientRoutes = require("./routes/patientRoutes");
 const receptionistRoutes = require("./routes/receptionistRoutes");
 const knowledgeRoutes = require("./routes/knowledgeRoutes");
 const { getHub, getHealth } = require("./controllers/hubController");
-const { authenticateAnyUser } = require("./middleware/authMiddleware");
 
 const app = express();
 
@@ -100,49 +99,9 @@ app.get("/hub", getHub);
 app.get("/health", getHealth);
 app.get("/api/health", getHealth);
 
-// Standalone CDS Chat & RAG Gateway Bridge (Secured via RBAC token authentication)
-const requireGatewayAuth = (req, res, next) => {
-    if (process.env.ALLOW_PUBLIC_CHAT_QUERY === "true") {
-        return next();
-    }
-    return authenticateAnyUser(req, res, next);
-};
-
-app.post("/chat", requireGatewayAuth, async (req, res) => {
-    try {
-        const query = req.body?.query || req.body?.clinical_query;
-        if (!query) {
-            return res.status(400).json({ message: "query is required" });
-        }
-        const response = await fetch("http://127.0.0.1:8000/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(req.body)
-        });
-        const data = await response.json();
-        return res.status(response.status).json(data);
-    } catch (err) {
-        return res.status(502).json({ message: "CDS Gateway unavailable", error: err.message });
-    }
-});
-
 app.get("/ready", async (req, res) => {
     try {
         const response = await fetch("http://127.0.0.1:8000/ready");
-        const data = await response.json();
-        return res.status(response.status).json(data);
-    } catch (err) {
-        return res.status(502).json({ message: "CDS Gateway unavailable", error: err.message });
-    }
-});
-
-app.post("/rag/query", requireGatewayAuth, async (req, res) => {
-    try {
-        const response = await fetch("http://127.0.0.1:8000/rag/query", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(req.body)
-        });
         const data = await response.json();
         return res.status(response.status).json(data);
     } catch (err) {

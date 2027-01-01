@@ -12,6 +12,7 @@ import {
   Pill
 } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { formatDate } from "../../utils/formatters";
 
 /**
  * SafetyAnalysisModal
@@ -67,8 +68,15 @@ export default function SafetyAnalysisModal({
     unindexed_drugs = [],
     candidate_medications = [],
     existing_active_medications = [],
+    earlier_medicines = [],
     clinical_disclaimer = ""
   } = safetyData;
+
+  // "Warfarin (1/11/2026, 90 days)": the app does not know if an earlier medicine is still taken, so the doctor sees when it was prescribed
+  const prescribed = (name) => {
+    const m = earlier_medicines.find((e) => e.medicine_name === name);
+    return m ? `${name} (${[formatDate(m.prescribed_on), m.duration].filter(Boolean).join(", ")})` : name;
+  };
 
   const brandsRead = evaluated_drugs.filter((d) => d.provenance?.startsWith("INDIAN_BRAND_LIST") && d.status !== "UNRECOGNIZED");
 
@@ -144,7 +152,7 @@ export default function SafetyAnalysisModal({
                 <span>{patientName} {patientId ? `(#${patientId})` : ""}</span>
                 <span>•</span>
                 <span className="font-medium">
-                  {candidate_medications.length} {t("Proposed") || "proposed"}, {existing_active_medications.length} {t("Active") || "active"}
+                  {candidate_medications.length} {t("Proposed") || "proposed"}, {existing_active_medications.length} {t("prescribed earlier")}
                 </span>
               </div>
             </div>
@@ -201,7 +209,7 @@ export default function SafetyAnalysisModal({
 
             <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
               <span className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
-                {t("Current Active Medications") || "Patient's Current Active Regimen"}:
+                {t("Medicines in all prescriptions")}:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {existing_active_medications.length > 0 ? (
@@ -210,12 +218,12 @@ export default function SafetyAnalysisModal({
                       key={idx}
                       className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium"
                     >
-                      {m}
+                      {prescribed(m)}
                     </span>
                   ))
                 ) : (
                   <span className="text-slate-400 dark:text-slate-500 italic">
-                    {t("No existing active medications recorded") || "No prior active medications recorded in EHR."}
+                    {t("No prescribed medicines on record")}
                   </span>
                 )}
               </div>
@@ -391,6 +399,12 @@ export default function SafetyAnalysisModal({
                       <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed mb-2">
                         {inter.explanation}
                       </p>
+
+                      {inter.involved_medications?.some((m) => existing_active_medications.includes(m)) && (
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mb-2">
+                          {t("Prescribed earlier")}: {inter.involved_medications.filter((m) => existing_active_medications.includes(m)).map(prescribed).join("; ")}. {t("Ask the patient if they still take it.")}
+                        </p>
+                      )}
 
                       {inter.clinical_action && (
                         <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">

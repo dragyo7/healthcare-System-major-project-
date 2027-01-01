@@ -47,10 +47,10 @@ project's own documents, not re-checked. Test suites were not run (no app code c
   fluoxetine have a warning about suicidal thoughts?" is diverted. The code comment says self-harm is never answered as a general question
   (`rag_module/safety/guardrails.py`, `SELF_HARM`). That suits patients, but a doctor cannot look up this boxed warning. Option: in doctor mode
   only, show the crisis line and then the label quote. Needs safety tests first.
-- [ ] **N9. [2026-12-31: partly, DEC-106: same real passages and a stricter gate, but still the generator path.] Express `/chat` and `/rag/query` bypass the safer path (Verified by code reading).** They call the frozen pipeline directly, forward the
+- [x] **N9. [2027-01-01: DEC-115, both Express routes removed.] [2026-12-31: partly, DEC-106: same real passages and a stricter gate, but still the generator path.] Express `/chat` and `/rag/query` bypass the safer path (Verified by code reading).** They call the frozen pipeline directly, forward the
   body without removing patient identifiers, have no rate limit, accept any role, and do not check for disabled accounts. The frontend uses neither.
   - Fix: remove them, or send them through `/cds/evaluate` with the same checks.
-- [ ] **N10. "Active medicines" means the last 20 medicines ever prescribed (Verified by code reading).** Duration is ignored, so finished courses
+- [x] **N10. [2027-01-01: DEC-115: all earlier medicines are checked, with date and duration shown. Finished courses are kept on purpose.] "Active medicines" means the last 20 medicines ever prescribed (Verified by code reading).** Duration is ignored, so finished courses
   cause false alerts and medicines beyond 20 are missed (`doctorController.js`, around lines 737 and 1940).
 - [ ] **N11. OCR is proven only on one clean printed text (Verified).** `scratch/measure_ocr_accuracy.js` gives 108/108 fields, but all 6 images are
   the same three generated lines, including the "noisy" one.

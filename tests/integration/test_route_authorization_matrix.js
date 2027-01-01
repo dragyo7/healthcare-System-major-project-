@@ -356,6 +356,18 @@ async function runAuthorizationMatrix() {
     );
     assert(res.status === 400, "POST /api/auth/patient/signup with patient_id injection returns 400 Bad Request");
 
+    // SECTION 7: the old routes that passed questions on unchecked are gone (DEC-115)
+    console.log("\n--- Section 7: No Unchecked Route to the CDS Gateway ---");
+    for (const path of ["/chat", "/rag/query"]) {
+      for (const token of [doctorToken, patientAToken, null]) {
+        res = await httpRequest(
+          { path, method: "POST", headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) } },
+          { query: "" }
+        );
+        assert(res.status === 404, `POST ${path} ${token ? "with a valid token" : "unauthenticated"} returns 404`);
+      }
+    }
+
     console.log("\n==========================================================================");
     console.log(`  AUTHORIZATION MATRIX SUMMARY: ${passedTests}/${totalTests} PASSED, ${failedTests} FAILED`);
     console.log("==========================================================================\n");

@@ -237,36 +237,11 @@ const authenticateReceptionist = async (req, res, next) => {
     }
 };
 
-const authenticateAnyUser = (req, res, next) => {
-    try {
-        const authHeader = req.headers.authorization;
-
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({
-                message: "Authentication required for inference gateway",
-                error: "AUTHENTICATION_REQUIRED"
-            });
-        }
-
-        const token = authHeader.split(" ")[1];
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = decoded;
-        next();
-    } catch (error) {
-        return res.status(401).json({
-            message: "Invalid or expired token",
-            error: "INVALID_TOKEN"
-        });
-    }
-};
-
 authenticateDoctor.authenticateDoctor = authenticateDoctor;
 authenticateDoctor.authenticatePatient = authenticatePatient;
 authenticateDoctor.authenticateReceptionist = authenticateReceptionist;
-authenticateDoctor.authenticateAnyUser = authenticateAnyUser;
 
 module.exports = authenticateDoctor;
 module.exports.authenticateDoctor = authenticateDoctor;
 module.exports.authenticatePatient = authenticatePatient;
 module.exports.authenticateReceptionist = authenticateReceptionist;
-module.exports.authenticateAnyUser = authenticateAnyUser;

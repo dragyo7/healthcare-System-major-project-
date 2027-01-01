@@ -235,6 +235,25 @@ const getDoctorDashboard = async (req, res) => {
         });
     }
 };
+/** Every medicine ever prescribed to the patient, once, latest first. All of them are screened: a 30-day course may have been
+ *  refilled, and prescriptions have no stop date, so the doctor is shown the date and duration instead (DEC-115). */
+const earlierMedicines = async (connection, patientId) => {
+    const [rows] = await connection.execute(
+        `SELECT pm.medicine_name, pm.duration, DATE_FORMAT(pr.prescription_date, '%Y-%m-%d') AS prescribed_on
+         FROM prescriptions pr
+         JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
+         WHERE pr.patient_id = ?
+         ORDER BY pr.prescription_date DESC, pm.medicine_id DESC`,
+        [patientId]
+    );
+    const byName = new Map();
+    for (const r of rows) {
+        const key = (r.medicine_name || "").trim().toLowerCase();
+        if (key && !byName.has(key)) byName.set(key, r);
+    }
+    return [...byName.values()];
+};
+
 /** What the prescription screen compares with the labels. null = never recorded. */
 const screeningFacts = (row) => ({
     pregnancy: row?.pregnancy_status || null,
@@ -792,15 +811,7 @@ async function executePrescriptionSafetyGateAndPersist({
         let severeInteractions = [];
         let safetyScreenFailed = false;
         try {
-            const [activeRxRows] = await connection.execute(
-                `SELECT pm.medicine_name, MAX(pr.prescription_date) AS max_date
-                 FROM prescriptions pr
-                 JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
-                 WHERE pr.patient_id = ?
-                 GROUP BY pm.medicine_name
-                 ORDER BY max_date DESC LIMIT 20`,
-                [patientId]
-            );
+            const activeRxRows = await earlierMedicines(connection, patientId);
             const activeMeds = activeRxRows.map(r => r.medicine_name).filter(Boolean);
             const candidateMedNames = medicines.map(m => m.medicine_name).filter(Boolean);
 
@@ -1979,6 +1990,7 @@ const screenPrescriptionSafety = async (req, res) => {
         let activeConditions = [];
         let patientFacts = {};
         let allMedicationsToScreen = [...candidate_medications];
+        let earlier = [];
 
         if (patient_id) {
             const doctor = await getDoctorByUserId(userId);
@@ -2009,16 +2021,8 @@ const screenPrescriptionSafety = async (req, res) => {
             activeConditions = historyRows.map(h => h.condition_name).filter(Boolean);
 
             // Fetch active prescriptions to screen candidates against existing medications
-            const [activeRxRows] = await db.execute(
-                `SELECT pm.medicine_name, MAX(pr.prescription_date) AS max_date
-                 FROM prescriptions pr
-                 JOIN prescription_medicines pm ON pr.prescription_id = pm.prescription_id
-                 WHERE pr.patient_id = ?
-                 GROUP BY pm.medicine_name
-                 ORDER BY max_date DESC LIMIT 20`,
-                [patient_id]
-            );
-            for (const rx of activeRxRows) {
+            earlier = await earlierMedicines(db, patient_id);
+            for (const rx of earlier) {
                 if (rx.medicine_name && !allMedicationsToScreen.includes(rx.medicine_name)) {
                     allMedicationsToScreen.push(rx.medicine_name);
                 }
@@ -2091,6 +2095,7 @@ const screenPrescriptionSafety = async (req, res) => {
             recommendations: screenResponse.recommendations || [],
             candidate_medications: candidate_medications,
             existing_active_medications: activeMedsList,
+            earlier_medicines: earlier,
             clinical_disclaimer: screenResponse.clinical_disclaimer || "Screening uses a small set of rules that quote DailyMed labels. Their severity grades have not been reviewed by a clinician. It does not replace clinician evaluation, and finding nothing does not mean the prescription is safe.",
             safety_findings: safetyFindings
         });

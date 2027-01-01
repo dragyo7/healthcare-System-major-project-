@@ -437,6 +437,11 @@ graph TD
 
 ## 15. Current Change Section
 
+### 2027-01-01 — DEC-115 (old chat routes removed; every earlier medicine is checked)
+
+- **Express**: `POST /chat` and `POST /rag/query` are gone. Questions reach the gateway only through `/api/doctor/...` and `/api/patient/...` -> `cdsBridgeService` -> `/cds/evaluate`.
+- **Prescription check**: `screenPrescriptionSafety` and `createPrescription` -> `earlierMedicines(connection, patientId)` (all prescriptions, each name once, latest first) -> `/cds/screen-prescription`. The screen response adds `earlier_medicines` (name, duration, date) -> `SafetyAnalysisModal.jsx` shows them and asks to confirm with the patient.
+
 ### 2027-01-01 — DEC-114 (chat never answers about a similar-sounding medicine)
 
 - **Brand names**: `normalizer.brands_named` now also finds the brands in our own short lists (Dolo, Crocin, Brufen, Combiflam), so `spell_out_brands` searches their ingredients. `indian_brands.mentioned` reads a three-letter brand (Mox) where a medicine name goes, or alone.

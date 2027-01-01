@@ -126,6 +126,49 @@ async function runFullDoctorSafetyAndAlternativesSuite() {
     console.log(`   ✓ Correctly identified rule ${interactions1[0].rule_id} (${interactions1[0].severity}): ${interactions1[0].explanation}`);
 
     // -------------------------------------------------------------------------
+    // SCENARIO 1b: An old medicine is still checked after more than 20 newer ones (DEC-115)
+    // -------------------------------------------------------------------------
+    console.log("\n► [Scenario 1b] Warfarin prescribed before 25 newer medicines...");
+    await db.execute(`UPDATE prescriptions SET prescription_date = '2026-01-15' WHERE prescription_id = ?`, [rxWarfarin.insertId]);
+    const [rxNewer] = await db.execute(
+      `INSERT INTO prescriptions (doctor_id, patient_id, diagnosis, notes) VALUES (1, ?, 'Long history', 'Synthetic')`,
+      [synthPatientId]
+    );
+    for (let i = 1; i <= 25; i++) {
+      await db.execute(
+        `INSERT INTO prescription_medicines (prescription_id, medicine_name, dosage, frequency, duration) VALUES (?, ?, '1 mg', 'Once daily', '5 days')`,
+        [rxNewer.insertId, `Synthetic Medicine ${i}`]
+      );
+    }
+    const longHistory = await httpRequest({
+      path: "/api/doctor/prescriptions/screen",
+      method: "POST",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, { patient_id: synthPatientId, candidate_medications: ["Ibuprofen"] });
+    if (!(longHistory.data.interactions || []).some(i => i.rule_id === "RUL-INT-002")) {
+      throw new Error("Warfarin was not checked: it is older than the latest 20 medicines");
+    }
+    const warfarinRow = (longHistory.data.earlier_medicines || []).find(m => m.medicine_name === "Warfarin");
+    if (!warfarinRow || warfarinRow.duration !== "90 days" || !String(warfarinRow.prescribed_on).startsWith("2026-01-1")) {
+      throw new Error(`The screen must say when Warfarin was prescribed, got: ${JSON.stringify(warfarinRow)}`);
+    }
+    const longHistorySave = await httpRequest({
+      path: "/api/doctor/prescriptions",
+      method: "POST",
+      headers: { Authorization: `Bearer ${docToken}` }
+    }, {
+      patient_id: synthPatientId,
+      diagnosis: "Musculoskeletal Pain",
+      medicines: [{ medicine_name: "Ibuprofen", dosage: "400 mg", frequency: "TDS", duration: "5 days" }]
+    });
+    if (longHistorySave.status !== 422) {
+      throw new Error(`Expected 422 when saving Ibuprofen after an old Warfarin prescription, got ${longHistorySave.status}`);
+    }
+    console.log("   ✓ Old Warfarin prescription checked on screen and on save, with its date");
+    await db.execute(`DELETE FROM prescription_medicines WHERE prescription_id = ?`, [rxNewer.insertId]);
+    await db.execute(`DELETE FROM prescriptions WHERE prescription_id = ?`, [rxNewer.insertId]);
+
+    // -------------------------------------------------------------------------
     // SCENARIO 2: Brand/Generic Alias Resolution (Coumadin + Advil)
     // -------------------------------------------------------------------------
     console.log("\n► [Scenario 2] Brand Alias DDI: Active Coumadin + Proposed Advil...");
